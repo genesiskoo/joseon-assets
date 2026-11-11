@@ -1,5 +1,5 @@
 TREES = [
- ("각시탈", ["A_gw_kkaekki","A_gw_sal_dagger","A_gw_salpan","A_gw_geumeum_hide","B_gw_layered_sal","B_gw_sal_spread","B_gw_crescent","A_gw_geumeum_night"]),
- ("양반탈", ["A_gw_fan_blades","A_gw_shout","B_gw_yangban_mastery","B_gw_blade_return","A_gw_bounce","A_gw_net","B_gw_bluster","A_gw_ring"]),
- ("노장탈", ["A_gw_mark","A_gw_nape","A_gw_heavy","B_gw_nojang_mastery","A_gw_curtain","B_gw_broken_line","B_gw_sal_pierce","A_gw_finale"]),
+ ("각시탈", ["C_gw_kkaekki","C_gw_sal_dagger","C_gw_salpan","C_gw_geumeum_hide","C_gw_layered_sal","C_gw_sal_spread","C_gw_crescent","C_gw_geumeum_night"]),
+ ("양반탈", ["C_gw_fan_blades","C_gw_shout","C_gw_yangban_mastery","C_gw_blade_return","C_gw_bounce","C_gw_net","C_gw_bluster","C_gw_ring"]),
+ ("노장탈", ["C_gw_mark","C_gw_nape","C_gw_heavy","C_gw_nojang_mastery","C_gw_curtain","C_gw_broken_line","C_gw_sal_pierce","C_gw_finale"]),
 ]
