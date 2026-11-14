@@ -34,3 +34,10 @@
 | sangdu_neok | **Ghost Charging Forward**(돌진 · 3초) · **Ghost Slam**(두 주먹 내려찍기 · 2초) | 새 AI 2 | 40 (545 → 505) |
 
 - 청연 동작 16 짝(Y4 #1232): 대기 = Shaman Dance Idle/standing_relax · 걷기·달리기·맞음·죽음 = 프리셋(반입 때) · 평타 = Ritual Bell Shake · 방울 소리 = Bell Ritual Dance · 주술 던지기 = Talisman Throw / cast_a_spell · 넋 거두기 = Gathering Spirits Prayer · 강신 들어가기 = Ritual Bell Ceremony · 강신 평타 = Kendo Shomen Strike / slash · 신칼 = Swordsmanship Diagonal Cut · 발구르기 = Shamanic Stomp · 작두 = Downward Blade Strike / Sword Strike Leap · 신칼 돌진 = Samurai Katana Lunge · 두 손 대기 = Shaman Standing Idle. 판정은 반입 뒤 영상(PD).
+
+## 여유분 (계획 §2 「남으면 독나방 · 서책 좀벌레 · 역신 순」)
+
+| 시각 | 몸 | 입력 | 방식 | 작업 id | 차감 | 잔액 | 결과 · 판정 |
+|---|---|---|---|---|---:|---:|---|
+| 11-14 | dongnabang | `dongnabang/` front · side_left · side_right_mirror | HD · 여러 방향 | `386aea4a-181b-41cc-9e0b-83cf05e2effa` | 40 | 505 → 465 | Triangle 11,445 · 정점 10,276 · 날개 V · 우리 wing_rig |
+| 11-14 | seochaek_jombeolle | `seochaek_jombeolle/` front · side_left · side_right_mirror | HD · 여러 방향 | `3a56108a-c0b8-49fc-849d-ef673928685d` | 40 | → 425 | Triangle 11,281 · 정점 8,202 · 다리 여섯 떨어짐 |
