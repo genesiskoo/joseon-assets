@@ -42708,6 +42708,311 @@
         "Triangle 14,105면 · 65뼈 · idle·laugh·walk · 텍스처 1,024(반입) · ModelDef scale 2.244 · 목표 키 2.2(가안)",
         "게임 반입 2026-11-13 = assets/models/dokkaebi/dokkaebi.glb · data/models/dokkaebi.tres (브랜치 claude/584-dokkaebi-intake 미착륙 · NPC 배치 = #585)"
       ]
+    },
+    {
+      "asset_id": "card1326-dokkaebi-a",
+      "character_id": "dokkaebi",
+      "form_id": "human",
+      "version_id": "card1326-dokkaebi-a",
+      "display_name": "도깨비 키아트 A — 3/4 방망이 어깨 · 손바닥 내밂 (#1326)",
+      "role": "npc",
+      "runtime_aliases": [
+        "dokkaebi"
+      ],
+      "media_type": "concept",
+      "file": {
+        "repository": "assets",
+        "path": "workbench/production/1326_dokkaebi_bca/dokkaebi_A.png",
+        "sha256": "4c466349b05cb5c40e5081bf94ecab3b2276d85a061bc85299bb8653c132dca0",
+        "bytes": 2825724,
+        "width": 1024,
+        "height": 1536
+      },
+      "decision": {
+        "status": "rejected",
+        "scope": [
+          "keyart"
+        ],
+        "date": "2026-11-14",
+        "card": 1326,
+        "evidence": [
+          "card:#1326 PD 2026-11-14 대화 판정"
+        ],
+        "quote": "B로 해",
+        "supersedes": []
+      },
+      "provenance": {
+        "source_card": 1326,
+        "source_commit": null,
+        "inclusion_reason": "대화 초상 BCA 원본 키아트 — 외형 = I v2(#584 채택) · 톤 = 구미호 얼굴 정면(그림 처리만, art_tone_unify_2026-11-09 §5 도깨비 = 극실사 쪽 예외)",
+        "tool": "Codex CLI exec · gpt-5.6-sol · 내장 image_gen (참조 이미지 -i)",
+        "backend": "ChatGPT 계정",
+        "prompt": {
+          "repository": "assets",
+          "path": "workbench/production/1326_dokkaebi_bca/dokkaebi_A.prompt.txt",
+          "sha256": "ae3daef1c04442007e20b938124897c2ddde8362785db395500d56ea8d87b92e",
+          "bytes": 3108
+        },
+        "references": [
+          {
+            "repository": "assets",
+            "path": "workbench/production/1326_dokkaebi_bca/ref_dokkaebi.png",
+            "sha256": "0117c2d7e4b71d5ba071b33ef54d314b563f4fe8dcbbf051a6bd97a6e4da4c1f",
+            "bytes": 2618724,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "repository": "assets",
+            "path": "workbench/production/1326_dokkaebi_bca/ref_tone.png",
+            "sha256": "9a2fb9fbc29dd38b686ec6d82bb936b65996c10d0fa7eb709142524e2195a4a6",
+            "bytes": 2519622,
+            "width": 1024,
+            "height": 1536
+          }
+        ]
+      },
+      "runtime": {
+        "connection": "not_checked",
+        "load": "not_checked",
+        "world_display": "not_checked",
+        "freshness": "indeterminate",
+        "bindings": [],
+        "evidence": []
+      },
+      "notes": [
+        "참조 순서 = ref_dokkaebi.png(외형 I v2 neutral) · ref_tone.png(톤만)",
+        "PD 11-14 「B로 해」 — B = 대화 초상 BCA 원본, A·C·D 기각(A = 차선)"
+      ]
+    },
+    {
+      "asset_id": "card1326-dokkaebi-b",
+      "character_id": "dokkaebi",
+      "form_id": "human",
+      "version_id": "card1326-dokkaebi-b",
+      "display_name": "도깨비 키아트 B — 낮은 시점 정면 · 방망이 짚고 부적 들어 보임 (#1326)",
+      "role": "npc",
+      "runtime_aliases": [
+        "dokkaebi"
+      ],
+      "media_type": "concept",
+      "file": {
+        "repository": "assets",
+        "path": "workbench/production/1326_dokkaebi_bca/dokkaebi_B.png",
+        "sha256": "1605f37cff6ec1b9d2f5d357221a02307f4f53a939fc05746648fe44524b0527",
+        "bytes": 2762435,
+        "width": 1024,
+        "height": 1536
+      },
+      "decision": {
+        "status": "approved",
+        "scope": [
+          "keyart",
+          "bca_portrait_source"
+        ],
+        "date": "2026-11-14",
+        "card": 1326,
+        "evidence": [
+          "card:#1326 PD 2026-11-14 대화 판정"
+        ],
+        "quote": "B로 해",
+        "supersedes": []
+      },
+      "provenance": {
+        "source_card": 1326,
+        "source_commit": null,
+        "inclusion_reason": "대화 초상 BCA 원본 키아트 — 외형 = I v2(#584 채택) · 톤 = 구미호 얼굴 정면(그림 처리만, art_tone_unify_2026-11-09 §5 도깨비 = 극실사 쪽 예외)",
+        "tool": "Codex CLI exec · gpt-5.6-sol · 내장 image_gen (참조 이미지 -i)",
+        "backend": "ChatGPT 계정",
+        "prompt": {
+          "repository": "assets",
+          "path": "workbench/production/1326_dokkaebi_bca/dokkaebi_B.prompt.txt",
+          "sha256": "925bb88aab6ffe5b2297886fc72f3cb66a01f64b440b8e017d601f7fc86b75e9",
+          "bytes": 3177
+        },
+        "references": [
+          {
+            "repository": "assets",
+            "path": "workbench/production/1326_dokkaebi_bca/ref_dokkaebi.png",
+            "sha256": "0117c2d7e4b71d5ba071b33ef54d314b563f4fe8dcbbf051a6bd97a6e4da4c1f",
+            "bytes": 2618724,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "repository": "assets",
+            "path": "workbench/production/1326_dokkaebi_bca/ref_tone.png",
+            "sha256": "9a2fb9fbc29dd38b686ec6d82bb936b65996c10d0fa7eb709142524e2195a4a6",
+            "bytes": 2519622,
+            "width": 1024,
+            "height": 1536
+          }
+        ]
+      },
+      "runtime": {
+        "connection": "not_checked",
+        "load": "not_checked",
+        "world_display": "not_checked",
+        "freshness": "indeterminate",
+        "bindings": [],
+        "evidence": []
+      },
+      "notes": [
+        "참조 순서 = ref_dokkaebi.png(외형 I v2 neutral) · ref_tone.png(톤만)",
+        "PD 11-14 「B로 해」 — B = 대화 초상 BCA 원본, A·C·D 기각(A = 차선)"
+      ]
+    },
+    {
+      "asset_id": "card1326-dokkaebi-c",
+      "character_id": "dokkaebi",
+      "form_id": "human",
+      "version_id": "card1326-dokkaebi-c",
+      "display_name": "도깨비 키아트 C — 쪼그려 앉음 · 방망이 무릎 (#1326)",
+      "role": "npc",
+      "runtime_aliases": [
+        "dokkaebi"
+      ],
+      "media_type": "concept",
+      "file": {
+        "repository": "assets",
+        "path": "workbench/production/1326_dokkaebi_bca/dokkaebi_C.png",
+        "sha256": "37277c0b6d538ed8e1c34353434b4104c0b4e32eb74d173e7777b5368d899fd6",
+        "bytes": 2732417,
+        "width": 1024,
+        "height": 1536
+      },
+      "decision": {
+        "status": "rejected",
+        "scope": [
+          "keyart"
+        ],
+        "date": "2026-11-14",
+        "card": 1326,
+        "evidence": [
+          "card:#1326 PD 2026-11-14 대화 판정"
+        ],
+        "quote": "B로 해",
+        "supersedes": []
+      },
+      "provenance": {
+        "source_card": 1326,
+        "source_commit": null,
+        "inclusion_reason": "대화 초상 BCA 원본 키아트 — 외형 = I v2(#584 채택) · 톤 = 구미호 얼굴 정면(그림 처리만, art_tone_unify_2026-11-09 §5 도깨비 = 극실사 쪽 예외)",
+        "tool": "Codex CLI exec · gpt-5.6-sol · 내장 image_gen (참조 이미지 -i)",
+        "backend": "ChatGPT 계정",
+        "prompt": {
+          "repository": "assets",
+          "path": "workbench/production/1326_dokkaebi_bca/dokkaebi_C.prompt.txt",
+          "sha256": "cb478168518d4100d83ddaa778418b74c5475dc50452a8a9fdd4640153e534d2",
+          "bytes": 3137
+        },
+        "references": [
+          {
+            "repository": "assets",
+            "path": "workbench/production/1326_dokkaebi_bca/ref_dokkaebi.png",
+            "sha256": "0117c2d7e4b71d5ba071b33ef54d314b563f4fe8dcbbf051a6bd97a6e4da4c1f",
+            "bytes": 2618724,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "repository": "assets",
+            "path": "workbench/production/1326_dokkaebi_bca/ref_tone.png",
+            "sha256": "9a2fb9fbc29dd38b686ec6d82bb936b65996c10d0fa7eb709142524e2195a4a6",
+            "bytes": 2519622,
+            "width": 1024,
+            "height": 1536
+          }
+        ]
+      },
+      "runtime": {
+        "connection": "not_checked",
+        "load": "not_checked",
+        "world_display": "not_checked",
+        "freshness": "indeterminate",
+        "bindings": [],
+        "evidence": []
+      },
+      "notes": [
+        "참조 순서 = ref_dokkaebi.png(외형 I v2 neutral) · ref_tone.png(톤만)",
+        "PD 11-14 「B로 해」 — B = 대화 초상 BCA 원본, A·C·D 기각(A = 차선)"
+      ]
+    },
+    {
+      "asset_id": "card1326-dokkaebi-d",
+      "character_id": "dokkaebi",
+      "form_id": "human",
+      "version_id": "card1326-dokkaebi-d",
+      "display_name": "도깨비 키아트 D — 옆으로 방망이 짚고 어깨 너머 돌아봄 (#1326)",
+      "role": "npc",
+      "runtime_aliases": [
+        "dokkaebi"
+      ],
+      "media_type": "concept",
+      "file": {
+        "repository": "assets",
+        "path": "workbench/production/1326_dokkaebi_bca/dokkaebi_D.png",
+        "sha256": "9906e7eb1efe360217ce45d75347399efc6c3f8bc27648905bc4da5cedd0b900",
+        "bytes": 2547234,
+        "width": 1024,
+        "height": 1536
+      },
+      "decision": {
+        "status": "rejected",
+        "scope": [
+          "keyart"
+        ],
+        "date": "2026-11-14",
+        "card": 1326,
+        "evidence": [
+          "card:#1326 PD 2026-11-14 대화 판정"
+        ],
+        "quote": "B로 해",
+        "supersedes": []
+      },
+      "provenance": {
+        "source_card": 1326,
+        "source_commit": null,
+        "inclusion_reason": "대화 초상 BCA 원본 키아트 — 외형 = I v2(#584 채택) · 톤 = 구미호 얼굴 정면(그림 처리만, art_tone_unify_2026-11-09 §5 도깨비 = 극실사 쪽 예외)",
+        "tool": "Codex CLI exec · gpt-5.6-sol · 내장 image_gen (참조 이미지 -i)",
+        "backend": "ChatGPT 계정",
+        "prompt": {
+          "repository": "assets",
+          "path": "workbench/production/1326_dokkaebi_bca/dokkaebi_D.prompt.txt",
+          "sha256": "7f3823f059bc7900706a7ebd8ff59e12dc3a3683ded323b6cc3c2d6e57518c3b",
+          "bytes": 3146
+        },
+        "references": [
+          {
+            "repository": "assets",
+            "path": "workbench/production/1326_dokkaebi_bca/ref_dokkaebi.png",
+            "sha256": "0117c2d7e4b71d5ba071b33ef54d314b563f4fe8dcbbf051a6bd97a6e4da4c1f",
+            "bytes": 2618724,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "repository": "assets",
+            "path": "workbench/production/1326_dokkaebi_bca/ref_tone.png",
+            "sha256": "9a2fb9fbc29dd38b686ec6d82bb936b65996c10d0fa7eb709142524e2195a4a6",
+            "bytes": 2519622,
+            "width": 1024,
+            "height": 1536
+          }
+        ]
+      },
+      "runtime": {
+        "connection": "not_checked",
+        "load": "not_checked",
+        "world_display": "not_checked",
+        "freshness": "indeterminate",
+        "bindings": [],
+        "evidence": []
+      },
+      "notes": [
+        "참조 순서 = ref_dokkaebi.png(외형 I v2 neutral) · ref_tone.png(톤만)",
+        "PD 11-14 「B로 해」 — B = 대화 초상 BCA 원본, A·C·D 기각(A = 차선)"
+      ]
     }
   ],
   "schema_version": "1.0.0"
