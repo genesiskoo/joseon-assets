@@ -41,3 +41,12 @@
 |---|---|---|---|---|---:|---:|---|
 | 11-14 | dongnabang | `dongnabang/` front · side_left · side_right_mirror | HD · 여러 방향 | `386aea4a-181b-41cc-9e0b-83cf05e2effa` | 40 | 505 → 465 | Triangle 11,445 · 정점 10,276 · 날개 V · 우리 wing_rig |
 | 11-14 | seochaek_jombeolle | `seochaek_jombeolle/` front · side_left · side_right_mirror | HD · 여러 방향 | `3a56108a-c0b8-49fc-849d-ef673928685d` | 40 | → 425 | Triangle 11,281 · 정점 8,202 · 다리 여섯 떨어짐 |
+| 11-14 | yeoksin_b | `yeoksin_b/` apose · side_left · side_right_mirror (D-120 넋 덩어리 B안 · PD 「추천대로」) | HD · 여러 방향 | `543bb40e-4db2-4aa8-a988-b8e8f7cfd2f8` | 40 + 리깅 20 | → 365 | Triangle 11,673 · 정점 10,762 · Humanoid Mixamo 리깅 |
+| 11-14 | mongdal | `mongdal/mongdal_apose.png` (EA 여부 미정 · 몸만 남김) | HD · 사진 한 장 | `5438f74b-dca6-49a0-9d6e-4c5602b251fd` | 40 + 리깅 20 | → 305 | Triangle 11,554 · 정점 9,734 · Humanoid Mixamo 리깅 |
+| 11-14 | 마을 집 셋 (#1081) | `1081_town_houses/concept/` 신당 · 점방 · 촌장댁 | HD · 사진 한 장 | 장부 = `1081_town_houses/ledger.md` | 120 | 265 → 145 | 10,442 · 10,557 · 11,299 |
+
+| 몸 | 붙인 것 | 종류 | 크레딧 |
+|---|---|---|---:|
+| plague_villager_b | **plague_claw**(한 손씩 할퀴기 · 2초) · **plague_grab_bite**(두 손 잡아 물기 · 2초) | 새 AI 2 | 40 (305 → 265) |
+
+- 11-14 저녁 잔액 **145** = 다시 뽑기 여유(계획 §2). 11-16 리셋 전 판정에서 다시 뽑기가 안 나오면 사라진다.
