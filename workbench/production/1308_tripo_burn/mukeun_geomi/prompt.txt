@@ -1,0 +1,17 @@
+You are making 3D-modeling input images for a game monster. Use your built-in image generation tool. The attached image ref_a.png is the APPROVED design "A: cocoon backpack" of MUKEUN GEOMI, the old giant spider (Korean dark fantasy): keep its body, colors, markings and the cocoon bundle carried on its back exactly as in ref_a.png.
+
+Create THREE separate images of this exact same spider in the same neutral standing pose, and save them in the current folder as PNG files:
+1. side_left.png - strict side view (orthographic profile) of the spider's LEFT side, head pointing to the LEFT edge. Landscape 1536x1024.
+2. front.png - strict front view, facing the camera head-on, perfectly symmetrical. Square 1024x1024.
+3. back.png - strict back view / rear, perfectly symmetrical. Square 1024x1024.
+These images feed an image-to-3D generator. Make image 1 first, then use it as the reference for the other two, so all three show the same creature, proportions, colors and pose. Save as PNG files in the current folder.
+
+Rules for all three images (the legs are rigged by our own tool, so every leg must be clearly readable):
+- A neutral standing spider pose: the body RAISED clearly off the ground on EXACTLY EIGHT legs, four per side, all fully visible. The legs are splayed out in a symmetric natural stance, each leg a clearly separated shape with background visible between neighbouring legs - no legs overlapping, tangled, crossing, merged, or hidden behind the body or the cocoon. Every leg shows all its segments (femur up, knee bend, tibia down) and ends in a foot tip touching ONE flat ground line.
+- Side view: the 4 legs of the near side are spread front-to-back with clear gaps between them; the far side legs may peek out between them but must stay distinguishable. Clear open background between the belly and the ground.
+- Front view: the head/fangs/eyes face the camera, the 4 legs on each side fan out left and right (symmetrical), with gaps between them and clear open space under the body.
+- Back view: the abdomen and the cocoon bundle face the camera, 4 legs fanning out on each side, symmetrical, with gaps between them.
+- Nothing hangs below the belly line: no web strands, no dangling threads, no dripping. The cocoon bundle stays tightly attached on the back/abdomen.
+- Whole creature inside the frame with margin on every side, centered. Plain pure white background (#FFFFFF), flat even lighting, no cast shadow, no ground plane, no scenery, no text, no labels, no border. Matte hand-painted dark-fantasy game style. No glow, smoke or fire effects.
+
+When finished, list the saved file names and their pixel sizes.

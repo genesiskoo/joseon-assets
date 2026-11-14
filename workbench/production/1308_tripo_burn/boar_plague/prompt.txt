@@ -1,0 +1,17 @@
+You are making 3D-modeling input images for a game monster. Use your built-in image generation tool. The attached image ref_boar.png is the approved design of the ENRAGED WILD BOAR (a wild mountain boar driven mad with rage, Korean dark fantasy): heavy bristle-furred wild boar with big curved tusks, small angry eyes, a hump of coarse dark fur over the shoulders. Keep its colors, fur and tusks as in ref_boar.png (it is rage-mad, not a disease carrier; keep any diseased-looking blotches subtle).
+
+Create THREE separate images of this exact same boar in the same neutral standing pose, and save them in the current folder as PNG files:
+1. side_left.png - strict side view (orthographic profile) of the boar's LEFT side, head pointing to the LEFT edge of the image. Landscape 1536x1024.
+2. front.png - strict front view, facing the camera head-on, perfectly symmetrical. Square 1024x1024.
+3. back.png - strict back view, seen from directly behind, perfectly symmetrical. Square 1024x1024.
+These images feed an image-to-3D generator. Make image 1 first, then use it as the reference for the other two, so all three show the same creature, proportions, colors and pose. Save as PNG files in the current folder.
+
+These images feed an image-to-3D generator, which fails when fur or tails hide the legs. Rules for all three images:
+- Standing still on all four legs in a neutral stance, head level (snout pointing straight ahead, not lowered into the ground), mouth closed, tusks visible. All four legs straight and vertical; all hooves flat on one ground line. Keep fur short and sleek along the legs so leg shapes and joints read clearly.
+- Side view: clear open background between the two front legs, between the two hind legs, and between the front pair and the hind pair, from the ground up to the belly. Nothing hangs below the belly line.
+- Front view: real front-view anatomy. The two FRONT legs are nearest the camera, straight and vertical, with a clear vertical gap of background between them. The two HIND legs stand directly behind the front legs, in line with them, so from the front they are almost completely hidden (at most the hind hooves peek out just inside the front hooves). Do NOT draw four leg columns side by side. Body width matches the side view (narrower than long).
+- Back view: the two HIND legs are nearest the camera with a clear vertical gap of background between them, ground up to the crotch; the front legs are hidden behind them. Do NOT draw four leg columns side by side. The short thin tail is held straight out level with the rump, so from behind it appears only as a short foreshortened shape at hip height; it must not hang down between the hind legs.
+- The whole body inside the frame with margin on every side (snout to tail tip, top to hooves), centered.
+- Plain pure white background (#FFFFFF), flat even lighting, no cast shadow, no ground plane, no scenery, no text, no labels, no border. Matte, hand-painted dark-fantasy game style. No armor, collars, chains, fire, smoke or glow effects.
+
+When finished, list the saved file names and their pixel sizes.
