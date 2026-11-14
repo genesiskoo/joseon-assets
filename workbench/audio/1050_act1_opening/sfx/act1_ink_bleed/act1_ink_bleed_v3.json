@@ -1,0 +1,67 @@
+{
+ "cue": "act1_ink_bleed",
+ "v": 3,
+ "prompt": "wet ink-soaked calligraphy brush pressed onto thick handmade mulberry paper, black ink slowly spreading and soaking into the fibers, soft fibrous paper hiss, intimate close-up foley, quiet, no music",
+ "seconds": 2.5,
+ "influence": 0.5,
+ "loop": false,
+ "model": "eleven_text_to_sound_v2",
+ "format": "pcm_44100",
+ "request_id": "",
+ "made": "2026-11-14 12:08",
+ "source": "elevenlabs direct api (tools/sfx_gen.py)",
+ "duration": 2.474014,
+ "lufs": "-38.6",
+ "peak": "-22.6",
+ "clean": {
+  "by": "tools/sfx_gen.py #399",
+  "raw": {
+   "clipped": 0,
+   "sub20_pct": 0.0,
+   "dc": [
+    -0.0001,
+    -0.0001
+   ],
+   "sample_peak_db": -22.86,
+   "file": "_raw/act1_ink_bleed_v3.wav",
+   "duration": 2.48,
+   "lufs": "-38.6",
+   "true_peak": "-22.6"
+  },
+  "tail": {
+   "cut": true,
+   "keep": 109104,
+   "at": 2.474,
+   "removed_ms": 6.0,
+   "floor_db": -90.8,
+   "jump_db": 24.3,
+   "channels": "LR"
+  },
+  "highpass": {
+   "hz": 25.0,
+   "applied": true,
+   "plr_change_lu": -0.06,
+   "why": "트루피크 여유 -0.1 LU",
+   "intake_i": [
+    -38.69,
+    -38.69
+   ],
+   "intake_tp": [
+    -19.67,
+    -19.61
+   ]
+  },
+  "out": {
+   "over_full": 0,
+   "sub20_pct": 0.0,
+   "dc": [
+    0.0,
+    -0.0
+   ],
+   "sample_peak_db": -22.79,
+   "lufs": "-38.6",
+   "true_peak": "-22.6"
+  },
+  "warn": []
+ }
+}

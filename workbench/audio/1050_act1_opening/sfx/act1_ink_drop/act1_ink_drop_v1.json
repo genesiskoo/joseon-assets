@@ -1,0 +1,67 @@
+{
+ "cue": "act1_ink_drop",
+ "v": 1,
+ "prompt": "a single drop of black ink falling into a small stone water dish, soft deep plop with a tiny ripple, close-up foley, quiet room, no music",
+ "seconds": 1.0,
+ "influence": 0.5,
+ "loop": false,
+ "model": "eleven_text_to_sound_v2",
+ "format": "pcm_44100",
+ "request_id": "",
+ "made": "2026-11-14 12:08",
+ "source": "elevenlabs direct api (tools/sfx_gen.py)",
+ "duration": 0.992018,
+ "lufs": "-38.1",
+ "peak": "-21.4",
+ "clean": {
+  "by": "tools/sfx_gen.py #399",
+  "raw": {
+   "clipped": 0,
+   "sub20_pct": 0.0,
+   "dc": [
+    -0.0,
+    -0.0
+   ],
+   "sample_peak_db": -21.39,
+   "file": "_raw/act1_ink_drop_v1.wav",
+   "duration": 1.0,
+   "lufs": "-38.1",
+   "true_peak": "-21.4"
+  },
+  "tail": {
+   "cut": true,
+   "keep": 43748,
+   "at": 0.992,
+   "removed_ms": 8.0,
+   "floor_db": -94.4,
+   "jump_db": 21.8,
+   "channels": "LR"
+  },
+  "highpass": {
+   "hz": 25.0,
+   "applied": true,
+   "plr_change_lu": -0.01,
+   "why": "트루피크 여유 -0.0 LU",
+   "intake_i": [
+    -38.15,
+    -38.15
+   ],
+   "intake_tp": [
+    -18.45,
+    -18.44
+   ]
+  },
+  "out": {
+   "over_full": 0,
+   "sub20_pct": 0.0,
+   "dc": [
+    -0.0,
+    -0.0
+   ],
+   "sample_peak_db": -21.38,
+   "lufs": "-38.1",
+   "true_peak": "-21.4"
+  },
+  "warn": []
+ }
+}
