@@ -1,0 +1,20 @@
+Use your built-in image generation tool to create game UI icons. Save every result as a PNG file in the current folder with the exact filenames below. Do not read any other files.
+
+Context: a dark Joseon-era (Korean) fantasy action RPG, isometric 3D. These icons float above an NPC's head in the 3D world (quest available "!" and quest complete "?"), shown small (about 60-90 px on screen) against dark night village scenes. They must read instantly at small size.
+
+Common rules for every image:
+- One single mark centered, square 1024x1024, TRANSPARENT background (alpha). No paper, no frame, no circle badge, no text other than the one mark, no seal stamp.
+- Drawn as a single bold East Asian calligraphy brush stroke (the "!" = one tapering vertical brush stroke plus a round ink dot; the "?" = one continuous hook-shaped brush stroke plus dot), dry-brush edges allowed but the silhouette must stay solid and clean.
+- Thick black ink outline around the whole mark (so it reads on bright and dark backgrounds), inside filled with flat GOLD leaf color (muted antique gold, like Korean geumni gold paint: #D4A63A to #B8862B, slight sheen, not shiny yellow plastic).
+- Mark fills about 80% of the canvas height, with margin.
+
+Make 4 style candidates (A, B, C, D), each candidate = one "!" image and one "?" image drawn in the same style:
+- A: heavy wet brush, fat confident stroke, smooth tapered tail, round dot.
+- B: dry brush (bibaek / flying white streaks) inside the gold fill, rough bristle edge on the outline.
+- C: narrow elegant stroke like a sword cut, sharp tapered ends, small diamond-like dot.
+- D: blocky woodcut-print feel, thick even outline, slightly irregular hand-cut edge.
+
+Filenames: A_bang.png, A_q.png, B_bang.png, B_q.png, C_bang.png, C_q.png, D_bang.png, D_q.png
+
+If true transparency is not possible, use a perfectly flat pure magenta (#FF00FF) background instead and say so at the end.
+When done, list the files you saved.
