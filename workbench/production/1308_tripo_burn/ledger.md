@@ -50,3 +50,14 @@
 | plague_villager_b | **plague_claw**(한 손씩 할퀴기 · 2초) · **plague_grab_bite**(두 손 잡아 물기 · 2초) | 새 AI 2 | 40 (305 → 265) |
 
 - 11-14 저녁 잔액 **145** = 다시 뽑기 여유(계획 §2). 11-16 리셋 전 판정에서 다시 뽑기가 안 나오면 사라진다.
+
+## 11-16 만료 전 소진 (PD 11-16 「둘 다 추천대로」 · 잔액 145)
+
+| 몸 | 붙인 것 | 종류 | 크레딧 |
+|---|---|---|---:|
+| yeoksin_b | **Poisonous Breath Attack**(역병 숨 · 2초) · **Ghostly Arm Swing**(넋 덩어리 휘두르기 · 2초) · **Summoning Spirits**(불러내기 · 3초) | 새 AI 3 | 60 (145 → 85) |
+| gaksi_gwisin | Sleeve Whip Attack · Ghost Bride Idle · Eerie Drifting Walk · Lunging Embrace · Eerie Lunge Motion · Sorrowful Ghost Drift | 옛 AI 다시 걸기 | 0 |
+| mongdal | **Ghost Pounce and Rise**(내려 덮치기 · 2초) · **Ghost Strangling Hug**(끌어안아 조르기 · 2초) · **Limp Ghost Idle**(축 늘어진 대기 · 4초) | 새 AI 3 (각시 몫 40을 돌림) | 60 (85 → 25) |
+| sangdu_neok | **Swaying Bell Ringer**(요령 흔들며 부르기 → 내지르기 · 3초) | 새 AI 1 | 20 (25 → 5) |
+
+- 잔액 **5** = 소멸. AI 동작은 계정 목록에 남아 다른 몸에도 무료로 다시 걸 수 있다. 내보내기 · 손질 · 반입은 리셋 뒤 각 카드.
