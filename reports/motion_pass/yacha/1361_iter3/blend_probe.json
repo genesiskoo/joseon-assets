@@ -1,0 +1,37 @@
+{
+  "fails": 0,
+  "limit_deg_s": 400.0,
+  "model": "yacha",
+  "pairs": [
+    {
+      "blend": 0.1,
+      "from": "run",
+      "limit": 827.435479219503,
+      "max_tip_cm_s": 154420.063018799,
+      "mean_turn_deg": 45.1611084706365,
+      "own_sweep": 811.211254136768,
+      "pass": true,
+      "sweep_max": 669.097762038738,
+      "sweep_mean": 478.087383067394,
+      "tick_max": 1147.70619265446,
+      "tick_mean": 905.848080298072,
+      "to": "idle",
+      "worst_phase": 0.0
+    },
+    {
+      "blend": 0.1,
+      "from": "idle",
+      "limit": 827.435479219503,
+      "max_tip_cm_s": 163426.094055176,
+      "mean_turn_deg": 18.8195259696138,
+      "own_sweep": 811.211254136768,
+      "pass": true,
+      "sweep_max": 640.484392058263,
+      "sweep_mean": 599.145859508878,
+      "tick_max": 1199.25625994337,
+      "tick_mean": 1101.86079393219,
+      "to": "run",
+      "worst_phase": 0.653846177829089
+    }
+  ]
+}

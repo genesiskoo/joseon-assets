@@ -1,0 +1,218 @@
+{
+ "id": "yacha",
+ "when": "2026-11-16 09:32",
+ "layers": {
+  "L0": [
+   {
+    "name": "model_check",
+    "value": "WARN",
+    "pass": true,
+    "note": ""
+   },
+   {
+    "name": "무가중 정점",
+    "value": 0,
+    "pass": true,
+    "note": ""
+   }
+  ],
+  "L1": [
+   {
+    "name": "전환 쓸기 run>idle",
+    "value": 669,
+    "pass": true,
+    "note": "판정선 827°/s · 평균 478 · 섞기 0.10초"
+   },
+   {
+    "name": "전환 쓸기 idle>run",
+    "value": 640,
+    "pass": true,
+    "note": "판정선 827°/s · 평균 599 · 섞기 0.10초"
+   },
+   {
+    "name": "늘어남 attack",
+    "value": 19.0,
+    "pass": true,
+    "note": "참고(문턱 PD) · 화면 19.0cm · 키의 7.9% · RightArm · 땅 -9.5~-0.1cm"
+   },
+   {
+    "name": "늘어남 die",
+    "value": 12.26,
+    "pass": true,
+    "note": "참고(문턱 PD) · 화면 12.3cm · 키의 5.1% · RightLeg · 땅 -25.3~6.3cm"
+   },
+   {
+    "name": "늘어남 hit",
+    "value": 14.59,
+    "pass": true,
+    "note": "참고(문턱 PD) · 화면 14.6cm · 키의 6.1% · RightArm · 땅 1.9~6.9cm"
+   },
+   {
+    "name": "루프 이음새 idle",
+    "value": 0.0,
+    "pass": true,
+    "note": "골반 0.16cm"
+   },
+   {
+    "name": "늘어남 idle",
+    "value": 12.81,
+    "pass": true,
+    "note": "참고(문턱 PD) · 화면 12.8cm · 키의 5.3% · Spine02 · 땅 -0.9~1.6cm"
+   },
+   {
+    "name": "루프 이음새 run",
+    "value": 0.0,
+    "pass": true,
+    "note": "골반 0.00cm"
+   },
+   {
+    "name": "늘어남 run",
+    "value": 13.13,
+    "pass": true,
+    "note": "참고(문턱 PD) · 화면 13.1cm · 키의 5.5% · RightUpLeg · 땅 -7.0~8.5cm"
+   },
+   {
+    "name": "루프 이음새 walk",
+    "value": 0.0,
+    "pass": true,
+    "note": "골반 0.00cm"
+   },
+   {
+    "name": "늘어남 walk",
+    "value": 8.62,
+    "pass": true,
+    "note": "참고(문턱 PD) · 화면 8.6cm · 키의 3.6% · RightUpLeg · 땅 -4.3~-1.0cm"
+   },
+   {
+    "name": "화면px attack",
+    "value": 26.4,
+    "pass": true,
+    "note": "게임 안 · 옷 물리 켬 · 40.3cm · RightUpLeg–LeftUpLeg (문턱 PD — 크기는 필요조건, 가려지면 안 보인다 · L3가 최종)"
+   },
+   {
+    "name": "화면px die",
+    "value": 26.4,
+    "pass": true,
+    "note": "게임 안 · 옷 물리 켬 · 40.3cm · RightUpLeg–LeftUpLeg (문턱 PD — 크기는 필요조건, 가려지면 안 보인다 · L3가 최종)"
+   },
+   {
+    "name": "화면px hit",
+    "value": 26.4,
+    "pass": true,
+    "note": "게임 안 · 옷 물리 켬 · 40.3cm · RightUpLeg–LeftUpLeg (문턱 PD — 크기는 필요조건, 가려지면 안 보인다 · L3가 최종)"
+   },
+   {
+    "name": "화면px idle",
+    "value": 26.5,
+    "pass": true,
+    "note": "게임 안 · 옷 물리 켬 · 40.5cm · RightUpLeg–LeftUpLeg (문턱 PD — 크기는 필요조건, 가려지면 안 보인다 · L3가 최종)"
+   },
+   {
+    "name": "화면px run",
+    "value": 26.5,
+    "pass": true,
+    "note": "게임 안 · 옷 물리 켬 · 40.5cm · RightUpLeg–LeftUpLeg (문턱 PD — 크기는 필요조건, 가려지면 안 보인다 · L3가 최종)"
+   },
+   {
+    "name": "화면px walk",
+    "value": 26.4,
+    "pass": true,
+    "note": "게임 안 · 옷 물리 켬 · 40.3cm · RightUpLeg–LeftUpLeg (문턱 PD — 크기는 필요조건, 가려지면 안 보인다 · L3가 최종)"
+   }
+  ],
+  "ref": [
+   {
+    "name": "loco_probe",
+    "value": "",
+    "pass": true,
+    "note": "     지면 속도 = 루트 0.000 + 디딤 발 1.831 = 1.831u/s (발마다 뒤로 2.006 · 1.701 · 디딤 몫 0.29 · 0.40) /      이음새 (프레임마다 뼈 움직임 cm): 끝 4.7 4.7 4.8 5.1 5.1 6.0 → 넘김 6.1 → 첫 0.0 0.0 7.0 · 한가운데 4.3 ○ /   → ModelDef.step_phases = {\"run\": Vector2(0.320, 0.820), \"walk\": Vector2(0.272, 0.772)} /   → 지면 속도 = run 6.624 · walk 1.831 / [DevMode] ON / [godot_ai game_helper] registered mcp capture (debugger active=false, logger=true)"
+   }
+  ],
+  "L2": [
+   {
+    "name": "전환 쓸기 run>idle",
+    "value": "669 → 669",
+    "pass": true,
+    "note": "+0.0%"
+   },
+   {
+    "name": "전환 쓸기 idle>run",
+    "value": "640 → 640",
+    "pass": true,
+    "note": "+0.0%"
+   },
+   {
+    "name": "늘어남 attack",
+    "value": "15.94 → 19.0",
+    "pass": false,
+    "note": "+19.2%"
+   },
+   {
+    "name": "늘어남 die",
+    "value": "12.26 → 12.26",
+    "pass": true,
+    "note": "+0.0%"
+   },
+   {
+    "name": "늘어남 hit",
+    "value": "14.59 → 14.59",
+    "pass": true,
+    "note": "+0.0%"
+   },
+   {
+    "name": "늘어남 idle",
+    "value": "12.81 → 12.81",
+    "pass": true,
+    "note": "+0.0%"
+   },
+   {
+    "name": "늘어남 run",
+    "value": "13.13 → 13.13",
+    "pass": true,
+    "note": "+0.0%"
+   },
+   {
+    "name": "늘어남 walk",
+    "value": "8.62 → 8.62",
+    "pass": true,
+    "note": "+0.0%"
+   },
+   {
+    "name": "화면px attack",
+    "value": "26.4 → 26.4",
+    "pass": true,
+    "note": "+0.0%"
+   },
+   {
+    "name": "화면px die",
+    "value": "26.4 → 26.4",
+    "pass": true,
+    "note": "+0.0%"
+   },
+   {
+    "name": "화면px hit",
+    "value": "26.4 → 26.4",
+    "pass": true,
+    "note": "+0.0%"
+   },
+   {
+    "name": "화면px idle",
+    "value": "26.5 → 26.5",
+    "pass": true,
+    "note": "+0.0%"
+   },
+   {
+    "name": "화면px run",
+    "value": "26.5 → 26.5",
+    "pass": true,
+    "note": "+0.0%"
+   },
+   {
+    "name": "화면px walk",
+    "value": "26.4 → 26.4",
+    "pass": true,
+    "note": "+0.0%"
+   }
+  ]
+ }
+}

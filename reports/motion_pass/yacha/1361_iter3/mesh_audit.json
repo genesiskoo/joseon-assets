@@ -1,0 +1,86 @@
+{
+ "src": "C:/workspace/joseon-assets/workbench/production/1361_yacha/yacha_slam_v6.glb",
+ "fps": 24,
+ "meshes": [
+  {
+   "name": "char1",
+   "verts": 20662,
+   "unweighted": 0,
+   "rest_floor_cm": -0.0
+  }
+ ],
+ "clips": {
+  "attack": {
+   "len_s": 1.867,
+   "stretch": {
+    "cm": 21.53,
+    "pct": 176.1,
+    "bone": "RightArm",
+    "frame": 29.9
+   },
+   "floor_min_cm": -0.71,
+   "floor_max_cm": -0.13
+  },
+  "die": {
+   "len_s": 3.533,
+   "stretch": {
+    "cm": 12.26,
+    "pct": 151.7,
+    "bone": "RightLeg",
+    "frame": 28.3
+   },
+   "floor_min_cm": -25.29,
+   "floor_max_cm": 6.29
+  },
+  "hit": {
+   "len_s": 1.667,
+   "stretch": {
+    "cm": 14.59,
+    "pct": 119.3,
+    "bone": "RightArm",
+    "frame": 10.0
+   },
+   "floor_min_cm": 1.92,
+   "floor_max_cm": 6.89
+  },
+  "idle": {
+   "len_s": 4.033,
+   "stretch": {
+    "cm": 12.81,
+    "pct": 89.0,
+    "bone": "Spine02",
+    "frame": 56.5
+   },
+   "floor_min_cm": -0.86,
+   "floor_max_cm": 1.55,
+   "seam_deg": 0.0,
+   "seam_hip_cm": 0.16
+  },
+  "run": {
+   "len_s": 0.667,
+   "stretch": {
+    "cm": 13.13,
+    "pct": 243.8,
+    "bone": "RightUpLeg",
+    "frame": 10.7
+   },
+   "floor_min_cm": -7.0,
+   "floor_max_cm": 8.51,
+   "seam_deg": 0.0,
+   "seam_hip_cm": 0.0
+  },
+  "walk": {
+   "len_s": 1.067,
+   "stretch": {
+    "cm": 8.62,
+    "pct": 160.1,
+    "bone": "RightUpLeg",
+    "frame": 19.2
+   },
+   "floor_min_cm": -4.32,
+   "floor_max_cm": -0.99,
+   "seam_deg": 0.0,
+   "seam_hip_cm": 0.0
+  }
+ }
+}

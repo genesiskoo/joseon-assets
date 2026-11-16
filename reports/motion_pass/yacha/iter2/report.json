@@ -1,0 +1,115 @@
+{
+ "id": "yacha",
+ "when": "2026-10-20 19:52",
+ "layers": {
+  "L0": [
+   {
+    "name": "model_check",
+    "value": "WARN",
+    "pass": true,
+    "note": ""
+   },
+   {
+    "name": "무가중 정점",
+    "value": 0,
+    "pass": true,
+    "note": ""
+   }
+  ],
+  "L1": [
+   {
+    "name": "늘어남 attack",
+    "value": 15.94,
+    "pass": true,
+    "note": "참고(문턱 PD) · 화면 15.9cm · 키의 6.6% · LeftArm · 땅 10.0~18.1cm"
+   },
+   {
+    "name": "늘어남 die",
+    "value": 12.26,
+    "pass": true,
+    "note": "참고(문턱 PD) · 화면 12.3cm · 키의 5.1% · RightLeg · 땅 -25.3~6.3cm"
+   },
+   {
+    "name": "늘어남 hit",
+    "value": 14.59,
+    "pass": true,
+    "note": "참고(문턱 PD) · 화면 14.6cm · 키의 6.1% · RightArm · 땅 1.9~6.9cm"
+   },
+   {
+    "name": "루프 이음새 idle",
+    "value": 0.0,
+    "pass": true,
+    "note": "골반 0.16cm"
+   },
+   {
+    "name": "늘어남 idle",
+    "value": 12.81,
+    "pass": true,
+    "note": "참고(문턱 PD) · 화면 12.8cm · 키의 5.3% · Spine02 · 땅 -0.9~1.6cm"
+   },
+   {
+    "name": "루프 이음새 run",
+    "value": 0.0,
+    "pass": true,
+    "note": "골반 0.00cm"
+   },
+   {
+    "name": "늘어남 run",
+    "value": 13.13,
+    "pass": true,
+    "note": "참고(문턱 PD) · 화면 13.1cm · 키의 5.5% · RightUpLeg · 땅 -7.0~8.5cm"
+   },
+   {
+    "name": "루프 이음새 walk",
+    "value": 0.0,
+    "pass": true,
+    "note": "골반 0.00cm"
+   },
+   {
+    "name": "늘어남 walk",
+    "value": 8.62,
+    "pass": true,
+    "note": "참고(문턱 PD) · 화면 8.6cm · 키의 3.6% · RightUpLeg · 땅 -4.3~-1.0cm"
+   }
+  ],
+  "ref": [],
+  "L2": [
+   {
+    "name": "늘어남 attack",
+    "value": "15.94 → 15.94",
+    "pass": true,
+    "note": "+0.0%"
+   },
+   {
+    "name": "늘어남 die",
+    "value": "35.0 → 12.26",
+    "pass": true,
+    "note": "-65.0%"
+   },
+   {
+    "name": "늘어남 hit",
+    "value": "14.59 → 14.59",
+    "pass": true,
+    "note": "+0.0%"
+   },
+   {
+    "name": "늘어남 idle",
+    "value": "18.62 → 12.81",
+    "pass": true,
+    "note": "-31.2%"
+   },
+   {
+    "name": "늘어남 run",
+    "value": "32.88 → 13.13",
+    "pass": true,
+    "note": "-60.1%"
+   },
+   {
+    "name": "늘어남 walk",
+    "value": "17.34 → 8.62",
+    "pass": true,
+    "note": "-50.3%"
+   }
+  ]
+ }
+}

@@ -1,0 +1,48 @@
+{
+  "source_commit": "07b93e9c6be1c0bd39f02befccb4c0f9ab766af7",
+  "fps": 60,
+  "scenario": "_yacha_slam_capture",
+  "vfx_fixed_seed": false,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "game_audio": true,
+  "command": [
+    "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Godot Engine\\godot.windows.opt.tools.64.exe",
+    "--path",
+    "C:\\workspace\\joseon\\.claude\\worktrees\\1361-motion-yacha",
+    "--windowed",
+    "--resolution",
+    "1920x1080",
+    "--position",
+    "0,0",
+    "--fixed-fps",
+    "60",
+    "--disable-vsync",
+    "--write-movie",
+    "C:\\workspace\\joseon-assets\\reports\\1361\\game_before\\capture_master.avi",
+    "--",
+    "--e2e=_yacha_slam_capture",
+    "--yacha-model=res://tmp/yacha_old_1361.tres"
+  ],
+  "setup": "E2E Lv6 prepared character; sure-hit enabled; separate save; normal enemy stats",
+  "clips": [
+    {
+      "id": "wide",
+      "label": "wide",
+      "path": "C:\\workspace\\joseon-assets\\reports\\1361\\game_before\\wide.mp4",
+      "seconds": 9.217,
+      "source_begin_frame": 56,
+      "source_end_frame": 609
+    },
+    {
+      "id": "close",
+      "label": "close",
+      "path": "C:\\workspace\\joseon-assets\\reports\\1361\\game_before\\close.mp4",
+      "seconds": 9.117,
+      "source_begin_frame": 633,
+      "source_end_frame": 1180
+    }
+  ]
+}
