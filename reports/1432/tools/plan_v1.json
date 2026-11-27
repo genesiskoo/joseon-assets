@@ -1,0 +1,35 @@
+{
+ "avi": "<scratchpad>/trailer/raw2/capture_master.avi",
+ "log": "<scratchpad>/trailer/raw2/capture_raw.log",
+ "src_fps": 60, "fps": 60,
+ "cuts": [
+  {"clip": "01_town_night", "from": 30, "frames": 330},
+  {"clip": "02_doho_entrance", "from": 0, "frames": 330},
+  {"clip": "03_field_fight", "from": 0, "frames": 300},
+  {"clip": "03_field_fight", "from": 300, "frames": 180},
+  {"clip": "05_cave_fight", "from": 450, "frames": 180},
+  {"clip": "05_cave_fight", "from": 870, "frames": 150},
+  {"clip": "06_boss", "from": 0, "frames": 120},
+  {"clip": "06_boss", "from": 330, "frames": 150},
+  {"clip": "06_boss", "from": 690, "frames": 150},
+  {"clip": "06_boss", "from": 1400, "frames": 210},
+  {"clip": "07_loot", "from": 0, "frames": 120},
+  {"clip": "07_loot", "from": 240, "frames": 120},
+  {"clip": "08_title", "from": 0, "frames": 360,
+   "avi": "<scratchpad>/trailer/raw_title/capture_master.avi",
+   "log": "<scratchpad>/trailer/raw_title/capture_raw.log"}
+ ],
+ "captions": [
+  {"start": 0.8, "dur": 3.8, "ko": "봉인이 무너졌다", "en": "The seal has broken."},
+  {"start": 6.3, "dur": 4.0, "ko": "떠돌이 도사, 도호", "en": "Doho, a wandering exorcist."},
+  {"start": 11.5, "dur": 3.6, "ko": "칼 한 자루, 부적 한 묶음", "en": "One blade. A satchel of talismans."},
+  {"start": 31.7, "dur": 3.0, "ko": "구미호의 뒤를 쫓아라", "en": "Hunt the nine-tailed fox."}
+ ],
+ "end_overlay": {"start": 39.6, "logo": "<scratchpad>/upload/library_logo.png", "ko": "Steam에서 찜하기", "en": "Wishlist on Steam"},
+ "game_gain_db": -9,
+ "music": null,
+ "music_offset": 0,
+ "music_gain_db": 0,
+ "fade_in": 0.8,
+ "fade_out": 1.2
+}

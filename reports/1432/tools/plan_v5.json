@@ -1,0 +1,767 @@
+{
+ "avi": "<scratchpad>/trailer/raw6/capture_master.avi",
+ "log": "<scratchpad>/trailer/raw6/capture_raw.log",
+ "src_fps": 60,
+ "fps": 60,
+ "cuts": [
+  {
+   "clip": "10_cold_whirl",
+   "from": 36,
+   "frames": 127,
+   "avi": "<scratchpad>/trailer/raw4/capture_master.avi",
+   "log": "<scratchpad>/trailer/raw4/capture_raw.log",
+   "grade": "eq=gamma=1.2:saturation=1.05",
+   "zoom": [
+    [
+     0,
+     1.14
+    ],
+    [
+     0.28,
+     1.0
+    ]
+   ],
+   "zoom_c": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "clip": "50_run_town",
+   "from": 150,
+   "frames": 115,
+   "avi": "<scratchpad>/trailer/raw6/capture_master.avi",
+   "log": "<scratchpad>/trailer/raw6/capture_raw.log",
+   "grade": "eq=gamma=1.25:saturation=1.05",
+   "speed": 1.5,
+   "blur": 3,
+   "vignette": 0.55,
+   "flash": [
+    0.14,
+    0.3
+   ],
+   "zoom": [
+    [
+     0,
+     1.0
+    ],
+    [
+     1.278,
+     1.08
+    ]
+   ],
+   "zoom_c": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "clip": "53_run_jeong",
+   "from": 282,
+   "frames": 116,
+   "avi": "<scratchpad>/trailer/raw6/capture_master.avi",
+   "log": "<scratchpad>/trailer/raw6/capture_raw.log",
+   "grade": "eq=gamma=1.4:saturation=1.08",
+   "speed": 1.5,
+   "blur": 3,
+   "vignette": 0.55,
+   "flash": [
+    0.14,
+    0.3
+   ],
+   "zoom": [
+    [
+     0,
+     1.0
+    ],
+    [
+     1.289,
+     1.08
+    ]
+   ],
+   "zoom_c": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "clip": "52_run_gureum",
+   "from": 590,
+   "frames": 116,
+   "avi": "<scratchpad>/trailer/raw6/capture_master.avi",
+   "log": "<scratchpad>/trailer/raw6/capture_raw.log",
+   "grade": "eq=gamma=1.15:saturation=1.05",
+   "speed": 1.5,
+   "blur": 3,
+   "vignette": 0.55,
+   "flash": [
+    0.14,
+    0.3
+   ],
+   "zoom": [
+    [
+     0,
+     1.0
+    ],
+    [
+     1.289,
+     1.08
+    ]
+   ],
+   "zoom_c": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "clip": "54_run_autumn",
+   "from": 0,
+   "frames": 116,
+   "avi": "<scratchpad>/trailer/raw6/capture_master.avi",
+   "log": "<scratchpad>/trailer/raw6/capture_raw.log",
+   "grade": "eq=gamma=1.3:saturation=1.08",
+   "speed": 1.5,
+   "blur": 3,
+   "vignette": 0.55,
+   "flash": [
+    0.14,
+    0.3
+   ],
+   "zoom": [
+    [
+     0,
+     1.0
+    ],
+    [
+     1.289,
+     1.08
+    ]
+   ],
+   "zoom_c": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "clip": "55_run_cave",
+   "from": 0,
+   "frames": 78,
+   "avi": "<scratchpad>/trailer/raw6/capture_master.avi",
+   "log": "<scratchpad>/trailer/raw6/capture_raw.log",
+   "grade": "eq=gamma=1.45:saturation=1.05",
+   "speed": 1.5,
+   "blur": 3,
+   "vignette": 0.55,
+   "flash": [
+    0.14,
+    0.3
+   ],
+   "zoom": [
+    [
+     0,
+     1.0
+    ],
+    [
+     0.867,
+     1.08
+    ]
+   ],
+   "zoom_c": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "clip": "21_prelude",
+   "from": 440,
+   "frames": 232,
+   "avi": "<scratchpad>/trailer/raw6/capture_master.avi",
+   "log": "<scratchpad>/trailer/raw6/capture_raw.log",
+   "grade": "eq=gamma=1.35:saturation=1.05",
+   "gain_db": 8,
+   "zoom": [
+    [
+     0,
+     1.0
+    ],
+    [
+     3.867,
+     1.06
+    ]
+   ],
+   "vignette": 0.5,
+   "zoom_c": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "clip": "21_prelude",
+   "from": 920,
+   "frames": 206,
+   "avi": "<scratchpad>/trailer/raw6/capture_master.avi",
+   "log": "<scratchpad>/trailer/raw6/capture_raw.log",
+   "grade": "eq=gamma=1.35:saturation=1.05",
+   "gain_db": 8,
+   "zoom": [
+    [
+     0,
+     1.0
+    ],
+    [
+     3.433,
+     1.06
+    ]
+   ],
+   "vignette": 0.5,
+   "zoom_c": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "clip": "16_leap_storm",
+   "from": 58,
+   "frames": 26,
+   "avi": "<scratchpad>/trailer/raw6/capture_master.avi",
+   "log": "<scratchpad>/trailer/raw6/capture_raw.log",
+   "grade": "eq=gamma=1.15:saturation=1.05",
+   "speed": 0.5,
+   "interp": true,
+   "flash": [
+    0.16,
+    0.55
+   ],
+   "zoom": [
+    [
+     0,
+     1.0
+    ],
+    [
+     0.86,
+     1.12
+    ]
+   ],
+   "zoom_c": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "clip": "16_leap_storm",
+   "from": 84,
+   "frames": 103,
+   "avi": "<scratchpad>/trailer/raw6/capture_master.avi",
+   "log": "<scratchpad>/trailer/raw6/capture_raw.log",
+   "grade": "eq=gamma=1.15:saturation=1.05",
+   "flash": [
+    0.14,
+    0.75
+   ],
+   "zoom": [
+    [
+     0,
+     1.2
+    ],
+    [
+     0.3,
+     1.0
+    ]
+   ],
+   "zoom_c": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "clip": "12_open_storm",
+   "from": 60,
+   "frames": 128,
+   "avi": "<scratchpad>/trailer/raw5/capture_master.avi",
+   "log": "<scratchpad>/trailer/raw5/capture_raw.log",
+   "grade": "eq=gamma=1.2:saturation=1.05",
+   "zoom": [
+    [
+     0,
+     1.14
+    ],
+    [
+     0.28,
+     1.0
+    ]
+   ],
+   "zoom_c": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "clip": "54_run_autumn",
+   "from": 280,
+   "frames": 97,
+   "avi": "<scratchpad>/trailer/raw6/capture_master.avi",
+   "log": "<scratchpad>/trailer/raw6/capture_raw.log",
+   "grade": "eq=gamma=1.3:saturation=1.08",
+   "speed": 1.25,
+   "blur": 2,
+   "vignette": 0.5,
+   "zoom": [
+    [
+     0,
+     1.0
+    ],
+    [
+     1.293,
+     1.08
+    ]
+   ],
+   "zoom_c": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "clip": "13_neung_paper",
+   "from": 400,
+   "frames": 103,
+   "avi": "<scratchpad>/trailer/raw5/capture_master.avi",
+   "log": "<scratchpad>/trailer/raw5/capture_raw.log",
+   "grade": "eq=gamma=1.3:saturation=1.08",
+   "zoom": [
+    [
+     0,
+     1.14
+    ],
+    [
+     0.28,
+     1.0
+    ]
+   ],
+   "zoom_c": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "clip": "17_bind_shadow",
+   "from": 408,
+   "frames": 103,
+   "avi": "<scratchpad>/trailer/raw6/capture_master.avi",
+   "log": "<scratchpad>/trailer/raw6/capture_raw.log",
+   "grade": "eq=gamma=1.1:saturation=1.05",
+   "zoom": [
+    [
+     0,
+     1.14
+    ],
+    [
+     0.28,
+     1.0
+    ]
+   ],
+   "zoom_c": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "clip": "55_run_cave",
+   "from": 236,
+   "frames": 155,
+   "avi": "<scratchpad>/trailer/raw6/capture_master.avi",
+   "log": "<scratchpad>/trailer/raw6/capture_raw.log",
+   "grade": "eq=gamma=1.45:saturation=1.05",
+   "speed": 1.5,
+   "blur": 3,
+   "vignette": 0.55,
+   "flash": [
+    0.14,
+    0.3
+   ],
+   "zoom": [
+    [
+     0,
+     1.0
+    ],
+    [
+     1.722,
+     1.08
+    ]
+   ],
+   "zoom_c": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "clip": "30_boss_heukrang",
+   "from": 0,
+   "frames": 228,
+   "avi": "<scratchpad>/trailer/raw5/capture_master.avi",
+   "log": "<scratchpad>/trailer/raw5/capture_raw.log",
+   "grade": "eq=gamma=1.35:saturation=1.05",
+   "flash": [
+    0.16,
+    0.45
+   ],
+   "zoom": [
+    [
+     0,
+     1.14
+    ],
+    [
+     0.28,
+     1.0
+    ]
+   ],
+   "zoom_c": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "clip": "40_loot",
+   "from": 89,
+   "frames": 210,
+   "avi": "<scratchpad>/trailer/raw5/capture_master.avi",
+   "log": "<scratchpad>/trailer/raw5/capture_raw.log",
+   "grade": "eq=gamma=1.3:saturation=1.05",
+   "zoom": [
+    [
+     0,
+     1.0
+    ],
+    [
+     3.4,
+     1.06
+    ]
+   ],
+   "zoom_c": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "clip": "53_run_jeong",
+   "from": 600,
+   "frames": 116,
+   "avi": "<scratchpad>/trailer/raw6/capture_master.avi",
+   "log": "<scratchpad>/trailer/raw6/capture_raw.log",
+   "grade": "eq=gamma=1.4:saturation=1.08",
+   "speed": 1.5,
+   "blur": 3,
+   "vignette": 0.55,
+   "flash": [
+    0.14,
+    0.3
+   ],
+   "zoom": [
+    [
+     0,
+     1.0
+    ],
+    [
+     1.289,
+     1.08
+    ]
+   ],
+   "zoom_c": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "clip": "54_run_autumn",
+   "from": 600,
+   "frames": 116,
+   "avi": "<scratchpad>/trailer/raw6/capture_master.avi",
+   "log": "<scratchpad>/trailer/raw6/capture_raw.log",
+   "grade": "eq=gamma=1.3:saturation=1.08",
+   "speed": 1.5,
+   "blur": 3,
+   "vignette": 0.55,
+   "flash": [
+    0.14,
+    0.3
+   ],
+   "zoom": [
+    [
+     0,
+     1.0
+    ],
+    [
+     1.289,
+     1.08
+    ]
+   ],
+   "zoom_c": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "clip": "55_run_cave",
+   "from": 725,
+   "frames": 116,
+   "avi": "<scratchpad>/trailer/raw6/capture_master.avi",
+   "log": "<scratchpad>/trailer/raw6/capture_raw.log",
+   "grade": "eq=gamma=1.45:saturation=1.05",
+   "speed": 1.5,
+   "blur": 3,
+   "vignette": 0.55,
+   "flash": [
+    0.14,
+    0.3
+   ],
+   "zoom": [
+    [
+     0,
+     1.0
+    ],
+    [
+     1.289,
+     1.08
+    ]
+   ],
+   "zoom_c": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "clip": "22_seal_gate",
+   "from": 728,
+   "frames": 232,
+   "avi": "<scratchpad>/trailer/raw6/capture_master.avi",
+   "log": "<scratchpad>/trailer/raw6/capture_raw.log",
+   "grade": "eq=gamma=1.35:saturation=1.05",
+   "gain_db": 8,
+   "zoom": [
+    [
+     0,
+     1.0
+    ],
+    [
+     3.867,
+     1.06
+    ]
+   ],
+   "vignette": 0.5,
+   "zoom_c": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "clip": "22_seal_gate",
+   "from": 1160,
+   "frames": 155,
+   "avi": "<scratchpad>/trailer/raw6/capture_master.avi",
+   "log": "<scratchpad>/trailer/raw6/capture_raw.log",
+   "grade": "eq=gamma=1.35:saturation=1.05",
+   "gain_db": 8,
+   "zoom": [
+    [
+     0,
+     1.0
+    ],
+    [
+     2.583,
+     1.06
+    ]
+   ],
+   "vignette": 0.5,
+   "zoom_c": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "clip": "22_seal_gate",
+   "from": 1676,
+   "frames": 77,
+   "avi": "<scratchpad>/trailer/raw6/capture_master.avi",
+   "log": "<scratchpad>/trailer/raw6/capture_raw.log",
+   "grade": "eq=gamma=1.3:saturation=1.05",
+   "zoom": [
+    [
+     0,
+     1.0
+    ],
+    [
+     1.29,
+     1.12
+    ]
+   ],
+   "zoom_c": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "clip": "31_boss_jangsanbeom",
+   "from": 0,
+   "frames": 155,
+   "avi": "<scratchpad>/trailer/raw4/capture_master.avi",
+   "log": "<scratchpad>/trailer/raw4/capture_raw.log",
+   "grade": "eq=gamma=1.45:saturation=1.08",
+   "flash": [
+    0.16,
+    0.45
+   ],
+   "zoom": [
+    [
+     0,
+     1.14
+    ],
+    [
+     0.28,
+     1.0
+    ]
+   ],
+   "zoom_c": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "clip": "32_boss_bulgasari",
+   "from": 0,
+   "frames": 129,
+   "avi": "<scratchpad>/trailer/raw5/capture_master.avi",
+   "log": "<scratchpad>/trailer/raw5/capture_raw.log",
+   "grade": "eq=gamma=1.3:saturation=1.05",
+   "flash": [
+    0.14,
+    0.3
+   ],
+   "zoom": [
+    [
+     0,
+     1.14
+    ],
+    [
+     0.28,
+     1.0
+    ]
+   ],
+   "zoom_c": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "clip": "31_boss_jangsanbeom",
+   "from": 1380,
+   "frames": 232,
+   "avi": "<scratchpad>/trailer/raw4/capture_master.avi",
+   "log": "<scratchpad>/trailer/raw4/capture_raw.log",
+   "grade": "eq=gamma=1.45:saturation=1.08",
+   "flash": [
+    0.14,
+    0.3
+   ],
+   "zoom": [
+    [
+     0,
+     1.14
+    ],
+    [
+     0.28,
+     1.0
+    ]
+   ],
+   "zoom_c": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "clip": "99_title",
+   "from": 0,
+   "frames": 354,
+   "avi": "<scratchpad>/trailer/raw5/capture_master.avi",
+   "log": "<scratchpad>/trailer/raw5/capture_raw.log",
+   "grade": ""
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.9,
+   "dur": 3.4,
+   "ko": "조선 요괴를 베는 핵앤슬래시",
+   "en": "A hack-and-slash through the monsters of Joseon."
+  },
+  {
+   "start": 8.2928,
+   "dur": 3.5,
+   "ko": "",
+   "en": "\"Turn back. Motgol's been emptying out for three months.\"",
+   "y": 690
+  },
+  {
+   "start": 12.1592,
+   "dur": 3.1,
+   "ko": "",
+   "en": "\"If no sorcerer comes where people vanish, who will?\"",
+   "y": 690
+  },
+  {
+   "start": 16.3352,
+   "dur": 3.3,
+   "ko": "칼, 부적, 그리고 바람을 부르는 도술",
+   "en": "A blade, talismans, and sorcery that calls the storm."
+  },
+  {
+   "start": 30.612,
+   "dur": 3.2,
+   "ko": "베고, 줍고, 더 세진다",
+   "en": "Slay. Loot. Grow stronger."
+  },
+  {
+   "start": 37.8652,
+   "dur": 3.6,
+   "ko": "",
+   "en": "\"If what's sealed in there gets out, Motgol is finished.\"",
+   "y": 690
+  },
+  {
+   "start": 41.7016,
+   "dur": 2.3,
+   "ko": "",
+   "en": "\"Then I'll end it in there.\"",
+   "y": 690
+  },
+  {
+   "start": 45.998,
+   "dur": 3.6,
+   "ko": "구미호가 기다린다",
+   "en": "The nine-tailed fox is waiting."
+  }
+ ],
+ "end_overlay": {
+  "start": 54.69,
+  "logo": "<scratchpad>/upload/library_logo.png",
+  "ko": "Steam에서 찜하기",
+  "en": "Wishlist on Steam"
+ },
+ "music": "C:/workspace/joseon-assets/reports/1432/music/A1_919da79c.wav",
+ "music_duck": [
+  [
+   8.02,
+   15.38,
+   -8
+  ],
+  [
+   37.67,
+   44.16,
+   -8
+  ]
+ ],
+ "music_offset": 0,
+ "music_gain_db": 0,
+ "game_gain_db": -9,
+ "music_fade_out": 2.0,
+ "fade_in": 0.15,
+ "fade_out": 1.2
+}
