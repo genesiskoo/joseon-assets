@@ -1,0 +1,47 @@
+# 시험 설화 — 오르기 (D-136 · #1459 S1 — folktale_sidequests §4.1 「S1 구현 계약」) — 구름바위 봉 tale_a 닻의 현장 의뢰인(대역 몸 · data/npcs/tale_climb_giver).
+# dev 전용 편(QuestDef.dev_only · tale_form = climb). ③ 현장 = 받은 동안 외길 점(tale_points)마다 무리 · 끝 점에 네임드 → 베면 killed.
+# 갈래 · 보고 = S0 그대로.
+
+~ start
+if Talk.state_of("tale_climb") == "none"
+	=> offer
+elif Talk.state_of("tale_climb") == "accepted"
+	=> waiting
+elif Talk.state_of("tale_climb") == "killed"
+	=> ending
+else
+	=> after
+
+~ offer
+villager: (시험) 저 능선 끝에 함 하나가 있소. 나는 무서워 못 가오. [ID:TALE_CLIMB_OFFER_1]
+villager: (시험) 길은 하나뿐이오. 올라가 보시오. [ID:TALE_CLIMB_OFFER_2]
+$> Talk.accept_quest("tale_climb")
+=> END
+
+~ waiting
+villager: (시험) 능선 끝까지 가셨소? [ID:TALE_CLIMB_WAIT_1]
+=> END
+
+~ ending
+villager: (시험) 함 속에 무엇이 있었소? [ID:TALE_CLIMB_END_1]
+- 사실대로 말한다 [#act=report] [ID:TALE_CLIMB_BRANCH_A]
+	$> Talk.choose_branch("tale_climb", "a")
+	=> report
+- 모른다고 한다 [#act=report] [ID:TALE_CLIMB_BRANCH_B]
+	$> Talk.choose_branch("tale_climb", "b")
+	=> report
+
+~ report
+$> Talk.complete_quest("tale_climb")
+if Talk.state_of("tale_climb") == "done"
+	villager: (시험) 고맙소. 이걸 받으시오. [ID:TALE_CLIMB_DONE_1]
+else
+	villager: (시험) 짐이 많구려. 가방을 비우고 다시 오시오. [ID:TALE_CLIMB_FULL_1]
+=> END
+
+~ after
+if Talk.branch_of("tale_climb") == "a"
+	villager: (시험) 그 옷은 내가 태우겠소. [ID:TALE_CLIMB_AFTER_A]
+else
+	villager: (시험) 그 사람은 하늘로 갔다고 아이들에게 말하겠소. [ID:TALE_CLIMB_AFTER_B]
+=> END

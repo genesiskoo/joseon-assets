@@ -1,0 +1,31 @@
+{
+  "status": "success",
+  "id": "EV_JUMO_RETURN_FAREWELL",
+  "speaker": "jumo",
+  "voice_id": "f4LjOjvSdOz7EHnjfyG9",
+  "request_sha256": "b4d2edea32b81da9c8d41d75485c814f226739c20764d1604c5faf6b42e7865f",
+  "request": {
+    "text": "이제 다 됐수. 정말로.",
+    "model_id": "eleven_v4",
+    "language_code": "ko",
+    "previous_text": "",
+    "next_text": "",
+    "voice_settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75
+    }
+  },
+  "raw": "raw/jumo/EV_JUMO_RETURN_FAREWELL_b4d2edea32b81da9c8d41d75485c814f226739c20764d1604c5faf6b42e7865f.mp3",
+  "raw_sha256": "f9893cdb11d66b957968c4fd4933754ee5e9a18eaced9d6d9165586a0e3b1fc4",
+  "bytes": 43510,
+  "format": {
+    "codec": "mp3",
+    "rate": 44100,
+    "ch": 1,
+    "dur": 2.64
+  },
+  "http_status": 200,
+  "response_request_id": "rtooIsfMCTpGCzz8GI23",
+  "attempts": [],
+  "generated_at": "2026-12-03T11:17:23Z"
+}

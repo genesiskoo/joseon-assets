@@ -1,0 +1,31 @@
+{
+  "status": "success",
+  "id": "NPC_SHAMAN_REPEAT_AMJA",
+  "speaker": "shaman",
+  "voice_id": "2TBd92uNP6wUTgcM1kLF",
+  "request_sha256": "ce5b5a32823064c6ce812dd4e6698293d80383f7113f6f941d6eaa18638ec1b2",
+  "request": {
+    "text": "솔바람 암자 터가 먼저요. 말은 그만, 가시오.",
+    "model_id": "eleven_v4",
+    "language_code": "ko",
+    "previous_text": "",
+    "next_text": "",
+    "voice_settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75
+    }
+  },
+  "raw": "raw/shaman/NPC_SHAMAN_REPEAT_AMJA_ce5b5a32823064c6ce812dd4e6698293d80383f7113f6f941d6eaa18638ec1b2.mp3",
+  "raw_sha256": "9345e3a5ec6f1af951d8528b47a13314c5065704104675ddd607808ff013214f",
+  "bytes": 69006,
+  "format": {
+    "codec": "mp3",
+    "rate": 44100,
+    "ch": 1,
+    "dur": 4.24
+  },
+  "http_status": 200,
+  "response_request_id": "gSyZ8v2kBEbRvn3PUjLH",
+  "attempts": [],
+  "generated_at": "2026-12-03T11:19:15Z"
+}

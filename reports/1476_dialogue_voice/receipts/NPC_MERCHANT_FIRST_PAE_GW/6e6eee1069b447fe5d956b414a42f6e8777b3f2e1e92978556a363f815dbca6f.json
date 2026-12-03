@@ -1,0 +1,31 @@
+{
+  "status": "success",
+  "id": "NPC_MERCHANT_FIRST_PAE_GW",
+  "speaker": "merchant",
+  "voice_id": "pV5F1V6WTBQmi56Q6kfj",
+  "request_sha256": "6e6eee1069b447fe5d956b414a42f6e8777b3f2e1e92978556a363f815dbca6f",
+  "request": {
+    "text": "어느 패유? 장마다 돌면 얼굴은 몰라도 탈은 아는 법인데.",
+    "model_id": "eleven_v4",
+    "language_code": "ko",
+    "previous_text": "어이구, 탈꾼 아니여. 이 난리 통에 장사가 되겠수?",
+    "next_text": "",
+    "voice_settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75
+    }
+  },
+  "raw": "raw/merchant/NPC_MERCHANT_FIRST_PAE_GW_6e6eee1069b447fe5d956b414a42f6e8777b3f2e1e92978556a363f815dbca6f.mp3",
+  "raw_sha256": "8ca0c1d152af3a8b67402c8a9ae7c21fe3a2b5688106e21387145009b00e71ac",
+  "bytes": 99517,
+  "format": {
+    "codec": "mp3",
+    "rate": 44100,
+    "ch": 1,
+    "dur": 6.16
+  },
+  "http_status": 200,
+  "response_request_id": "nLz8hoWGHfwHfiUlTARy",
+  "attempts": [],
+  "generated_at": "2026-12-03T11:18:31Z"
+}

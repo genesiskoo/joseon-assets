@@ -1,0 +1,53 @@
+# 시험 설화 — 밤샘 지키기 (D-136 · #1459 S1 — folktale_sidequests §4.1 「S1 구현 계약」) — 가을걷이 들 tale_a 닻의 현장 의뢰인(대역 몸 · data/npcs/tale_vigil_giver).
+# dev 전용 편(QuestDef.dev_only — `--dev --tale-test` · 시험). 첫 편 우렁각시 「밥 짓는 이 누구요」(#1460)가 이 틀(tale_form = vigil)로 쓴다.
+# ③ 현장 = 받은 뒤 지킬 자리(닻 + tale_guard_offset)에 서면 해가 진다 → 물결 셋 → 네임드 → 새벽(world/tale/tale_vigil.gd).
+# 멈춤(쓰러짐 · 자리 이탈 · 판 나감) 뒤 다시 말 걸면 Talk.tale_resume — 처음 물결부터.
+# 갈래 · 보고 = S0 그대로(Talk.choose_branch 뒤 Talk.complete_quest).
+
+~ start
+if Talk.state_of("tale_vigil") == "none"
+	=> offer
+elif Talk.state_of("tale_vigil") == "accepted"
+	=> waiting
+elif Talk.state_of("tale_vigil") == "killed"
+	=> ending
+else
+	=> after
+
+~ offer
+villager: (시험) 해만 지면 마당에 무엇이 몰려든다오. [ID:TALE_VIGIL_OFFER_1]
+villager: (시험) 하룻밤만 저 자리를 지켜 주시오. [ID:TALE_VIGIL_OFFER_2]
+$> Talk.accept_quest("tale_vigil")
+=> END
+
+~ waiting
+if Talk.tale_halted("tale_vigil")
+	villager: (시험) 다시 지켜 주시겠소? 처음부터 오는 것들이오. [ID:TALE_VIGIL_RETRY_1]
+	$> Talk.tale_resume("tale_vigil")
+else
+	villager: (시험) 마당 저 자리에 서 계시오. 해가 지면 옵니다. [ID:TALE_VIGIL_WAIT_1]
+=> END
+
+~ ending
+villager: (시험) 날이 밝았소. 무엇이 왔었소? [ID:TALE_VIGIL_END_1]
+- 사실대로 말한다 [#act=report] [ID:TALE_VIGIL_BRANCH_A]
+	$> Talk.choose_branch("tale_vigil", "a")
+	=> report
+- 모른다고 한다 [#act=report] [ID:TALE_VIGIL_BRANCH_B]
+	$> Talk.choose_branch("tale_vigil", "b")
+	=> report
+
+~ report
+$> Talk.complete_quest("tale_vigil")
+if Talk.state_of("tale_vigil") == "done"
+	villager: (시험) 밥 한 상 차렸소. 드시오. [ID:TALE_VIGIL_DONE_1]
+else
+	villager: (시험) 짐이 많구려. 가방을 비우고 다시 오시오. [ID:TALE_VIGIL_FULL_1]
+=> END
+
+~ after
+if Talk.branch_of("tale_vigil") == "a"
+	villager: (시험) 알고 나니 차라리 속이 편하오. [ID:TALE_VIGIL_AFTER_A]
+else
+	villager: (시험) 오늘 밤에도 밥을 지어 두겠소. [ID:TALE_VIGIL_AFTER_B]
+=> END

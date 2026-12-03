@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>대사 음성 빈 줄 채우기 청취판 #1476</title>
+<style>
+:root{color-scheme:dark;--bg:#12160f;--panel:#1b2219;--line:#35412f;--ink:#e9e1cd;--dim:#a3ae97;--gold:#d8b678;--red:#c9685a;--blue:#7fa8c9}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+main{max-width:980px;margin:auto;padding:22px 18px 190px}
+h1{color:var(--gold);font-size:24px;margin:4px 0 6px}
+h2{font-size:17px;color:var(--gold);margin:30px 0 8px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+h2 small{color:var(--dim);font-weight:400}
+.lead{color:var(--dim);margin:0 0 14px}
+.sum{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 16px}
+.sum div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+.sum b{color:var(--gold);font-size:20px;display:block;line-height:1.2}
+.sum span{color:var(--dim);font-size:13px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2;border-bottom:1px solid var(--line)}
+input,select,button{font:inherit;background:#273026;color:inherit;border:1px solid #536248;padding:7px 10px;border-radius:6px}
+button{cursor:pointer}
+button:hover{border-color:var(--gold)}
+#q{flex:1;min-width:160px}
+article{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:11px 13px;margin:8px 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
+article.on{border-color:var(--gold)}
+article.redo{border-color:var(--red)}
+.play{grid-row:1/4;align-self:start;width:44px;height:44px;border-radius:50%;padding:0;font-size:16px}
+.meta{font-size:13px;color:var(--dim);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.who{color:var(--gold);font-weight:700}
+.tag{border:1px solid var(--line);border-radius:10px;padding:0 8px;font-size:12px}
+.tag.re{color:var(--blue);border-color:var(--blue)}
+.tag.act{color:var(--red);border-color:var(--red)}
+.say{font-size:18px;margin:0}
+.act-text,.ctx{font-size:13px;color:var(--dim);margin:0;white-space:pre-wrap}
+.verdict{grid-column:2;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--dim)}
+.verdict input[type=text]{flex:1;min-width:140px;padding:4px 8px;font-size:13px}
+#dock{position:fixed;left:0;right:0;bottom:0;background:#232d21;border-top:1px solid var(--line);padding:10px 18px;z-index:3}
+#dock .row{max-width:980px;margin:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#now{flex:1;min-width:200px;font-size:14px;color:var(--dim)}
+audio{width:min(420px,100%);height:34px}
+#out{width:100%;max-width:980px;margin:8px auto 0;display:block;min-height:70px;font-size:13px;background:#161c14;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px}
+</style>
+</head>
+<body>
+<main>
+<small style="color:var(--dim)">조선헌터스 · 카드 #1476 · 2026-12-03</small>
+<h1>대사 음성 빈 줄 채우기 — 청취판</h1>
+<p class="lead">음성이 없던 줄과, 글만 고쳐 소리를 막아 두었던 줄을 새로 뽑았습니다. 들어 보시고 이상한 줄에만 「다시」를 체크해 주세요. 아래 「판정 복사」를 눌러 채팅에 붙이면 됩니다.</p>
+<div class="sum" id="sum"></div>
+<div class="bar">
+  <select id="sp" aria-label="인물"><option value="">모든 인물</option></select>
+  <select id="kind" aria-label="종류">
+    <option value="">전부</option><option value="new">새로 녹음</option><option value="re">다시 녹음(글 고친 줄)</option><option value="act">도호 연기 판</option><option value="redo">「다시」 체크한 줄</option>
+  </select>
+  <input id="q" placeholder="대사 · 키 검색" aria-label="대사·키 검색">
+  <button id="playall">▶ 보이는 줄 이어 듣기</button>
+  <button id="stop">■ 정지</button>
+</div>
+<div id="list"></div>
+</main>
+<div id="dock">
+  <div class="row">
+    <div id="now">줄 왼쪽 ▶ 를 누르면 재생합니다.</div>
+    <audio id="au" controls preload="none"></audio>
+    <button id="copy">판정 복사</button>
+  </div>
+  <textarea id="out" hidden readonly aria-label="판정 글"></textarea>
+</div>
+<script type="application/json" id="rows">__ROWS__</script>
+<script>
+const ROWS = JSON.parse(document.getElementById('rows').textContent);
+const NAME = {doho:'도호', shaman:'무당 할매', jumo:'주모', elder:'촌장', merchant:'김 영감', gumiho_f01:'구미호', gumiho_f03:'구미호', dokkaebi:'도깨비', eoksoe:'억쇠'};
+const SCENE = {
+  'data/dialogue/event/prelude.dialogue':'이벤트 · 못골 들머리(서막)', 'data/dialogue/event/jumo_return.dialogue':'이벤트 · 주모 돌아옴',
+  'data/dialogue/event/seal_gate.dialogue':'이벤트 · 봉밀굴 문', 'data/dialogue/event/gumiho.dialogue':'이벤트 · 구미호', 'data/dialogue/event/ending.dialogue':'이벤트 · 엔딩',
+  'data/dialogue/npc/jumo.dialogue':'마을 · 주모', 'data/dialogue/npc/shaman.dialogue':'마을 · 무당 할매', 'data/dialogue/npc/elder.dialogue':'마을 · 촌장',
+  'data/dialogue/npc/merchant.dialogue':'마을 · 김 영감', 'data/dialogue/npc/dokkaebi.dialogue':'마을 · 도깨비', 'data/dialogue/npc/eoksoe.dialogue':'마을 · 억쇠',
+  'data/dialogue/npc/dallae.dialogue':'마을 · 달래(도호·주모 줄만)', 'data/dialogue/npc/gapdol.dialogue':'마을 · 갑돌(도호 줄만)', 'world/stairs.gd':'바크 · 봉밀굴 문 앞 혼잣말'};
+const ORDER = Object.keys(SCENE);
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const au = $('#au');
+let store = {};
+try { store = JSON.parse(localStorage.getItem('voice1476') || '{}'); } catch (e) { store = {}; }
+const save = () => { try { localStorage.setItem('voice1476', JSON.stringify(store)); } catch (e) {} };
+let shown = [], queue = [], qi = 0;
+
+const total = ROWS.reduce((a, r) => a + r.d, 0);
+$('#sum').innerHTML = [
+  [ROWS.length, '뽑은 줄'], [ROWS.filter(r => !r.re).length, '새로 녹음'], [ROWS.filter(r => r.re).length, '다시 녹음'],
+  [ROWS.filter(r => r.act).length, '도호 연기 판'], [Math.round(total / 60) + '분', '전체 길이']
+].map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join('');
+[...new Set(ROWS.map(r => NAME[r.sp] || r.sp))].sort().forEach(n => { const o = document.createElement('option'); o.value = n; o.textContent = n; $('#sp').append(o); });
+
+function render() {
+  const sp = $('#sp').value, kind = $('#kind').value, q = $('#q').value.trim().toLowerCase();
+  shown = ROWS.filter(r => (!sp || (NAME[r.sp] || r.sp) === sp)
+    && (!kind || (kind === 'new' && !r.re) || (kind === 're' && r.re) || (kind === 'act' && r.act) || (kind === 'redo' && store[r.id] && store[r.id].redo))
+    && (!q || (r.t + ' ' + r.id).toLowerCase().includes(q)));
+  shown.sort((a, b) => (ORDER.indexOf(a.src) - ORDER.indexOf(b.src)) || (a.ln - b.ln));
+  let html = '', last = null;
+  for (const r of shown) {
+    if (r.src !== last) {
+      last = r.src;
+      const n = shown.filter(x => x.src === r.src).length;
+      html += `<h2>${esc(SCENE[r.src] || r.src)} <small>${n}줄</small> <button data-scene="${esc(r.src)}">▶ 이 묶음</button></h2>`;
+    }
+    const v = store[r.id] || {};
+    html += `<article id="L-${esc(r.id)}" class="${v.redo ? 'redo' : ''}">
+      <button class="play" data-id="${esc(r.id)}" aria-label="재생">▶</button>
+      <div class="meta"><span class="who">${esc(NAME[r.sp] || r.sp)}</span><span>${esc(r.id)}</span><span>${r.d}초</span>
+        ${r.re ? '<span class="tag re">다시 녹음</span>' : '<span class="tag">새로 녹음</span>'}${r.act ? '<span class="tag act">연기 판</span>' : ''}</div>
+      <p class="say">${esc(r.t)}</p>
+      <div>${r.act ? `<p class="act-text">연기 지시: ${esc(r.act)}</p>` : ''}${(r.prev || r.next) ? `<p class="ctx">앞: ${esc(r.prev || '—')}\n뒤: ${esc(r.next || '—')}</p>` : ''}</div>
+      <div class="verdict"><label><input type="checkbox" data-redo="${esc(r.id)}" ${v.redo ? 'checked' : ''}> 다시</label>
+        <input type="text" data-note="${esc(r.id)}" placeholder="어디가 이상한지 (선택)" value="${esc(v.note || '')}"></div>
+    </article>`;
+  }
+  $('#list').innerHTML = html || '<p class="lead">해당하는 줄이 없습니다.</p>';
+}
+
+function mark(id) {
+  document.querySelectorAll('article.on').forEach(a => a.classList.remove('on'));
+  const el = document.getElementById('L-' + id);
+  if (el) { el.classList.add('on'); el.scrollIntoView({block: 'nearest', behavior: 'smooth'}); }
+}
+// 음원 = 묶음 파일(audio_N.json, 줄마다 {id, b: base64 mp3}) → blob 주소. 발행 파일 수를 줄이려고 묶었다.
+const AUDIO = {}, PARTS = __PARTS__;
+let loaded = 0;
+const ready = Promise.all(Array.from({length: PARTS}, (_, i) => fetch('audio_' + (i + 1) + '.json').then(r => r.json()).then(list => {
+  for (const x of list) {
+    const bin = atob(x.b), u8 = new Uint8Array(bin.length);
+    for (let j = 0; j < bin.length; j++) u8[j] = bin.charCodeAt(j);
+    AUDIO[x.id] = URL.createObjectURL(new Blob([u8], {type: 'audio/mpeg'}));
+  }
+  loaded++;
+  if (!queue.length) $('#now').textContent = loaded < PARTS ? `음원 불러오는 중 ${loaded}/${PARTS}…` : '줄 왼쪽 ▶ 를 누르면 재생합니다.';
+}))).catch(() => { $('#now').textContent = '음원 묶음을 못 불렀습니다 — 새로 고침해 주세요.'; });
+function next() {
+  if (qi >= queue.length) { $('#now').textContent = '끝까지 들었습니다.'; return; }
+  const r = queue[qi];
+  if (!AUDIO[r.id]) { $('#now').textContent = `음원 불러오는 중 ${loaded}/${PARTS}… 잠시 뒤 재생합니다`; ready.then(() => { if (queue[qi] === r) next(); }); return; }
+  au.src = AUDIO[r.id];
+  $('#now').textContent = (NAME[r.sp] || r.sp) + ' · ' + r.t + (queue.length > 1 ? `  (${qi + 1}/${queue.length})` : '');
+  mark(r.id);
+  au.play().catch(() => { $('#now').textContent += ' — 아래 재생 버튼을 눌러 주세요'; });
+}
+function play(rows) { queue = rows; qi = 0; next(); }
+function stop() { queue = []; au.pause(); $('#now').textContent = '정지'; }
+au.addEventListener('ended', () => { qi++; if (qi < queue.length) setTimeout(next, 350); else $('#now').textContent = '끝까지 들었습니다.'; });
+au.addEventListener('error', () => { if (queue[qi]) $('#now').textContent = '음원을 못 불렀습니다: ' + queue[qi].id; });
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.id) play([ROWS.find(r => r.id === b.dataset.id)]);
+  else if (b.dataset.scene) play(shown.filter(r => r.src === b.dataset.scene));
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.redo) { (store[t.dataset.redo] = store[t.dataset.redo] || {}).redo = t.checked; save(); t.closest('article').classList.toggle('redo', t.checked); }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.note !== undefined && t.dataset.note) { (store[t.dataset.note] = store[t.dataset.note] || {}).note = t.value; save(); }
+});
+$('#playall').onclick = () => play(shown.slice());
+$('#stop').onclick = stop;
+$('#sp').onchange = $('#kind').onchange = render;
+$('#q').oninput = render;
+$('#copy').onclick = () => {
+  const redo = ROWS.filter(r => store[r.id] && store[r.id].redo);
+  const text = redo.length
+    ? '#1476 청취 판정 — 다시 뽑을 줄 ' + redo.length + '개\n' + redo.map(r => '- ' + r.id + ' (' + (NAME[r.sp] || r.sp) + ') 「' + r.t + '」' + (store[r.id].note ? ' → ' + store[r.id].note : '')).join('\n') + '\n나머지는 합쳐'
+    : '#1476 청취 판정 — 이대로 승인 합쳐 (다시 뽑을 줄 0)';
+  const out = $('#out');
+  out.hidden = false; out.value = text; out.select();
+  const done = () => { $('#copy').textContent = '복사됨 ✓'; setTimeout(() => { $('#copy').textContent = '판정 복사'; }, 1600); };
+  try { navigator.clipboard.writeText(text).then(done).catch(() => {}); } catch (err) {}
+};
+render();
+</script>
+</body>
+</html>

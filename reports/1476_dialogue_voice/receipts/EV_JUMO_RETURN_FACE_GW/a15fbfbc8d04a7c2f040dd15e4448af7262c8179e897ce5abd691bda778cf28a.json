@@ -1,0 +1,31 @@
+{
+  "status": "success",
+  "id": "EV_JUMO_RETURN_FACE_GW",
+  "speaker": "jumo",
+  "voice_id": "f4LjOjvSdOz7EHnjfyG9",
+  "request_sha256": "a15fbfbc8d04a7c2f040dd15e4448af7262c8179e897ce5abd691bda778cf28a",
+  "request": {
+    "text": "이리 와 보우. 고맙단 말은 얼굴 보고 해야지.",
+    "model_id": "eleven_v4",
+    "language_code": "ko",
+    "previous_text": "색시 덕에 살았수.",
+    "next_text": "",
+    "voice_settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75
+    }
+  },
+  "raw": "raw/jumo/EV_JUMO_RETURN_FACE_GW_a15fbfbc8d04a7c2f040dd15e4448af7262c8179e897ce5abd691bda778cf28a.mp3",
+  "raw_sha256": "f86b036e985f493a5f93210e8546217d2acf8569c3b4022c51c2a002f042a5f3",
+  "bytes": 72767,
+  "format": {
+    "codec": "mp3",
+    "rate": 44100,
+    "ch": 1,
+    "dur": 4.48
+  },
+  "http_status": 200,
+  "response_request_id": "AOGtYnsgHbO927A4wLZB",
+  "attempts": [],
+  "generated_at": "2026-12-03T11:17:20Z"
+}

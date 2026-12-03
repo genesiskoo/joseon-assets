@@ -1,0 +1,31 @@
+{
+  "status": "success",
+  "id": "EV_JUMO_RETURN_1",
+  "speaker": "jumo",
+  "voice_id": "f4LjOjvSdOz7EHnjfyG9",
+  "request_sha256": "4d14e7b283885555f279eaaa955217dbed979b878776e834e006fda89b2cd78e",
+  "request": {
+    "text": "도사 양반 덕에 살았수.",
+    "model_id": "eleven_v4",
+    "language_code": "ko",
+    "previous_text": "",
+    "next_text": "그 범이 마지막엔 도사 양반 이름을 부르더라며?",
+    "voice_settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75
+    }
+  },
+  "raw": "raw/jumo/EV_JUMO_RETURN_1_4d14e7b283885555f279eaaa955217dbed979b878776e834e006fda89b2cd78e.mp3",
+  "raw_sha256": "f9bec24334188f864c4dfc62fa938a7c471c7946667ccdec32c15c9475271824",
+  "bytes": 31807,
+  "format": {
+    "codec": "mp3",
+    "rate": 44100,
+    "ch": 1,
+    "dur": 1.92
+  },
+  "http_status": 200,
+  "response_request_id": "whrHcfvnJ1fBepL4aWDv",
+  "attempts": [],
+  "generated_at": "2026-12-03T11:17:21Z"
+}

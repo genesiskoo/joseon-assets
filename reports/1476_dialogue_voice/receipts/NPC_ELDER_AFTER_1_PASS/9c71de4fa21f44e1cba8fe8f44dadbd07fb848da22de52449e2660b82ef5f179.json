@@ -1,0 +1,31 @@
+{
+  "status": "success",
+  "id": "NPC_ELDER_AFTER_1_PASS",
+  "speaker": "elder",
+  "voice_id": "s4H03ZZyLWvCo7Z3vvPm",
+  "request_sha256": "9c71de4fa21f44e1cba8fe8f44dadbd07fb848da22de52449e2660b82ef5f179",
+  "request": {
+    "text": "고갯길도 치워 뒀소. 정령재로 넘어갈 수 있을 게요.",
+    "model_id": "eleven_v4",
+    "language_code": "ko",
+    "previous_text": "베었구려! 못골이 오랜만에 숨을 쉬겠소.",
+    "next_text": "",
+    "voice_settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75
+    }
+  },
+  "raw": "raw/elder/NPC_ELDER_AFTER_1_PASS_9c71de4fa21f44e1cba8fe8f44dadbd07fb848da22de52449e2660b82ef5f179.mp3",
+  "raw_sha256": "363a377bc94772c16e6795bbb66ca2326a3b2867faf94b8ae35b18e1420bc45b",
+  "bytes": 74021,
+  "format": {
+    "codec": "mp3",
+    "rate": 44100,
+    "ch": 1,
+    "dur": 4.56
+  },
+  "http_status": 200,
+  "response_request_id": "7XjyWE4R5W7MsrP2yYgd",
+  "attempts": [],
+  "generated_at": "2026-12-03T11:17:47Z"
+}

@@ -1,0 +1,36 @@
+# 시험 설화 — 문답의 곁 몸 (D-136 · #1459 S1 — folktale_sidequests §4.1 「S1 구현 계약」) — 글방골 tale_a 닻 곁 선비(대역 몸 · data/npcs/tale_riddle_suspect).
+# dev 전용 편 tale_riddle(QuestDef.tale_form = riddle). 받은 뒤 말 걸면 질문 셋 — 선택지마다 Talk.tale_answer(맞음 · 틀림) →
+# 맞힌 수(Talk.tale_score)로 끝 한 줄만 가른다(보상 · 갈래 불변, D-136) → Talk.tale_reveal = 띠가 걷힌 뒤 이 자리에 적(tale_foe)이 선다(world/tale/tale_riddle.gd).
+# 실제 편(손톱 먹은 쥐)은 질문 · 답을 이 모양대로 바꿔 쓴다.
+
+~ start
+if Talk.state_of("tale_riddle") == "accepted"
+	=> ask
+villager: (시험) 무슨 일로 사랑채까지 오셨소? [ID:TALE_RIDDLE_SUS_IDLE]
+=> END
+
+~ ask
+$> Talk.tale_begin("tale_riddle")
+villager: (시험) 무엇이든 물어보시오. 내가 이 집 주인이오. [ID:TALE_RIDDLE_Q0]
+villager: (시험) 장독대 독은 다섯이오. [ID:TALE_RIDDLE_Q1]
+- 그렇다 [ID:TALE_RIDDLE_Q1_A]
+	$> Talk.tale_answer("tale_riddle", false)
+- 넷이다 [ID:TALE_RIDDLE_Q1_B]
+	$> Talk.tale_answer("tale_riddle", true)
+villager: (시험) 안사람 생일은 동짓달이오. [ID:TALE_RIDDLE_Q2]
+- 그렇다 [ID:TALE_RIDDLE_Q2_A]
+	$> Talk.tale_answer("tale_riddle", true)
+- 섣달이다 [ID:TALE_RIDDLE_Q2_B]
+	$> Talk.tale_answer("tale_riddle", false)
+villager: (시험) 사랑채 등잔은 내가 밤마다 끄오. [ID:TALE_RIDDLE_Q3]
+- 그렇다 [ID:TALE_RIDDLE_Q3_A]
+	$> Talk.tale_answer("tale_riddle", false)
+- 등잔은 안 끈다 [ID:TALE_RIDDLE_Q3_B]
+	$> Talk.tale_answer("tale_riddle", true)
+if Talk.tale_score("tale_riddle") >= 2
+	villager: (시험) …제법 아는구려. [ID:TALE_RIDDLE_SCORE_HIGH]
+else
+	villager: (시험) 그것도 모르면서 무얼 묻소. [ID:TALE_RIDDLE_SCORE_LOW]
+$> Talk.tale_reveal("tale_riddle")
+villager: (시험) 손톱 없는 손을 들어 보인다. [ID:TALE_RIDDLE_REVEAL]
+=> END

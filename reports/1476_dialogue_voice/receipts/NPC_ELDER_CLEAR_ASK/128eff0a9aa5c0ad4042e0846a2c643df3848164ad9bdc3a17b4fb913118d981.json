@@ -1,0 +1,31 @@
+{
+  "status": "success",
+  "id": "NPC_ELDER_CLEAR_ASK",
+  "speaker": "elder",
+  "voice_id": "s4H03ZZyLWvCo7Z3vvPm",
+  "request_sha256": "128eff0a9aa5c0ad4042e0846a2c643df3848164ad9bdc3a17b4fb913118d981",
+  "request": {
+    "text": "개는 둘째 치고, 굴 어귀 요괴부터 좀 비워 주시오.",
+    "model_id": "eleven_v4",
+    "language_code": "ko",
+    "previous_text": "밤마다 굴 어귀에서 요괴들이 기어 나와, 밭을 헤집고 외양간을 비우오.",
+    "next_text": "",
+    "voice_settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75
+    }
+  },
+  "raw": "raw/elder/NPC_ELDER_CLEAR_ASK_128eff0a9aa5c0ad4042e0846a2c643df3848164ad9bdc3a17b4fb913118d981.mp3",
+  "raw_sha256": "fe7b6b112c68852e5ae4afb1cacae7c3c7315e107d37571a9467a66b02d1da9d",
+  "bytes": 67752,
+  "format": {
+    "codec": "mp3",
+    "rate": 44100,
+    "ch": 1,
+    "dur": 4.16
+  },
+  "http_status": 200,
+  "response_request_id": "YDQS9EyBV89Fn7DDs24K",
+  "attempts": [],
+  "generated_at": "2026-12-03T11:17:42Z"
+}

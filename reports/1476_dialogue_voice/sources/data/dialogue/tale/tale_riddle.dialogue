@@ -1,0 +1,47 @@
+# 시험 설화 — 문답 (D-136 · #1459 S1 — folktale_sidequests §4.1 「S1 구현 계약」) — 글방골 tale_a 닻의 현장 의뢰인(대역 몸 · data/npcs/tale_riddle_giver).
+# dev 전용 편(QuestDef.dev_only · tale_form = riddle). ③ 현장 = 곁 선비(tale_riddle_suspect)에게 셋을 묻는다 → 정체가 드러나면 싸움 → 이 의뢰인에게 보고.
+# 갈래 · 보고 = S0 그대로.
+
+~ start
+if Talk.state_of("tale_riddle") == "none"
+	=> offer
+elif Talk.state_of("tale_riddle") == "accepted"
+	=> waiting
+elif Talk.state_of("tale_riddle") == "killed"
+	=> ending
+else
+	=> after
+
+~ offer
+villager: (시험) 사랑채에 서방님이 둘이오. 어느 쪽이 진짜인지 모르겠소. [ID:TALE_RIDDLE_OFFER_1]
+villager: (시험) 저 양반에게 셋만 물어봐 주시오. [ID:TALE_RIDDLE_OFFER_2]
+$> Talk.accept_quest("tale_riddle")
+=> END
+
+~ waiting
+villager: (시험) 저 양반에게 물어보셨소? [ID:TALE_RIDDLE_WAIT_1]
+=> END
+
+~ ending
+villager: (시험) 가짜는 사라졌소? [ID:TALE_RIDDLE_END_1]
+- 사실대로 말한다 [#act=report] [ID:TALE_RIDDLE_BRANCH_A]
+	$> Talk.choose_branch("tale_riddle", "a")
+	=> report
+- 모른다고 한다 [#act=report] [ID:TALE_RIDDLE_BRANCH_B]
+	$> Talk.choose_branch("tale_riddle", "b")
+	=> report
+
+~ report
+$> Talk.complete_quest("tale_riddle")
+if Talk.state_of("tale_riddle") == "done"
+	villager: (시험) 고맙소. 이걸 받으시오. [ID:TALE_RIDDLE_DONE_1]
+else
+	villager: (시험) 짐이 많구려. 가방을 비우고 다시 오시오. [ID:TALE_RIDDLE_FULL_1]
+=> END
+
+~ after
+if Talk.branch_of("tale_riddle") == "a"
+	villager: (시험) 진짜가 덜 다정한 건 어쩔 수 없지요. [ID:TALE_RIDDLE_AFTER_A]
+else
+	villager: (시험) 그이가 요즘 말수가 줄었소. [ID:TALE_RIDDLE_AFTER_B]
+=> END

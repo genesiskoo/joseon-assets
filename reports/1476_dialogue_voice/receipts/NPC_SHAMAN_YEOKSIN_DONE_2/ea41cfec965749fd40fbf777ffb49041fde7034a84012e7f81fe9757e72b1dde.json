@@ -1,0 +1,31 @@
+{
+  "status": "success",
+  "id": "NPC_SHAMAN_YEOKSIN_DONE_2",
+  "speaker": "shaman",
+  "voice_id": "2TBd92uNP6wUTgcM1kLF",
+  "request_sha256": "ea41cfec965749fd40fbf777ffb49041fde7034a84012e7f81fe9757e72b1dde",
+  "request": {
+    "text": "이건 부르는 게 아니오. 누가 먹고 있는 거요.",
+    "model_id": "eleven_v4",
+    "language_code": "ko",
+    "previous_text": "역신을 쫓았는데도 그치지 않소.",
+    "next_text": "",
+    "voice_settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75
+    }
+  },
+  "raw": "raw/shaman/NPC_SHAMAN_YEOKSIN_DONE_2_ea41cfec965749fd40fbf777ffb49041fde7034a84012e7f81fe9757e72b1dde.mp3",
+  "raw_sha256": "2be9dca4c85ef8ecadccbc6754c2ece5228ca7ec5023ee8843f8c5c652dcc4ea",
+  "bytes": 65244,
+  "format": {
+    "codec": "mp3",
+    "rate": 44100,
+    "ch": 1,
+    "dur": 4.0
+  },
+  "http_status": 200,
+  "response_request_id": "FSwYuETkWp8Wjfbjhr48",
+  "attempts": [],
+  "generated_at": "2026-12-03T11:19:12Z"
+}

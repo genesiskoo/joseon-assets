@@ -1,0 +1,31 @@
+{
+  "status": "success",
+  "id": "EV_JUMO_RETURN_KNOW",
+  "speaker": "doho",
+  "voice_id": "Ir7oQcBXWiq4oFGROCfj",
+  "request_sha256": "e87f1a9e14523a86b9a75b60fd5335964a54fd20ef02b85d3d45a458b79c58b9",
+  "request": {
+    "text": "[dry, suspicious] 굴 속에 갇혀 있던 사람이 잘도 들었군.",
+    "model_id": "eleven_v4",
+    "language_code": "ko",
+    "previous_text": "그 범이 마지막엔 도사 양반 이름을 부르더라며?",
+    "next_text": "무서워서 귀만 열어 뒀수.",
+    "voice_settings": {
+      "stability": 0.0,
+      "similarity_boost": 0.75
+    }
+  },
+  "raw": "raw/doho/EV_JUMO_RETURN_KNOW_e87f1a9e14523a86b9a75b60fd5335964a54fd20ef02b85d3d45a458b79c58b9.mp3",
+  "raw_sha256": "053a717e7559b60f527a70e38b6a7a0c1c92cfc1b3910461dc59d5cfda6f6a72",
+  "bytes": 54795,
+  "format": {
+    "codec": "mp3",
+    "rate": 44100,
+    "ch": 1,
+    "dur": 3.36
+  },
+  "http_status": 200,
+  "response_request_id": "sqiPWliMMzW511IXF5pL",
+  "attempts": [],
+  "generated_at": "2026-12-03T11:17:21Z"
+}

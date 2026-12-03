@@ -1,0 +1,31 @@
+{
+  "status": "success",
+  "id": "EV_ENDING_3B",
+  "speaker": "shaman",
+  "voice_id": "2TBd92uNP6wUTgcM1kLF",
+  "request_sha256": "c5592f0469608b577de0b0285b14c64d649be8b625f4927b9274e00a95b99bbe",
+  "request": {
+    "text": "당분간 굴을 돌며 못골을 지켜 주시오, 도사 양반.",
+    "model_id": "eleven_v4",
+    "language_code": "ko",
+    "previous_text": "",
+    "next_text": "…허. 하는 김에.",
+    "voice_settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75
+    }
+  },
+  "raw": "raw/shaman/EV_ENDING_3B_c5592f0469608b577de0b0285b14c64d649be8b625f4927b9274e00a95b99bbe.mp3",
+  "raw_sha256": "911cfdee94ffff7ba2668cf6ebbe91606766b476a833d3035816ec6622559162",
+  "bytes": 70260,
+  "format": {
+    "codec": "mp3",
+    "rate": 44100,
+    "ch": 1,
+    "dur": 4.32
+  },
+  "http_status": 200,
+  "response_request_id": "BLWWtctx0kDZhBdtGsOL",
+  "attempts": [],
+  "generated_at": "2026-12-03T11:17:09Z"
+}

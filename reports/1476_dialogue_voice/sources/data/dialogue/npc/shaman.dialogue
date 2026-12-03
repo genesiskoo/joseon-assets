@@ -1,0 +1,388 @@
+# 무당 할매 (D-082 · #239 → D-120 · #990, design/storyline_d120.md §1·§2·§4·§6.2) — 인사(처음 = 안내 / 주모 대신 받기 / 이야기 단계 / 무작위) → 일 선택지(감정 · 부적 · 굿 한 판 · 그만).
+# 부르는 이름 = Story(러너) · Talk(NpcTalk). 선택지 태그 [#act=identify|shop|respec|leave] (굿 확인 = respec_yes|respec_no).
+# 몫(D-096 → D-120): 소개 · 해설(역병의 규칙 「마음을 내준 사람만 거둔다」 · 쇠사슬) · 의심 · 역신 의뢰(yeoksin — Talk.has_quest 가 참일 때만 열림) ·
+#   주모가 없을 때 주모가 준 의뢰(사슬 soeburi_seal · 옛 주막 old_tavern)의 보고를 대신 받는다.
+# 할매는 장산범의 약조(문지기)를 미리 말하지 않는다 — 범을 벤 뒤에야 「여우를 막던 것이 없어졌다」를 깨닫는다(귀환 장면 · 보스 소식, storyline §2.3).
+# 정체를 단정하지 않는다(「구미호」를 주모에게 붙이지 않음 — D-115 §2). 「봉인 조각 · 쪽 · 열쇠 = 봉인」 해설은 D-120으로 지웠다.
+# 처치 소식 = Talk.kills() > story.shaman_kills(주모는 jumo_kills — 따로 센다). 납치 = story.jumo_taken · 귀환 = story.jumo_back_seen · L3 = story.jumo_left (#991).
+# 낭독(dialogue_v2 §4.6): 하오체 「-오 · -소 · -구려 · -리다」 · 농담 없음 · 줄 첫머리 「…」 금지 · 한 줄 한 호흡.
+# 첫 만남 = 할매가 다가와 거는 말(#1322 — 옛 정자 장면 event/shaman_quest 는 걷었다) · 끝에 안내 세 줄. 치유(#304) = ~ start 맨 앞 한 줄.
+
+~ start
+$> Talk.heal_full()
+if Story.flag("jumo_gone")
+	if Talk.state_of("soeburi_seal") == "killed"
+		$> Talk.complete_quest("soeburi_seal")
+	if Talk.has_quest("old_tavern") and Talk.state_of("old_tavern") == "killed"
+		=> tavern_proxy
+	match Talk.roll("shaman_after_end", 3)
+		when 0
+			shaman: 구미호는 물러났으나 남은 요괴들은 그대로요. 몸이 축나거든 다시 오시오. [ID:NPC_SHAMAN_ENDING_1]
+		when 1
+			if Story.hero_is("gwisae")
+				shaman: 돌문 너머 틈은 내가 지켜보겠소. 탈꾼은 굴을 맡아 주시오. [ID:NPC_SHAMAN_ENDING_2_GW]
+			else
+				shaman: 돌문 너머 틈은 내가 지켜보겠소. 도사 양반은 굴을 맡아 주시오. [ID:NPC_SHAMAN_ENDING_2]
+		else
+			shaman: 빈 집이 셋이오. 장터에 사람 소리는 다시 나지 않는구려. [ID:NPC_SHAMAN_ENDING_3]
+elif (not Story.flag("event/shaman_quest")) and Story.first("shaman_offer")
+	if Story.hero_is("gwisae")
+		shaman: 탈 쓴 이, 거기 서시오. 못골이 석 달째 이 꼴이오. [ID:NPC_SHAMAN_OFFER_1_GW]
+		gwisae: 문마다 걸어 잠갔다. 나를 보고. [ID:NPC_SHAMAN_OFFER_FEAR_GW]
+		shaman: 탈은 얼굴을 빌리는 물건이오. 요새 못골엔 얼굴 빌린 것이 드나드오. 가까이 오시오. [ID:NPC_SHAMAN_OFFER_MASK_GW]
+		gwisae: 사람이다. [ID:NPC_SHAMAN_OFFER_MASK_2_GW]
+		shaman: 쇠 냄새에 땀 냄새라. 사람은 맞구려. 그럼 들으시오. [ID:NPC_SHAMAN_OFFER_MASK_3_GW]
+	else
+		shaman: 도사 양반, 늦었소. 못골이 석 달째 이 꼴이오. [ID:NPC_SHAMAN_OFFER_1]
+		doho: 할매, 술부터 한 잔… 아니, 분위기가 아니구먼. [ID:NPC_SHAMAN_OFFER_2]
+	shaman: 봉인이 흔들리오. 요사한 기운이 못골로 새고 있소. [ID:NPC_SHAMAN_OFFER_3]
+	shaman: 꼬리 아홉 달린 천 년 묵은 여우, 구미호의 기운이오. [ID:NPC_SHAMAN_OFFER_3B]
+	# TL: 「마음을 내준」 = 용어집 「정을 주다」와 같은 뜻(사랑 아님 — 믿고 기댐) · 「혼」 = 영혼 하나로 고정
+	shaman: 그 여우는 마음을 내준 사람의 혼만 거두오. [ID:NPC_SHAMAN_OFFER_3C]
+	shaman: 혼을 뺏긴 사람은 속이 텅 빈 채 들로 걸어 나가오. [ID:NPC_SHAMAN_OFFER_3D]
+	shaman: 구미호는 마을 북쪽 산길 끝, 봉밀굴 문 안에 갇혀 있소. 아직 그 문을 열 때는 아니오. [ID:NPC_SHAMAN_OFFER_4]
+	if Story.hero_is("gwisae")
+		gwisae: 봉인은 모른다. 나는 도사가 아니다. [ID:NPC_SHAMAN_OFFER_5_GW]
+		shaman: 도사를 기다렸소. 석 달을 기다려 온 것이 탈꾼 하나요. [ID:NPC_SHAMAN_OFFER_WAIT_GW]
+		gwisae: 탈꾼도 칼은 쓴다. 벨 것만 말해. [ID:NPC_SHAMAN_OFFER_WAIT_2_GW]
+		shaman: 그럼 그 칼을 빌리겠소. 길은 장터 어귀의 주모가 아오. [ID:NPC_SHAMAN_OFFER_6_GW]
+		gwisae: 값은. [ID:NPC_SHAMAN_OFFER_7_GW]
+	else
+		doho: 또 봉인 타령이네. [ID:NPC_SHAMAN_OFFER_5]
+		shaman: 도사 양반밖에 없소. 길은 장터 어귀의 주모가 아오. [ID:NPC_SHAMAN_OFFER_6]
+		doho: 술값은— [ID:NPC_SHAMAN_OFFER_7]
+	shaman: 살아서 돌아오면 쳐 드리리다. [ID:NPC_SHAMAN_OFFER_8]
+	if Story.hero_is("gwisae")
+		gwisae: 받으러 온다. [ID:NPC_SHAMAN_OFFER_9_GW]
+	else
+		doho: …허. 하는 김에. [ID:NPC_SHAMAN_OFFER_9]
+	# 안내 세 줄(#1322 · quest_flow §2.1 — D2R 1막 「누구에게 가 보시오」): 주모(메인) · 촌장(흑랑) · 달래(이름과 처지만 — 의뢰는 흑랑 뒤, §5). 호칭이 없어 귀새 판도 같은 글.
+	# #1404: 「!」는 주모에게만 뜬다(할매가 **처음** 이름 댄 사람) — 촌장 줄은 「나중에 촌장도 찾게 될 것」으로 읽힌다(주모가 촌장에게 보낸다, tutorial_flow §4.1).
+	shaman: 주모는 장터 따라 동쪽 끝, 주막에 있소. [ID:NPC_SHAMAN_GUIDE_1]
+	shaman: 검은 개 일로 속이 타는 건 촌장이오. 대문 앞에 서 있을 거요. [ID:NPC_SHAMAN_GUIDE_2]
+	shaman: 주막 마당에 달래라는 아이가 있소. 아비를 기다리오. [ID:NPC_SHAMAN_GUIDE_3]
+	shaman: 탕약은 챙겼소? 김 영감네 좌판에 있소. [ID:NPC_SHAMAN_PROGRESS_2]
+	# 첫 목표(§7 ③ ①) — 기록 창 「주모를 만나 보시오」 · 주모와 말하면 저절로 끝(Quest.on_talk). 주모를 먼저 만난 판은 안 연다.
+	# #1404 — 촌장에게 소탕을 이미 받은 판(할매 · 주모를 건너뜀)도 안 연다(흑랑 보고 전 열린 의뢰 ≤ 1)
+	if not Story.flag("jumo_met") and Talk.state_of("heukrang_clear") == "none"
+		$> Talk.open_goal("meet_jumo")
+	# 옛 정자 장면(#1322로 걷음)과 같은 키 — 옛 세이브 · 표시(NpcDef.story_mark_until) · 바크가 「첫 안내를 들었다」로 읽는다.
+	$> Story.put("event/shaman_quest")
+	if Story.first("shaman_heal_intro")
+		shaman: 가기 전에 몸부터 채워 드리리다. 말만 걸면 되오. 값은 안 받소. [ID:NPC_SHAMAN_HEAL_INTRO_1]
+elif Story.flag("jumo_left") and not Story.flag("jumo_gone") and not Story.flag("shaman_jumo_gone")
+	# L3 첫 대화는 빈자리부터(#1117 · story_audit S085) — 보고 대신 받기 · 처치 소식 · 당부는 그다음 대화
+	=> gone_jumo
+elif (not Talk.here_today("jumo")) and Talk.state_of("soeburi_seal") == "killed"
+	=> report_proxy
+elif (not Talk.here_today("jumo")) and Talk.has_quest("old_tavern") and Talk.state_of("old_tavern") == "killed"
+	=> tavern_proxy
+elif Talk.kills() > Story.value("shaman_kills", 0)
+	=> kill_news
+elif Story.flag("jumo_met") and Story.value("shaman_kills", 0) > 0 and not Story.flag("shaman_src")
+	=>< src
+elif Talk.has_quest("yeoksin") and Talk.state_of("yeoksin") == "killed"
+	=> yeoksin_done
+elif Talk.has_quest("yeoksin") and Talk.state_of("yeoksin") == "none" and Story.flag("jeongnyeong_entered")
+	=> yeoksin_offer
+elif Talk.door_ready() and not Story.flag("jumo_gone") and not Story.flag("shaman_warn")
+	=> warn
+elif Story.flag("jumo_taken") and not Story.flag("jumo_back_seen") and not Story.flag("shaman_taken")
+	=> taken
+elif Story.flag("jumo_met") and Talk.presence("jumo") == "away" and (not Talk.here_today("jumo")) and not Story.flag("shaman_jumo_away")
+	=> away_jumo
+elif Story.first("shaman_heal_intro")
+	shaman: 몸이 축나거든 언제든 오시오. 말만 걸면 채워 드리리다. 값은 안 받소. [ID:NPC_SHAMAN_HEAL_INTRO_2]
+elif Story.flag("jumo_met")
+	if Story.first("shaman_progress")
+		shaman: 주모 일을 맡으셨구려. 북쪽 돌문 일은 서두를 것 없소. [ID:NPC_SHAMAN_PROGRESS_1]
+	else
+		=> repeat
+elif Story.first("shaman_nudge")
+	shaman: 주모는 만나 보았소? 길은 그 사람한테 물으시오. [ID:NPC_SHAMAN_NUDGE_1]
+else
+	=> greet
+=> jobs
+
+# 불가살이 불씨(soeburi_seal) 보고 대신 받기 — 주모가 없을 때(보통 납치 중 · storyline §2.3 「불가살이를 먼저 베면」). 불씨는 도사 손에 남는다(사슬은 도사 손으로만).
+~ report_proxy
+if Story.flag("jumo_met")
+	shaman: 불씨라. 주모가 기다리던 것이라 했소? [ID:NPC_SHAMAN_DONE_1]
+	if Story.hero_is("gwisae")
+		gwisae: 굴 주인은 끝났다. 불씨는 여기. [ID:NPC_SHAMAN_DONE_2_GW]
+	else
+		doho: 굴 주인은 치웠지. 국물값은 아직이지만. [ID:NPC_SHAMAN_DONE_2]
+else
+	shaman: 왔구려. 쇠부리 폐광 일을 마쳤다니, 그 불씨부터 보여 주시오. [ID:NPC_SHAMAN_PROXY_UNMET_1]
+$> Talk.complete_quest("soeburi_seal")
+if Story.hero_is("gwisae")
+	shaman: 그 불은 탈꾼이 지니시오. 사슬은 도력 있는 손을 기다리던 것이오. [ID:NPC_SHAMAN_REPORT_SEED_GW]
+	gwisae: 도력은 없다. [ID:NPC_SHAMAN_REPORT_SEED_2_GW]
+	shaman: 대신 그 칼에 살이 서 있소. 불씨로 달구고 그 칼로 끊으시오. 살 선 칼이면 끊기오. [ID:NPC_SHAMAN_REPORT_SEED_3_GW]
+	gwisae: 살 얘긴 꺼낸 적 없다. [ID:NPC_SHAMAN_REPORT_SEED_4_GW]
+	shaman: 무당 코는 못 속이오. [ID:NPC_SHAMAN_REPORT_SEED_5_GW]
+else
+	shaman: 그 불은 도사 양반이 지니시오. 사슬은 도력 있는 손이라야 풀리오. [ID:NPC_SHAMAN_REPORT_SEED]
+if Talk.kills() > Story.value("shaman_kills", 0)
+	=> kill_news
+=> jobs
+
+# 옛 주막 일(7)도 주모가 그날 없으면 여기서 대신 받는다. 접수를 안 들은 판은 할매가 들은 소문으로 받는다(#908 M1). 각시귀신 = 남겨진 새색시(storyline §6.1).
+~ tavern_proxy
+if Story.flag("jumo_tavern_told")
+	shaman: 들녘 옛 주막 터 일이오? 주모가 맡긴 일이라 들었소. 내가 대신 듣겠소. [ID:NPC_SHAMAN_TAVERN_1]
+else
+	if Story.hero_is("gwisae")
+		shaman: 들녘 옛 주막 터 울음이 그쳤다 들었소. 탈꾼 솜씨요? [ID:NPC_SHAMAN_TAVERN_UNTOLD_1_GW]
+	else
+		shaman: 들녘 옛 주막 터 울음이 그쳤다 들었소. 도사 양반 솜씨요? [ID:NPC_SHAMAN_TAVERN_UNTOLD_1]
+$> Talk.complete_quest("old_tavern")
+shaman: 오래 시끄러운 자리였지. 잘했소. [ID:NPC_SHAMAN_TAVERN_2]
+if Story.hero_is("gwisae")
+	shaman: 그 집 새색시는 혼례 전에 신랑을 잃었다오. 신랑이 주막 안주인한테 넋이 나갔다지. [ID:NPC_SHAMAN_TAVERN_LORE_GW]
+	gwisae: 혼례 차림으로 기다렸겠다. [ID:NPC_SHAMAN_TAVERN_LORE_2_GW]
+	shaman: 그렇소. 곱게 차린 채 우는 넋이었소. [ID:NPC_SHAMAN_TAVERN_LORE_3_GW]
+	gwisae: 곱게 보냈다. [ID:NPC_SHAMAN_TAVERN_LORE_4_GW]
+else
+	shaman: 그 집 새색시는 혼례 전에 신랑을 잃었다오. 신랑이 주막 안주인한테 넋이 나갔다지. [ID:NPC_SHAMAN_TAVERN_LORE]
+=> jobs
+
+# 처치 소식 — 새로 벤 보스마다 한 줄씩(순서 자유 D-093). 흑랑 = 범인 찾기가 빗나감 · 장산범 = 뒤늦은 깨달음(귀환 장면에서 못 들은 판만) · 불가살이 = 사슬과 도사 손.
+# 문 조건(장산범 + 불씨)이 차면 문 앞에 설 때 · 처치 둘부터 주모 의심(사람 냄새 — 납치 중이면 건너뜀).
+~ kill_news
+$> Story.put("shaman_kills", Talk.kills())
+if Talk.den_cleared("heukrang_gul") and not Story.flag("shaman_heuk")
+	$> Story.put("shaman_heuk")
+	shaman: 개가 사람을 물어 죽이긴 했소. 허나 병은 개 이빨로 옮지 않소. [ID:NPC_SHAMAN_HEUK_1]
+	if Story.hero_is("gwisae")
+		gwisae: 장터에선 내 탈이 병을 옮긴다고 수군댔다. [ID:NPC_SHAMAN_HEUK_2_GW]
+		shaman: 이젠 안 그러오. 탈로는 옮지 않소. 개 이빨로도 아니오. [ID:NPC_SHAMAN_HEUK_2B_GW]
+		gwisae: 그럼 뭘로 옮는지 말해. [ID:NPC_SHAMAN_HEUK_2C_GW]
+	else
+		doho: 그럼 무엇으로 옮나? [ID:NPC_SHAMAN_HEUK_2]
+	shaman: 마음으로 옮소. 내준 마음으로. [ID:NPC_SHAMAN_HEUK_3]
+	if not Talk.den_cleared("beomgul")
+		if Story.hero_is("gwisae")
+			shaman: 굴 안에서 누가 탈꾼 이름을 부르거든, 그건 사람이 아니오. [ID:NPC_SHAMAN_AFTER_LAST_BEOM_2_GW]
+			gwisae: 이 동네엔 내 이름 아는 자가 없다. [ID:NPC_SHAMAN_AFTER_LAST_BEOM_3_GW]
+			shaman: 그러니 더욱 사람이 아니오. [ID:NPC_SHAMAN_AFTER_LAST_BEOM_4_GW]
+		else
+			shaman: 굴 안에서 누가 도사 양반 이름을 부르거든, 그건 사람이 아니오. [ID:NPC_SHAMAN_AFTER_LAST_BEOM_2]
+			doho: 내 이름 부를 사람이 이 동네에 또 있었나. [ID:NPC_SHAMAN_AFTER_LAST_BEOM_3]
+if Talk.den_cleared("beomgul") and not Story.flag("shaman_beom")
+	$> Story.put("shaman_beom")
+	shaman: 범굴 흰 범이 쓰러진 뒤로 북쪽이 더 무거워졌소. [ID:NPC_SHAMAN_BEOM_1]
+	shaman: 그 범은 산의 주인이었소. 여우를 산에 들이지 않았지. [ID:NPC_SHAMAN_BEOM_2]
+if Talk.den_cleared("soeburi") and not Story.flag("shaman_soe")
+	$> Story.put("shaman_soe")
+	shaman: 쇠 먹는 놈 뱃속 불씨라. 그 불은 쇠를 녹이오. [ID:NPC_SHAMAN_SOE_1]
+	if Story.hero_is("gwisae")
+		shaman: 다만 그 사슬은 요괴 손엔 안 끊기오. 요괴는 불씨를 쥘 수는 있어도 사슬에 대지는 못하오. 살 선 칼이라야 하오. [ID:NPC_SHAMAN_AFTER_HAND_1_GW]
+	else
+		shaman: 다만 그 사슬은 도력 있는 손으로만 풀리오. 요괴는 불씨를 쥘 수는 있어도 사슬에 대지는 못하오. [ID:NPC_SHAMAN_AFTER_HAND_1]
+elif not Talk.den_cleared("soeburi") and Talk.den_cleared("beomgul")
+	if Story.hero_is("gwisae")
+		shaman: 쇠부리 폐광 그놈한텐 칼이 잘 안 드오. 불을 쓰시오. [ID:NPC_SHAMAN_AFTER_LAST_SOE_2_GW]
+		gwisae: 불은 못 쓴다. 칼뿐이다. [ID:NPC_SHAMAN_AFTER_LAST_SOE_2B_GW]
+		shaman: 굴 속에 화로가 있소. 그리로 끌어들이시오. 달아오르면 칼이 드오. [ID:NPC_SHAMAN_AFTER_LAST_SOE_2C_GW]
+		gwisae: 화로라. 찾는다. [ID:NPC_SHAMAN_AFTER_LAST_SOE_3_GW]
+	else
+		shaman: 쇠부리 폐광 그놈한텐 칼이 잘 안 드오. 불을 쓰시오. 화염 술법에 쓸 빈 부적은 김 영감이 파오. [ID:NPC_SHAMAN_AFTER_LAST_SOE_2]
+		doho: 칼 대신 불이라. 부적값이 또 나가겠군. [ID:NPC_SHAMAN_AFTER_LAST_SOE_3]
+if Talk.gate_ready()
+	shaman: 이제 문 앞에 설 때가 왔소. [ID:NPC_SHAMAN_AFTER_ALL_1]
+	if Story.hero_is("gwisae")
+		gwisae: 막 내릴 때다. [ID:NPC_SHAMAN_AFTER_ALL_2_GW]
+	else
+		doho: 드디어 끝이 보이네. [ID:NPC_SHAMAN_AFTER_ALL_2]
+elif Talk.door_ready() and not Talk.seal_room_done()
+	# #1184 · D-126 — 자물쇠 둘은 찼지만 솔바람 암자 봉인 방이 남음(새 줄 · 녹음 없음 = #994)
+	shaman: 사슬은 풀리겠소. 허나 그 문에 처음 봉인 글을 쓴 데가 솔바람 암자 터요. 거기부터 들르시오. [ID:NPC_SHAMAN_AFTER_ALL_AMJA_1]
+	if Story.hero_is("gwisae")
+		gwisae: 암자부터. 알았다. [ID:NPC_SHAMAN_AFTER_ALL_AMJA_2_GW]
+	else
+		doho: 문 하나 여는 데 절까지 올라가야 하나. [ID:NPC_SHAMAN_AFTER_ALL_AMJA_2]
+# 주모 의심(L2 사람 냄새) — 처치 둘부터 한 번(#1117 · story_audit S083: 문 조건이 찬 갈래에서도 — 옛 elif 는 여섯 순서 중 넷에서 빠졌다). 납치 중 · L3 뒤엔 안 한다.
+if Talk.kills() >= 2 and Story.flag("jumo_met") and not Story.flag("shaman_smell") and not Story.flag("jumo_left") and not (Story.flag("jumo_taken") and not Story.flag("jumo_back_seen"))
+	$> Story.put("shaman_smell")
+	if Talk.here_today("jumo")
+		shaman: 주모를 보고 오셨소? 그 사람은 늘 웃고 있지. [ID:NPC_SHAMAN_SMELL_1B]
+	else
+		shaman: 그러고 보니 주모가 요새 통 안 보이는구려. [ID:NPC_SHAMAN_SMELL_1]
+	shaman: 그 사람한테선 사람 냄새가 너무 진하오. 일부러 덧칠한 것처럼. [ID:NPC_SHAMAN_SMELL_2]
+	if Story.hero_is("gwisae")
+		gwisae: 덧칠한 얼굴이면 탈이다. [ID:NPC_SHAMAN_SMELL_3_GW]
+		shaman: 탈꾼 눈엔 어떻소. 그 얼굴이. [ID:NPC_SHAMAN_SMELL_4_GW]
+		gwisae: 잘 만든 탈이다. 웃는 자리가 늘 같다. [ID:NPC_SHAMAN_SMELL_5_GW]
+	else
+		doho: 국솥 김이 진해서 그렇겠지. [ID:NPC_SHAMAN_SMELL_3]
+=> jobs
+
+# 출처 되묻기(D-115 L1 「누구한테 들었소?」) — 주모가 불씨까지 알던 것. 주모를 만난 판에서 처치 소식 뒤 한 번(shaman_src).
+~ src
+$> Story.put("shaman_src")
+shaman: 쇠 먹는 놈 뱃속에 불씨가 있다고? 그런 얘긴 나도 처음 듣소. 누구한테 들었소? [ID:NPC_SHAMAN_AFTER_SRC_1]
+if Story.hero_is("gwisae")
+	gwisae: 주모. 값도 안 받고 일러 줬다. [ID:NPC_SHAMAN_AFTER_SRC_2_GW]
+else
+	doho: 주모한테. 목로엔 소문이 다 모이잖아. [ID:NPC_SHAMAN_AFTER_SRC_2]
+shaman: 주모라… 그렇소. [ID:NPC_SHAMAN_AFTER_SRC_3]
+할매의 눈이 목로 쪽에 한참 머문다. [ID:NPC_SHAMAN_AFTER_SRC_3B]
+=> END
+
+# 납치 동안(K) — 처음 말 걸 때 한 번. 할매의 의심: 장산범은 산에 든 자만 해친다(storyline §2.1).
+~ taken
+$> Story.put("shaman_taken")
+shaman: 범이 마을까지 내려와 사람을 물어 간 일은, 근래엔 없었소. [ID:NPC_SHAMAN_TAKEN_1]
+shaman: 범은 산에 든 자만 해치오. 주모가 산에 들 일이 있었소? [ID:NPC_SHAMAN_TAKEN_2]
+if Story.hero_is("gwisae")
+	gwisae: 장 보러 멀리 다닌다 했다. [ID:NPC_SHAMAN_TAKEN_3_GW]
+else
+	doho: 장 보러 멀리 다닌다더군. [ID:NPC_SHAMAN_TAKEN_3]
+=> jobs
+
+# 역신(10, 정령재 무덤터 네임드) — 전통의 빗나간 범인(storyline §6.2). Talk.has_quest("yeoksin")이 거짓이면(미구현) 안 열린다.
+~ yeoksin_offer
+shaman: 역병은 역신이 부르는 것이라 했소. 옛사람들 말이오. [ID:NPC_SHAMAN_YEOKSIN_1]
+shaman: 정령재 무덤터에 역신이 섰다 하오. 처용 얼굴을 붙이면 물러간다지. [ID:NPC_SHAMAN_YEOKSIN_2]
+if Story.hero_is("gwisae")
+	gwisae: 처용은 탈이다. 얼굴이 아니고. [ID:NPC_SHAMAN_YEOKSIN_3_GW]
+	shaman: 탈로 귀신 쫓는 법은 그대가 더 잘 알겠구려. [ID:NPC_SHAMAN_YEOKSIN_3B_GW]
+	gwisae: 쫓는 건 칼이다. 탈은 가릴 뿐. [ID:NPC_SHAMAN_YEOKSIN_3C_GW]
+else
+	doho: 할매도 반쯤은 안 믿는 눈치네. [ID:NPC_SHAMAN_YEOKSIN_3]
+shaman: 믿든 안 믿든, 베어 보면 알 거요. [ID:NPC_SHAMAN_YEOKSIN_4]
+$> Talk.accept_quest("yeoksin")
+=> jobs
+
+~ yeoksin_done
+$> Talk.complete_quest("yeoksin")
+shaman: 역신을 쫓았는데도 그치지 않소. [ID:NPC_SHAMAN_YEOKSIN_DONE_1]
+shaman: 이건 부르는 게 아니오. 누가 먹고 있는 거요. [ID:NPC_SHAMAN_YEOKSIN_DONE_2]
+=> jobs
+
+# 「낯익은 얼굴」 당부 — 문 조건이 찬 뒤 다음 대화에서 한 번(문 앞에 서기 직전에 듣게). 낯익은 얼굴 = 주모와 달래 둘.
+~ warn
+$> Story.put("shaman_warn")
+shaman: 하나만 일러 두겠소. 문 안에서 낯익은 얼굴을 보거든 놀라지 마시오. [ID:NPC_SHAMAN_WARN_1]
+if Story.hero_is("gwisae")
+	gwisae: 얼굴은 안 믿는다. 정직한 건 탈. [ID:NPC_SHAMAN_WARN_2_GW]
+	shaman: 그 말, 문 안에서도 잊지 마시오. [ID:NPC_SHAMAN_WARN_3_GW]
+else
+	doho: 떠돌이한테 낯익은 얼굴이야 천지지. [ID:NPC_SHAMAN_WARN_2]
+=> jobs
+
+# 주모 자리 한 줄(#538) — 의심만 비치고 정체는 확신하지 않는다. 각 한 번.
+~ away_jumo
+$> Story.put("shaman_jumo_away")
+shaman: 주모네 목로가 오늘도 비었구려. 요괴가 들끓는데 아낙 혼자 먼 길을 다니고도 늘 멀쩡히 돌아오니, 예사롭지 않소. [ID:NPC_SHAMAN_JUMO_AWAY_1]
+=> jobs
+
+# 빈자리(D-115 L3 · story.jumo_left) — 주모와 달래가 같이 사라짐 + 마을이 그 얼굴을 잊어 간다 · 미끄러짐을 못 본 판은 한 줄 품는다(jumo_slip_seen).
+~ gone_jumo
+$> Story.put("shaman_jumo_gone")
+shaman: 주모가 술잔도 안 치우고 자취를 감췄소. 달래 그 아이도 같이 없어졌소. [ID:NPC_SHAMAN_JUMO_GONE_1]
+if not Story.flag("jumo_slip_seen")
+	shaman: 요새 그 사람 말소리가 이상했소. 사람 흉내를 내다 만 것처럼. [ID:NPC_SHAMAN_JUMO_GONE_SLIP]
+shaman: 그런데 장터 사람들이 벌써 그 얼굴을 떠올리지 못하오. 홀림이 걷히는 거요. [ID:NPC_SHAMAN_JUMO_GONE_2]
+if Story.hero_is("gwisae")
+	gwisae: 그 아이 얼굴은 안 잊힌다. [ID:NPC_SHAMAN_JUMO_GONE_3_GW]
+	shaman: 기억하는 이가 우리 둘뿐이구려. [ID:NPC_SHAMAN_JUMO_GONE_4_GW]
+	gwisae: 둘이면 된다. [ID:NPC_SHAMAN_JUMO_GONE_5_GW]
+else
+	doho: 국물 맛은 나도 아직 기억나는데. [ID:NPC_SHAMAN_JUMO_GONE_3]
+=> jobs
+
+# 주모를 아직 안 만난 채 정자에 돌아왔을 때의 인사(NUDGE 한 번 뒤).
+~ greet
+match Talk.roll("shaman_greet", 4)
+	when 0
+		if Story.hero_is("gwisae")
+			shaman: 탈꾼, 봉인이 또 흔들렸소. 길은 주모네 목로에서 물으시오. [ID:NPC_SHAMAN_GREET_1_GW]
+		else
+			shaman: 도사 양반, 봉인이 또 흔들렸소. 길은 주모네 목로에서 물으시오. [ID:NPC_SHAMAN_GREET_1]
+	when 1
+		shaman: 못골 공기가 무겁소. 길이 막히거든 장터 어귀 주모를 찾으시오. [ID:NPC_SHAMAN_GREET_2]
+	when 2
+		shaman: 구미호 일은 아직 끝나지 않았소. 방심 마시오. [ID:NPC_SHAMAN_GREET_3]
+	else
+		shaman: 굴에서 건져 온 물건은 기운을 읽어야 쓸 수 있소. 감정은 내가 해 드리리다. [ID:NPC_SHAMAN_GREET_4]
+=> jobs
+
+# 되풀이 — 문 조건이 차면 문, 하나만 남았으면 남은 굴, 아니면 당부.
+~ repeat
+if Talk.gate_ready()
+	shaman: 북쪽 돌문이 기다리오. 말은 그만, 가시오. [ID:NPC_SHAMAN_REPEAT_4]
+elif Talk.door_ready() and not Talk.seal_room_done()
+	shaman: 솔바람 암자 터가 먼저요. 말은 그만, 가시오. [ID:NPC_SHAMAN_REPEAT_AMJA]
+elif (not Talk.door_ready()) and (Talk.den_cleared("beomgul") or Talk.den_cleared("soeburi"))
+	shaman: 남은 굴 하나가 기다리오. 말은 그만, 가시오. [ID:NPC_SHAMAN_REPEAT_3]
+else
+	match Talk.roll("shaman_repeat", 2)
+		when 0
+			shaman: 굴에 들기 전에 몸부터 추스르고 가시오. [ID:NPC_SHAMAN_REPEAT_1]
+		else
+			if Story.hero_is("gwisae")
+				shaman: 값 이야기는 돌아와서 합시다. [ID:NPC_SHAMAN_REPEAT_2_GW]
+			else
+				shaman: 술 이야기는 돌아와서 합시다. [ID:NPC_SHAMAN_REPEAT_2]
+=> jobs
+
+~ jobs
+- 감정을 부탁한다 (미식별 {{Talk.unidentified()}}개 · 엽전 {{Talk.identify_cost_text()}}) [if Talk.unidentified() > 0 /] [#act=identify] [ID:NPC_SHAMAN_JOB_IDENTIFY]
+	if Talk.can_identify()
+		$> Talk.identify_all()
+		shaman: 봉인 너머의 기운이 묻어 있소. 이제 쓰임을 알겠구려. [ID:NPC_SHAMAN_IDENTIFY_1]
+	else
+		$> Talk.identify_all()
+		shaman: 엽전이 모자라오. 공짜로 읽어 드릴 순 없소. [ID:NPC_SHAMAN_IDENTIFY_2]
+	=> jobs
+- 좌판을 본다 [if Talk.stock_ready() /] [#act=shop] [ID:NPC_SHAMAN_JOB_SHOP]
+	$> Talk.open_shop()
+	=> END
+- 굿 한 판을 부탁한다 ({{Talk.respec_price_text()}}) [if Talk.respec_ready() /] [#act=respec] [ID:NPC_SHAMAN_JOB_RESPEC]
+	=> respec_ask
+- 그만 간다 [#act=leave] [ID:NPC_SHAMAN_JOB_LEAVE]
+=> END
+
+# 굿 한 판 (skills_v2 §4.6 · #246) — 찍은 술법·능력 점수를 전부 풀어 처음 자리로 돌려놓는 굿. 선택지(위 jobs)는 쓴 점수가 있을 때만 열린다(Talk.respec_ready — 감정이 미식별이 있을 때만 보이는 것과 같은 결).
+# 값 = 공짜(스킬 데이터가 바뀐 뒤 첫 굿 · 이번 판 첫 굿) 또는 엽전(레벨 × 200) — 선택지 글에 값이 보이고, 고르면 한 번 더 묻고(확인), 한다. 엽전이 모자라면 거절 줄 하나(respec_short).
+# 시작 참격 한 수는 남고 점수는 하나도 안 잃는다. 하는 일 = Talk.do_respec() (돌려받은 점수 알림 · 연출 · 몸 다시 재기는 Npc 가) — 됐는지는 Talk.respec_done.
+# 표기(dialogue_v2 §4.5): 「회차」 같은 장치 말은 NPC 입에 안 올린다(첫 굿 = 「첫 굿」) · 도호는 「도사 양반」 · 풀 대사가 아니라 차례로 이어지는 줄(2~3줄).
+~ respec_ask
+if not Talk.respec_affordable()
+	=> respec_short
+if Story.hero_is("gwisae")
+	shaman: 익힌 재주와 단련한 힘을 풀어서, 다시 나눌 수 있게 하는 굿이오. 점수는 한 점도 잃지 않소. [ID:NPC_SHAMAN_RESPEC_ASK_1_GW]
+else
+	shaman: 배운 술법과 단련한 힘을 풀어서, 다시 나눌 수 있게 하는 굿이오. 점수는 한 점도 잃지 않소. [ID:NPC_SHAMAN_RESPEC_ASK_1]
+if Talk.respec_why() == "version"
+	if Story.hero_is("gwisae")
+		shaman: 그새 재주의 결이 바뀌었구려. 이번 굿은 값을 안 받겠소. 하겠소? [ID:NPC_SHAMAN_RESPEC_ASK_VERSION_GW]
+	else
+		shaman: 그새 술법의 결이 바뀌었구려. 이번 굿은 값을 안 받겠소. 하겠소? [ID:NPC_SHAMAN_RESPEC_ASK_VERSION]
+elif Talk.respec_free()
+	shaman: 첫 굿은 값을 안 받소. 하겠소? [ID:NPC_SHAMAN_RESPEC_ASK_FREE]
+else
+	shaman: 값은 엽전 {{Talk.respec_price_number()}}이오. 하겠소? [ID:NPC_SHAMAN_RESPEC_ASK_PAID]
+=> respec_confirm
+
+~ respec_confirm
+- 굿을 한다 [#act=respec_yes] [ID:NPC_SHAMAN_RESPEC_YES]
+	$> Talk.do_respec()
+	if Talk.respec_done
+		if Story.hero_is("gwisae")
+			shaman: 방울이 울렸소. 풀린 점수는 다 돌려놨으니, 재주와 힘을 다시 나눠 쓰시오. [ID:NPC_SHAMAN_RESPEC_DONE_GW]
+		else
+			shaman: 방울이 울렸소. 풀린 점수는 다 돌려놨으니, 술법과 힘을 다시 나눠 쓰시오. [ID:NPC_SHAMAN_RESPEC_DONE]
+		=> jobs
+	else
+		=> respec_short
+- 관둔다 [#act=respec_no] [ID:NPC_SHAMAN_RESPEC_NO]
+	shaman: 마음이 서거든 다시 오시오. [ID:NPC_SHAMAN_RESPEC_CANCEL]
+	=> jobs
+
+# 엽전이 모자랄 때 — 고르는 순간(respec_ask)에 거절하고, 확인 뒤에도(respec_confirm — 그 사이 엽전이 줄 수는 없지만 do_respec 이 다시 재는 길이라) 같은 줄.
+~ respec_short
+shaman: 엽전이 모자라오. 굿 한 판에 엽전 {{Talk.respec_price_number()}}이 드오. [ID:NPC_SHAMAN_RESPEC_SHORT]
+=> jobs

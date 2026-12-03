@@ -1,0 +1,31 @@
+{
+  "status": "success",
+  "id": "NPC_SHAMAN_GUIDE_3",
+  "speaker": "shaman",
+  "voice_id": "2TBd92uNP6wUTgcM1kLF",
+  "request_sha256": "cc2f216867b0ea251f966abd959ecc1626f4e8cc5ad4b2601bff9dd034e4e3fe",
+  "request": {
+    "text": "주막 마당에 달래라는 아이가 있소. 아비를 기다리오.",
+    "model_id": "eleven_v4",
+    "language_code": "ko",
+    "previous_text": "검은 개 일로 속이 타는 건 촌장이오. 대문 앞에 서 있을 거요.",
+    "next_text": "탕약은 챙겼소? 김 영감네 좌판에 있소.",
+    "voice_settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75
+    }
+  },
+  "raw": "raw/shaman/NPC_SHAMAN_GUIDE_3_cc2f216867b0ea251f966abd959ecc1626f4e8cc5ad4b2601bff9dd034e4e3fe.mp3",
+  "raw_sha256": "8980c5de7c9d93637260acf462a44c995e31d8f664fdfd5b3fb099db1150407b",
+  "bytes": 84470,
+  "format": {
+    "codec": "mp3",
+    "rate": 44100,
+    "ch": 1,
+    "dur": 5.2
+  },
+  "http_status": 200,
+  "response_request_id": "mt5HE5l6QP7XAKfcRXlo",
+  "attempts": [],
+  "generated_at": "2026-12-03T11:18:45Z"
+}

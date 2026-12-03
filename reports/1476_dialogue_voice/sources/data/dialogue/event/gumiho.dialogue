@@ -1,0 +1,111 @@
+# 구미원 — 재회와 격퇴 (#777 → D-120 · #990). #730 심리형 연기: 의심을 읽고 발걸음을 이끈다.
+# 배우 외형/전투 단계는 #515/#762, 대사와 음성은 현재 보스에서도 실행한다.
+# 주모를 안 만난 판/외상을 끝까지 안 들은 판은 그 대화를 회상하지 않는다.
+# gumiho_f03 성우 = 주모 확정 성우(#613); 잔영 재도전은 이 대본을 열지 않는다.
+# 가면 사다리 L5(D-115 §4): 목로의 친절한 말이 반말로 그대로 돌아온다 — 맞이 「국물 식겠어」 · 외상 · 거울말 「국물이면 됐다며」(미소가 굳는 줄).
+# D-120 §6.3 세 박자(story_depth_2026-10-29): ① 논리(「너희도 국 끓여 먹잖아」 — 국밥이 논리로 돌아온다, 변명 없음 · 웃기지 않음) ·
+#   ② 도호의 혼(먹으려는데 못 먹은 손님 — 연정 말 없음) · ③ 달래(달래를 만난 판만 — 「그 애가 날 엄마라고 불렀어」).
+#   「이번엔 정을 줬구나」는 기각(도호는 정을 주지 않는다). 「열쇠」 → 「사슬」(D-120 문 = 쇠사슬 + 범의 숨).
+# 화자 갈림(#925): gumiho_f01 = 사람 탈 — 맞이·외상까지 · gumiho_f03 = 본체 — 거울말부터 끝·격퇴 전부. 이름표는 둘 다 「구미호」. 말씨 = 반말 「-어 · -네 · -지」.
+# 「# ①」 = D-115 장치 줄을 글 그대로 다시 씀(PD 확정 2026-10-29 — §9b-3 예외 · 콜백이라 글을 바꾸지 말 것).
+
+~ intro
+$> Cut.begin()
+# ① TL: 「국물 식겠수」(NPC_JUMO_MAIN_8)와 낱말 같게, 말씨만 반말
+if Story.hero_is("gwisae")
+	gumiho_f01: 어머, 색시가 왔네. 국물 식겠어. [ID:EV_GUMIHO_INTRO_1_GW]
+else
+	gumiho_f01: 어머, 도사 양반이 오셨네. 국물 식겠어. [ID:EV_GUMIHO_INTRO_1]
+if Story.flag("jumo_met")
+	# ①
+	if Story.hero_is("gwisae")
+		gwisae: 빈 목로를 봤다. 짐작은 했다. [ID:EV_GUMIHO_INTRO_MET_0_GW]
+		gwisae: 잘 만든 탈이었다. 웃는 자리가 늘 같았다. [ID:EV_GUMIHO_INTRO_MET_GW]
+		gumiho_f01: 탈 쓴 사람이 탈을 알아봤네. [ID:EV_GUMIHO_INTRO_MET_2_GW]
+	else
+		doho: 목로가 비어 있길래 짐작은 했지. [ID:EV_GUMIHO_INTRO_MET_0]
+		# ①
+		doho: 목로 밖에서 또 보는구먼. [ID:EV_GUMIHO_INTRO_MET]
+	if Story.flag("jumo_credit_heard")
+		# ① TL: 외상 — NPC_JUMO_FIRST_3 과 같은 낱말, 하우체 → 반말
+		gumiho_f01: 외상은 살아서 돌아오는 사람한테만 놓는다 했지? 살아서 왔네. [ID:EV_GUMIHO_INTRO_CREDIT]
+		# ①
+		if Story.hero_is("gwisae")
+			gwisae: 외상은 칼로 갚는다. [ID:EV_GUMIHO_INTRO_PAY_GW]
+		else
+			doho: 그래서 갚으러 왔지. [ID:EV_GUMIHO_INTRO_PAY]
+		# ① TL: 거울말 — NPC_JUMO_FIRST_2 「국물이면 됐지」의 번역을 따온다 · 목로 거울말을 들은 판만(#1117 · story_audit S018 · S119)
+		if Story.flag("jumo_mirror_seen")
+			if Story.hero_is("gwisae")
+				gumiho_f03: 국만이라며. 탈은 안 벗는다며. [ID:EV_GUMIHO_INTRO_MIRROR_GW]
+			else
+				gumiho_f03: 국물이면 됐다며. [ID:EV_GUMIHO_INTRO_MIRROR]
+else
+	# ①
+	if Story.hero_is("gwisae")
+		gwisae: 네가 구미호. [ID:EV_GUMIHO_INTRO_UNMET_GW]
+	else
+		doho: 네가 구미호로구나. [ID:EV_GUMIHO_INTRO_UNMET]
+# ①
+gumiho_f03: 문을 열 사람을 기다렸어. 네 손으로 여기까지 와 줬네. [ID:EV_GUMIHO_INTRO_2]
+if Story.flag("jumo_met")
+	if Story.hero_is("gwisae")
+		gwisae: 장터에 칼 찬 사람이 나 하나라더니. [ID:EV_GUMIHO_INTRO_3_GW]
+	else
+		doho: 그래서 사슬 얘기를 그리 친절하게 해 줬군. [ID:EV_GUMIHO_INTRO_3]
+	gumiho_f03: 범도 치워 줬잖아. 그 범은 날 산에 못 들이게 했거든. [ID:EV_GUMIHO_INTRO_BEOM]
+# ① 논리 — 사발을 밀어 준다. 웃지 않는다 · 변명하지 않는다
+gumiho_f03: 너희도 소 잡아 국 끓여 먹잖아. 나도 먹고 살아야지. [ID:EV_GUMIHO_INTRO_LOGIC]
+if Story.hero_is("gwisae")
+	gwisae: 정 준 사람만 골라서. [ID:EV_GUMIHO_INTRO_LOGIC_2_GW]
+else
+	doho: 그래서 정 준 사람만 골라 먹었나. [ID:EV_GUMIHO_INTRO_LOGIC_2]
+gumiho_f03: 골라 먹은 게 아니야. 다들 먼저 내밀었어. [ID:EV_GUMIHO_INTRO_LOGIC_3]
+if Story.flag("dallae_met")
+	# ③ 달래 — 한 줄로 회수
+	gumiho_f03: 그 애가 날 엄마라고 불렀어. 그렇게 부르면 나도 어쩔 수 없지. [ID:EV_GUMIHO_INTRO_DALLAE]
+	if Story.hero_is("gwisae")
+		gwisae: 그 애를 입에 올리지 마라. [ID:EV_GUMIHO_INTRO_DALLAE_2_GW]
+	else
+		doho: 그 말은 하지 마라. [ID:EV_GUMIHO_INTRO_DALLAE_2]
+# ② 도호의 혼 — 먹으려는데 못 먹은 손님(TL: 「아껴 두다」 = 음식을 남겨 두는 말, 연정으로 옮기지 않는다)
+if Story.hero_is("gwisae")
+	if Story.flag("jumo_met")
+		gumiho_f03: 목로에서 탈 한 번을 안 벗더라. 표정을 못 읽으니 어디를 파고들지 모르겠더라고. [ID:EV_GUMIHO_INTRO_SOUL_GW]
+	else
+		gumiho_f03: 탈 한 번을 안 벗는구나. 눈빛 하나 안 주고. [ID:EV_GUMIHO_INTRO_SOUL_UNMET_GW]
+	gumiho_f03: 그런데 넌 누구였더라? [ID:EV_GUMIHO_INTRO_WHO_GW]
+	gwisae: … [ID:EV_GUMIHO_INTRO_WHO_2_GW]
+	gumiho_f03: 얼굴이 없으니 떠오르는 게 없네. 내가 지나간 자리가 한둘이어야지. [ID:EV_GUMIHO_INTRO_WHO_3_GW]
+	gwisae: 몰라도 된다. 앞으로도 안 보여 준다. [ID:EV_GUMIHO_INTRO_5_GW]
+else
+	gumiho_f03: 도사 양반 혼만은 아껴 뒀지. 한 번도 안 내밀어서. [ID:EV_GUMIHO_INTRO_SOUL]
+	doho: 앞으로도 안 내밀 거다. [ID:EV_GUMIHO_INTRO_5]
+# ①
+gumiho_f03: 그럼 어디까지 버티는지 보자. [ID:EV_GUMIHO_INTRO_6]
+$> Cut.end()
+=> END
+
+~ departure
+$> Cut.begin()
+# ①
+gumiho_f03: 문은 열렸어. 네가 열었잖아. [ID:EV_GUMIHO_DEPART_1]
+# ①
+gumiho_f03: 이게 끝인 줄 알았어? 틈 너머가 진짜야. [ID:EV_GUMIHO_DEPART_1B]
+# ①
+if Story.hero_is("gwisae")
+	gwisae: 빠져나갈 길은 다시 막는다. [ID:EV_GUMIHO_DEPART_2_GW]
+else
+	doho: 네가 빠져나갈 길은 다시 막을 거다. [ID:EV_GUMIHO_DEPART_2]
+# ①
+gumiho_f03: 그 틈까지 닫을 수 있을까? [ID:EV_GUMIHO_DEPART_3]
+# ①
+if Story.hero_is("gwisae")
+	gwisae: 틈 너머. 판이 하나 더 남았다. [ID:EV_GUMIHO_DEPART_4_GW]
+	gwisae: 받을 값이 남았다. 마을로 간다. [ID:EV_GUMIHO_DEPART_5_GW]
+else
+	doho: 저 너머가 더 깊구먼. [ID:EV_GUMIHO_DEPART_4]
+	# ①
+	doho: 술은 마을에서 마시지. [ID:EV_GUMIHO_DEPART_5]
+$> Cut.end()
+=> END

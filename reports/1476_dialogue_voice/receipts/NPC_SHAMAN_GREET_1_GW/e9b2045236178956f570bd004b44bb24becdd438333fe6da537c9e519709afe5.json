@@ -1,0 +1,31 @@
+{
+  "status": "success",
+  "id": "NPC_SHAMAN_GREET_1_GW",
+  "speaker": "shaman",
+  "voice_id": "2TBd92uNP6wUTgcM1kLF",
+  "request_sha256": "e9b2045236178956f570bd004b44bb24becdd438333fe6da537c9e519709afe5",
+  "request": {
+    "text": "탈꾼, 봉인이 또 흔들렸소. 길은 주모네 목로에서 물으시오.",
+    "model_id": "eleven_v4",
+    "language_code": "ko",
+    "previous_text": "",
+    "next_text": "",
+    "voice_settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75
+    }
+  },
+  "raw": "raw/shaman/NPC_SHAMAN_GREET_1_GW_e9b2045236178956f570bd004b44bb24becdd438333fe6da537c9e519709afe5.mp3",
+  "raw_sha256": "2df0d28233b99b2b79f73b50658fb254f692784e18146a7a7cce5433125b4421",
+  "bytes": 95755,
+  "format": {
+    "codec": "mp3",
+    "rate": 44100,
+    "ch": 1,
+    "dur": 5.92
+  },
+  "http_status": 200,
+  "response_request_id": "ldhlewzY1C9o2GjgZG9p",
+  "attempts": [],
+  "generated_at": "2026-12-03T11:19:15Z"
+}

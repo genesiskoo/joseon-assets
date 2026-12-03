@@ -1,0 +1,31 @@
+{
+  "status": "success",
+  "id": "NPC_MERCHANT_GREET_4_GW",
+  "speaker": "merchant",
+  "voice_id": "pV5F1V6WTBQmi56Q6kfj",
+  "request_sha256": "0352c26391552bb68bf0bf59f4619e082a53ca1b7a3bb5060608c1288e942746",
+  "request": {
+    "text": "목 축이실 거유? 장터가 닫혀서 술은 없수. 물은 있지. 물은 공짜여.",
+    "model_id": "eleven_v4",
+    "language_code": "ko",
+    "previous_text": "",
+    "next_text": "",
+    "voice_settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75
+    }
+  },
+  "raw": "raw/merchant/NPC_MERCHANT_GREET_4_GW_0352c26391552bb68bf0bf59f4619e082a53ca1b7a3bb5060608c1288e942746.mp3",
+  "raw_sha256": "e03bbfda0844e10170b6779588df22d4eb0ef6fca555d00030f5fac31b726efc",
+  "bytes": 103278,
+  "format": {
+    "codec": "mp3",
+    "rate": 44100,
+    "ch": 1,
+    "dur": 6.4
+  },
+  "http_status": 200,
+  "response_request_id": "9pV3r3bmoTZO9Ra0wkmp",
+  "attempts": [],
+  "generated_at": "2026-12-03T11:18:34Z"
+}

@@ -1,0 +1,31 @@
+{
+  "status": "success",
+  "id": "NPC_JUMO_MAIN_CHAIN",
+  "speaker": "jumo",
+  "voice_id": "f4LjOjvSdOz7EHnjfyG9",
+  "request_sha256": "ad6e525128f32f0f04ecae0ed299acdac28942bf5f603c2d13cca850fbb652a7",
+  "request": {
+    "text": "그 돌문은 쇠사슬로 감겼수. 사람 손으론 안 끊어진다우.",
+    "model_id": "eleven_v4",
+    "language_code": "ko",
+    "previous_text": "마을 북쪽 산길 끝에 봉밀굴 문이 있수. 이 병의 뿌리가 그 안에 있다우.",
+    "next_text": "",
+    "voice_settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75
+    }
+  },
+  "raw": "raw/jumo/NPC_JUMO_MAIN_CHAIN_ad6e525128f32f0f04ecae0ed299acdac28942bf5f603c2d13cca850fbb652a7.mp3",
+  "raw_sha256": "d8ddff8ab28b92eb62ff4bb89c7a88a3b0324018ed796990a200cad0d59bc6a1",
+  "bytes": 109966,
+  "format": {
+    "codec": "mp3",
+    "rate": 44100,
+    "ch": 1,
+    "dur": 6.8
+  },
+  "http_status": 200,
+  "response_request_id": "kMfy2rNoHFjaOvwA363u",
+  "attempts": [],
+  "generated_at": "2026-12-03T11:18:11Z"
+}

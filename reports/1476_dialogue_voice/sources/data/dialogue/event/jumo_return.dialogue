@@ -1,0 +1,64 @@
+# 주모 귀환 장면 (D-120 · #990, storyline_d120.md §2.3 · §4 「귀환」) — 새 이벤트.
+# 코드 훅(#991) = 장산범(범굴) 처치 뒤 처음 마을에 선 때 · 한 번(story["event/jumo_return"]) · 끝나면 story.jumo_back_seen. 마커 = 목로(Cut 마커 이름은 #991).
+# 부르는 이름 = Story · Cut · Talk(#991이 넘기는 NpcTalk — 갑돌 퀘스트 beomgul_seal 의 받기·보고를 여기서 한다).
+# 박자: 주모가 목로에 멀쩡히 서 있다 → 「도사 양반 덕에 살았수」 → 그 칸 몫(건너뛴 칸을 품는다 — 처치 1 = 앎 · 처치 2 = 앎 + 미끄러짐 · 문 조건 참 = 둘 + 작별 낌새)
+#   → 달래가 안긴다(산딸기를 쥐고 기다렸으면 건넨다) → 갑돌 눈물·엽전 꾸러미 → 도호 짧게 「멀쩡하구먼」(의심은 말이 아니라 짧아짐으로, D-115 §5).
+# 마을에 안 들르고 범굴까지 벤 판 = 갑돌이 과거형(「잡혀갔었다오」) · 퀘스트를 받는 즉시 완료.
+# 할매의 뒤늦은 깨달음(「여우를 막던 것이 없어졌소」)은 할매 처치 소식(npc/shaman ~ kill_news)이 맡는다 — 이 장면은 목로 앞만.
+# 「# ①」 = D-115 장치 줄 글 그대로(PD 확정 2026-10-29) · 「# ③」 = 주모가 달래에게만 엄마 말 「-니 · -렴 · -마」(PD 확정 2026-10-29 — 구미호 반말 「-어 · -네 · -지」와 안 겹치게).
+
+~ start
+$> Cut.begin()
+$> Story.put("jumo_kills", Talk.kills())
+if Story.hero_is("gwisae")
+	jumo: 색시 덕에 살았수. [ID:EV_JUMO_RETURN_1_GW]
+	jumo: 이리 와 보우. 고맙단 말은 얼굴 보고 해야지. [ID:EV_JUMO_RETURN_FACE_GW]
+	주모의 손이 탈 끝에 닿는다. 귀새가 반 걸음 물러선다. [ID:EV_JUMO_RETURN_FACE_NOTE_GW]
+	gwisae: 손대지 마. [ID:EV_JUMO_RETURN_FACE_2_GW]
+	jumo: 그 범이 마지막엔 색시 이름을 부르더라며? [ID:NPC_JUMO_NEWS1_KNOW_BEOM_GW]
+	gwisae: 갇힌 사람치곤 귀가 밝다. [ID:EV_JUMO_RETURN_KNOW_GW]
+	jumo: 무서워서 귀만 열어 뒀수. [ID:EV_JUMO_RETURN_KNOW_ANS_GW]
+else
+	jumo: 도사 양반 덕에 살았수. [ID:EV_JUMO_RETURN_1]
+	# ① D-115 L1 앎 — 범굴 안의 일을 안다(갇혀 있었다던 사람이)
+	jumo: 그 범이 마지막엔 도사 양반 이름을 부르더라며? [ID:NPC_JUMO_NEWS1_KNOW_BEOM]
+	doho: 굴 속에 갇혀 있던 사람이 잘도 들었군. [ID:EV_JUMO_RETURN_KNOW]
+	jumo: 무서워서 귀만 열어 뒀수. [ID:EV_JUMO_RETURN_KNOW_ANS]
+if Talk.kills() >= 2 and not Story.flag("jumo_slip_seen")
+	$> Story.put("jumo_slip_seen")
+	# TL: 하우→반말 고쳐 말하기 쌍(「알았어」 → 「알았수」) — NPC_JUMO_NEWS2_1 과 같은 장치
+	if Story.hero_is("gwisae")
+		jumo: 색시가 구해 줄 줄 알았어… 알았수. [ID:EV_JUMO_RETURN_SLIP_GW]
+	else
+		jumo: 도사 양반이 구해 줄 줄 알았어… 알았수. [ID:EV_JUMO_RETURN_SLIP]
+if Talk.door_ready()
+	$> Story.put("jumo_farewell")
+	jumo: 이제 다 됐수. 정말로. [ID:EV_JUMO_RETURN_FAREWELL]
+달래가 달려와 주모 치마폭에 안긴다. [ID:EV_JUMO_RETURN_NOTE_DALLAE]
+# TL: 엄마 미끄러짐 — 「엄마」와 「주모」가 다른 낱말로
+dallae: 엄마! 아니, 주모! [ID:EV_JUMO_RETURN_DALLAE]
+if Story.flag("dallae_berry_held")
+	$> Story.put("dallae_berry_given")
+	dallae: 산딸기요. 안 먹고 기다렸어요. [ID:EV_JUMO_RETURN_BERRY]
+	# ③
+	jumo: 우리 달래가 이걸 다 쥐고 있었니? [ID:EV_JUMO_RETURN_BERRY_JUMO]
+if Talk.state_of("beomgul_seal") == "none"
+	$> Talk.accept_quest("beomgul_seal")
+	if Story.hero_is("gwisae")
+		gapdol: 주모가 범한테 잡혀갔었다오! 탈꾼이 구했다지? [ID:EV_JUMO_RETURN_GAP_PAST_GW]
+	else
+		gapdol: 주모가 범한테 잡혀갔었다오! 도사 양반이 구했다지? [ID:EV_JUMO_RETURN_GAP_PAST]
+else
+	if Story.hero_is("gwisae")
+		gapdol: 주모! 살아 왔소! 내가 탈꾼을 보냈소! [ID:EV_JUMO_RETURN_GAP_GW]
+	else
+		gapdol: 주모! 살아 왔소! 내가 도사 양반을 보냈소! [ID:EV_JUMO_RETURN_GAP]
+$> Talk.complete_quest("beomgul_seal")
+gapdol: 약조한 엽전이오. 이제 주모 국을 다시 먹겠소. [ID:EV_JUMO_RETURN_GAP_PAY]
+if Story.hero_is("gwisae")
+	주모가 달래를 안고 웃는다. 귀새의 탈이 그 웃음 쪽으로 오래 돌아가 있다. [ID:EV_JUMO_RETURN_WATCH_GW]
+	gwisae: 엽전은 맞다. 주모는 멀쩡하고. [ID:EV_JUMO_RETURN_DOHO_GW]
+else
+	doho: 멀쩡하구먼. [ID:EV_JUMO_RETURN_DOHO]
+$> Cut.end()
+=> END

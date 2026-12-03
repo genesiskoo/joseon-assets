@@ -1,0 +1,327 @@
+# 주모 (D-094 → D-120 · #990, design/storyline_d120.md §2·§4·§5) — 메인 줄기의 얼굴. 의뢰 = 사슬(soeburi_seal) · 닫힌 문(bongmil_gate) · 그다음 대화에 옛 주막(old_tavern).
+# 첫 1시간(#1404 · tutorial_flow_2026-11-19 §4): 첫 대화 = 의뢰 없음(마을 사정 · 검은 개 → 촌장에게 보냄, 만남 목표 meet_elder) ·
+#   사슬 · 문 = 흑랑 보고 뒤(Talk.world_open) 첫 대화 after_heukrang · 옛 주막 = 그다음 대화. 「# 대역」 = U4(#1408)가 결을 다듬고 녹음 표에 넣을 새 줄.
+# 부르는 이름 = Story(러너) · Talk(NpcTalk). 선택지 태그 [#act=rumor|accept|leave] — 보고는 말 걸면 자동(D-096).
+# 정체 = 봉인 틈으로 나온 구미호의 일부(D-094). 사람마다 다른 얼굴(D-120 §2.4): 도호 = 끝까지 다정(먹으려는데 못 먹음) · 달래 = 엄마 · 갑돌 = 웃음만 흘리는 여자 · 마을 = 흑랑 탓을 몰아주는 이웃.
+#   정체·정(情)의 규칙은 대사로 밝히지 않는다(구미원 몫). 연정 말 없음(러브라인 금지).
+# 낭독(dialogue_v2 §4.6): 하우체 「-수 · -우 · -시우 · -구려」만 · 줄 첫머리 「…」 금지 · 한 줄 한 호흡. 예외 = L2 반말 미끄러짐 한 줄 · 달래에게 엄마 말(③ — dallae.dialogue).
+# 표시: 「# ①」 = D-115 장치 줄을 글 그대로 다시 씀(PD 확정 2026-10-29 — §9b-3 예외 · 콜백이라 글을 바꾸지 말 것) · 「# TL:」 = 번역 메모(design/script_d120_inventory.md §6).
+# 가면 사다리(D-115 · storyline_d120 §3): 눈금 = Talk.kills()(세 보스 처치 수). 주모가 마을에 있을 수 있는 처치 소식은 셋뿐 —
+#   ㉠ 흑랑만(정령재 전) = L1 앎 · ㉡ 귀환 뒤 흑랑(불씨 전) = L2 미끄러짐 · ㉢ 귀환 뒤 불씨 = 문 조건 참 → 작별 낌새.
+#   정령재 첫 진입 = 납치(story.jumo_taken) → 주모는 귀환 장면(event/jumo_return)까지 없다. 귀환 장면이 건너뛴 칸을 품는다.
+# 들려준 처치 수 = story.jumo_kills(할매 = shaman_kills, 귀환 장면도 jumo_kills 를 맞춘다).
+# 작별 걸음(#1117 · #1107 판정 ④) = 문 조건이 찬 뒤 처음 선 마을 걸음 — 주모가 굴림 없이 서고, 처치 소식이 없어도 불씨 보고(~seed → ~farewell)로 간다
+#   (귀환 장면이 jumo_kills 를 맞춰 소식이 비는 판 · 할매가 불씨를 대신 받은 판도). 그 마을을 떠나면 L3. 거울말은 ~mirror 하나(소식 둘째 · 작별이 부른다).
+
+~ start
+if Story.first("jumo_met")
+	# ① TL: 「국물」 「외상」 = 용어집 고정 낱말(구미원에서 반말로 돌아온다 — EV_GUMIHO_INTRO_1 · _CREDIT 와 같은 낱말)
+	if Story.hero_is("gwisae")
+		jumo: 색시, 목이나 축이고 가시구려. 술은 없어도 국물은 있수. [ID:NPC_JUMO_FIRST_1_GW]
+		gwisae: 다들 문을 닫던데. [ID:NPC_JUMO_FIRST_FEAR_GW]
+		jumo: 탈 좀 썼다고 사람이 사람을 무서워해서야 쓰겠수. 난 그 탈, 곱기만 하우. [ID:NPC_JUMO_FIRST_FEAR_2_GW]
+		jumo: 벗고 한 술 뜨시구려. 얼굴 보고 먹는 국이 더 다우. [ID:NPC_JUMO_FIRST_MASK_GW]
+		gwisae: 국만. 탈은 안 벗는다. [ID:NPC_JUMO_FIRST_2_GW]
+		jumo: 그럼 돌아앉아 드시우. 값은 달아 두리다. 외상은 살아서 돌아오는 사람한테만 놓수. [ID:NPC_JUMO_FIRST_3_GW]
+	else
+		jumo: 도사 양반, 목이나 축이고 가시구려. 술은 없어도 국물은 있수. [ID:NPC_JUMO_FIRST_1]
+		# ① TL: 거울말의 원본 — NPC_JUMO_NEWS2_MIRROR · EV_GUMIHO_INTRO_MIRROR 가 이 줄을 글자 그대로 돌려준다
+		doho: 국물이면 됐지. 외상도 되나? [ID:NPC_JUMO_FIRST_2]
+		# ①
+		jumo: 외상은 살아서 돌아오는 사람한테만 놓수. [ID:NPC_JUMO_FIRST_3]
+	$> Story.put("jumo_credit_heard")
+	# 흑랑 보고 뒤에 처음 만난 판(벗어남 · 납치 귀환 뒤) — 바로 맡긴다
+	if Talk.world_open()
+		=> after_heukrang
+	=> first_talk
+elif Talk.world_open() and Talk.state_of("bongmil_gate") == "none"
+	=> after_heukrang
+elif Story.flag("binyeo_to_jumo") and not Story.flag("binyeo_given")
+	=> binyeo
+elif Talk.has_quest("old_tavern") and Talk.state_of("old_tavern") == "killed"
+	=> tavern_done
+elif Talk.world_open() and Talk.kills() > Story.value("jumo_kills", 0)
+	=> news
+elif Talk.door_ready() and not Story.flag("jumo_seed_seen")
+	=> seed
+elif Talk.presence() == "away" and not Talk.back_today() and not Talk.farewell_today()
+	=> busy
+else
+	=> greet
+=> jobs
+
+# 첫 대화(#1404 T2) — 의뢰 없음. 따뜻한 주막 안주인의 첫인상만 · 검은 개 탓(§2.2 시선 돌리기)으로 촌장에게 보낸다.
+# 봉인 · 구미호 이야기는 할매가 이미 했다 — 주모는 흑랑을 잡은 도사에게만 진짜 일을 맡긴다(after_heukrang).
+~ first_talk
+# 대역
+jumo: 장터가 닫힌 지 석 달이우. 다들 앓아눕고, 문마다 걸어 잠갔수. [ID:NPC_JUMO_INTRO_1]
+# 대역
+jumo: 밤마다 들녘 굴에서 검은 개 우는 소리가 난다우. 다들 그 개 탓이라우. [ID:NPC_JUMO_INTRO_DOG]
+if Talk.state_of("heukrang_clear") == "none"
+	$> Talk.open_goal("meet_elder")
+	# 대역
+	jumo: 촌장 어른이 그 개 때문에 속이 타우. 기와집 대문 앞에 가 보시우. [ID:NPC_JUMO_INTRO_ELDER]
+# 대역
+if Story.hero_is("gwisae")
+	gwisae: 개 일은 촌장한테 듣는다. [ID:NPC_JUMO_INTRO_REPLY_GW]
+else
+	doho: 국물 값은 개 일 보고 치르지. [ID:NPC_JUMO_INTRO_REPLY]
+=> jobs
+
+# 흑랑 보고 뒤 첫 대화(#1404 T6) — 개를 잡은 도사라면 진짜 일을 맡긴다(도사를 시험해 본 구미호의 계산). 옛 주막은 이 대화 다음 번부터.
+~ after_heukrang
+$> Story.put("jumo_open_seen", Story.seen("npc/jumo/start"))
+# 대역
+if Story.hero_is("gwisae")
+	jumo: 그 개를 벤 칼이 색시 칼이었수? 그럼 진짜 일을 맡겨도 되겠수. [ID:NPC_JUMO_MAIN_HEUK_GW]
+else
+	jumo: 그 개를 잡은 도사라면, 진짜 일을 맡겨도 되겠수. [ID:NPC_JUMO_MAIN_HEUK]
+=> offer_main
+
+# 사슬 · 닫힌 문 맡김 — 의뢰 둘을 한꺼번에(storyline §5 · 추천 ⑤ · #1404 흑랑 보고 뒤). 주모가 너무 많이 안다(D-115 L0 「정확한 굴 정보」).
+# 마지막 두 줄 = 촌장의 흑랑 의뢰를 부추긴다(§2.2 「다 그 개 때문이우」 — 시선 돌리기). 정보 장면은 「어디로 가라」로 닫는다(촌장 = 기와집 평상).
+~ offer_main
+# ①
+if Story.hero_is("gwisae")
+	jumo: 그나저나 색시, 이 장터가 왜 닫혔는지 아시우? [ID:NPC_JUMO_MAIN_1_GW]
+	gwisae: 장이 서야 판이 선다. 닫힌 까닭을 말해. [ID:NPC_JUMO_MAIN_2_GW]
+else
+	jumo: 그나저나 도사 양반, 이 장터가 왜 닫혔는지 아시우? [ID:NPC_JUMO_MAIN_1]
+	# ①
+	doho: 닫힌 장터에 국솥만 끓고 있네. 무슨 일인데? [ID:NPC_JUMO_MAIN_2]
+jumo: 사람들이 앓다가 속이 텅 비어서, 들로 걸어 나가 안 돌아온다우. [ID:NPC_JUMO_MAIN_SICK]
+# ①
+jumo: 마을 북쪽 산길 끝에 봉밀굴 문이 있수. 이 병의 뿌리가 그 안에 있다우. [ID:NPC_JUMO_MAIN_3]
+jumo: 그 돌문은 쇠사슬로 감겼수. 사람 손으론 안 끊어진다우. [ID:NPC_JUMO_MAIN_CHAIN]
+# ①
+if Story.hero_is("gwisae")
+	gwisae: 칼 쓸 일이다. 나한테 말하는 까닭을 모르겠다. [ID:NPC_JUMO_MAIN_4_GW]
+	jumo: 장터에 칼 찬 사람이 색시 하나뿐이잖수. [ID:NPC_JUMO_MAIN_4B_GW]
+else
+	doho: 소문치곤 번지수까지 친절하구먼. [ID:NPC_JUMO_MAIN_4]
+jumo: 고개 너머 쇠부리 폐광엔 쇠 먹는 놈이 산다우. [ID:NPC_JUMO_MAIN_SOE]
+jumo: 그놈 뱃속에 쇠 녹이는 불씨가 있다던데. [ID:NPC_JUMO_MAIN_SEED]
+# ①
+jumo: 목로엔 소문이 모이는 법이우. 못 믿겠거든 길부터 살펴보시우. [ID:NPC_JUMO_MAIN_5]
+jumo: 그 불씨로 사슬을 끊고, 북쪽 돌문을 열어 주시우. [ID:NPC_JUMO_MAIN_6]
+# ①
+if Story.hero_is("gwisae")
+	gwisae: 문 안에 든 걸 말해. [ID:NPC_JUMO_MAIN_7_GW]
+else
+	doho: 문 안엔 뭐가 있는데? [ID:NPC_JUMO_MAIN_7]
+# ① TL: 「국물 식겠수」 = 구미원 「국물 식겠어」(EV_GUMIHO_INTRO_1)와 낱말 같게, 말씨만 하우체
+jumo: 천 년 묵은 여우가 갇혀 있다우. 그 여우 얘긴 입에 올리기도 싫수. 국물 식겠수. [ID:NPC_JUMO_MAIN_8]
+# ①
+if Story.hero_is("gwisae")
+	gwisae: 큰일이다. 값은 누가 치르는지 말해. [ID:NPC_JUMO_MAIN_9_GW]
+	jumo: 장터가 열리면 못골이 다 치르리다. 그때까진 내 국으로 달아 두시구려. [ID:NPC_JUMO_MAIN_9B_GW]
+	gwisae: 국으로 받는다. [ID:NPC_JUMO_MAIN_9C_GW]
+else
+	doho: 국물값치곤 일이 크네. 외상으로 달아 두시오. [ID:NPC_JUMO_MAIN_9]
+$> Talk.accept_main_quests()
+if Talk.kills() > Story.value("jumo_kills", 0)
+	=> news
+# 흑랑을 이미 벤 판(납치 · 귀환 뒤 첫 만남)엔 흑랑 탓을 안 한다(story_audit S078)
+if not Talk.den_cleared("heukrang_gul")
+	if Story.hero_is("gwisae")
+		jumo: 촌장님이 흑랑 굴 개 일로 칼 쓸 사람을 찾으시던데. [ID:NPC_JUMO_MAIN_10_GW]
+	else
+		jumo: 촌장님이 흑랑 굴 개 일로 도사 양반을 찾으시던데. [ID:NPC_JUMO_MAIN_10]
+	jumo: 다 그 개 때문이우. 그놈만 없으면 장터도 열리겠수. [ID:NPC_JUMO_MAIN_BLAME]
+=> jobs
+
+# 갑돌의 비녀(gapdol_binyeo — 갑돌 보고 뒤 story.binyeo_to_jumo) — 주모가 받는다. 달래에게 하던 따뜻함과 다른 텅 빈 친절(미끼가 다르다는 증거, §5.1-6).
+# 칭찬 낱말 없음 · 이름 안 부름 · 짧게. 지문은 읽지 않는다(§4.6).
+~ binyeo
+$> Story.put("binyeo_given")
+gapdol: 주모, 이거 받으시오! 비녀요, 내가 구해 온 비녀! [ID:NPC_JUMO_BINYEO_GAP]
+jumo: 곱네. 고맙수. [ID:NPC_JUMO_BINYEO_1]
+주모가 비녀를 목로 구석에 내려놓는다. 갑돌 쪽은 보지 않는다. [ID:NPC_JUMO_BINYEO_NOTE]
+=> jobs
+
+# 각시귀신을 벤 뒤(old_tavern) — 증인 지우기(storyline §6.1). 접수를 안 들은 판은 주모가 먼저 알아본다(#908 M1).
+~ tavern_done
+if Story.flag("jumo_tavern_told")
+	jumo: 끝났수? 그 울음소리가 그쳤구려. [ID:NPC_JUMO_GAKSI_DONE_1]
+else
+	if Story.hero_is("gwisae")
+		jumo: 들녘 옛 주막 터 울음이 그쳤다던데, 색시가 그랬수? [ID:NPC_JUMO_GAKSI_UNTOLD_1_GW]
+		gwisae: 각시 하나를 거뒀다. 내 탈과 같은 얼굴이었다. [ID:NPC_JUMO_GAKSI_UNTOLD_2_GW]
+		jumo: 각시탈이 각시를 거뒀구려. 얄궂수. [ID:NPC_JUMO_GAKSI_UNTOLD_2B_GW]
+	else
+		jumo: 들녘 옛 주막 터 울음이 그쳤다던데, 도사 양반이 그랬수? [ID:NPC_JUMO_GAKSI_UNTOLD_1]
+		doho: 각시귀신 하나가 길을 막길래 치웠지. [ID:NPC_JUMO_GAKSI_UNTOLD_2]
+	jumo: 그 집은 내가 오래 일하던 데라우. [ID:NPC_JUMO_GAKSI_UNTOLD_3]
+$> Talk.complete_quest("old_tavern")
+if Story.hero_is("gwisae")
+	jumo: 고맙수, 색시. 그 집 얘기는 이제 그만하우. [ID:NPC_JUMO_GAKSI_DONE_2_GW]
+else
+	jumo: 고맙수, 도사 양반. 그 집 얘기는 이제 그만하우. [ID:NPC_JUMO_GAKSI_DONE_2]
+=> jobs
+
+# 처치 소식 + 자동 보고. 들려준 수는 소식 앞에 적는다(애드온이 마지막 대사 뒤 => 일 때만 선택지를 붙인다).
+~ news
+$> Story.put("jumo_kills", Talk.kills())
+if Talk.door_ready() and not Story.flag("jumo_seed_seen")
+	=> seed
+elif Talk.kills() >= 2
+	=>< slip
+	jumo: 이제 쇠부리 폐광 하나 남았수. 불씨를 얻거든 북쪽 돌문에 대 보시우. [ID:NPC_JUMO_NEWS2_LAST_SOE]
+	# ①
+	jumo: 그때까지 내가 이 목로를 지키고 있을지는 모르겠수. [ID:NPC_JUMO_NEWS2_3]
+	# ①
+	if Story.hero_is("gwisae")
+		gwisae: 접는다는 소리로 듣는다. [ID:NPC_JUMO_NEWS2_4_GW]
+	else
+		doho: 장사 접을 일이라도… 있나? [ID:NPC_JUMO_NEWS2_4]
+	# ①
+	jumo: 사람 일은 모르는 거라우. [ID:NPC_JUMO_NEWS2_5]
+	=>< mirror
+else
+	jumo: 그 개를 잡으셨수? 이제 다들 살겠수. [ID:NPC_JUMO_NEWS1_HEUK]
+	jumo: 고개 너머 정령재로 가시거든, 쇠부리 폐광부터 들러 보시우. [ID:NPC_JUMO_NEWS1_LEFT_SOE]
+	# ① D-115 L1 앎 — 도호가 말하지 않은 싸움 세부
+	jumo: 그 불개가 끝까지 꼬리를 세우고 버텼다지? [ID:NPC_JUMO_NEWS1_KNOW_HEUK]
+	# ①
+	if Story.hero_is("gwisae")
+		gwisae: 굴엔 나 혼자였다. [ID:NPC_JUMO_NEWS1_KNOW_ASK_GW]
+	else
+		doho: 그건 어떻게 알았나? 난 말한 적 없는데. [ID:NPC_JUMO_NEWS1_KNOW_ASK]
+	# ①
+	jumo: 목로엔 소문이 모이는 법이라우. [ID:NPC_JUMO_NEWS1_KNOW_ANS]
+	# ①
+	if Story.hero_is("gwisae")
+		gwisae: 소문이 나보다 빨랐다. [ID:NPC_JUMO_NEWS1_END_GW]
+	else
+		doho: 그 소문, 발 한번 빠르네. [ID:NPC_JUMO_NEWS1_END]
+=> jobs
+
+# 불가살이 불씨 보고(soeburi_seal) — 귀환 뒤에만 주모가 받는다(그 전엔 납치 중 → 할매가 받는다). 범은 이미 죽었으니 이 소식 = 문 조건 참 → 작별 낌새.
+# 불씨를 받아 들고 북쪽을 보다 돌려준다 — 요괴는 사슬을 못 푼다(도사 손, D-096).
+~ seed
+$> Story.put("jumo_seed_seen")
+if Talk.state_of("soeburi_seal") == "killed"
+	$> Talk.complete_quest("soeburi_seal")
+# ① 「잘했수. 참 잘했수」 = 열쇠를 얻어 기쁜 말로 다시 읽힌다
+jumo: 쇠 먹는 놈을 정말 잡았수? 아니우, 잘했수. 참 잘했수. [ID:NPC_JUMO_NEWS1_SOE]
+jumo: 그 불씨, 어디 좀 보여 주시우. [ID:NPC_JUMO_SEED_1]
+주모가 불씨를 받아 들고, 북쪽 산길 쪽을 한참 바라본다. [ID:NPC_JUMO_NEWS1_2]
+# ①
+if Story.hero_is("gwisae")
+	jumo: 이건 색시 손에 있어야 쓸모가 있겠수. 도로 받으시우. [ID:NPC_JUMO_NEWS1_3_GW]
+	gwisae: 한참 쥐고 놓질 않더니. [ID:NPC_JUMO_NEWS1_4_GW]
+	jumo: 불이 고와서 그랬수. [ID:NPC_JUMO_NEWS1_5_GW]
+else
+	jumo: 이건 도사 양반 손에 있어야 쓸모가 있겠수. 도로 받으시우. [ID:NPC_JUMO_NEWS1_3]
+	# ①
+	doho: 국물 한 그릇이면 얼마든지 들고 다니지. [ID:NPC_JUMO_NEWS1_4]
+=> farewell
+
+# 작별 낌새(storyline §2.3 겹침 규칙 「이제 다 됐수」) — 문 조건이 찬 뒤 주모의 마지막 대화. 다음 마을 도착부터 L3 빈자리(story.jumo_left = #991).
+# 미끄러짐·거울말을 못 본 판은 여기서 품는다(D-115 「칸을 건너뛴 판」).
+~ farewell
+if not Story.flag("jumo_slip_seen")
+	=>< slip
+=>< mirror
+# 귀환 장면이 「이제 다 됐수. 정말로.」를 이미 했으면(장산범이 마지막) 첫 줄은 건너뛴다
+if not Story.flag("jumo_farewell")
+	jumo: 이제 다 됐수. [ID:NPC_JUMO_FAREWELL_1]
+$> Story.put("jumo_farewell")
+# TL: 「정」 = 용어집(사랑으로 옮기지 않는다 — 마음을 내줌). 손님을 고르는 말 — 연정이 아니라 입맛
+if Story.hero_is("gwisae")
+	jumo: 색시 같은 손님은 처음이었수. 얼굴 한 번 안 보여 주는 손님. [ID:NPC_JUMO_FAREWELL_2_GW]
+	jumo: 끝내 그 탈 밑이 궁금하구려. [ID:NPC_JUMO_FAREWELL_2B_GW]
+	gwisae: 궁금한 채로 둬. [ID:NPC_JUMO_FAREWELL_3_GW]
+else
+	jumo: 도사 양반 같은 손님은 처음이었수. 정 한 번 안 주는 손님. [ID:NPC_JUMO_FAREWELL_2]
+	doho: 외상 장부에나 달아 두지. [ID:NPC_JUMO_FAREWELL_3]
+=> jobs
+
+# L2 미끄러짐(D-115) — 처치 소식 둘째와 작별 낌새가 같이 부른다(=>< 갔다 돌아옴).
+# 거울말(D-115 L2) — 처치 소식 둘째와 작별이 부른다(=>< 갔다 돌아옴) · 외상을 들은 판에서 한 번(구미원 거울 박자 = jumo_mirror_seen).
+~ mirror
+if Story.flag("jumo_credit_heard") and not Story.flag("jumo_mirror_seen")
+	$> Story.put("jumo_mirror_seen")
+	# ① TL: 거울말 — NPC_JUMO_FIRST_2 의 번역을 글자 그대로 따온다
+	if Story.hero_is("gwisae")
+		jumo: 국만, 탈은 안 벗는다. 색시가 처음에 그랬잖수. [ID:NPC_JUMO_NEWS2_MIRROR_GW]
+		gwisae: 지금도 그렇다. [ID:NPC_JUMO_NEWS2_MIRROR_2_GW]
+	else
+		jumo: 국물이면 됐지? 도사 양반이 처음에 그랬잖수. [ID:NPC_JUMO_NEWS2_MIRROR]
+		# ①
+		doho: 내가… 그랬나. [ID:NPC_JUMO_NEWS2_MIRROR_2]
+=> END
+
+~ slip
+$> Story.put("jumo_slip_seen")
+# TL: 하우→반말 고쳐 말하기 쌍 — 「잡았네」(반말) → 「잡으셨수」(하우체)가 한 줄에 둘 다 보여야 한다. EN 친근 → 격식으로 고쳐 말함 · ZH 你→您 · JA タメ口→丁寧
+jumo: 벌써 둘이나 잡았네… 잡으셨수. 생각보다 훨씬 믿음직하구려. [ID:NPC_JUMO_NEWS2_1]
+=> END
+
+~ greet
+match Talk.roll("jumo_greet", 3)
+	when 0
+		if Story.hero_is("gwisae")
+			jumo: 어서 오시구려. 오늘은 그 탈 좀 벗고 드시려우? [ID:NPC_JUMO_GREET_1_GW]
+		else
+			jumo: 어서 오시구려. 국물 식기 전에 드시우. [ID:NPC_JUMO_GREET_1]
+	when 1
+		if Story.hero_is("gwisae")
+			jumo: 또 오셨수? 탈이라도 산 사람이니 반갑구려. [ID:NPC_JUMO_GREET_2_GW]
+		else
+			jumo: 또 오셨수? 산 사람 얼굴을 보니 반갑구려. [ID:NPC_JUMO_GREET_2]
+	else
+		if Story.hero_is("gwisae")
+			jumo: 그 탈은 웃지도 찡그리지도 않으니 간을 못 맞추겠수. [ID:NPC_JUMO_GREET_3_GW]
+			gwisae: 간은 국에서 봐. [ID:NPC_JUMO_GREET_3B_GW]
+			jumo: 국이야 늘 그 맛이우. 궁금한 건 사람 속이지. [ID:NPC_JUMO_GREET_3C_GW]
+		else
+			jumo: 걷느라 고생하셨수. 앉아서 숨이나 돌리시우. [ID:NPC_JUMO_GREET_3]
+=> jobs
+
+~ busy
+match Talk.roll("jumo_busy", 2)
+	when 0
+		jumo: 요샌 내가 자리를 자주 비운다우. 장 볼 데가 멀어서. [ID:NPC_JUMO_BUSY_1]
+	else
+		jumo: 장 볼 데가 멀어졌수. 아낙 바쁜 데가 어디 한둘이우? [ID:NPC_JUMO_BUSY_2]
+=> jobs
+
+# 소문 풀 — 옛 주막(증인 지우기 복선) · 여우 울음 · 굴 귀띔 · 「범굴에선 대답 마시우」(= 장산범의 경고를 못 듣게 막는 말, D-120 §5b.2) · 달래(엄마 얼굴을 귀띔).
+~ rumor
+match Talk.roll("jumo_rumor", 9)
+	when 0
+		jumo: 들녘 옛 주막 터엔 함부로 가지 마시우. 거기 뭔가 있다는 게 나만 하는 말이 아니라우. [ID:NPC_JUMO_RUMOR_1]
+	when 1
+		jumo: 흑랑 굴 개들은 떼로 다니우. 한 놈이 보이면 열 놈이라 치시구려. [ID:NPC_JUMO_RUMOR_2]
+	when 2
+		jumo: 고개 너머 쇠부리 폐광 사람들은 다 어디 갔는지. 밤마다 망치 소리만 난다우. [ID:NPC_JUMO_RUMOR_3]
+	when 3
+		jumo: 요새 밤이면 북쪽 산길 끝에서 여우 우는 소리가 들리우. 여우는 무슨, 바람이겠지. [ID:NPC_JUMO_RUMOR_4]
+	when 4
+		jumo: 내가 들녘 옛 주막집에서 오래 일했수. 그 얘긴, 말 못 하겠수. [ID:NPC_JUMO_RUMOR_5]
+	when 5
+		jumo: 흑랑 굴 맨 끝엔 불개 한 마리가 산다우. 달려들 땐 옆으로 비켜서시구려. [ID:NPC_JUMO_RUMOR_6]
+	when 6
+		jumo: 범굴에선 누가 이름을 불러도 대답 마시우. [ID:NPC_JUMO_RUMOR_7]
+	when 7
+		jumo: 쇠부리 폐광엔 쇠 먹는 놈이 산다우. 칼이 안 들거든 불을 쓰시구려. [ID:NPC_JUMO_RUMOR_8]
+	else
+		jumo: 달래 그 애, 요샌 내 치마꼬리만 붙잡고 다닌다우. [ID:NPC_JUMO_RUMOR_9]
+=> jobs
+
+~ jobs
+- 소문을 묻는다 [#act=rumor] [ID:NPC_JUMO_JOB_RUMOR]
+	=> rumor
+- 들녘 옛 주막 터 얘기를 묻는다 [if Talk.has_quest("old_tavern") and Talk.state_of("old_tavern") == "none" and Talk.world_open() and Story.seen("npc/jumo/start") > Story.value("jumo_open_seen", 2) /] [#act=accept] [ID:NPC_JUMO_JOB_ACCEPT]
+	jumo: 들녘 옛 주막 터는 내가 일하던 집이우. 요새 밤마다 거기서 각시 하나가 운다우. [ID:NPC_JUMO_OFFER_1]
+	jumo: 그 각시귀신을 베어서 울음 좀 그치게 해 주시우. 그 집 얘긴 그것만 하면 됐수. [ID:NPC_JUMO_OFFER_2]
+	$> Talk.accept_quest("old_tavern")
+	$> Story.put("jumo_tavern_told")
+	if Story.hero_is("gwisae")
+		gwisae: 각시라. 다녀온다. [ID:NPC_JUMO_OFFER_3_GW]
+	else
+		doho: 듣고만 오라는 건 아니구먼. 다녀오지. [ID:NPC_JUMO_OFFER_3]
+	=> jobs
+- 그만 간다 [#act=leave] [ID:NPC_JUMO_JOB_LEAVE]
+=> END

@@ -1,0 +1,27 @@
+# 봉밀굴 문 여는 순간 — CP-04 (D-097 ⑧, #549 → D-120 · #990, storyline_d120.md §2.1).
+# D-120: 문의 자물쇠 = 쇠사슬(봉인 글 — 도력이 닿아야 풀림) + 산의 주인 장산범의 숨(약조). 범의 숨이 끊기고 불가살이 불씨가 가방에 있을 때 문에서 상호작용 →
+#   도사 손으로 불씨를 사슬에 댄다 → 사슬이 녹아 끊긴다 → 문이 열린다. 「봉인 조각 셋을 댄다」는 없어졌다.
+# 코드 훅 = Stairs._touch_seal_gate (문 조건이 찬 첫 닿음 — #991이 조건을 Quest.door_ready 로 바꾼다). 밟는 트리거가 아니다.
+# 부르는 이름 = Story(러너) · Cut(컷 명령) · Seal(Stairs.SealHook — open_from_cut 가 줄 뒤에 문을 연다 · 불씨 소모 = #991).
+# 할매 몸은 줄이 시작되기 전에 문 한 걸음 뒤(마을 마커 seal_behind)에 서고, 띠가 닫히면 정자 자리로 돌아간다. 건너뛰기(Esc 길게) = 문 상태·불씨 소모가 같다.
+
+~ start
+$> Cut.begin()
+$> Cut.face("shaman", "doho")
+shaman: 이 사슬은 옛 도사들이 봉인 글을 새겨 감은 것이오. [ID:EV_SEAL_GATE_1]
+if Story.hero_is("gwisae")
+	gwisae: 봉인 글은 모른다. 묵은 쇠는 안다. [ID:EV_SEAL_GATE_2_GW]
+else
+	doho: 꽤 묵은 봉인이네. [ID:EV_SEAL_GATE_2]
+shaman: 범의 숨도 끊겼으니, 이제 문을 붙든 건 이 사슬 하나요. [ID:EV_SEAL_GATE_BEOM]
+shaman: 안에 갇힌 것이 풀려나오면, 못골은 끝이오. [ID:EV_SEAL_GATE_3]
+if Story.hero_is("gwisae")
+	shaman: 도사 없이 이 문 앞에 설 줄은 몰랐소. [ID:EV_SEAL_GATE_KNIFE_GW]
+	gwisae: 탈꾼으로 족하다. 안에서 끝낸다. [ID:EV_SEAL_GATE_4_GW]
+	귀새가 불씨로 사슬을 달군다. 봉인 글이 붉게 달아오르자 단검이 쇠를 끊어 낸다. [ID:EV_SEAL_GATE_NOTE_GW]
+else
+	doho: 그러니 안에서 끝내야지. [ID:EV_SEAL_GATE_4]
+	도호가 불씨를 사슬에 댄다. 봉인 글이 붉게 달아오르며 쇠가 녹아내린다. [ID:EV_SEAL_GATE_NOTE]
+$> Seal.open_from_cut()
+$> Cut.end()
+=> END

@@ -1,0 +1,139 @@
+# 갑돌 (D-120 · #990, design/storyline_d120.md §1·§4·§5.1-6·8·12) — 주모에게 홀딱 빠진 젊은 남자 · 목로 맞은편 평상 · 연막(무너지지 않는다).
+# 의뢰 = 6 「주모께 드릴 비녀」(gapdol_binyeo) · 8 「주모를 찾아 주시오 — 범굴」(beomgul_seal, 납치 뒤) · 12 「주모는 어디로」(gapdol_search, L3 · 보상 없음).
+# 부르는 이름 = Story · Talk(NpcTalk). 선택지 없음 — 말을 걸면 그 칸의 줄이 나오고 닫힌다. 바크 풀 = data/story_bark_lines.gd GAPDOL_*(#991이 잇는다).
+# 말씨(storyline §10): 들뜬 하오체 「-오 · -소 · -구려」 · 말머리가 거의 늘 「주모가」 · 주모 얘기만 나오면 말이 길어진다 · 도호 = 「도사 양반」.
+#   ★ 숨은 규칙(대사로 말하지 않는다 — D-120 §5): 바라는 말만 한다(「나한테만」 「날 보겠지」). 내주는 말(「주모를 위해서라면」 「주모가 편하면 됐지」)은 쓰지 않는다.
+#   그가 품은 건 「갖고 싶은 마음」이라 안 먹힌다 — 플레이어는 이유를 듣지 못하고 다시 읽을 때만 보인다. 우스꽝스럽게 쓰지 않는다(능청은 도호 몫).
+# 엔딩 뒤 「먼 데로 갔더구먼」 = 도호가 그를 지키는 거짓말(정을 준 게 아니다).
+# 첫 1시간(#1404 · tutorial_flow §4.3): 흑랑 보고 전(Talk.world_open 거짓)엔 인사만(hello) — 비녀 부탁(binyeo_ask)은 세계 열림 뒤.
+
+~ start
+if Story.first("gapdol_met")
+	=>< hello
+	if Talk.world_open() and not (Story.flag("jumo_taken") and not Story.flag("jumo_back_seen"))
+		=> binyeo_ask
+	=> END
+elif Talk.state_of("gapdol_binyeo") == "killed"
+	=> binyeo_done
+elif Story.flag("jumo_taken") and not Story.flag("jumo_back_seen") and Talk.state_of("beomgul_seal") == "none"
+	=> taken
+elif Story.flag("jumo_taken") and not Story.flag("jumo_back_seen")
+	=> waiting
+elif Talk.world_open() and Talk.state_of("gapdol_binyeo") == "none" and not Story.flag("jumo_left")
+	=> binyeo_ask
+elif Talk.state_of("gapdol_search") == "killed"
+	=> search_done
+elif Story.flag("jumo_left") and Talk.state_of("gapdol_search") == "none"
+	=> search_offer
+else
+	=> greet
+
+~ hello
+if Story.hero_is("gwisae")
+	gapdol: 탈꾼이오? 주모가 그 탈만 쳐다보던데. 난 석 달을 앉아도 안 보는 사람이. [ID:NPC_GAPDOL_FIRST_1_GW]
+	gapdol: 한 판 놀아 주면 주모가 웃겠소? 값은 내가 내리다. [ID:NPC_GAPDOL_FIRST_PLAY_GW]
+	gwisae: 판은 안 선다. [ID:NPC_GAPDOL_FIRST_2_GW]
+	gapdol: 그럼 놀이 말고 심부름을 청하겠소. [ID:NPC_GAPDOL_FIRST_PLAY_2_GW]
+else
+	gapdol: 도사 양반이오? 주모가 그러던데, 도사 양반 국은 곱빼기로 퍼 준다고. [ID:NPC_GAPDOL_FIRST_1]
+	doho: 곱빼기면 외상도 곱빼기겠지. [ID:NPC_GAPDOL_FIRST_2]
+=> END
+
+# 비녀 부탁(의뢰 6) — 흑랑 보고 뒤(#1404).
+~ binyeo_ask
+gapdol: 주모한테 뭘 주고 싶은데, 이 마을엔 비녀 하나 파는 데가 없소. [ID:NPC_GAPDOL_FIRST_3]
+gapdol: 들녘 옛 주막 터 각시귀신이 혼례 비녀를 꽂고 있다던데. 그거라도 구해 주시오. [ID:NPC_GAPDOL_FIRST_4]
+if Story.hero_is("gwisae")
+	gwisae: 각시귀신 비녀. 재수 없는 선물이다. [ID:NPC_GAPDOL_FIRST_5_GW]
+else
+	doho: 귀신 머리에서 빼 온 비녀를 반기겠나? [ID:NPC_GAPDOL_FIRST_5]
+gapdol: 주모가 받기만 하면 되오. 받으면 날 보겠지. [ID:NPC_GAPDOL_FIRST_6]
+$> Talk.accept_quest("gapdol_binyeo")
+=> END
+
+# 비녀 보고 — 다음 주모 대화에서 갑돌이 건넨다(jumo.dialogue ~ binyeo · story.binyeo_to_jumo).
+~ binyeo_done
+gapdol: 이게 그 비녀요? 곱소. 주모 머리에 꽂으면 딱이겠소. [ID:NPC_GAPDOL_BINYEO_1]
+$> Talk.complete_quest("gapdol_binyeo")
+$> Story.put("binyeo_to_jumo")
+gapdol: 주모가 이걸 꽂으면, 다들 내가 준 줄 알겠지. [ID:NPC_GAPDOL_BINYEO_2]
+=> END
+
+# 납치 뒤 첫 만남(storyline §2.3) — 엎어진 목로 앞에서 매달린다. 범굴의 「살려 주시우」는 구미호 자신의 목소리(갑돌은 모른다).
+~ taken
+if Story.hero_is("gwisae")
+	gapdol: 탈꾼! 주모가 범한테 잡혀갔소! [ID:NPC_GAPDOL_TAKEN_1_GW]
+else
+	gapdol: 도사 양반! 주모가 범한테 잡혀갔소! [ID:NPC_GAPDOL_TAKEN_1]
+gapdol: 산에서 주모 목소리가 났다오. 살려 달라고! [ID:NPC_GAPDOL_TAKEN_2]
+if Story.hero_is("gwisae")
+	gwisae: 범굴은 내 일이 아니다. [ID:NPC_GAPDOL_TAKEN_3_GW]
+	gapdol: 내 엽전 다 드리겠소! 꾸러미째 드리겠소! 범굴에 가서 주모 좀 찾아 주시오. [ID:NPC_GAPDOL_TAKEN_4_GW]
+	gwisae: 그럼 내 일이다. [ID:NPC_GAPDOL_TAKEN_4B_GW]
+else
+	doho: 범이 국밥 맛을 알았나. [ID:NPC_GAPDOL_TAKEN_3]
+	gapdol: 농이 나오시오? 범굴에 가서 주모 좀 찾아 주시오. 내 엽전 다 드리겠소. [ID:NPC_GAPDOL_TAKEN_4]
+$> Talk.accept_quest("beomgul_seal")
+gapdol: 범굴은 정령재 깊은 데 있다오. 주모가 아직 살아 있으면 좋겠소. [ID:NPC_GAPDOL_TAKEN_5]
+=> END
+
+~ waiting
+match Talk.roll("gapdol_wait", 2)
+	when 0
+		gapdol: 주모가 없으니 국도 없소. 내 아침은 누가 퍼 주오? [ID:NPC_GAPDOL_WAIT_1]
+	else
+		gapdol: 범굴은 정령재 깊은 데 있다오. 어서 가 주시오. [ID:NPC_GAPDOL_WAIT_2]
+=> END
+
+# 「주모는 어디로」(12, L3) — 마을은 주모를 잊는데 갑돌만 기억한다. 보상 없음(일부러).
+~ search_offer
+if Story.hero_is("gwisae")
+	gapdol: 탈꾼, 주모가 또 없어졌소. 이번엔 달래까지. [ID:NPC_GAPDOL_SEARCH_1_GW]
+	gapdol: 다들 주모가 처음부터 없었던 것처럼 구오. 탈꾼은 기억하오? [ID:NPC_GAPDOL_SEARCH_2_GW]
+	gwisae: 기억한다. 달래도. [ID:NPC_GAPDOL_SEARCH_3_GW]
+else
+	gapdol: 도사 양반, 주모가 또 없어졌소. 이번엔 달래까지. [ID:NPC_GAPDOL_SEARCH_1]
+	gapdol: 다들 주모가 처음부터 없었던 것처럼 구오. 도사 양반은 기억하오? [ID:NPC_GAPDOL_SEARCH_2]
+	doho: 기억하지. [ID:NPC_GAPDOL_SEARCH_3]
+gapdol: 주모 좀 찾아 주시오. 찾거든 내가 기다린다고 전해 주시오. [ID:NPC_GAPDOL_SEARCH_4]
+$> Talk.accept_quest("gapdol_search")
+=> END
+
+# 엔딩 뒤 보고 — 도호의 거짓말. 능청이 처음으로 남을 지키는 말이 된다(정을 준 게 아니다, D-120 §5).
+~ search_done
+gapdol: 찾았소? 주모 말이오. [ID:NPC_GAPDOL_DONE_1]
+# TL: 거짓말 — 담담하게(EN 무덤덤한 말투, 위로하는 낱말 없이)
+if Story.hero_is("gwisae")
+	gwisae: 먼 데로 갔다. 잘 지내는 얼굴로. [ID:NPC_GAPDOL_DONE_2_GW]
+else
+	doho: 먼 데로 갔더구먼. 잘 지내더라. [ID:NPC_GAPDOL_DONE_2]
+gapdol: 그렇소? 나한테 무슨 말은 없었소? [ID:NPC_GAPDOL_DONE_3]
+if Story.hero_is("gwisae")
+	gwisae: 잘 먹고 다니라 했다. [ID:NPC_GAPDOL_DONE_4_GW]
+else
+	doho: 다들 잘 먹고 다니라더군. [ID:NPC_GAPDOL_DONE_4]
+$> Talk.complete_quest("gapdol_search")
+gapdol: 먼 데라. 어딘지 알면 가 볼 텐데. [ID:NPC_GAPDOL_DONE_5]
+=> END
+
+# 칸별 인사 — 연막은 아이보다 눈에 띄어야 한다(storyline §5). 말머리 「주모가」.
+~ greet
+if Story.flag("event/ending")
+	gapdol: 주모는 어딜 갔을까. [ID:NPC_GAPDOL_END_1]
+elif Story.flag("jumo_left")
+	gapdol: 다들 왜 주모를 모르오? 어제까지 국 퍼 주던 사람을. [ID:NPC_GAPDOL_L3_1]
+elif Talk.kills() >= 2
+	match Talk.roll("gapdol_l2", 2)
+		when 0
+			gapdol: 주모가 요새 날 안 보오. 비녀도 안 꽂고. [ID:NPC_GAPDOL_L2_1]
+		else
+			gapdol: 주모가 요새 딴 데만 보오. 북쪽 산길 쪽만. [ID:NPC_GAPDOL_L2_2]
+else
+	match Talk.roll("gapdol_l0", 3)
+		when 0
+			gapdol: 주모가 오늘은 날 보고 웃었소. 분명히 나를 봤소. [ID:NPC_GAPDOL_L0_1]
+		when 1
+			gapdol: 오늘 주모 국은 왜 이리 단가. 나한테만 달게 끓였나. [ID:NPC_GAPDOL_L0_2]
+		else
+			gapdol: 주모가 나만 보면 좋겠는데, 손님이 너무 많소. [ID:NPC_GAPDOL_L0_3]
+=> END

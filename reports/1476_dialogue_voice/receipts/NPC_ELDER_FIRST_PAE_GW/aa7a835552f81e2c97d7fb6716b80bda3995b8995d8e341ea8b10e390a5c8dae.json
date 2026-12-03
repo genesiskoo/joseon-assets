@@ -1,0 +1,31 @@
+{
+  "status": "success",
+  "id": "NPC_ELDER_FIRST_PAE_GW",
+  "speaker": "elder",
+  "voice_id": "s4H03ZZyLWvCo7Z3vvPm",
+  "request_sha256": "aa7a835552f81e2c97d7fb6716b80bda3995b8995d8e341ea8b10e390a5c8dae",
+  "request": {
+    "text": "패는 어디 두고 혼자요.",
+    "model_id": "eleven_v4",
+    "language_code": "ko",
+    "previous_text": "탈꾼이 웬일이오. 놀이패 들 철도 아닌데.",
+    "next_text": "",
+    "voice_settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75
+    }
+  },
+  "raw": "raw/elder/NPC_ELDER_FIRST_PAE_GW_aa7a835552f81e2c97d7fb6716b80bda3995b8995d8e341ea8b10e390a5c8dae.mp3",
+  "raw_sha256": "e3b48c311759b05e4604f750de66728d115f7fe1f4c04e70e3c46df18b99abbb",
+  "bytes": 30554,
+  "format": {
+    "codec": "mp3",
+    "rate": 44100,
+    "ch": 1,
+    "dur": 1.84
+  },
+  "http_status": 200,
+  "response_request_id": "lwHWP6SVD5abZExAgcTN",
+  "attempts": [],
+  "generated_at": "2026-12-03T11:17:37Z"
+}

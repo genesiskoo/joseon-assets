@@ -1,0 +1,31 @@
+{
+  "status": "success",
+  "id": "NPC_SHAMAN_GUIDE_2",
+  "speaker": "shaman",
+  "voice_id": "2TBd92uNP6wUTgcM1kLF",
+  "request_sha256": "5ebf8ff2ecc8e3eb76044e27fba63eaa6640fd0fb5c8591008c266c8c9e04ef6",
+  "request": {
+    "text": "검은 개 일로 속이 타는 건 촌장이오. 대문 앞에 서 있을 거요.",
+    "model_id": "eleven_v4",
+    "language_code": "ko",
+    "previous_text": "주모는 장터 따라 동쪽 끝, 주막에 있소.",
+    "next_text": "주막 마당에 달래라는 아이가 있소. 아비를 기다리오.",
+    "voice_settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75
+    }
+  },
+  "raw": "raw/shaman/NPC_SHAMAN_GUIDE_2_5ebf8ff2ecc8e3eb76044e27fba63eaa6640fd0fb5c8591008c266c8c9e04ef6.mp3",
+  "raw_sha256": "5e1fc7ca3aa9ec235f7024faa17b84ea721fc8ebfa7a05f6b3b19641de6f8b48",
+  "bytes": 102025,
+  "format": {
+    "codec": "mp3",
+    "rate": 44100,
+    "ch": 1,
+    "dur": 6.32
+  },
+  "http_status": 200,
+  "response_request_id": "BVFVQjtaesRv2m5oZ1jw",
+  "attempts": [],
+  "generated_at": "2026-12-03T11:18:45Z"
+}

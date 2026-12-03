@@ -1,0 +1,265 @@
+# 촌장 (D-082 · #239 · #305 → D-120 · #990, design/storyline_d120.md §2.2·§4·§5) — 인사(처음 / 이야기 단계 / 무작위) → 일 선택지.
+# 맡은 일 = 퀘스트 2 「흑랑 굴 소탕」(heukrang_clear — 첫 대화 · 「의뢰를 받는다」 메뉴) → 소탕 보고 때 1 「범인 — 흑랑 굴」(heukrang_seal — 보고 = 말 걸면 자동)
+#   (#1404 · tutorial_flow §4.1: 디아2 「악의 소굴 → 블러드 레이븐」 순서 · 흑랑 보고 = 세계 열림 → 「고갯길도 치워 뒀소」 · 보고 갈래는 엔딩 · 납치 한 번 줄 바로 다음 — 증언 · 인사가 가로채지 않게)
+#   + 흑랑 처치 사례(heukrang_thanks — 엽전·영약·흠 있는 백옥) · 11 홈 뚫기(socket_punch).
+# D-120 §5b.1: 흑랑을 베어도 병은 그대로 — 사례를 받은 뒤 처음 말 걸 때 「그런데 왜 아직도」(still_sick). 눈에 보이는 범인 찾기가 빗나간다.
+# 납치(story.jumo_taken) 동안 = 「범굴엔 아무도 못 들어가오」(taken) · L3(story.jumo_left) = 주모 얼굴을 잊고 아이를 반쯤 기억한다(forget_jumo).
+# 부르는 이름 = Story(러너) · Talk(NpcTalk). 선택지 태그 [#act=accept|report|thanks|socket|leave]. 말씨 = 하오체 짧게, 지친 어른(§4.6).
+# 사례가 가방에 다 안 들어가면 「짐이 많구려」 한 줄 → 다시 말 걸면 재촉 줄 → 다시 받기(#583). 대사에서 층 번호 대신 굴 이름·어귀(D-097).
+# 표시를 줄 앞에 켠다: 애드온은 마지막 대사 바로 뒤가 => 일 때만 선택지를 그 줄에 붙인다($> 가 끼면 빈 띠에 선택지만).
+
+~ start
+if Story.first("elder_met")
+	if Story.hero_is("gwisae")
+		elder: 탈꾼이 웬일이오. 놀이패 들 철도 아닌데. [ID:NPC_ELDER_FIRST_1_GW]
+		elder: 패는 어디 두고 혼자요. [ID:NPC_ELDER_FIRST_PAE_GW]
+		gwisae: 패는 없다. [ID:NPC_ELDER_FIRST_PAE_2_GW]
+		elder: 거기도 이 꼴이 됐구려. 못골 장터가 닫힌 지 석 달이오. [ID:NPC_ELDER_FIRST_2_GW]
+	else
+		elder: 떠돌이 도사가 웬일이오. [ID:NPC_ELDER_FIRST_1]
+		elder: 못골 장터가 닫힌 지 석 달이오. [ID:NPC_ELDER_FIRST_2]
+	=> offer
+elif Story.flag("event/ending") and not Story.flag("elder_after_ending")
+	=> after_ending
+elif Story.flag("jumo_taken") and not Story.flag("jumo_back_seen") and not Story.flag("elder_taken")
+	=> taken
+elif Talk.state_of("heukrang_seal") == "killed" and Talk.state_of("heukrang_clear") != "accepted" and Talk.state_of("heukrang_clear") != "killed"
+	=> heuk_done
+elif Talk.state_of("heukrang_clear") == "done" and Talk.state_of("heukrang_seal") == "none"
+	=> culprit
+elif Story.flag("jumo_met") and Talk.presence("jumo") == "here" and not Story.flag("jumo_left") and not Story.flag("elder_vouch_jumo")
+	=> vouch_jumo
+elif Story.flag("jumo_left") and not Story.flag("jumo_gone") and not Story.flag("elder_forget_jumo")
+	=> forget_jumo
+elif Talk.socket_open() and not Story.flag("elder_socket_offer")
+	=> socket_offer
+elif Talk.state_of("socket_punch") == "done" and Talk.available_npc("dokkaebi") and not Story.flag("hint/g06_add_sockets")
+	$> Story.put("hint/g06_add_sockets")
+	=>< hint_g06_add_sockets
+	=> jobs
+elif Talk.state_of("heukrang_thanks") == "killed" and Talk.state_of("heukrang_seal") == "done"
+	elder: 사례는 받아 가시오. 빈손으로 보내면 내 잠자리가 편치 않소. [ID:NPC_ELDER_THANKS_NUDGE]
+elif Talk.state_of("heukrang_thanks") == "done" and not Story.flag("elder_still_sick")
+	=> still_sick
+elif Talk.den_cleared("beomgul") and not Story.flag("elder_after_jangsanbeom")
+	=> after_jangsanbeom
+elif Talk.den_cleared("soeburi") and not Story.flag("elder_after_bulgasari")
+	=> after_bulgasari
+elif Talk.state_of("heukrang_clear") == "killed"
+	if Story.hero_is("gwisae")
+		elder: 간밤엔 굴 쪽이 조용했소. 탈꾼 솜씨요? [ID:NPC_ELDER_CLEAR_DONE_1_GW]
+		gwisae: 어귀는 비웠다. [ID:NPC_ELDER_CLEAR_DONE_2_GW]
+		elder: 소리도 없이 해냈구려. 놀이패는 시끄러운 줄만 알았는데. [ID:NPC_ELDER_CLEAR_DONE_3_GW]
+	else
+		elder: 간밤엔 굴 쪽이 조용했소. 도사 양반 솜씨요? [ID:NPC_ELDER_CLEAR_DONE_1]
+		doho: 산책 좀 했지. [ID:NPC_ELDER_CLEAR_DONE_2]
+elif Talk.state_of("heukrang_clear") == "accepted"
+	match Talk.roll("elder_clear", 2)
+		when 0
+			elder: 간밤에도 굴 어귀에서 뭔가 울었소. 아직 남았구려. [ID:NPC_ELDER_CLEAR_ACTIVE_1]
+		else
+			elder: 어귀 요괴만 비워도 밭이 숨을 쉬오. [ID:NPC_ELDER_CLEAR_ACTIVE_2]
+elif Talk.state_of("heukrang_clear") == "none"
+	elder: 굴 어귀 일, 생각해 보셨소? [ID:NPC_ELDER_OFFER_AGAIN]
+elif Talk.state_of("heukrang_seal") == "accepted"
+	match Talk.roll("elder_active", 3)
+		when 0
+			elder: 할매도 주모도 못골을 오래 지킨 사람들이오. 그 말을 새겨들으시오. [ID:NPC_ELDER_ACTIVE_1]
+		when 1
+			elder: 굴 끝까지 가신다니, 부디 무리하지 마시오. [ID:NPC_ELDER_ACTIVE_2]
+		else
+			elder: 간밤에 또 하나 앓아누웠소. 그 개 짓이오. [ID:NPC_ELDER_ACTIVE_3]
+else
+	=> greet
+=> jobs
+
+# 첫 대화(#1404 T3) = 소탕 하나 — 받기는 메뉴 「의뢰를 받는다」(처음 하는 사람이 「받는다」를 한 번 눌러 보게). 범인 흑랑은 소탕 보고 때(culprit).
+~ offer
+if Story.hero_is("gwisae")
+	elder: 놀이패한테 할 부탁은 아니오만, 칼을 찼으니 묻겠소. 흑랑 굴 말이오. [ID:NPC_ELDER_OFFER_1_GW]
+else
+	elder: 부탁이 하나 있소. 흑랑 굴 말이오. [ID:NPC_ELDER_OFFER_1]
+elder: 들녘 굴에 검은 개가 하나 들었는데, 그놈이 온 뒤로 사람들이 앓기 시작했소. [ID:NPC_ELDER_OFFER_CULPRIT_1]
+elder: 밤마다 굴 어귀에서 요괴들이 기어 나와, 밭을 헤집고 외양간을 비우오. [ID:NPC_ELDER_OFFER_2]
+# 대역
+elder: 개는 둘째 치고, 굴 어귀 요괴부터 좀 비워 주시오. [ID:NPC_ELDER_CLEAR_ASK]
+if Story.hero_is("gwisae")
+	gwisae: 어귀도 비운다. [ID:NPC_ELDER_OFFER_4_GW]
+	elder: 놀이 한 판 값은 알아도 요괴 값은 처음 매겨 보오. 넉넉히 하리다. [ID:NPC_ELDER_OFFER_5_GW]
+else
+	doho: 개 잡으러 가는 길에 산책도 하지. [ID:NPC_ELDER_OFFER_4]
+=> jobs
+
+# 소탕 보고 뒤(#1404 T5) = 범인 흑랑 — 마을 전체의 목소리 · 「주모도 그리 말했소」로 주모의 부추김이 메아리친다(storyline §2.2). 받기는 자동(받기는 소탕에서 배웠다).
+# 흑랑을 이미 벤 판(소탕 전에 흑랑까지 잡음, §4.2)은 받기가 안 되고(killed 그대로) 같은 대화에서 보고를 받는다.
+~ culprit
+if Talk.state_of("heukrang_seal") == "killed"
+	=> heuk_done
+# 대역
+elder: 어귀가 비니 알겠소. 그 개들을 부리는 놈이 굴 끝에 있소. [ID:NPC_ELDER_OFFER_CULPRIT_LEAD]
+elder: 그 검은 개만 없으면 살겠소. 굴 끝까지 가서 그놈을 베어 주시오. [ID:NPC_ELDER_OFFER_CULPRIT_2]
+if Story.hero_is("gwisae")
+	gwisae: 개가 병을 옮긴다. 본 사람은 없겠고. [ID:NPC_ELDER_OFFER_CULPRIT_3_GW]
+else
+	doho: 개 한 마리가 병까지 몰고 왔나? [ID:NPC_ELDER_OFFER_CULPRIT_3]
+$> Talk.accept_quest("heukrang_seal")
+elder: 마을 사람 다 그리 말하오. 주모도 그리 말했소. [ID:NPC_ELDER_OFFER_CULPRIT_4]
+=> jobs
+
+# 흑랑 보고(#1404 T6 = 세계 열림) — 처치 뒤 말 걸면 자동 · 소탕 전에 흑랑까지 잡은 판은 소탕 보고 대화에서 곧장(culprit).
+~ heuk_done
+$> Talk.complete_quest("heukrang_seal")
+$> Story.put("elder_after_heukrang")
+elder: 베었구려! 못골이 오랜만에 숨을 쉬겠소. [ID:NPC_ELDER_AFTER_1]
+# 대역 — 흑랑 보고 = 정령재 고갯길 열림(#1404 §4.4 · Tutorial.WORLD_FLAG)
+elder: 고갯길도 치워 뒀소. 정령재로 넘어갈 수 있을 게요. [ID:NPC_ELDER_AFTER_1_PASS]
+=> jobs
+
+~ greet
+match Talk.roll("elder_greet", 4)
+	when 0
+		elder: 무사히 돌아오셨구려. 다행이오. [ID:NPC_ELDER_GREET_1]
+	when 1
+		if Story.hero_is("gwisae")
+			elder: 탈꾼이 서 있으니 장 서던 날이 떠오르오. [ID:NPC_ELDER_GREET_2_GW]
+			gwisae: 장 서던 날 얘기를 해. [ID:NPC_ELDER_GREET_2B_GW]
+			elder: 사흘 밤 불을 켰소. 탈 쓴 이가 지나가면 아이들이 줄줄 따라붙었지. [ID:NPC_ELDER_GREET_2C_GW]
+			gwisae: 흠. [ID:NPC_ELDER_GREET_2D_GW]
+		else
+			elder: 장터가 닫히니 하루가 한 달 같소. [ID:NPC_ELDER_GREET_2]
+	when 2
+		elder: 괴질에 장정 셋을 잃었소. 더는 잃을 수 없소. [ID:NPC_ELDER_GREET_3]
+	else
+		elder: 젊은이들은 떠났고, 남은 건 걱정뿐이오. [ID:NPC_ELDER_GREET_4]
+=> jobs
+
+~ jobs
+- 의뢰를 받는다 [if Talk.state_of("heukrang_clear") == "none" /] [#act=accept] [ID:NPC_ELDER_JOB_ACCEPT]
+	$> Talk.accept_quest("heukrang_clear")
+	if Story.hero_is("gwisae")
+		elder: 굴 어귀 일, 부디 무사히 끝내시오. [ID:NPC_ELDER_ACCEPT_1_GW]
+	else
+		elder: 그 산책, 부디 무사히 끝내시오. [ID:NPC_ELDER_ACCEPT_1]
+	=> jobs
+- 소탕을 알린다 ({{Talk.reward_text("heukrang_clear")}}) [if Talk.state_of("heukrang_clear") == "killed" /] [#act=report] [ID:NPC_ELDER_JOB_REPORT]
+	$> Talk.complete_quest("heukrang_clear")
+	elder: 몇 해 전 묵어 간 도사가 두고 간 책이 한 권 있소. 우리 집안은 글을 몰라서. [ID:NPC_ELDER_REPORT_1]
+	if Story.hero_is("gwisae")
+		gwisae: 책이면 팔 데가 있다. [ID:NPC_ELDER_REPORT_2_GW]
+	else
+		doho: 글은 내가 좀 읽지. [ID:NPC_ELDER_REPORT_2]
+	elder: 가져가시오. 굴 어귀 값이오. [ID:NPC_ELDER_REPORT_3]
+	if Talk.state_of("heukrang_seal") == "none" or Talk.state_of("heukrang_seal") == "killed"
+		=> culprit
+	=> jobs
+- 사례를 받는다 ({{Talk.reward_text("heukrang_thanks")}}) [if Talk.state_of("heukrang_thanks") == "killed" and Talk.state_of("heukrang_seal") == "done" /] [#act=thanks] [ID:NPC_ELDER_JOB_THANKS]
+	$> Talk.complete_quest("heukrang_thanks")
+	if Talk.state_of("heukrang_thanks") == "done"
+		elder: 약소하지만 받으시오. [ID:NPC_ELDER_THANKS_1]
+		if Story.flag("jumo_gone")
+			elder: 고맙소. 장터도 사람 손으로 다시 살려 봐야지. [ID:NPC_ELDER_AFTER_ENDING_2]
+		else
+			elder: 고맙소. 이제 앓는 사람도 줄겠지. [ID:NPC_ELDER_AFTER_2]
+	else
+		elder: 짐이 많구려. 가방을 비우고 다시 오시오. [ID:NPC_ELDER_THANKS_FULL]
+	=> jobs
+- 홈을 뚫어 달라 [if Talk.socket_open() /] [#act=socket]
+	$> Talk.open_socket_service()
+	=> END
+- 그만 간다 [#act=leave] [ID:NPC_ELDER_JOB_LEAVE]
+=> END
+
+# 주모 증언 — 주모를 만난 뒤 주모가 마을에 서 있는 동안 한 번. 솥 = 공동체의 중심 = 감염원의 자리(D-120 §2.3)로 다시 읽힌다.
+~ vouch_jumo
+$> Story.put("elder_vouch_jumo")
+elder: 주모 만나셨소? 그 사람은 이 장터를 혼자 지켰소. 손님 없는 날도 솥은 안 내렸지. [ID:NPC_ELDER_VOUCH_1]
+if Story.flag("dallae_met")
+	elder: 목로 곁 그 아이도 주모가 거뒀소. 고마운 사람이오. [ID:NPC_ELDER_VOUCH_DALLAE]
+=> jobs
+
+# 흑랑 뒤 — 범인 찾기가 빗나간다(storyline §2.2 · D-120 §5b.1). 사례를 받은 뒤 처음 말 걸 때 한 번.
+~ still_sick
+$> Story.put("elder_still_sick")
+elder: 그런데 왜 아직도 앓는 사람이 나오오? 그 개는 죽었는데. [ID:NPC_ELDER_STILL_SICK_1]
+if Story.hero_is("gwisae")
+	gwisae: 개 탓이 아니었다. [ID:NPC_ELDER_STILL_SICK_2_GW]
+	elder: 그럼 무엇 탓이오. 탈꾼은 굴 안을 봤잖소. [ID:NPC_ELDER_STILL_SICK_3_GW]
+	gwisae: 굴엔 개뿐이었다. 아직 모른다. [ID:NPC_ELDER_STILL_SICK_4_GW]
+else
+	doho: 범인이 하나뿐이면 좋겠지. [ID:NPC_ELDER_STILL_SICK_2]
+=> jobs
+
+# 납치 동안(K) — 처음 말 걸 때 한 번. 범굴은 정령재 안 · 정령재에 든 사람은 돌아온 적이 없다(장산범 = 산에 든 자만 해친다, storyline §2.1).
+~ taken
+$> Story.put("elder_taken")
+elder: 주모 일은 들었소. 범굴엔 아무도 못 들어가오. [ID:NPC_ELDER_TAKEN_1]
+elder: 정령재에 든 사람 중에 돌아온 이가 없소. [ID:NPC_ELDER_TAKEN_2]
+if Story.hero_is("gwisae")
+	gwisae: 돌아오는 법은 안다. [ID:NPC_ELDER_TAKEN_3_GW]
+	elder: 놀이패가 줄 타던 솜씨로 말이오? [ID:NPC_ELDER_TAKEN_4_GW]
+	gwisae: 줄보다 쉽다. [ID:NPC_ELDER_TAKEN_5_GW]
+else
+	doho: 그럼 내가 처음이겠군. [ID:NPC_ELDER_TAKEN_3]
+=> jobs
+
+# 홈 뚫기 안내 — 의뢰 11을 마쳤고 도깨비 몸이 실제 마을에 서 있을 때 한 번(D-110/#777).
+~ hint_g06_add_sockets
+elder: 내가 뚫어 드린 건 이번 한 번뿐이오. 늙은이 솜씨에도 한도가 있소. [ID:NPC_ELDER_HINT_G06_1]
+elder: 더 뚫고 싶거든 장터 뒤 도깨비를 찾아가 보시오. 빛깔 다른 온전한 옥 셋과 엽전이면 뚫어 준다 하오. [ID:NPC_ELDER_HINT_G06_2]
+if Story.hero_is("gwisae")
+	gwisae: 도깨비 솜씨라. [ID:NPC_ELDER_HINT_G06_3_GW]
+else
+	doho: 촌장 솜씨보다 도깨비 솜씨가 낫다는 얘기구먼. [ID:NPC_ELDER_HINT_G06_3]
+=> END
+
+# 보스 뒤 인사 — 처치 표시 뒤 처음 말 걸 때 한 번씩. 장산범 = 마을까지 내려온 적 없는 산의 주인(할매의 의심과 같은 결 — 촌장은 말만 남긴다).
+~ after_jangsanbeom
+$> Story.put("elder_after_jangsanbeom")
+elder: 범굴 흰 범을 베셨소? 그 범이 마을까지 내려온 적은 없었는데. [ID:NPC_ELDER_AFTER_BEOM_1]
+if Story.hero_is("gwisae")
+	gwisae: 산에 든 사람만 물었다. [ID:NPC_ELDER_AFTER_BEOM_2_GW]
+else
+	doho: 산에 든 사람만 물었다더군. [ID:NPC_ELDER_AFTER_BEOM_2]
+=> jobs
+
+~ after_bulgasari
+$> Story.put("elder_after_bulgasari")
+elder: 칼로는 못 죽인다던 불가살이를 베셨소? 이제 대장간 불도 다시 지필 수 있겠구려. [ID:NPC_ELDER_AFTER_SOE_1]
+if Story.hero_is("gwisae")
+	gwisae: 배가 고팠을 뿐이다. 편히 갔다. [ID:NPC_ELDER_AFTER_SOE_2_GW]
+else
+	doho: 그놈은 그냥 배가 고팠던 거야. [ID:NPC_ELDER_AFTER_SOE_2]
+=> jobs
+
+# 엔딩 뒤 처음 말 걸 때 한 번 — 솥을 치운다(그대로) · 마을 사람은 돌아오지 않는다(storyline §7 — 촌장이 센다).
+~ after_ending
+$> Story.put("elder_after_ending")
+elder: 주모가 그리 사라질 줄은 몰랐소. 그 솥은 내가 치워 두겠소. [ID:NPC_ELDER_AFTER_END_1]
+if Story.hero_is("gwisae")
+	gwisae: 국은 진짜였다. 얼굴만 탈이었다. [ID:NPC_ELDER_AFTER_END_2_GW]
+else
+	doho: 국물 맛만은 진짜였는데. [ID:NPC_ELDER_AFTER_END_2]
+elder: 장정 다섯, 아낙 셋이 비었소. 돌아올 줄 알았는데. [ID:NPC_ELDER_AFTER_END_3]
+=> jobs
+
+# 홈 뚫기 의뢰(11) — 정령재에 처음 들어선 뒤 처음 말 걸 때 한 번.
+~ socket_offer
+$> Story.put("elder_socket_offer")
+elder: 정령재 쪽 요괴들은 가죽이 질기다 들었소. [ID:NPC_ELDER_SOCKET_OFFER_1]
+elder: 칼이나 옷을 하나 가져오시오. 늙은이 손으로도 홈 하나는 내 드리리다. [ID:NPC_ELDER_SOCKET_OFFER_2]
+if Story.hero_is("gwisae")
+	gwisae: 공짜는 뒤가 무겁다. 이번만 받는다. [ID:NPC_ELDER_SOCKET_OFFER_3_GW]
+else
+	doho: 공짜면 마다할 까닭이 없지. [ID:NPC_ELDER_SOCKET_OFFER_3]
+=> jobs
+
+# 빈자리(D-115 L3) — 주모와 달래가 사라진 뒤 처음 말 걸 때 한 번. 홀림이 걷혀 얼굴이 떠오르지 않는다 · 아이는 반쯤 기억한다.
+~ forget_jumo
+$> Story.put("elder_forget_jumo")
+elder: 주모네 목로 말이오. 거기 누가 있었는지, 얼굴이 통 떠오르질 않소. [ID:NPC_ELDER_FORGET_1]
+if Story.hero_is("gwisae")
+	gwisae: 어제까지 국을 퍼 주던 얼굴이다. [ID:NPC_ELDER_FORGET_2_GW]
+else
+	doho: 어제까지 국 퍼 주던 사람인데. [ID:NPC_ELDER_FORGET_2]
+elder: 그 곁에 아이도 하나 있지 않았소? 이름이 혀끝에서 맴도는데. [ID:NPC_ELDER_FORGET_3]
+=> jobs

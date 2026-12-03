@@ -1,0 +1,31 @@
+{
+  "status": "success",
+  "id": "NPC_SHAMAN_YEOKSIN_2",
+  "speaker": "shaman",
+  "voice_id": "2TBd92uNP6wUTgcM1kLF",
+  "request_sha256": "5c29fb487acd02b9ed20431258da1d45e1feb933517618ec9c8587825c890a64",
+  "request": {
+    "text": "정령재 무덤터에 역신이 섰다 하오. 처용 얼굴을 붙이면 물러간다지.",
+    "model_id": "eleven_v4",
+    "language_code": "ko",
+    "previous_text": "역병은 역신이 부르는 것이라 했소. 옛사람들 말이오.",
+    "next_text": "",
+    "voice_settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75
+    }
+  },
+  "raw": "raw/shaman/NPC_SHAMAN_YEOKSIN_2_5c29fb487acd02b9ed20431258da1d45e1feb933517618ec9c8587825c890a64.mp3",
+  "raw_sha256": "ee194c1fcc7184705178fb935a15ff150f9375b5193c3aba4a7f2f67af21c467",
+  "bytes": 117489,
+  "format": {
+    "codec": "mp3",
+    "rate": 44100,
+    "ch": 1,
+    "dur": 7.28
+  },
+  "http_status": 200,
+  "response_request_id": "XtMHuTHFwNCDkvDJIFYp",
+  "attempts": [],
+  "generated_at": "2026-12-03T11:19:10Z"
+}

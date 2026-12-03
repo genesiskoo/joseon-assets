@@ -1,0 +1,31 @@
+{
+  "status": "success",
+  "id": "EV_JUMO_RETURN_KNOW_ANS",
+  "speaker": "jumo",
+  "voice_id": "f4LjOjvSdOz7EHnjfyG9",
+  "request_sha256": "d1800eb5ee48ed2102f2742e37cccb7d2213fcd4fa5857e66c6d635ae28a5cdd",
+  "request": {
+    "text": "무서워서 귀만 열어 뒀수.",
+    "model_id": "eleven_v4",
+    "language_code": "ko",
+    "previous_text": "굴 속에 갇혀 있던 사람이 잘도 들었군.",
+    "next_text": "",
+    "voice_settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75
+    }
+  },
+  "raw": "raw/jumo/EV_JUMO_RETURN_KNOW_ANS_d1800eb5ee48ed2102f2742e37cccb7d2213fcd4fa5857e66c6d635ae28a5cdd.mp3",
+  "raw_sha256": "e31a835d9b0c492cd7b1e4a7d4192244edea6ff6e45822063e55ea534cf99581",
+  "bytes": 40585,
+  "format": {
+    "codec": "mp3",
+    "rate": 44100,
+    "ch": 1,
+    "dur": 2.48
+  },
+  "http_status": 200,
+  "response_request_id": "QUTLzzEnEizgO7UcLdZn",
+  "attempts": [],
+  "generated_at": "2026-12-03T11:17:21Z"
+}

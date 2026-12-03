@@ -1,0 +1,47 @@
+# 시험 설화 — 찾기 + 싸움 (D-136 · #1459 S1 — folktale_sidequests §4.1 「S1 구현 계약」) — 꽃무덤 들 tale_a 닻의 현장 의뢰인(대역 몸 · data/npcs/tale_search_giver).
+# dev 전용 편(QuestDef.dev_only · tale_form = search). ③ 현장 = 받은 뒤 닻 둘레 세 곳의 흔적을 클릭해 조사(기록 창 「흔적 n/3」) → 마지막 자리에 네임드 → 베면 killed.
+# 갈래 · 보고 = S0 그대로.
+
+~ start
+if Talk.state_of("tale_search") == "none"
+	=> offer
+elif Talk.state_of("tale_search") == "accepted"
+	=> waiting
+elif Talk.state_of("tale_search") == "killed"
+	=> ending
+else
+	=> after
+
+~ offer
+villager: (시험) 우리 딸이 들에 나가서 안 돌아왔소. [ID:TALE_SEARCH_OFFER_1]
+villager: (시험) 흔적이라도 찾아 주시오. 세 군데쯤 있을 게요. [ID:TALE_SEARCH_OFFER_2]
+$> Talk.accept_quest("tale_search")
+=> END
+
+~ waiting
+villager: (시험) 아직 다 못 찾았소? [ID:TALE_SEARCH_WAIT_1]
+=> END
+
+~ ending
+villager: (시험) 무얼 보았소? [ID:TALE_SEARCH_END_1]
+- 사실대로 말한다 [#act=report] [ID:TALE_SEARCH_BRANCH_A]
+	$> Talk.choose_branch("tale_search", "a")
+	=> report
+- 모른다고 한다 [#act=report] [ID:TALE_SEARCH_BRANCH_B]
+	$> Talk.choose_branch("tale_search", "b")
+	=> report
+
+~ report
+$> Talk.complete_quest("tale_search")
+if Talk.state_of("tale_search") == "done"
+	villager: (시험) 그래도 고맙소. [ID:TALE_SEARCH_DONE_1]
+else
+	villager: (시험) 짐이 많구려. 가방을 비우고 다시 오시오. [ID:TALE_SEARCH_FULL_1]
+=> END
+
+~ after
+if Talk.branch_of("tale_search") == "a"
+	villager: (시험) 단지는 내가 묻겠소. [ID:TALE_SEARCH_AFTER_A]
+else
+	villager: (시험) 그 애는 곧 돌아올 거요. [ID:TALE_SEARCH_AFTER_B]
+=> END

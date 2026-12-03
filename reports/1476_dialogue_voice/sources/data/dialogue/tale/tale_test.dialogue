@@ -1,0 +1,50 @@
+# 시험 설화 (D-136 · #1457 S0 — folktale_sidequests §4.1 「S0 구현 계약」) — 갈밭나루 tale_a 닻의 현장 의뢰인(대역 몸 · data/npcs/tale_test_giver).
+# dev 전용 편(QuestDef.dev_only — `--dev --tale-test` · 시험)이다. 실제 편(우렁각시 「밥 짓는 이 누구요」)은 #1460이 이 틀로 쓴다.
+# 다섯 박자 중 ② 의뢰 · ⑤ 갈래 · 끝만 — ① 소문은 QuestDef.rumor_line(마을 바크) · ③ 현장은 QuestDef.tale_foe(받은 동안 닻 곁 네임드 한 몸) · ④ 「아」는 편 카드 몫.
+# 부르는 이름 = Story(러너) · Talk(NpcTalk). 선택지 태그 [#act=report] — 표시 마른 실행(QuestMarks.probe)이 보고 선택지로 들어가 「?」를 읽는다.
+# 갈래 = 결말 · 이야기 물건만 바꾼다(보상은 같다, D-136 판정 ②) — Talk.choose_branch 뒤에 Talk.complete_quest(보고 = 보상 + 그 갈래의 물건).
+# 주인공 줄 없음(대역 편) — 실제 편은 주인공 갈래(Story.hero_is)를 README 규칙대로 둔다.
+
+~ start
+if Talk.state_of("tale_test") == "none"
+	=> offer
+elif Talk.state_of("tale_test") == "accepted"
+	=> waiting
+elif Talk.state_of("tale_test") == "killed"
+	=> ending
+else
+	=> after
+
+~ offer
+villager: (시험) 나루에 빈 배가 밤마다 떠 있다오. 그 곁에 무엇이 서 있소. [ID:TALE_TEST_OFFER_1]
+villager: (시험) 그것을 베어 주면 내 사례하리다. [ID:TALE_TEST_OFFER_2]
+$> Talk.accept_quest("tale_test")
+=> END
+
+~ waiting
+villager: (시험) 아직 거기 서 있소. 갈대 섬 곁이오. [ID:TALE_TEST_WAIT_1]
+=> END
+
+~ ending
+villager: (시험) 어찌 되었소? 배 임자는 찾았소? [ID:TALE_TEST_END_1]
+- 사실대로 말한다 [#act=report] [ID:TALE_TEST_BRANCH_A]
+	$> Talk.choose_branch("tale_test", "a")
+	=> report
+- 모른다고 한다 [#act=report] [ID:TALE_TEST_BRANCH_B]
+	$> Talk.choose_branch("tale_test", "b")
+	=> report
+
+~ report
+$> Talk.complete_quest("tale_test")
+if Talk.state_of("tale_test") == "done"
+	villager: (시험) 고맙소. 이걸 받으시오. [ID:TALE_TEST_DONE_1]
+else
+	villager: (시험) 짐이 많구려. 가방을 비우고 다시 오시오. [ID:TALE_TEST_FULL_1]
+=> END
+
+~ after
+if Talk.branch_of("tale_test") == "a"
+	villager: (시험) 알고 나니 차라리 속이 편하오. [ID:TALE_TEST_AFTER_A]
+else
+	villager: (시험) 그 배는 오늘 밤에도 뜰 거요. [ID:TALE_TEST_AFTER_B]
+=> END

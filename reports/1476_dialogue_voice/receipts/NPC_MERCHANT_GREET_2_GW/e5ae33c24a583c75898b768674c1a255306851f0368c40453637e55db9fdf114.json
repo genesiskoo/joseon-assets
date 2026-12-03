@@ -1,0 +1,31 @@
+{
+  "status": "success",
+  "id": "NPC_MERCHANT_GREET_2_GW",
+  "speaker": "merchant",
+  "voice_id": "pV5F1V6WTBQmi56Q6kfj",
+  "request_sha256": "e5ae33c24a583c75898b768674c1a255306851f0368c40453637e55db9fdf114",
+  "request": {
+    "text": "오늘은 숫돌이 통 안 나가네. 탈꾼 단검이라도 한 번 갈아 가시우.",
+    "model_id": "eleven_v4",
+    "language_code": "ko",
+    "previous_text": "",
+    "next_text": "",
+    "voice_settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75
+    }
+  },
+  "raw": "raw/merchant/NPC_MERCHANT_GREET_2_GW_e5ae33c24a583c75898b768674c1a255306851f0368c40453637e55db9fdf114.mp3",
+  "raw_sha256": "16b691d7306980a77702776530a4fee85a2d777af9ce53a9bfe0783f9c05b484",
+  "bytes": 89486,
+  "format": {
+    "codec": "mp3",
+    "rate": 44100,
+    "ch": 1,
+    "dur": 5.52
+  },
+  "http_status": 200,
+  "response_request_id": "QFBjPRdl16sQak1T4RWA",
+  "attempts": [],
+  "generated_at": "2026-12-03T11:18:33Z"
+}

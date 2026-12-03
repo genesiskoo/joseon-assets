@@ -1,0 +1,20 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://actors/boss_voices.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+intro = "어둠 속에서 무언가 숨을 쉰다."
+p1 = PackedStringArray("탈꾼… 이쪽이오. 길을 찾았소.", "탈꾼, 이리 오시오. 봉인이 흔들리오.", "탈꾼, 싸게 드리우. 와서 보시우.", "탈 언니, 여기 캄캄해요.")
+p1_reply = PackedStringArray("촌장이 여기 있을 리 없다.", "", "", "")
+p2 = PackedStringArray("에헴, 물렀거라.", "쉿, 곱게 가라.", "귀새. 문 앞엔 내가 서 있다.")
+p2_reply = PackedStringArray("", "", "그 이름, 어디서 주웠냐.")
+p3 = PackedStringArray("……")
+split_line = "목소리가 셋으로 갈라진다."
+bristle_line = "털이 곤두선다."
+p3_reply = "말이 끊겼다. 조용하고."
+bait_reply = "치사한 수다."
+end_line = "목소리가 그쳤다."
+call_lines = PackedStringArray("귀새야.", "귀새야.", "귀새야!")
+found_reply = "숨 쉬는 쪽이 너지."
+answer_reply = "…대답해 버렸다."

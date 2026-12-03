@@ -1,0 +1,31 @@
+{
+  "status": "success",
+  "id": "NPC_SHAMAN_OFFER_3C",
+  "speaker": "shaman",
+  "voice_id": "2TBd92uNP6wUTgcM1kLF",
+  "request_sha256": "e1c737ef100ccd325550c474fff3f2d39894f62f832fdeffc527e43c5e4495db",
+  "request": {
+    "text": "그 여우는 마음을 내준 사람의 혼만 거두오.",
+    "model_id": "eleven_v4",
+    "language_code": "ko",
+    "previous_text": "꼬리 아홉 달린 천 년 묵은 여우, 구미호의 기운이오.",
+    "next_text": "혼을 뺏긴 사람은 속이 텅 빈 채 들로 걸어 나가오.",
+    "voice_settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75
+    }
+  },
+  "raw": "raw/shaman/NPC_SHAMAN_OFFER_3C_e1c737ef100ccd325550c474fff3f2d39894f62f832fdeffc527e43c5e4495db.mp3",
+  "raw_sha256": "2423bbec504eabda5066bbe56a5df008d67e59087759fe97a5b7c271fc2e4015",
+  "bytes": 75275,
+  "format": {
+    "codec": "mp3",
+    "rate": 44100,
+    "ch": 1,
+    "dur": 4.64
+  },
+  "http_status": 200,
+  "response_request_id": "KnIXtL3qP3rejdi37BaO",
+  "attempts": [],
+  "generated_at": "2026-12-03T11:18:41Z"
+}

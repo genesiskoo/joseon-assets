@@ -1,0 +1,31 @@
+{
+  "status": "success",
+  "id": "NPC_SHAMAN_SOE_1",
+  "speaker": "shaman",
+  "voice_id": "2TBd92uNP6wUTgcM1kLF",
+  "request_sha256": "ef89696b5b07b6b1d71479fe30a817dc5769029687572856cfabcc66935b10d7",
+  "request": {
+    "text": "쇠 먹는 놈 뱃속 불씨라. 그 불은 쇠를 녹이오.",
+    "model_id": "eleven_v4",
+    "language_code": "ko",
+    "previous_text": "",
+    "next_text": "",
+    "voice_settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75
+    }
+  },
+  "raw": "raw/shaman/NPC_SHAMAN_SOE_1_ef89696b5b07b6b1d71479fe30a817dc5769029687572856cfabcc66935b10d7.mp3",
+  "raw_sha256": "116588160c402a5a862038644db12a7c8b5418ad8d60a5f7a20311415fca942c",
+  "bytes": 71514,
+  "format": {
+    "codec": "mp3",
+    "rate": 44100,
+    "ch": 1,
+    "dur": 4.4
+  },
+  "http_status": 200,
+  "response_request_id": "Zxa9bUQc5WN2FTRuh4HV",
+  "attempts": [],
+  "generated_at": "2026-12-03T11:18:58Z"
+}

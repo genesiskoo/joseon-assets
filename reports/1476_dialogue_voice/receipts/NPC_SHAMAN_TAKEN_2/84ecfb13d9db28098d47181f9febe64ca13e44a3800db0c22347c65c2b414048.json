@@ -1,0 +1,31 @@
+{
+  "status": "success",
+  "id": "NPC_SHAMAN_TAKEN_2",
+  "speaker": "shaman",
+  "voice_id": "2TBd92uNP6wUTgcM1kLF",
+  "request_sha256": "84ecfb13d9db28098d47181f9febe64ca13e44a3800db0c22347c65c2b414048",
+  "request": {
+    "text": "범은 산에 든 자만 해치오. 주모가 산에 들 일이 있었소?",
+    "model_id": "eleven_v4",
+    "language_code": "ko",
+    "previous_text": "범이 마을까지 내려와 사람을 물어 간 일은, 근래엔 없었소.",
+    "next_text": "",
+    "voice_settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75
+    }
+  },
+  "raw": "raw/shaman/NPC_SHAMAN_TAKEN_2_84ecfb13d9db28098d47181f9febe64ca13e44a3800db0c22347c65c2b414048.mp3",
+  "raw_sha256": "eccee730b77b993b9d45e70ec02cbf339b7b5562000a4f868a94fba8cd54f8b3",
+  "bytes": 89486,
+  "format": {
+    "codec": "mp3",
+    "rate": 44100,
+    "ch": 1,
+    "dur": 5.52
+  },
+  "http_status": 200,
+  "response_request_id": "iYEZNGf4uk6wAjzPlpbN",
+  "attempts": [],
+  "generated_at": "2026-12-03T11:19:07Z"
+}

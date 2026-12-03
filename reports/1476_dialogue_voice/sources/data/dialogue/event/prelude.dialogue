@@ -1,0 +1,32 @@
+# 마을 가기 전 장면 「엇갈림」 (D-120 · #1030 · #1310 맞춤) — 새 이벤트. 시안 정본 = docs/design/event_prelude_drafts_2026-10-26.md 「B v2」.
+# 코드 훅 = world/prelude.gd (두루마리판 닫힘 직후 한 번 · story["event/prelude"]) · 마커 pre_start · pre_villager · pre_out 은 그 도우미가 장면 동안만 세운다.
+# 화자 = doho · villager(이름표 「마을 사람」 · 이름 없음 — 갑돌 아님). 도호 이름은 아무도 안 부른다(D-097) · 「도사시우 / 도사 양반」만.
+# 일러 주는 말 = 「신당 할매가 곧 먼저 말을 건다」(#1310 — 할매가 광장 신당 앞에서 걸어와 부른다) · 장소를 정자로 못 박지 않는다.
+# 끝 줄(도호 혼잣말)이 도착 바크(core/story_barks.gd ARRIVAL)를 흡수한다 — 글 그대로 같게 두어 음성 재사용 · 아래 Story.put 으로 바크 키를 눕힌다.
+# 귀새·청연 판은 이번엔 없음 — Prelude.wanted 가 도호 판에서만 연다(사내 호칭 「도사시우」가 도호 전용).
+
+~ start
+# 귀새·청연 판 = 아직 대본 없음 — 셸(Prelude.wanted)이 열지 않지만 대본 규칙(test_gwisae_script)대로 갈래를 둔다
+if Story.hero_is("gwisae")
+	=> END
+else
+	$> Cut.begin()
+	$> Cut.face("villager", "doho")
+	$> Cut.face("doho", "villager")
+	villager: 서시우! …그 차림, 도사시우? [ID:EV_PRELUDE_1]
+	doho: 차림이 말을 하는구먼. 맞소. [ID:EV_PRELUDE_2]
+	villager: 그럼 돌아가시우. 못골은 석 달째 사람이 비어 가우. [ID:EV_PRELUDE_3]
+	villager: 나도 식구 데리고 뜨는 길이우. 해 지기 전에 들녘을 건너야 하우. [ID:EV_PRELUDE_4]
+	doho: 사람 비는 데 도사가 안 오면 누가 오겠소. [ID:EV_PRELUDE_5]
+	villager: …농이 나오시우. 말려도 갈 사람이구려. [ID:EV_PRELUDE_6]
+	# 시선 박자: 사내가 마을 안쪽(광장 신당 쪽)을 한 번 돌아본 뒤 말한다 — 카메라는 기울이지 않는다(도호 시점 유지).
+	villager: 광장 신당 할매는 사람 오는 걸 먼저 아우. 곧 말을 걸 테니 들어 보시우. [ID:EV_PRELUDE_7]
+	villager: 밤엔 문 꼭 걸으시우. [ID:EV_PRELUDE_8]
+	$> Cut.walk("villager", "pre_out")
+	$> Cut.hide("villager")
+	doho: 석 달에 사람이 비어 간다라. 사연이 길겠구먼. [ID:EV_PRELUDE_9]
+	# 도착 바크 흡수 — 글은 ARRIVAL 과 같은 줄
+	doho: 거, 술 한잔할 데가 없구먼. [ID:EV_PRELUDE_10]
+	$> Story.put("bark/doho_arrival")
+	$> Cut.end()
+=> END

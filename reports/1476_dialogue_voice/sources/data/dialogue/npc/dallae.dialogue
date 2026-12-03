@@ -1,0 +1,200 @@
+# 달래 (D-120 · #990, design/storyline_d120.md §1·§4·§5.1-3·9) — 부모 잃은 열 살 안팎 여자아이 · 주모가 거둔 아이 · 목로 곁 짚방석.
+# 의뢰 = 3 「달래의 아부지 어무이」(dallae_parents) · 9 「산딸기 한 줌」(dallae_berry). L3(story.jumo_left)에 주모와 같이 사라진다 → 대본이 안 열린다(#991 자리).
+# 부르는 이름 = Story · Talk(NpcTalk). 선택지 없음 — 말을 걸면 그 칸의 줄이 나오고 닫힌다.
+# 말씨(script_d120_inventory §5.1 → storyline §10): 반말 섞인 어린 존댓말 「-요 · -어요 · -댔어요」 · 「아부지 · 어무이」 · 짧은 평서.
+#   도호 = 부모 찾기 보고 때 처음 「도사 아재」(그 전엔 부르지 않는다) · 주모 = 「주모」 → L2(처치 둘)부터 「엄마」(주모는 고쳐 주지 않는다).
+#   안 하는 것: 능청 · 어른스러운 깨달음 · 주모 정체 언급 · 고통 호소(「아파요」「죽기 싫어」 — 심의 선, D-120 §4.4).
+# 도호는 정을 주지 않는다 — 약속 줄(「지켜 주마」) 없음 · 사실을 돌려 말하지 않는다(능청이 무뎌지는 첫 자리, storyline §5.1-3).
+# 「# ③」 = 주모가 달래에게만 엄마 말 반말(PD 확정 2026-10-29 — 어미 「-니 · -렴 · -마」, 구미호 반말 「-어 · -네 · -지」와 안 겹치게).
+# 정령재 진입 표시 = story.jeongnyeong_entered · 납치 = story.jumo_taken · 귀환 = story.jumo_back_seen (#991).
+
+~ start
+if Story.first("dallae_met")
+	=> first
+elif Talk.state_of("dallae_parents") == "killed"
+	=> parents_done
+elif Talk.state_of("dallae_berry") == "killed"
+	=> berry_done
+elif Talk.state_of("dallae_parents") == "done" and Talk.has_quest("dallae_berry") and Talk.state_of("dallae_berry") == "none" and Story.flag("jeongnyeong_entered")
+	=> berry_offer
+elif Talk.state_of("dallae_parents") == "none" and Talk.world_open() and not (Story.flag("jumo_taken") and not Story.flag("jumo_back_seen"))
+	=> ask
+elif Story.flag("jumo_taken") and not Story.flag("jumo_back_seen")
+	=> waiting
+else
+	=> greet
+
+~ first
+if Story.hero_is("gwisae")
+	dallae: 각시귀신이에요? [ID:NPC_DALLAE_FIRST_1_GW]
+	gwisae: 사람이다. [ID:NPC_DALLAE_FIRST_GHOST_GW]
+	dallae: 그럼 광대예요? 진짜 광대? [ID:NPC_DALLAE_FIRST_CLOWN_GW]
+	gwisae: 광대 맞다. [ID:NPC_DALLAE_FIRST_2_GW]
+	dallae: 탈 눈이 감겼어요. 안 보이는데 어떻게 걸어요? [ID:NPC_DALLAE_FIRST_EYE_GW]
+	gwisae: 다 보인다. [ID:NPC_DALLAE_FIRST_EYE_2_GW]
+else
+	dallae: 도사예요? 진짜 도사? [ID:NPC_DALLAE_FIRST_1]
+	doho: 진짜는 아니고, 떠돌이지. [ID:NPC_DALLAE_FIRST_2]
+# #1323 (quest_flow §5) — 첫 만남엔 부탁하지 않는다: 아직 기다리는 아이. 부탁 = 흑랑 보고 뒤(~ ask · #1404 — 「세 번째 도착」은 걷었다, tutorial_flow §4.2).
+# TL: 「아부지 · 어무이」 = 사투리 아이 말 — EN Pa · Ma / ZH 爹 · 娘 / JA とうちゃん · かあちゃん (용어집 고정) · 「갈」 = 갈대(지붕·자리 엮는 풀)
+dallae: 아부지 기다려요. 갈 베러 나루에 갔는데 안 와요. [ID:NPC_DALLAE_FIRST_WAIT]
+dallae: 무당 할매는 뭐든 다 안대요. 신당에 있어요. [ID:NPC_DALLAE_FIRST_7]
+# #1404 — 흑랑 보고 뒤에 처음 만난 판은 같은 대화에서 부탁한다(세계 열림의 「!」 셋 중 하나 · tutorial_flow §4.3)
+if Talk.world_open() and Talk.state_of("dallae_parents") == "none" and not (Story.flag("jumo_taken") and not Story.flag("jumo_back_seen"))
+	=> ask
+=> END
+
+# 부탁 (#1323 · quest_flow §5 → #1404) — 흑랑 보고 뒤(Talk.world_open — 검은 개 소문). 받으면 갈밭나루 물가에 아비가 선다(NamedSpot.requires_quest).
+~ ask
+if Talk.den_cleared("heukrang_gul")
+	dallae: 검은 개 잡았대요. 그럼 우리 아부지 이제 와요? [ID:NPC_DALLAE_ASK_DOG]
+else
+	dallae: 아부지가 아직 안 와요. 벌써 며칠째예요. [ID:NPC_DALLAE_ASK_WAIT]
+dallae: 우리 아부지 어무이 좀 찾아 주세요. [ID:NPC_DALLAE_FIRST_3]
+dallae: 아부지는 나루에 갈 베러 갔어요. 들 서쪽 끝이에요. [ID:NPC_DALLAE_ASK_2]
+dallae: 어무이는 아파서, 주모가 데려가 돌봐 줬어요. [ID:NPC_DALLAE_FIRST_5]
+if Story.hero_is("gwisae")
+	gwisae: 찾아본다. 장담은 못 해. [ID:NPC_DALLAE_FIRST_6_GW]
+else
+	doho: 찾아는 보마. 들이 넓어서 장담은 못 한다. [ID:NPC_DALLAE_FIRST_6]
+$> Talk.accept_quest("dallae_parents")
+=> END
+
+# 부모 찾기 보고(storyline §5.1-3) — 아비(들녘 네임드 「달래 아비」)를 베고 유품(나무 새)을 들고 왔다 · 어미 = 뒷산 무덤(할매가 일러 줌).
+# 주모가 곁에 서 있으면 달래를 품는다(엄마 얼굴) · 없으면(납치 중 · 빈 날) 달래 혼자 운다. 끝에 도호 혼잣말 「정 주지 마라」(플레이어에게 하는 경고).
+~ parents_done
+if Story.hero_is("gwisae")
+	gwisae: 아비는 들에 있었다. 이걸 쥐고. [ID:NPC_DALLAE_REPORT_1_GW]
+	귀새가 깎다 만 나무 새를 내민다. [ID:NPC_DALLAE_REPORT_NOTE_GW]
+else
+	doho: 아비는 들에서 찾았다. 이걸 쥐고 있더라. [ID:NPC_DALLAE_REPORT_1]
+	도호가 깎다 만 나무 새를 내민다. [ID:NPC_DALLAE_REPORT_NOTE]
+dallae: 아부지가 깎던 새예요. 나 주려고요. [ID:NPC_DALLAE_REPORT_2]
+dallae: 아부지는요? 같이 안 왔어요? [ID:NPC_DALLAE_REPORT_3]
+if Story.hero_is("gwisae")
+	gwisae: 못 온다. 어미도 뒷산에. [ID:NPC_DALLAE_REPORT_4_GW]
+else
+	doho: 못 온다. 어미도 뒷산에 있더구나. [ID:NPC_DALLAE_REPORT_4]
+dallae: 그럼 이제 안 와요? [ID:NPC_DALLAE_REPORT_5]
+if Story.hero_is("gwisae")
+	귀새는 대답하지 않는다. 한쪽 무릎을 꿇어 눈높이를 맞춘다. [ID:NPC_DALLAE_REPORT_SILENT_GW]
+else
+	도호는 대답하지 않는다. [ID:NPC_DALLAE_REPORT_SILENT]
+if Talk.here_today("jumo") and not (Story.flag("jumo_taken") and not Story.flag("jumo_back_seen"))
+	# ③ TL: 엄마 말(해라체 「-니 · -렴」) — 도호에게 쓰는 하우체와 다른 말씨. EN 아이에게 하는 다정한 말(sweetie) · ZH 不用敬语 · JA 母親の話し方
+	jumo: 이리 온, 달래야. 이제 내가 있잖니. [ID:NPC_DALLAE_REPORT_JUMO]
+else
+	dallae: 주모 오면 말할래요. [ID:NPC_DALLAE_REPORT_ALONE]
+# TL: 호칭 「도사 아재」 = 달래만 쓰는 부름 — Mister Taoist · 道士叔叔 · 道士のおじさん. 심굴의 마지막 한마디와 같은 낱말
+if Story.hero_is("gwisae")
+	dallae: 탈 언니, 고마워요. [ID:NPC_DALLAE_REPORT_6_GW]
+else
+	dallae: 도사 아재, 고마워요. [ID:NPC_DALLAE_REPORT_6]
+$> Talk.complete_quest("dallae_parents")
+$> Story.put("dallae_told")
+# TL: 「정」 = 용어집(사랑 아님). 혼잣말 — 플레이어에게 하는 경고, 구미원·심굴에서 다시 읽힌다
+if Story.hero_is("gwisae")
+	gwisae: 얼굴을 다 주지 마. 반은 남겨 둬. [ID:NPC_DALLAE_DOHO_WARN_GW]
+else
+	doho: 정 주지 마라. 정 주면 먹힌다. [ID:NPC_DALLAE_DOHO_WARN]
+=> END
+
+# 산딸기 의뢰(9) — 부모 찾기 끝 + 정령재 진입. 정령재 첫 진입 = 납치라 보통은 주모가 없는 때 받는다(storyline §5 · §2.3).
+~ berry_offer
+if Story.flag("jumo_taken") and not Story.flag("jumo_back_seen")
+	if Story.hero_is("gwisae")
+		dallae: 탈 언니, 주모가 없어요. 범이 데려갔대요. [ID:NPC_DALLAE_BERRY_TAKEN_1_GW]
+	else
+		dallae: 도사 아재, 주모가 없어요. 범이 데려갔대요. [ID:NPC_DALLAE_BERRY_TAKEN_1]
+	dallae: 주모 오면 산딸기 줄 거예요. 주모가 기침을 했거든요. [ID:NPC_DALLAE_BERRY_TAKEN_2]
+else
+	if Story.hero_is("gwisae")
+		dallae: 탈 언니, 주모가 요새 기침을 해요. [ID:NPC_DALLAE_BERRY_1_GW]
+	else
+		dallae: 도사 아재, 주모가 요새 기침을 해요. [ID:NPC_DALLAE_BERRY_1]
+	dallae: 산딸기 먹으면 낫는대요. [ID:NPC_DALLAE_BERRY_2]
+dallae: 정령재에 산딸기가 많대요. 한 줌만 따다 주세요. [ID:NPC_DALLAE_BERRY_3]
+if Story.hero_is("gwisae")
+	gwisae: 산딸기는 약이 아니다. [ID:NPC_DALLAE_BERRY_4_GW]
+	dallae: 그래도요. 한 줌만요. [ID:NPC_DALLAE_BERRY_5_GW]
+	gwisae: 한 줌만 딴다. [ID:NPC_DALLAE_BERRY_6_GW]
+else
+	doho: 산딸기가 약이면 의원은 굶겠다. [ID:NPC_DALLAE_BERRY_4]
+	dallae: 그래도요. 한 줌만요. [ID:NPC_DALLAE_BERRY_5]
+$> Talk.accept_quest("dallae_berry")
+=> END
+
+# 산딸기 보고 — 주모가 있으면 바로 건넨다(이때만 주모 얼굴이 진짜로 부드럽다 = 먹이가 익어 간다, 플레이어만 안다).
+# 납치 중이면 달래가 쥐고 기다린다 → 귀환 장면(event/jumo_return)에서 건넨다(story.dallae_berry_held).
+~ berry_done
+$> Talk.complete_quest("dallae_berry")
+if Story.hero_is("gwisae")
+	dallae: 이만큼이나요? 탈 언니 손이 빨개졌어요. [ID:NPC_DALLAE_BERRY_DONE_1_GW]
+else
+	dallae: 이만큼이나요? 도사 아재 손이 빨개졌어요. [ID:NPC_DALLAE_BERRY_DONE_1]
+if Story.flag("jumo_taken") and not Story.flag("jumo_back_seen")
+	$> Story.put("dallae_berry_held")
+	dallae: 주모 오면 줄래요. 안 먹고 기다릴래요. [ID:NPC_DALLAE_BERRY_HOLD]
+else
+	$> Story.put("dallae_berry_given")
+	# ③
+	jumo: 아이고, 우리 달래가 이걸 다 땄니? [ID:NPC_DALLAE_BERRY_JUMO]
+	if Story.hero_is("gwisae")
+		dallae: 탈 언니가 땄어요. 나는 부탁만 했어요. [ID:NPC_DALLAE_BERRY_DONE_2_GW]
+	else
+		dallae: 도사 아재가 땄어요. 나는 부탁만 했어요. [ID:NPC_DALLAE_BERRY_DONE_2]
+=> END
+
+# 납치 동안(K) — 짚방석에서 운다. 「엄마」가 처음 새어 나온다(겁나서 — L2 전에 한 번).
+~ waiting
+match Talk.roll("dallae_wait", 2)
+	when 0
+		# TL: 엄마 미끄러짐 — 「엄마」와 「주모」가 다른 낱말로 읽혀야 한다(EN Mom / Jumo)
+		dallae: 엄마, 아니, 주모가 없어요. [ID:NPC_DALLAE_WAIT_1]
+	else
+		dallae: 범이 주모를 데려갔대요. 갑돌 아저씨가 그랬어요. [ID:NPC_DALLAE_WAIT_2]
+=> END
+
+# 칸별 인사 — L0·L1(처치 0~1) = 「주모」 · L2(처치 둘) = 「엄마」(첫 한 번은 고쳐 말하다 만다, 주모의 반말 미끄러짐과 같은 칸).
+~ greet
+if Talk.kills() >= 2
+	if Story.first("dallae_mom_slip")
+		# TL: 엄마 미끄러짐 — 고쳐 말하다 만다. 「엄마」 → 「주모」가 한 줄에 둘 다
+		dallae: 엄마가, 아니, 주모가 국에 고기를 넣어 줬어요. [ID:NPC_DALLAE_L2_SLIP]
+	else
+		match Talk.roll("dallae_l2", 3)
+			when 0
+				dallae: 엄마가 오늘은 머리를 땋아 줬어요. [ID:NPC_DALLAE_L2_1]
+			when 1
+				dallae: 엄마가 밤에 어디 가요. 금방 온댔어요. [ID:NPC_DALLAE_L2_2]
+			else
+				if Story.hero_is("gwisae")
+					dallae: 탈 언니는 엄마 없어요? [ID:NPC_DALLAE_L2_3_GW]
+					gwisae: 엄마 얘기는 접자. [ID:NPC_DALLAE_L2_3_ANS_GW]
+				else
+					dallae: 도사 아재는 엄마 없어요? [ID:NPC_DALLAE_L2_3]
+elif Story.flag("dallae_told")
+	match Talk.roll("dallae_l1", 3)
+		when 0
+			dallae: 나무 새, 밤에 꼭 쥐고 자요. [ID:NPC_DALLAE_L1_1]
+		when 1
+			if Story.hero_is("gwisae")
+				dallae: 주모가 저 재워 줘요. 국도 줘요. [ID:NPC_DALLAE_L1_2_GW]
+				dallae: 탈 언니, 탈 한 번만 바꿔 봐요. [ID:NPC_DALLAE_L1_PLAY_GW]
+				귀새가 말없이 각시탈을 양반탈로 바꿔 쓴다. 달래가 손뼉을 친다. [ID:NPC_DALLAE_L1_PLAY_NOTE_GW]
+				gwisae: 한 번만이다. [ID:NPC_DALLAE_L1_PLAY_2_GW]
+			else
+				dallae: 주모가 저 재워 줘요. 국도 줘요. [ID:NPC_DALLAE_L1_2]
+		else
+			if Story.hero_is("gwisae")
+				dallae: 탈 언니는 집이 어디예요? [ID:NPC_DALLAE_L1_3_GW]
+				gwisae: 판이 서는 데. [ID:NPC_DALLAE_L1_3_ANS_GW]
+			else
+				dallae: 도사 아재는 집이 어디예요? [ID:NPC_DALLAE_L1_3]
+else
+	match Talk.roll("dallae_l0", 2)
+		when 0
+			dallae: 아부지가 금방 온댔어요. 나루에 갈 베러 갔어요. [ID:NPC_DALLAE_L0_1]
+		else
+			dallae: 무당 할매한테 가 봤어요? 뭐든 다 안대요. [ID:NPC_DALLAE_L0_2]
+=> END
