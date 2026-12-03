@@ -61,3 +61,12 @@
 | sangdu_neok | **Swaying Bell Ringer**(요령 흔들며 부르기 → 내지르기 · 3초) | 새 AI 1 | 20 (25 → 5) |
 
 - 잔액 **5** = 소멸. AI 동작은 계정 목록에 남아 다른 몸에도 무료로 다시 걸 수 있다. 내보내기 · 손질 · 반입은 리셋 뒤 각 카드.
+
+## 12-03 내보내기 (#1311 NPC P0 · 크레딧 0 · 잔액 23,205 그대로)
+
+| 몸 | 붙인 프리셋(무료) | 내보내기 | 파일 | SHA-256 |
+|---|---|---|---|---|
+| town_resident_f | idle · walk · sit · standing_relax · dig | GLB · 2k · 뼈대 켬 · 동작 5 · stay in place | `town_resident_f/tripo_web_1311/town_resident_f_tripo_anim5.glb` | `138f5c0f57369830ed086071a410fd6ec2cdf339d12f264aef500258c3228a9f` |
+| town_resident_m | 같음 | 같음 | `town_resident_m/tripo_web_1311/town_resident_m_tripo_anim5.glb` | `ec3693266c651832209cc2ffcffbad222305401905ff51a2799896f51cd265e3` |
+
+- 둘 다 65뼈 `mixamorig:*` · 메시 1 · 동작 5(채널 195). 손질(albedo_ops shrink · matte) · 반입은 #1311 자리에서.
