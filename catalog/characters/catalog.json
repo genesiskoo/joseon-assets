@@ -46396,6 +46396,693 @@
         "못골 주민 슬롯(world/town_residents.gd) · 설화 시험 의뢰인 · 첫 장면 사내(장정)",
         "게임 반입 = assets/models/town_resident_m/town_resident_m.glb · data/models/town_resident_m.tres"
       ]
+    },
+    {
+      "asset_id": "card1327-dallae-a",
+      "character_id": "dallae",
+      "form_id": "human",
+      "version_id": "card1327-dallae-a",
+      "display_name": "달래 키아트 A — 정면 · 두 손으로 앞치마 자락 쥠 · 올려다봄 (#1327)",
+      "role": "npc",
+      "runtime_aliases": [
+        "dallae"
+      ],
+      "media_type": "concept",
+      "file": {
+        "repository": "assets",
+        "path": "workbench/production/1327_dallae_bca/dallae_A.png",
+        "sha256": "4d0f406d36bacf73e44636bc0c24410b282673bdf7af287826cd4caa08618b9b",
+        "bytes": 2404268,
+        "width": 1024,
+        "height": 1536
+      },
+      "decision": {
+        "status": "rejected",
+        "scope": [
+          "keyart"
+        ],
+        "date": "2026-12-04",
+        "card": 1327,
+        "evidence": [
+          "card:#1327 PD 2026-12-04 대화 판정"
+        ],
+        "quote": "추천대로 진행",
+        "supersedes": []
+      },
+      "provenance": {
+        "source_card": 1327,
+        "source_commit": null,
+        "inclusion_reason": "대화 초상 BCA 원본 키아트 — 외형 = 992_new_npcs/dallae/modeling/front_apose.png · 톤 = 1326_dokkaebi_bca/ref_tone.png(화풍만)",
+        "tool": "Codex CLI exec · gpt-5.6-sol · 내장 image_gen (참조 이미지 -i)",
+        "backend": "ChatGPT 계정",
+        "prompt": {
+          "repository": "assets",
+          "path": "workbench/production/1327_dallae_bca/dallae_A.prompt.txt",
+          "sha256": "c11aaba53cc1ba6efd6622c01dad0d19b96fc66015f423d861077af6177ecf79",
+          "bytes": 3535
+        },
+        "references": [
+          {
+            "repository": "assets",
+            "path": "workbench/production/1327_dallae_bca/ref_dallae.png",
+            "sha256": "4a3828fd09eee259d61ca85f7113ddd03081193ad4bcb03ba67bbbfb415e2ec9",
+            "bytes": 1923350,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "repository": "assets",
+            "path": "workbench/production/1327_dallae_bca/ref_tone.png",
+            "sha256": "9a2fb9fbc29dd38b686ec6d82bb936b65996c10d0fa7eb709142524e2195a4a6",
+            "bytes": 2519622,
+            "width": 1024,
+            "height": 1536
+          }
+        ]
+      },
+      "runtime": {
+        "connection": "not_checked",
+        "load": "not_checked",
+        "world_display": "not_checked",
+        "freshness": "indeterminate",
+        "bindings": [],
+        "evidence": []
+      },
+      "notes": [
+        "참조 순서 = ref_dallae.png(외형) · ref_tone.png(톤만)",
+        "PD 12-04 「추천대로 진행」 — C = 대화 초상 BCA 원본(추천안), 나머지 기각 · 9:16 맞춤 = dallae_C_916.png"
+      ]
+    },
+    {
+      "asset_id": "card1327-dallae-b",
+      "character_id": "dallae",
+      "form_id": "human",
+      "version_id": "card1327-dallae-b",
+      "display_name": "달래 키아트 B — 3/4 · 먼 곳을 봄 · 왼손 치마 자락 (#1327)",
+      "role": "npc",
+      "runtime_aliases": [
+        "dallae"
+      ],
+      "media_type": "concept",
+      "file": {
+        "repository": "assets",
+        "path": "workbench/production/1327_dallae_bca/dallae_B.png",
+        "sha256": "3788bae4c94430059289691087e987db3a6923a3e64bac3f650d0b1a3e74f836",
+        "bytes": 2376457,
+        "width": 1024,
+        "height": 1536
+      },
+      "decision": {
+        "status": "rejected",
+        "scope": [
+          "keyart"
+        ],
+        "date": "2026-12-04",
+        "card": 1327,
+        "evidence": [
+          "card:#1327 PD 2026-12-04 대화 판정"
+        ],
+        "quote": "추천대로 진행",
+        "supersedes": []
+      },
+      "provenance": {
+        "source_card": 1327,
+        "source_commit": null,
+        "inclusion_reason": "대화 초상 BCA 원본 키아트 — 외형 = 992_new_npcs/dallae/modeling/front_apose.png · 톤 = 1326_dokkaebi_bca/ref_tone.png(화풍만)",
+        "tool": "Codex CLI exec · gpt-5.6-sol · 내장 image_gen (참조 이미지 -i)",
+        "backend": "ChatGPT 계정",
+        "prompt": {
+          "repository": "assets",
+          "path": "workbench/production/1327_dallae_bca/dallae_B.prompt.txt",
+          "sha256": "1f9639898243d81b19f27281ec07e7f917d465c3d584a7751be7b25ae73b08bb",
+          "bytes": 3595
+        },
+        "references": [
+          {
+            "repository": "assets",
+            "path": "workbench/production/1327_dallae_bca/ref_dallae.png",
+            "sha256": "4a3828fd09eee259d61ca85f7113ddd03081193ad4bcb03ba67bbbfb415e2ec9",
+            "bytes": 1923350,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "repository": "assets",
+            "path": "workbench/production/1327_dallae_bca/ref_tone.png",
+            "sha256": "9a2fb9fbc29dd38b686ec6d82bb936b65996c10d0fa7eb709142524e2195a4a6",
+            "bytes": 2519622,
+            "width": 1024,
+            "height": 1536
+          }
+        ]
+      },
+      "runtime": {
+        "connection": "not_checked",
+        "load": "not_checked",
+        "world_display": "not_checked",
+        "freshness": "indeterminate",
+        "bindings": [],
+        "evidence": []
+      },
+      "notes": [
+        "참조 순서 = ref_dallae.png(외형) · ref_tone.png(톤만)",
+        "PD 12-04 「추천대로 진행」 — C = 대화 초상 BCA 원본(추천안), 나머지 기각 · 9:16 맞춤 = dallae_C_916.png"
+      ]
+    },
+    {
+      "asset_id": "card1327-dallae-c",
+      "character_id": "dallae",
+      "form_id": "human",
+      "version_id": "card1327-dallae-c",
+      "display_name": "달래 키아트 C — 살짝 3/4 · 두 손 깍지 · 정면 응시 (#1327)",
+      "role": "npc",
+      "runtime_aliases": [
+        "dallae"
+      ],
+      "media_type": "concept",
+      "file": {
+        "repository": "assets",
+        "path": "workbench/production/1327_dallae_bca/dallae_C.png",
+        "sha256": "273dafaba6b94cade03424273bcb73a409aa9991ad8ec4c11c19410e8b635f62",
+        "bytes": 2433287,
+        "width": 1024,
+        "height": 1536
+      },
+      "decision": {
+        "status": "approved",
+        "scope": [
+          "keyart",
+          "bca_portrait_source"
+        ],
+        "date": "2026-12-04",
+        "card": 1327,
+        "evidence": [
+          "card:#1327 PD 2026-12-04 대화 판정"
+        ],
+        "quote": "추천대로 진행",
+        "supersedes": []
+      },
+      "provenance": {
+        "source_card": 1327,
+        "source_commit": null,
+        "inclusion_reason": "대화 초상 BCA 원본 키아트 — 외형 = 992_new_npcs/dallae/modeling/front_apose.png · 톤 = 1326_dokkaebi_bca/ref_tone.png(화풍만)",
+        "tool": "Codex CLI exec · gpt-5.6-sol · 내장 image_gen (참조 이미지 -i)",
+        "backend": "ChatGPT 계정",
+        "prompt": {
+          "repository": "assets",
+          "path": "workbench/production/1327_dallae_bca/dallae_C.prompt.txt",
+          "sha256": "16881d49ba7bf90d45f18d151c73a7c7c05a902fa82fad96495d3f92fd81c884",
+          "bytes": 3587
+        },
+        "references": [
+          {
+            "repository": "assets",
+            "path": "workbench/production/1327_dallae_bca/ref_dallae.png",
+            "sha256": "4a3828fd09eee259d61ca85f7113ddd03081193ad4bcb03ba67bbbfb415e2ec9",
+            "bytes": 1923350,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "repository": "assets",
+            "path": "workbench/production/1327_dallae_bca/ref_tone.png",
+            "sha256": "9a2fb9fbc29dd38b686ec6d82bb936b65996c10d0fa7eb709142524e2195a4a6",
+            "bytes": 2519622,
+            "width": 1024,
+            "height": 1536
+          }
+        ]
+      },
+      "runtime": {
+        "connection": "not_checked",
+        "load": "not_checked",
+        "world_display": "not_checked",
+        "freshness": "indeterminate",
+        "bindings": [],
+        "evidence": []
+      },
+      "notes": [
+        "참조 순서 = ref_dallae.png(외형) · ref_tone.png(톤만)",
+        "PD 12-04 「추천대로 진행」 — C = 대화 초상 BCA 원본(추천안), 나머지 기각 · 9:16 맞춤 = dallae_C_916.png"
+      ]
+    },
+    {
+      "asset_id": "card1328-gapdol-a",
+      "character_id": "gapdol",
+      "form_id": "human",
+      "version_id": "card1328-gapdol-a",
+      "display_name": "갑돌 키아트 A — 3/4 · 뒷목 긁기 · 헤벌쭉한 옆 시선 (#1328)",
+      "role": "npc",
+      "runtime_aliases": [
+        "gapdol"
+      ],
+      "media_type": "concept",
+      "file": {
+        "repository": "assets",
+        "path": "workbench/production/1328_gapdol_bca/gapdol_A.png",
+        "sha256": "09152b91a80a8a1f3a329e5802c9185a992bc067a13b00513771bfda58ea9ffa",
+        "bytes": 2435178,
+        "width": 1024,
+        "height": 1536
+      },
+      "decision": {
+        "status": "rejected",
+        "scope": [
+          "keyart"
+        ],
+        "date": "2026-12-04",
+        "card": 1328,
+        "evidence": [
+          "card:#1328 PD 2026-12-04 대화 판정"
+        ],
+        "quote": "추천대로 진행",
+        "supersedes": []
+      },
+      "provenance": {
+        "source_card": 1328,
+        "source_commit": null,
+        "inclusion_reason": "대화 초상 BCA 원본 키아트 — 외형 = 992_new_npcs/gapdol/modeling/front_apose.png · 톤 = 1326_dokkaebi_bca/ref_tone.png(화풍만)",
+        "tool": "Codex CLI exec · gpt-5.6-sol · 내장 image_gen (참조 이미지 -i)",
+        "backend": "ChatGPT 계정",
+        "prompt": {
+          "repository": "assets",
+          "path": "workbench/production/1328_gapdol_bca/gapdol_A.prompt.txt",
+          "sha256": "a3673ad076c5bdf984430620e4f2027b53bf3109b5b63b7d2b9f9e242f3611f8",
+          "bytes": 3410
+        },
+        "references": [
+          {
+            "repository": "assets",
+            "path": "workbench/production/1328_gapdol_bca/ref_gapdol.png",
+            "sha256": "bf0325fc21e742ecc88707529afec8281c144df2102330130e17ae12e354d3a7",
+            "bytes": 1767285,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "repository": "assets",
+            "path": "workbench/production/1328_gapdol_bca/ref_tone.png",
+            "sha256": "9a2fb9fbc29dd38b686ec6d82bb936b65996c10d0fa7eb709142524e2195a4a6",
+            "bytes": 2519622,
+            "width": 1024,
+            "height": 1536
+          }
+        ]
+      },
+      "runtime": {
+        "connection": "not_checked",
+        "load": "not_checked",
+        "world_display": "not_checked",
+        "freshness": "indeterminate",
+        "bindings": [],
+        "evidence": []
+      },
+      "notes": [
+        "참조 순서 = ref_gapdol.png(외형) · ref_tone.png(톤만)",
+        "PD 12-04 「추천대로 진행」 — B = 대화 초상 BCA 원본(추천안), 나머지 기각 · 9:16 맞춤 = gapdol_B_916.png"
+      ]
+    },
+    {
+      "asset_id": "card1328-gapdol-b",
+      "character_id": "gapdol",
+      "form_id": "human",
+      "version_id": "card1328-gapdol-b",
+      "display_name": "갑돌 키아트 B — 정면 · 가슴 앞 은비녀를 두 손으로 감쌈 · 위를 봄 (#1328)",
+      "role": "npc",
+      "runtime_aliases": [
+        "gapdol"
+      ],
+      "media_type": "concept",
+      "file": {
+        "repository": "assets",
+        "path": "workbench/production/1328_gapdol_bca/gapdol_B.png",
+        "sha256": "0015d01280ee2e5744cf31d874dcaf6028b433b4adfb308a793f22833fb16f23",
+        "bytes": 2337097,
+        "width": 1024,
+        "height": 1536
+      },
+      "decision": {
+        "status": "approved",
+        "scope": [
+          "keyart",
+          "bca_portrait_source"
+        ],
+        "date": "2026-12-04",
+        "card": 1328,
+        "evidence": [
+          "card:#1328 PD 2026-12-04 대화 판정"
+        ],
+        "quote": "추천대로 진행",
+        "supersedes": []
+      },
+      "provenance": {
+        "source_card": 1328,
+        "source_commit": null,
+        "inclusion_reason": "대화 초상 BCA 원본 키아트 — 외형 = 992_new_npcs/gapdol/modeling/front_apose.png · 톤 = 1326_dokkaebi_bca/ref_tone.png(화풍만)",
+        "tool": "Codex CLI exec · gpt-5.6-sol · 내장 image_gen (참조 이미지 -i)",
+        "backend": "ChatGPT 계정",
+        "prompt": {
+          "repository": "assets",
+          "path": "workbench/production/1328_gapdol_bca/gapdol_B.prompt.txt",
+          "sha256": "1c514db0bc8726811422cd550b9801d98b68cc3482b6a5599839c2cba5cc477d",
+          "bytes": 3417
+        },
+        "references": [
+          {
+            "repository": "assets",
+            "path": "workbench/production/1328_gapdol_bca/ref_gapdol.png",
+            "sha256": "bf0325fc21e742ecc88707529afec8281c144df2102330130e17ae12e354d3a7",
+            "bytes": 1767285,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "repository": "assets",
+            "path": "workbench/production/1328_gapdol_bca/ref_tone.png",
+            "sha256": "9a2fb9fbc29dd38b686ec6d82bb936b65996c10d0fa7eb709142524e2195a4a6",
+            "bytes": 2519622,
+            "width": 1024,
+            "height": 1536
+          }
+        ]
+      },
+      "runtime": {
+        "connection": "not_checked",
+        "load": "not_checked",
+        "world_display": "not_checked",
+        "freshness": "indeterminate",
+        "bindings": [],
+        "evidence": []
+      },
+      "notes": [
+        "참조 순서 = ref_gapdol.png(외형) · ref_tone.png(톤만)",
+        "PD 12-04 「추천대로 진행」 — B = 대화 초상 BCA 원본(추천안), 나머지 기각 · 9:16 맞춤 = gapdol_B_916.png"
+      ]
+    },
+    {
+      "asset_id": "card1328-gapdol-c",
+      "character_id": "gapdol",
+      "form_id": "human",
+      "version_id": "card1328-gapdol-c",
+      "display_name": "갑돌 키아트 C — 3/4 · 엄지를 띠에 걸고 돌아봄 (#1328)",
+      "role": "npc",
+      "runtime_aliases": [
+        "gapdol"
+      ],
+      "media_type": "concept",
+      "file": {
+        "repository": "assets",
+        "path": "workbench/production/1328_gapdol_bca/gapdol_C.png",
+        "sha256": "535c85c67251322158e341f9e60109e4b4ffa9a072a99673c12d877affc182b0",
+        "bytes": 2356682,
+        "width": 1024,
+        "height": 1536
+      },
+      "decision": {
+        "status": "rejected",
+        "scope": [
+          "keyart"
+        ],
+        "date": "2026-12-04",
+        "card": 1328,
+        "evidence": [
+          "card:#1328 PD 2026-12-04 대화 판정"
+        ],
+        "quote": "추천대로 진행",
+        "supersedes": []
+      },
+      "provenance": {
+        "source_card": 1328,
+        "source_commit": null,
+        "inclusion_reason": "대화 초상 BCA 원본 키아트 — 외형 = 992_new_npcs/gapdol/modeling/front_apose.png · 톤 = 1326_dokkaebi_bca/ref_tone.png(화풍만)",
+        "tool": "Codex CLI exec · gpt-5.6-sol · 내장 image_gen (참조 이미지 -i)",
+        "backend": "ChatGPT 계정",
+        "prompt": {
+          "repository": "assets",
+          "path": "workbench/production/1328_gapdol_bca/gapdol_C.prompt.txt",
+          "sha256": "5f0807be03bda9ed77873c4271561f42bd33b5827f44dce94945c3862042435e",
+          "bytes": 3379
+        },
+        "references": [
+          {
+            "repository": "assets",
+            "path": "workbench/production/1328_gapdol_bca/ref_gapdol.png",
+            "sha256": "bf0325fc21e742ecc88707529afec8281c144df2102330130e17ae12e354d3a7",
+            "bytes": 1767285,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "repository": "assets",
+            "path": "workbench/production/1328_gapdol_bca/ref_tone.png",
+            "sha256": "9a2fb9fbc29dd38b686ec6d82bb936b65996c10d0fa7eb709142524e2195a4a6",
+            "bytes": 2519622,
+            "width": 1024,
+            "height": 1536
+          }
+        ]
+      },
+      "runtime": {
+        "connection": "not_checked",
+        "load": "not_checked",
+        "world_display": "not_checked",
+        "freshness": "indeterminate",
+        "bindings": [],
+        "evidence": []
+      },
+      "notes": [
+        "참조 순서 = ref_gapdol.png(외형) · ref_tone.png(톤만)",
+        "PD 12-04 「추천대로 진행」 — B = 대화 초상 BCA 원본(추천안), 나머지 기각 · 9:16 맞춤 = gapdol_B_916.png"
+      ]
+    },
+    {
+      "asset_id": "card1329-eoksoe-a",
+      "character_id": "eoksoe",
+      "form_id": "human",
+      "version_id": "card1329-eoksoe-a",
+      "display_name": "억쇠 키아트 A — 3/4 · 봇짐 없음 · 턱수염 쓰다듬기 (#1329)",
+      "role": "npc",
+      "runtime_aliases": [
+        "eoksoe"
+      ],
+      "media_type": "concept",
+      "file": {
+        "repository": "assets",
+        "path": "workbench/production/1329_eoksoe_bca/eoksoe_A.png",
+        "sha256": "fa9f4662ce0415c9b562346f41d488b8dd9b0e3bec0d697a23d55d617f21d322",
+        "bytes": 2161786,
+        "width": 1024,
+        "height": 1536
+      },
+      "decision": {
+        "status": "rejected",
+        "scope": [
+          "keyart"
+        ],
+        "date": "2026-12-04",
+        "card": 1329,
+        "evidence": [
+          "card:#1329 PD 2026-12-04 대화 판정"
+        ],
+        "quote": "추천대로 진행",
+        "supersedes": []
+      },
+      "provenance": {
+        "source_card": 1329,
+        "source_commit": null,
+        "inclusion_reason": "대화 초상 BCA 원본 키아트 — 외형 = eoksoe_625/B/concept.png · 톤 = 1326_dokkaebi_bca/ref_tone.png(화풍만)",
+        "tool": "Codex CLI exec · gpt-5.6-sol · 내장 image_gen (참조 이미지 -i)",
+        "backend": "ChatGPT 계정",
+        "prompt": {
+          "repository": "assets",
+          "path": "workbench/production/1329_eoksoe_bca/eoksoe_A.prompt.txt",
+          "sha256": "7a0b0420ce5357502443bb2b4a665f625bf073203b9d09b3ed419aa57e9839bd",
+          "bytes": 3593
+        },
+        "references": [
+          {
+            "repository": "assets",
+            "path": "workbench/production/1329_eoksoe_bca/ref_eoksoe.png",
+            "sha256": "87cf7d7b519746e54390f7034f704b7745459d5be6cdec62e6d0473dd22371a8",
+            "bytes": 2039867,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "repository": "assets",
+            "path": "workbench/production/1329_eoksoe_bca/ref_tone.png",
+            "sha256": "9a2fb9fbc29dd38b686ec6d82bb936b65996c10d0fa7eb709142524e2195a4a6",
+            "bytes": 2519622,
+            "width": 1024,
+            "height": 1536
+          }
+        ]
+      },
+      "runtime": {
+        "connection": "not_checked",
+        "load": "not_checked",
+        "world_display": "not_checked",
+        "freshness": "indeterminate",
+        "bindings": [],
+        "evidence": []
+      },
+      "notes": [
+        "참조 순서 = ref_eoksoe.png(외형) · ref_tone.png(톤만)",
+        "PD 12-04 「추천대로 진행」 — B = 대화 초상 BCA 원본(추천안), 나머지 기각 · 9:16 맞춤 = eoksoe_B_916.png"
+      ]
+    },
+    {
+      "asset_id": "card1329-eoksoe-b",
+      "character_id": "eoksoe",
+      "form_id": "human",
+      "version_id": "card1329-eoksoe-b",
+      "display_name": "억쇠 키아트 B — 거의 정면 · 봇짐 없음 · 두 손 띠 매듭 (#1329)",
+      "role": "npc",
+      "runtime_aliases": [
+        "eoksoe"
+      ],
+      "media_type": "concept",
+      "file": {
+        "repository": "assets",
+        "path": "workbench/production/1329_eoksoe_bca/eoksoe_B.png",
+        "sha256": "b3903336cceffb67d9335d3105289559c9acf1ce200af5abba0739dc419c1c99",
+        "bytes": 2239987,
+        "width": 1024,
+        "height": 1536
+      },
+      "decision": {
+        "status": "approved",
+        "scope": [
+          "keyart",
+          "bca_portrait_source"
+        ],
+        "date": "2026-12-04",
+        "card": 1329,
+        "evidence": [
+          "card:#1329 PD 2026-12-04 대화 판정"
+        ],
+        "quote": "추천대로 진행",
+        "supersedes": []
+      },
+      "provenance": {
+        "source_card": 1329,
+        "source_commit": null,
+        "inclusion_reason": "대화 초상 BCA 원본 키아트 — 외형 = eoksoe_625/B/concept.png · 톤 = 1326_dokkaebi_bca/ref_tone.png(화풍만)",
+        "tool": "Codex CLI exec · gpt-5.6-sol · 내장 image_gen (참조 이미지 -i)",
+        "backend": "ChatGPT 계정",
+        "prompt": {
+          "repository": "assets",
+          "path": "workbench/production/1329_eoksoe_bca/eoksoe_B.prompt.txt",
+          "sha256": "6162e5852b21b948b4d966dce78db90d53fe487f9c222a8096b74a89636d630c",
+          "bytes": 3608
+        },
+        "references": [
+          {
+            "repository": "assets",
+            "path": "workbench/production/1329_eoksoe_bca/ref_eoksoe.png",
+            "sha256": "87cf7d7b519746e54390f7034f704b7745459d5be6cdec62e6d0473dd22371a8",
+            "bytes": 2039867,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "repository": "assets",
+            "path": "workbench/production/1329_eoksoe_bca/ref_tone.png",
+            "sha256": "9a2fb9fbc29dd38b686ec6d82bb936b65996c10d0fa7eb709142524e2195a4a6",
+            "bytes": 2519622,
+            "width": 1024,
+            "height": 1536
+          }
+        ]
+      },
+      "runtime": {
+        "connection": "not_checked",
+        "load": "not_checked",
+        "world_display": "not_checked",
+        "freshness": "indeterminate",
+        "bindings": [],
+        "evidence": []
+      },
+      "notes": [
+        "참조 순서 = ref_eoksoe.png(외형) · ref_tone.png(톤만)",
+        "PD 12-04 「추천대로 진행」 — B = 대화 초상 BCA 원본(추천안), 나머지 기각 · 9:16 맞춤 = eoksoe_B_916.png"
+      ]
+    },
+    {
+      "asset_id": "card1329-eoksoe-c",
+      "character_id": "eoksoe",
+      "form_id": "human",
+      "version_id": "card1329-eoksoe-c",
+      "display_name": "억쇠 키아트 C — 3/4 · 봇짐 멤 · 왼손 멜빵 (#1329)",
+      "role": "npc",
+      "runtime_aliases": [
+        "eoksoe"
+      ],
+      "media_type": "concept",
+      "file": {
+        "repository": "assets",
+        "path": "workbench/production/1329_eoksoe_bca/eoksoe_C.png",
+        "sha256": "99fcdd6bb7b1f2e48751e741aaeaea47c0a5de862ea1cb583dd4a3b005c6d0e4",
+        "bytes": 2247957,
+        "width": 1024,
+        "height": 1536
+      },
+      "decision": {
+        "status": "rejected",
+        "scope": [
+          "keyart"
+        ],
+        "date": "2026-12-04",
+        "card": 1329,
+        "evidence": [
+          "card:#1329 PD 2026-12-04 대화 판정"
+        ],
+        "quote": "추천대로 진행",
+        "supersedes": []
+      },
+      "provenance": {
+        "source_card": 1329,
+        "source_commit": null,
+        "inclusion_reason": "대화 초상 BCA 원본 키아트 — 외형 = eoksoe_625/B/concept.png · 톤 = 1326_dokkaebi_bca/ref_tone.png(화풍만)",
+        "tool": "Codex CLI exec · gpt-5.6-sol · 내장 image_gen (참조 이미지 -i)",
+        "backend": "ChatGPT 계정",
+        "prompt": {
+          "repository": "assets",
+          "path": "workbench/production/1329_eoksoe_bca/eoksoe_C.prompt.txt",
+          "sha256": "09ceffced5bed671371bd80c900b2780152909379871ae07c252c81171c20a61",
+          "bytes": 3686
+        },
+        "references": [
+          {
+            "repository": "assets",
+            "path": "workbench/production/1329_eoksoe_bca/ref_eoksoe.png",
+            "sha256": "87cf7d7b519746e54390f7034f704b7745459d5be6cdec62e6d0473dd22371a8",
+            "bytes": 2039867,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "repository": "assets",
+            "path": "workbench/production/1329_eoksoe_bca/ref_tone.png",
+            "sha256": "9a2fb9fbc29dd38b686ec6d82bb936b65996c10d0fa7eb709142524e2195a4a6",
+            "bytes": 2519622,
+            "width": 1024,
+            "height": 1536
+          }
+        ]
+      },
+      "runtime": {
+        "connection": "not_checked",
+        "load": "not_checked",
+        "world_display": "not_checked",
+        "freshness": "indeterminate",
+        "bindings": [],
+        "evidence": []
+      },
+      "notes": [
+        "참조 순서 = ref_eoksoe.png(외형) · ref_tone.png(톤만)",
+        "PD 12-04 「추천대로 진행」 — B = 대화 초상 BCA 원본(추천안), 나머지 기각 · 9:16 맞춤 = eoksoe_B_916.png"
+      ]
     }
   ],
   "schema_version": "1.0.0"
