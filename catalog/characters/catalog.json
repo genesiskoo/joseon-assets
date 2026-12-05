@@ -46722,17 +46722,17 @@
         "height": 1536
       },
       "decision": {
-        "status": "approved",
+        "status": "rejected",
         "scope": [
-          "keyart",
-          "bca_portrait_source"
+          "keyart"
         ],
-        "date": "2026-12-04",
+        "date": "2026-12-05",
         "card": 1328,
         "evidence": [
-          "card:#1328 PD 2026-12-04 대화 판정"
+          "card:#1328 PD 2026-12-04 대화 판정",
+          "card:#1328 PD 2026-12-05 대화 — BCA 루프를 보고 기각(멍한 눈 · 위를 보는 시선)"
         ],
-        "quote": "추천대로 진행",
+        "quote": "갑돌 새로만들어 애가 맛이 가보인데",
         "supersedes": []
       },
       "provenance": {
@@ -46776,7 +46776,8 @@
       },
       "notes": [
         "참조 순서 = ref_gapdol.png(외형) · ref_tone.png(톤만)",
-        "PD 12-04 「추천대로 진행」 — B = 대화 초상 BCA 원본(추천안), 나머지 기각 · 9:16 맞춤 = gapdol_B_916.png"
+        "PD 12-04 「추천대로 진행」 — B = 대화 초상 BCA 원본(추천안), 나머지 기각 · 9:16 맞춤 = gapdol_B_916.png",
+        "PD 12-05 「갑돌 새로만들어 애가 맛이 가보인데」 → 기각 · 2차 H(card1328-gapdol-h)로 갈음"
       ]
     },
     {
@@ -47082,6 +47083,389 @@
       "notes": [
         "참조 순서 = ref_eoksoe.png(외형) · ref_tone.png(톤만)",
         "PD 12-04 「추천대로 진행」 — B = 대화 초상 BCA 원본(추천안), 나머지 기각 · 9:16 맞춤 = eoksoe_B_916.png"
+      ]
+    },
+    {
+      "asset_id": "card1328-gapdol-d",
+      "character_id": "gapdol",
+      "form_id": "human",
+      "version_id": "card1328-gapdol-d",
+      "display_name": "갑돌 키아트 D (2차) — 정면 · 두 엄지를 띠에 걸침 · 정면 응시 (#1328)",
+      "role": "npc",
+      "runtime_aliases": [
+        "gapdol"
+      ],
+      "media_type": "concept",
+      "file": {
+        "repository": "assets",
+        "path": "workbench/production/1328_gapdol_bca/gapdol_D.png",
+        "sha256": "9082f21b87a83e0593d2c9739de2061bc933e433ad50f856669aa5e1ad310356",
+        "bytes": 2586195,
+        "width": 1024,
+        "height": 1536
+      },
+      "decision": {
+        "status": "rejected",
+        "scope": [
+          "keyart"
+        ],
+        "date": "2026-12-05",
+        "card": 1328,
+        "evidence": [
+          "card:#1328 PD 2026-12-05 대화 — 1차 B 기각, 2차 다시 뽑음 · 작업자 검수에서 탈락(PD 판정 아님)"
+        ],
+        "quote": null,
+        "supersedes": []
+      },
+      "provenance": {
+        "source_card": 1328,
+        "source_commit": null,
+        "inclusion_reason": "대화 초상 BCA 원본 키아트 2차 — 또렷이 뜬 눈 · 보는 사람 응시(1차의 멍한 눈을 고침) · 외형 = 992_new_npcs/gapdol(J) · 톤 = ref_tone.png(화풍만)",
+        "tool": "Codex CLI exec · gpt-5.6-sol · 내장 image_gen (참조 이미지 -i)",
+        "backend": "ChatGPT 계정",
+        "prompt": {
+          "repository": "assets",
+          "path": "workbench/production/1328_gapdol_bca/gapdol_D.prompt.txt",
+          "sha256": "8fcdf6f92d96aecb1d147677a0f869ec29f192075862fec3428669aeb864e76c",
+          "bytes": 3815
+        },
+        "references": [
+          {
+            "repository": "assets",
+            "path": "workbench/production/1328_gapdol_bca/ref_gapdol.png",
+            "sha256": "bf0325fc21e742ecc88707529afec8281c144df2102330130e17ae12e354d3a7",
+            "bytes": 1767285,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "repository": "assets",
+            "path": "workbench/production/1328_gapdol_bca/ref_tone.png",
+            "sha256": "9a2fb9fbc29dd38b686ec6d82bb936b65996c10d0fa7eb709142524e2195a4a6",
+            "bytes": 2519622,
+            "width": 1024,
+            "height": 1536
+          }
+        ]
+      },
+      "runtime": {
+        "connection": "not_checked",
+        "load": "not_checked",
+        "world_display": "not_checked",
+        "freshness": "indeterminate",
+        "bindings": [],
+        "evidence": []
+      },
+      "notes": [
+        "참조 순서 = ref_gapdol.png(외형) · ref_tone.png(톤만)",
+        "탈락 사유 = 루프에서 두 팔이 띠에서 흘러내림"
+      ]
+    },
+    {
+      "asset_id": "card1328-gapdol-e",
+      "character_id": "gapdol",
+      "form_id": "human",
+      "version_id": "card1328-gapdol-e",
+      "display_name": "갑돌 키아트 E (2차) — 정면 · 배 앞에서 은비녀를 두 손으로 쥠 · 정면 응시 (#1328)",
+      "role": "npc",
+      "runtime_aliases": [
+        "gapdol"
+      ],
+      "media_type": "concept",
+      "file": {
+        "repository": "assets",
+        "path": "workbench/production/1328_gapdol_bca/gapdol_E.png",
+        "sha256": "6eec9dd9d9e5cf1ef177ba333e7521cd5e2bd409965e95f286a908b1335a835a",
+        "bytes": 2389073,
+        "width": 1024,
+        "height": 1536
+      },
+      "decision": {
+        "status": "rejected",
+        "scope": [
+          "keyart"
+        ],
+        "date": "2026-12-05",
+        "card": 1328,
+        "evidence": [
+          "card:#1328 PD 2026-12-05 대화 — 1차 B 기각, 2차 다시 뽑음 · 작업자 검수에서 탈락(PD 판정 아님)"
+        ],
+        "quote": null,
+        "supersedes": []
+      },
+      "provenance": {
+        "source_card": 1328,
+        "source_commit": null,
+        "inclusion_reason": "대화 초상 BCA 원본 키아트 2차 — 또렷이 뜬 눈 · 보는 사람 응시(1차의 멍한 눈을 고침) · 외형 = 992_new_npcs/gapdol(J) · 톤 = ref_tone.png(화풍만)",
+        "tool": "Codex CLI exec · gpt-5.6-sol · 내장 image_gen (참조 이미지 -i)",
+        "backend": "ChatGPT 계정",
+        "prompt": {
+          "repository": "assets",
+          "path": "workbench/production/1328_gapdol_bca/gapdol_E.prompt.txt",
+          "sha256": "fdba1c5f0adb85592091bb22d0036d712c3dbdd688392b2e101603129b42b3ee",
+          "bytes": 3892
+        },
+        "references": [
+          {
+            "repository": "assets",
+            "path": "workbench/production/1328_gapdol_bca/ref_gapdol.png",
+            "sha256": "bf0325fc21e742ecc88707529afec8281c144df2102330130e17ae12e354d3a7",
+            "bytes": 1767285,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "repository": "assets",
+            "path": "workbench/production/1328_gapdol_bca/ref_tone.png",
+            "sha256": "9a2fb9fbc29dd38b686ec6d82bb936b65996c10d0fa7eb709142524e2195a4a6",
+            "bytes": 2519622,
+            "width": 1024,
+            "height": 1536
+          }
+        ]
+      },
+      "runtime": {
+        "connection": "not_checked",
+        "load": "not_checked",
+        "world_display": "not_checked",
+        "freshness": "indeterminate",
+        "bindings": [],
+        "evidence": []
+      },
+      "notes": [
+        "참조 순서 = ref_gapdol.png(외형) · ref_tone.png(톤만)",
+        "탈락 사유 = 루프에서 두 팔이 처짐"
+      ]
+    },
+    {
+      "asset_id": "card1328-gapdol-f",
+      "character_id": "gapdol",
+      "form_id": "human",
+      "version_id": "card1328-gapdol-f",
+      "display_name": "갑돌 키아트 F (2차) — 3/4(왼쪽) · 왼손 띠 · 오른팔 내림 (#1328)",
+      "role": "npc",
+      "runtime_aliases": [
+        "gapdol"
+      ],
+      "media_type": "concept",
+      "file": {
+        "repository": "assets",
+        "path": "workbench/production/1328_gapdol_bca/gapdol_F.png",
+        "sha256": "ca0d9376694564f642ecb179dfeb6fcbb3cc7d7885e672b8fd58034c29627f8c",
+        "bytes": 2576194,
+        "width": 1024,
+        "height": 1536
+      },
+      "decision": {
+        "status": "rejected",
+        "scope": [
+          "keyart"
+        ],
+        "date": "2026-12-05",
+        "card": 1328,
+        "evidence": [
+          "card:#1328 PD 2026-12-05 대화 — 1차 B 기각, 2차 다시 뽑음 · 작업자 검수에서 탈락(PD 판정 아님)"
+        ],
+        "quote": null,
+        "supersedes": []
+      },
+      "provenance": {
+        "source_card": 1328,
+        "source_commit": null,
+        "inclusion_reason": "대화 초상 BCA 원본 키아트 2차 — 또렷이 뜬 눈 · 보는 사람 응시(1차의 멍한 눈을 고침) · 외형 = 992_new_npcs/gapdol(J) · 톤 = ref_tone.png(화풍만)",
+        "tool": "Codex CLI exec · gpt-5.6-sol · 내장 image_gen (참조 이미지 -i)",
+        "backend": "ChatGPT 계정",
+        "prompt": {
+          "repository": "assets",
+          "path": "workbench/production/1328_gapdol_bca/gapdol_F.prompt.txt",
+          "sha256": "bce4ea63ea08f4b5bf80ad47ffafa20ca80faa4c03a548ccee13f1a5beaeb1cd",
+          "bytes": 3825
+        },
+        "references": [
+          {
+            "repository": "assets",
+            "path": "workbench/production/1328_gapdol_bca/ref_gapdol.png",
+            "sha256": "bf0325fc21e742ecc88707529afec8281c144df2102330130e17ae12e354d3a7",
+            "bytes": 1767285,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "repository": "assets",
+            "path": "workbench/production/1328_gapdol_bca/ref_tone.png",
+            "sha256": "9a2fb9fbc29dd38b686ec6d82bb936b65996c10d0fa7eb709142524e2195a4a6",
+            "bytes": 2519622,
+            "width": 1024,
+            "height": 1536
+          }
+        ]
+      },
+      "runtime": {
+        "connection": "not_checked",
+        "load": "not_checked",
+        "world_display": "not_checked",
+        "freshness": "indeterminate",
+        "bindings": [],
+        "evidence": []
+      },
+      "notes": [
+        "참조 순서 = ref_gapdol.png(외형) · ref_tone.png(톤만)",
+        "탈락 사유 = 루프 시험 안 함 — 손이 띠에 걸린 자세라 뺌"
+      ]
+    },
+    {
+      "asset_id": "card1328-gapdol-g",
+      "character_id": "gapdol",
+      "form_id": "human",
+      "version_id": "card1328-gapdol-g",
+      "display_name": "갑돌 키아트 G (2차) — 정면 · 두 팔 내림 · 정면 응시 (#1328)",
+      "role": "npc",
+      "runtime_aliases": [
+        "gapdol"
+      ],
+      "media_type": "concept",
+      "file": {
+        "repository": "assets",
+        "path": "workbench/production/1328_gapdol_bca/gapdol_G.png",
+        "sha256": "ca06bc5ecf23d607b26dd57008b6d65c316a46b65e4fb7ba80ffee798bb76a70",
+        "bytes": 2479843,
+        "width": 1024,
+        "height": 1536
+      },
+      "decision": {
+        "status": "rejected",
+        "scope": [
+          "keyart"
+        ],
+        "date": "2026-12-05",
+        "card": 1328,
+        "evidence": [
+          "card:#1328 PD 2026-12-05 대화 — 1차 B 기각, 2차 다시 뽑음 · 작업자 검수에서 탈락(PD 판정 아님)"
+        ],
+        "quote": null,
+        "supersedes": []
+      },
+      "provenance": {
+        "source_card": 1328,
+        "source_commit": null,
+        "inclusion_reason": "대화 초상 BCA 원본 키아트 2차 — 또렷이 뜬 눈 · 보는 사람 응시(1차의 멍한 눈을 고침) · 외형 = 992_new_npcs/gapdol(J) · 톤 = ref_tone.png(화풍만)",
+        "tool": "Codex CLI exec · gpt-5.6-sol · 내장 image_gen (참조 이미지 -i)",
+        "backend": "ChatGPT 계정",
+        "prompt": {
+          "repository": "assets",
+          "path": "workbench/production/1328_gapdol_bca/gapdol_G.prompt.txt",
+          "sha256": "a2c7681fa241986f25beeb1dbfa07e35dadae4cd60d2a0800ffc67468f584cbb",
+          "bytes": 3934
+        },
+        "references": [
+          {
+            "repository": "assets",
+            "path": "workbench/production/1328_gapdol_bca/ref_gapdol.png",
+            "sha256": "bf0325fc21e742ecc88707529afec8281c144df2102330130e17ae12e354d3a7",
+            "bytes": 1767285,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "repository": "assets",
+            "path": "workbench/production/1328_gapdol_bca/ref_tone.png",
+            "sha256": "9a2fb9fbc29dd38b686ec6d82bb936b65996c10d0fa7eb709142524e2195a4a6",
+            "bytes": 2519622,
+            "width": 1024,
+            "height": 1536
+          }
+        ]
+      },
+      "runtime": {
+        "connection": "not_checked",
+        "load": "not_checked",
+        "world_display": "not_checked",
+        "freshness": "indeterminate",
+        "bindings": [],
+        "evidence": []
+      },
+      "notes": [
+        "참조 순서 = ref_gapdol.png(외형) · ref_tone.png(톤만)",
+        "탈락 사유 = 루프에서 패랭이를 고쳐 씀(팔을 듦)"
+      ]
+    },
+    {
+      "asset_id": "card1328-gapdol-h",
+      "character_id": "gapdol",
+      "form_id": "human",
+      "version_id": "card1328-gapdol-h",
+      "display_name": "갑돌 키아트 H (2차) — 살짝 3/4(오른쪽) · 두 팔 내림 · 턱 살짝 듦 · 환한 웃음 (#1328)",
+      "role": "npc",
+      "runtime_aliases": [
+        "gapdol"
+      ],
+      "media_type": "concept",
+      "file": {
+        "repository": "assets",
+        "path": "workbench/production/1328_gapdol_bca/gapdol_H.png",
+        "sha256": "b3be27c9cc9da779d47dfd793faa6ffab333ef5adef66b4a5317434c53c8f313",
+        "bytes": 2514270,
+        "width": 1024,
+        "height": 1536
+      },
+      "decision": {
+        "status": "recommended",
+        "scope": [
+          "keyart",
+          "bca_portrait_source"
+        ],
+        "date": "2026-12-05",
+        "card": 1328,
+        "evidence": [
+          "card:#1328 PD 2026-12-05 대화 — 1차 B 기각, 2차 다시 뽑음"
+        ],
+        "quote": "갑돌 새로만들어 애가 맛이 가보인데",
+        "supersedes": [
+          "card1328-gapdol-b"
+        ]
+      },
+      "provenance": {
+        "source_card": 1328,
+        "source_commit": null,
+        "inclusion_reason": "대화 초상 BCA 원본 키아트 2차 — 또렷이 뜬 눈 · 보는 사람 응시(1차의 멍한 눈을 고침) · 외형 = 992_new_npcs/gapdol(J) · 톤 = ref_tone.png(화풍만)",
+        "tool": "Codex CLI exec · gpt-5.6-sol · 내장 image_gen (참조 이미지 -i)",
+        "backend": "ChatGPT 계정",
+        "prompt": {
+          "repository": "assets",
+          "path": "workbench/production/1328_gapdol_bca/gapdol_H.prompt.txt",
+          "sha256": "096d417561557fa31d2a1fdbee54c2ee1e4523dc8c7f9a492c0e5f9cf5d97bcd",
+          "bytes": 3927
+        },
+        "references": [
+          {
+            "repository": "assets",
+            "path": "workbench/production/1328_gapdol_bca/ref_gapdol.png",
+            "sha256": "bf0325fc21e742ecc88707529afec8281c144df2102330130e17ae12e354d3a7",
+            "bytes": 1767285,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "repository": "assets",
+            "path": "workbench/production/1328_gapdol_bca/ref_tone.png",
+            "sha256": "9a2fb9fbc29dd38b686ec6d82bb936b65996c10d0fa7eb709142524e2195a4a6",
+            "bytes": 2519622,
+            "width": 1024,
+            "height": 1536
+          }
+        ]
+      },
+      "runtime": {
+        "connection": "not_checked",
+        "load": "not_checked",
+        "world_display": "not_checked",
+        "freshness": "indeterminate",
+        "bindings": [],
+        "evidence": []
+      },
+      "notes": [
+        "참조 순서 = ref_gapdol.png(외형) · ref_tone.png(톤만)",
+        "대화 초상 BCA 원본 후보(PD 판정 대기) · 9:16 맞춤 = gapdol_H_916.png · 루프 = --len 49 --blen 49 · 시드 12345 · 눈 뜬 채 지시문(게임 시트 gapdol_t2)"
       ]
     }
   ],
