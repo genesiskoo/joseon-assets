@@ -1,0 +1,22 @@
+{
+  "key": "jumo_return.NPC_JUMO_NEWS1_KNOW_BEOM.new",
+  "id": "NPC_JUMO_NEWS1_KNOW_BEOM",
+  "variant": "new",
+  "speaker": "jumo",
+  "voice_id": "f4LjOjvSdOz7EHnjfyG9",
+  "request": {
+    "text": "[curious, lightly] 그 범이 마지막엔 도사 양반 이름을 부르더라며?",
+    "model_id": "eleven_v4",
+    "language_code": "ko",
+    "previous_text": "도사 양반 덕에 살았수.",
+    "next_text": "굴 속에 갇혀 있던 사람이 잘도 들었군.",
+    "voice_settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75
+    }
+  },
+  "request_sha256": "6f8f142f9a72a60d37d0a724107863983b4fe8d7c293fa39670af5d51b686165",
+  "raw_sha256": "49c5da7fa678e035de21af87615662650242c5239af873125ec60cdc935faca2",
+  "bytes": 81545,
+  "dur": 5.04
+}

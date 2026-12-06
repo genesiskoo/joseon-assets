@@ -1,0 +1,1094 @@
+{
+ "card": 1487,
+ "items": [
+  {
+   "key": "jumo_return.EV_JUMO_RETURN_1.now",
+   "group": "1scene.jumo_return",
+   "id": "EV_JUMO_RETURN_1",
+   "variant": "current",
+   "speaker": "jumo",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "jumo_return.EV_JUMO_RETURN_1.new",
+   "group": "1scene.jumo_return",
+   "id": "EV_JUMO_RETURN_1",
+   "variant": "new",
+   "speaker": "jumo",
+   "text": "[warmly, brightly] 도사 양반 덕에 살았수.",
+   "stability": 0.5,
+   "previous_text": "",
+   "next_text": "그 범이 마지막엔 도사 양반 이름을 부르더라며?"
+  },
+  {
+   "key": "jumo_return.NPC_JUMO_NEWS1_KNOW_BEOM.now",
+   "group": "1scene.jumo_return",
+   "id": "NPC_JUMO_NEWS1_KNOW_BEOM",
+   "variant": "current",
+   "speaker": "jumo",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "jumo_return.NPC_JUMO_NEWS1_KNOW_BEOM.new",
+   "group": "1scene.jumo_return",
+   "id": "NPC_JUMO_NEWS1_KNOW_BEOM",
+   "variant": "new",
+   "speaker": "jumo",
+   "text": "[curious, lightly] 그 범이 마지막엔 도사 양반 이름을 부르더라며?",
+   "stability": 0.5,
+   "previous_text": "도사 양반 덕에 살았수.",
+   "next_text": "굴 속에 갇혀 있던 사람이 잘도 들었군."
+  },
+  {
+   "key": "jumo_return.EV_JUMO_RETURN_KNOW.now",
+   "group": "1scene.jumo_return",
+   "id": "EV_JUMO_RETURN_KNOW",
+   "variant": "current",
+   "speaker": "doho",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "jumo_return.EV_JUMO_RETURN_KNOW.new",
+   "group": "1scene.jumo_return",
+   "id": "EV_JUMO_RETURN_KNOW",
+   "variant": "new",
+   "speaker": "doho",
+   "text": "[dry, casually] 굴 속에 갇혀 있던 사람이 잘도 들었군.",
+   "stability": 0,
+   "previous_text": "그 범이 마지막엔 도사 양반 이름을 부르더라며?",
+   "next_text": "무서워서 귀만 열어 뒀수."
+  },
+  {
+   "key": "jumo_return.EV_JUMO_RETURN_KNOW_ANS.now",
+   "group": "1scene.jumo_return",
+   "id": "EV_JUMO_RETURN_KNOW_ANS",
+   "variant": "current",
+   "speaker": "jumo",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "jumo_return.EV_JUMO_RETURN_KNOW_ANS.new",
+   "group": "1scene.jumo_return",
+   "id": "EV_JUMO_RETURN_KNOW_ANS",
+   "variant": "new",
+   "speaker": "jumo",
+   "text": "[quickly, lightly] 무서워서 귀만 열어 뒀수.",
+   "stability": 0.5,
+   "previous_text": "굴 속에 갇혀 있던 사람이 잘도 들었군.",
+   "next_text": ""
+  },
+  {
+   "key": "jumo_return.EV_JUMO_RETURN_SLIP.now",
+   "group": "1scene.jumo_return",
+   "id": "EV_JUMO_RETURN_SLIP",
+   "variant": "current",
+   "speaker": "jumo",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "jumo_return.EV_JUMO_RETURN_SLIP.new",
+   "group": "1scene.jumo_return",
+   "id": "EV_JUMO_RETURN_SLIP",
+   "variant": "new",
+   "speaker": "jumo",
+   "text": "[warmly] 도사 양반이 구해 줄 줄 알았어… [lightly] 알았수.",
+   "stability": 0.5,
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "jumo_return.EV_JUMO_RETURN_SLIP.new2",
+   "group": "2take2",
+   "id": "EV_JUMO_RETURN_SLIP",
+   "variant": "new2",
+   "speaker": "jumo",
+   "text": "[warmly] 도사 양반이 구해 줄 줄 알았어… [lightly] 알았수.",
+   "stability": 0.5,
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "jumo_return.EV_JUMO_RETURN_FAREWELL.now",
+   "group": "1scene.jumo_return",
+   "id": "EV_JUMO_RETURN_FAREWELL",
+   "variant": "current",
+   "speaker": "jumo",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "jumo_return.EV_JUMO_RETURN_FAREWELL.new",
+   "group": "1scene.jumo_return",
+   "id": "EV_JUMO_RETURN_FAREWELL",
+   "variant": "new",
+   "speaker": "jumo",
+   "text": "[warmly, calm] 이제 다 됐수. [quietly] 정말로.",
+   "stability": 0.5,
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "jumo_return.EV_JUMO_RETURN_FAREWELL.new2",
+   "group": "2take2",
+   "id": "EV_JUMO_RETURN_FAREWELL",
+   "variant": "new2",
+   "speaker": "jumo",
+   "text": "[warmly, calm] 이제 다 됐수. [quietly] 정말로.",
+   "stability": 0.5,
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "jumo_return.EV_JUMO_RETURN_DALLAE.now",
+   "group": "1scene.jumo_return",
+   "id": "EV_JUMO_RETURN_DALLAE",
+   "variant": "current",
+   "speaker": "dallae",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "jumo_return.EV_JUMO_RETURN_DALLAE.new",
+   "group": "1scene.jumo_return",
+   "id": "EV_JUMO_RETURN_DALLAE",
+   "variant": "new",
+   "speaker": "dallae",
+   "text": "[excited, breathless] 엄마! [flustered] 아니. [happily] 주모!",
+   "stability": 0.35,
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "jumo_return.EV_JUMO_RETURN_BERRY.now",
+   "group": "1scene.jumo_return",
+   "id": "EV_JUMO_RETURN_BERRY",
+   "variant": "current",
+   "speaker": "dallae",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "jumo_return.EV_JUMO_RETURN_BERRY.new",
+   "group": "1scene.jumo_return",
+   "id": "EV_JUMO_RETURN_BERRY",
+   "variant": "new",
+   "speaker": "dallae",
+   "text": "[shyly] 산딸기요. [softly] 안 먹고 기다렸어요.",
+   "stability": 0.5,
+   "previous_text": "",
+   "next_text": "우리 달래가 이걸 다 쥐고 있었니?"
+  },
+  {
+   "key": "jumo_return.EV_JUMO_RETURN_BERRY_JUMO.now",
+   "group": "1scene.jumo_return",
+   "id": "EV_JUMO_RETURN_BERRY_JUMO",
+   "variant": "current",
+   "speaker": "jumo",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "jumo_return.EV_JUMO_RETURN_BERRY_JUMO.new",
+   "group": "1scene.jumo_return",
+   "id": "EV_JUMO_RETURN_BERRY_JUMO",
+   "variant": "new",
+   "speaker": "jumo",
+   "text": "[gentle, slowly] 우리 달래가 이걸 다 쥐고 있었니?",
+   "stability": 0.5,
+   "previous_text": "산딸기요. 안 먹고 기다렸어요.",
+   "next_text": ""
+  },
+  {
+   "key": "jumo_return.EV_JUMO_RETURN_BERRY_JUMO.new2",
+   "group": "2take2",
+   "id": "EV_JUMO_RETURN_BERRY_JUMO",
+   "variant": "new2",
+   "speaker": "jumo",
+   "text": "[gentle, slowly] 우리 달래가 이걸 다 쥐고 있었니?",
+   "stability": 0.5,
+   "previous_text": "산딸기요. 안 먹고 기다렸어요.",
+   "next_text": ""
+  },
+  {
+   "key": "jumo_return.EV_JUMO_RETURN_GAP_PAST.now",
+   "group": "1scene.jumo_return",
+   "id": "EV_JUMO_RETURN_GAP_PAST",
+   "variant": "current",
+   "speaker": "gapdol",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "jumo_return.EV_JUMO_RETURN_GAP_PAST.new",
+   "group": "1scene.jumo_return",
+   "id": "EV_JUMO_RETURN_GAP_PAST",
+   "variant": "new",
+   "speaker": "gapdol",
+   "text": "[excited, eager] 주모가 범한테 잡혀갔었다오! [amazed] 도사 양반이 구했다지?",
+   "stability": 0.35,
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "jumo_return.EV_JUMO_RETURN_GAP.now",
+   "group": "1scene.jumo_return",
+   "id": "EV_JUMO_RETURN_GAP",
+   "variant": "current",
+   "speaker": "gapdol",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "jumo_return.EV_JUMO_RETURN_GAP.new",
+   "group": "1scene.jumo_return",
+   "id": "EV_JUMO_RETURN_GAP",
+   "variant": "new",
+   "speaker": "gapdol",
+   "text": "[overjoyed, loud] 주모! 살아 왔소! [tearful, proud] 내가 도사 양반을 보냈소!",
+   "stability": 0.3,
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "jumo_return.EV_JUMO_RETURN_GAP_PAY.now",
+   "group": "1scene.jumo_return",
+   "id": "EV_JUMO_RETURN_GAP_PAY",
+   "variant": "current",
+   "speaker": "gapdol",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "jumo_return.EV_JUMO_RETURN_GAP_PAY.new",
+   "group": "1scene.jumo_return",
+   "id": "EV_JUMO_RETURN_GAP_PAY",
+   "variant": "new",
+   "speaker": "gapdol",
+   "text": "[sincerely] 약조한 엽전이오. [happily] 이제 주모 국을 다시 먹겠소.",
+   "stability": 0.5,
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "jumo_return.EV_JUMO_RETURN_DOHO.now",
+   "group": "1scene.jumo_return",
+   "id": "EV_JUMO_RETURN_DOHO",
+   "variant": "current",
+   "speaker": "doho",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "jumo_return.EV_JUMO_RETURN_DOHO.new",
+   "group": "1scene.jumo_return",
+   "id": "EV_JUMO_RETURN_DOHO",
+   "variant": "new",
+   "speaker": "doho",
+   "text": "[flat, low] 멀쩡하구먼.",
+   "stability": 0,
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "elder_first.NPC_ELDER_FIRST_1.now",
+   "group": "1scene.elder_first",
+   "id": "NPC_ELDER_FIRST_1",
+   "variant": "current",
+   "speaker": "elder",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "elder_first.NPC_ELDER_FIRST_1.new",
+   "group": "1scene.elder_first",
+   "id": "NPC_ELDER_FIRST_1",
+   "variant": "new",
+   "speaker": "elder",
+   "text": "[guarded, flat] 떠돌이 도사가 웬일이오.",
+   "stability": 0.5,
+   "previous_text": "",
+   "next_text": "못골 장터가 닫힌 지 석 달이오."
+  },
+  {
+   "key": "elder_first.NPC_ELDER_FIRST_2.now",
+   "group": "1scene.elder_first",
+   "id": "NPC_ELDER_FIRST_2",
+   "variant": "current",
+   "speaker": "elder",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "elder_first.NPC_ELDER_FIRST_2.new",
+   "group": "1scene.elder_first",
+   "id": "NPC_ELDER_FIRST_2",
+   "variant": "new",
+   "speaker": "elder",
+   "text": "[matter-of-fact] 못골 장터가 닫힌 지 석 달이오.",
+   "stability": 0.5,
+   "previous_text": "떠돌이 도사가 웬일이오.",
+   "next_text": ""
+  },
+  {
+   "key": "elder_first.NPC_ELDER_OFFER_1.now",
+   "group": "1scene.elder_first",
+   "id": "NPC_ELDER_OFFER_1",
+   "variant": "current",
+   "speaker": "elder",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "elder_first.NPC_ELDER_OFFER_1.new",
+   "group": "1scene.elder_first",
+   "id": "NPC_ELDER_OFFER_1",
+   "variant": "new",
+   "speaker": "elder",
+   "text": "[carefully, slowly] 부탁이 하나 있소. [flat] 흑랑 굴 말이오.",
+   "stability": 0.5,
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "elder_first.NPC_ELDER_OFFER_CULPRIT_1.now",
+   "group": "1scene.elder_first",
+   "id": "NPC_ELDER_OFFER_CULPRIT_1",
+   "variant": "current",
+   "speaker": "elder",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "elder_first.NPC_ELDER_OFFER_CULPRIT_1.new",
+   "group": "1scene.elder_first",
+   "id": "NPC_ELDER_OFFER_CULPRIT_1",
+   "variant": "new",
+   "speaker": "elder",
+   "text": "[plainly] 들녘 굴에 검은 개가 하나 들었는데, 그놈이 온 뒤로 사람들이 앓기 시작했소.",
+   "stability": 0.5,
+   "previous_text": "",
+   "next_text": "밤마다 굴 어귀에서 요괴들이 기어 나와, 밭을 헤집고 외양간을 비우오."
+  },
+  {
+   "key": "elder_first.NPC_ELDER_OFFER_2.now",
+   "group": "1scene.elder_first",
+   "id": "NPC_ELDER_OFFER_2",
+   "variant": "current",
+   "speaker": "elder",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "elder_first.NPC_ELDER_OFFER_2.new",
+   "group": "1scene.elder_first",
+   "id": "NPC_ELDER_OFFER_2",
+   "variant": "new",
+   "speaker": "elder",
+   "text": "[sighs] [worried, plainly] 밤마다 굴 어귀에서 요괴들이 기어 나와, 밭을 헤집고 외양간을 비우오.",
+   "stability": 0.5,
+   "previous_text": "들녘 굴에 검은 개가 하나 들었는데, 그놈이 온 뒤로 사람들이 앓기 시작했소.",
+   "next_text": "개는 둘째 치고, 굴 어귀 요괴부터 좀 비워 주시오."
+  },
+  {
+   "key": "elder_first.NPC_ELDER_CLEAR_ASK.now",
+   "group": "1scene.elder_first",
+   "id": "NPC_ELDER_CLEAR_ASK",
+   "variant": "current",
+   "speaker": "elder",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "elder_first.NPC_ELDER_CLEAR_ASK.new",
+   "group": "1scene.elder_first",
+   "id": "NPC_ELDER_CLEAR_ASK",
+   "variant": "new",
+   "speaker": "elder",
+   "text": "[earnest, slowly] 개는 둘째 치고, 굴 어귀 요괴부터 좀 비워 주시오.",
+   "stability": 0.5,
+   "previous_text": "밤마다 굴 어귀에서 요괴들이 기어 나와, 밭을 헤집고 외양간을 비우오.",
+   "next_text": ""
+  },
+  {
+   "key": "elder_first.NPC_ELDER_OFFER_4.now",
+   "group": "1scene.elder_first",
+   "id": "NPC_ELDER_OFFER_4",
+   "variant": "current",
+   "speaker": "doho",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "elder_first.NPC_ELDER_OFFER_4.new",
+   "group": "1scene.elder_first",
+   "id": "NPC_ELDER_OFFER_4",
+   "variant": "new",
+   "speaker": "doho",
+   "text": "[casually] 개 잡으러 가는 길에 산책도 하지.",
+   "stability": 0,
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "elder_first.NPC_ELDER_OFFER_CULPRIT_LEAD.now",
+   "group": "1scene.elder_first",
+   "id": "NPC_ELDER_OFFER_CULPRIT_LEAD",
+   "variant": "current",
+   "speaker": "elder",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "elder_first.NPC_ELDER_OFFER_CULPRIT_LEAD.new",
+   "group": "1scene.elder_first",
+   "id": "NPC_ELDER_OFFER_CULPRIT_LEAD",
+   "variant": "new",
+   "speaker": "elder",
+   "text": "[heartened, brisk] 어귀가 비니 알겠소. [firm] 그 개들을 부리는 놈이 굴 끝에 있소.",
+   "stability": 0.5,
+   "previous_text": "",
+   "next_text": "그 검은 개만 없으면 살겠소. 굴 끝까지 가서 그놈을 베어 주시오."
+  },
+  {
+   "key": "elder_first.NPC_ELDER_OFFER_CULPRIT_2.now",
+   "group": "1scene.elder_first",
+   "id": "NPC_ELDER_OFFER_CULPRIT_2",
+   "variant": "current",
+   "speaker": "elder",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "elder_first.NPC_ELDER_OFFER_CULPRIT_2.new",
+   "group": "1scene.elder_first",
+   "id": "NPC_ELDER_OFFER_CULPRIT_2",
+   "variant": "new",
+   "speaker": "elder",
+   "text": "[heartfelt, slowly] 그 검은 개만 없으면, 살겠소. [earnest] 굴 끝까지 가서 그놈을 베어 주시오.",
+   "stability": 0.45,
+   "previous_text": "어귀가 비니 알겠소. 그 개들을 부리는 놈이 굴 끝에 있소.",
+   "next_text": ""
+  },
+  {
+   "key": "elder_first.NPC_ELDER_OFFER_CULPRIT_3.now",
+   "group": "1scene.elder_first",
+   "id": "NPC_ELDER_OFFER_CULPRIT_3",
+   "variant": "current",
+   "speaker": "doho",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "elder_first.NPC_ELDER_OFFER_CULPRIT_3.new",
+   "group": "1scene.elder_first",
+   "id": "NPC_ELDER_OFFER_CULPRIT_3",
+   "variant": "new",
+   "speaker": "doho",
+   "text": "[dry, lightly] 개 한 마리가 병까지 몰고 왔나?",
+   "stability": 0,
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "elder_first.NPC_ELDER_OFFER_CULPRIT_4.now",
+   "group": "1scene.elder_first",
+   "id": "NPC_ELDER_OFFER_CULPRIT_4",
+   "variant": "current",
+   "speaker": "elder",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "elder_first.NPC_ELDER_OFFER_CULPRIT_4.new",
+   "group": "1scene.elder_first",
+   "id": "NPC_ELDER_OFFER_CULPRIT_4",
+   "variant": "new",
+   "speaker": "elder",
+   "text": "[calm, matter-of-fact] 마을 사람 다 그리 말하오. 주모도 그리 말했소.",
+   "stability": 0.5,
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "shaman_kill_news.NPC_SHAMAN_HEUK_1.now",
+   "group": "1scene.shaman_kill_news",
+   "id": "NPC_SHAMAN_HEUK_1",
+   "variant": "current",
+   "speaker": "shaman",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "shaman_kill_news.NPC_SHAMAN_HEUK_1.new",
+   "group": "1scene.shaman_kill_news",
+   "id": "NPC_SHAMAN_HEUK_1",
+   "variant": "new",
+   "speaker": "shaman",
+   "text": "[matter-of-fact] 개가 사람을 물어 죽이긴 했소. [firm] 허나, 병은 개 이빨로 옮지 않소.",
+   "stability": 0.5,
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "shaman_kill_news.NPC_SHAMAN_HEUK_2.now",
+   "group": "1scene.shaman_kill_news",
+   "id": "NPC_SHAMAN_HEUK_2",
+   "variant": "current",
+   "speaker": "doho",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "shaman_kill_news.NPC_SHAMAN_HEUK_2.new",
+   "group": "1scene.shaman_kill_news",
+   "id": "NPC_SHAMAN_HEUK_2",
+   "variant": "new",
+   "speaker": "doho",
+   "text": "[casually] 그럼 무엇으로 옮나?",
+   "stability": 0,
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "shaman_kill_news.NPC_SHAMAN_HEUK_3.now",
+   "group": "1scene.shaman_kill_news",
+   "id": "NPC_SHAMAN_HEUK_3",
+   "variant": "current",
+   "speaker": "shaman",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "shaman_kill_news.NPC_SHAMAN_HEUK_3.new",
+   "group": "1scene.shaman_kill_news",
+   "id": "NPC_SHAMAN_HEUK_3",
+   "variant": "new",
+   "speaker": "shaman",
+   "text": "[low, slowly] 마음으로 옮소. [pause] [firm] 내준 마음으로.",
+   "stability": 0.5,
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "shaman_kill_news.NPC_SHAMAN_HEUK_3.new2",
+   "group": "2take2",
+   "id": "NPC_SHAMAN_HEUK_3",
+   "variant": "new2",
+   "speaker": "shaman",
+   "text": "[low, slowly] 마음으로 옮소. [pause] [firm] 내준 마음으로.",
+   "stability": 0.5,
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "shaman_kill_news.NPC_SHAMAN_AFTER_LAST_BEOM_2.now",
+   "group": "1scene.shaman_kill_news",
+   "id": "NPC_SHAMAN_AFTER_LAST_BEOM_2",
+   "variant": "current",
+   "speaker": "shaman",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "shaman_kill_news.NPC_SHAMAN_AFTER_LAST_BEOM_2.new",
+   "group": "1scene.shaman_kill_news",
+   "id": "NPC_SHAMAN_AFTER_LAST_BEOM_2",
+   "variant": "new",
+   "speaker": "shaman",
+   "text": "[matter-of-fact] 굴 안에서 누가 도사 양반 이름을 부르거든, 그건 사람이 아니오.",
+   "stability": 0.5,
+   "previous_text": "",
+   "next_text": "내 이름 부를 사람이 이 동네에 또 있었나."
+  },
+  {
+   "key": "shaman_kill_news.NPC_SHAMAN_AFTER_LAST_BEOM_3.now",
+   "group": "1scene.shaman_kill_news",
+   "id": "NPC_SHAMAN_AFTER_LAST_BEOM_3",
+   "variant": "current",
+   "speaker": "doho",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "shaman_kill_news.NPC_SHAMAN_AFTER_LAST_BEOM_3.new",
+   "group": "1scene.shaman_kill_news",
+   "id": "NPC_SHAMAN_AFTER_LAST_BEOM_3",
+   "variant": "new",
+   "speaker": "doho",
+   "text": "[dry] 내 이름 부를 사람이 이 동네에 또 있었나.",
+   "stability": 0,
+   "previous_text": "굴 안에서 누가 도사 양반 이름을 부르거든, 그건 사람이 아니오.",
+   "next_text": ""
+  },
+  {
+   "key": "shaman_kill_news.NPC_SHAMAN_BEOM_1.now",
+   "group": "1scene.shaman_kill_news",
+   "id": "NPC_SHAMAN_BEOM_1",
+   "variant": "current",
+   "speaker": "shaman",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "shaman_kill_news.NPC_SHAMAN_BEOM_1.new",
+   "group": "1scene.shaman_kill_news",
+   "id": "NPC_SHAMAN_BEOM_1",
+   "variant": "new",
+   "speaker": "shaman",
+   "text": "[low, somber] 범굴 흰 범이 쓰러진 뒤로 북쪽이 더 무거워졌소.",
+   "stability": 0.5,
+   "previous_text": "",
+   "next_text": "그 범은 산의 주인이었소. 여우를 산에 들이지 않았지."
+  },
+  {
+   "key": "shaman_kill_news.NPC_SHAMAN_BEOM_2.now",
+   "group": "1scene.shaman_kill_news",
+   "id": "NPC_SHAMAN_BEOM_2",
+   "variant": "current",
+   "speaker": "shaman",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "shaman_kill_news.NPC_SHAMAN_BEOM_2.new",
+   "group": "1scene.shaman_kill_news",
+   "id": "NPC_SHAMAN_BEOM_2",
+   "variant": "new",
+   "speaker": "shaman",
+   "text": "그 범은 산의 주인이었소. [slowly] 여우를 산에 들이지 않았지.",
+   "stability": 0.5,
+   "previous_text": "범굴 흰 범이 쓰러진 뒤로 북쪽이 더 무거워졌소.",
+   "next_text": ""
+  },
+  {
+   "key": "shaman_kill_news.NPC_SHAMAN_SOE_1.now",
+   "group": "1scene.shaman_kill_news",
+   "id": "NPC_SHAMAN_SOE_1",
+   "variant": "current",
+   "speaker": "shaman",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "shaman_kill_news.NPC_SHAMAN_SOE_1.new",
+   "group": "1scene.shaman_kill_news",
+   "id": "NPC_SHAMAN_SOE_1",
+   "variant": "new",
+   "speaker": "shaman",
+   "text": "[thoughtful, dry] 쇠 먹는 놈 뱃속 불씨라. [matter-of-fact] 그 불은 쇠를 녹이오.",
+   "stability": 0.5,
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "shaman_kill_news.NPC_SHAMAN_AFTER_HAND_1.now",
+   "group": "1scene.shaman_kill_news",
+   "id": "NPC_SHAMAN_AFTER_HAND_1",
+   "variant": "current",
+   "speaker": "shaman",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "shaman_kill_news.NPC_SHAMAN_AFTER_HAND_1.new",
+   "group": "1scene.shaman_kill_news",
+   "id": "NPC_SHAMAN_AFTER_HAND_1",
+   "variant": "new",
+   "speaker": "shaman",
+   "text": "[firm, deliberate] 다만 그 사슬은 도력 있는 손으로만 풀리오. 요괴는 불씨를 쥘 수는 있어도, 사슬에 대지는 못하오.",
+   "stability": 0.5,
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "shaman_kill_news.NPC_SHAMAN_SMELL_1B.now",
+   "group": "1scene.shaman_kill_news",
+   "id": "NPC_SHAMAN_SMELL_1B",
+   "variant": "current",
+   "speaker": "shaman",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "shaman_kill_news.NPC_SHAMAN_SMELL_1B.new",
+   "group": "1scene.shaman_kill_news",
+   "id": "NPC_SHAMAN_SMELL_1B",
+   "variant": "new",
+   "speaker": "shaman",
+   "text": "[low] 주모를 보고 오셨소? [flat] 그 사람은 늘 웃고 있지.",
+   "stability": 0.5,
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "shaman_kill_news.NPC_SHAMAN_SMELL_2.now",
+   "group": "1scene.shaman_kill_news",
+   "id": "NPC_SHAMAN_SMELL_2",
+   "variant": "current",
+   "speaker": "shaman",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "shaman_kill_news.NPC_SHAMAN_SMELL_2.new",
+   "group": "1scene.shaman_kill_news",
+   "id": "NPC_SHAMAN_SMELL_2",
+   "variant": "new",
+   "speaker": "shaman",
+   "text": "[low, thoughtful] 그 사람한테선 사람 냄새가 너무 진하오. [slowly] 일부러 덧칠한 것처럼…",
+   "stability": 0.5,
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "shaman_kill_news.NPC_SHAMAN_SMELL_3.now",
+   "group": "1scene.shaman_kill_news",
+   "id": "NPC_SHAMAN_SMELL_3",
+   "variant": "current",
+   "speaker": "doho",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "shaman_kill_news.NPC_SHAMAN_SMELL_3.new",
+   "group": "1scene.shaman_kill_news",
+   "id": "NPC_SHAMAN_SMELL_3",
+   "variant": "new",
+   "speaker": "doho",
+   "text": "[flat, low] 국솥 김이 진해서 그렇겠지.",
+   "stability": 0,
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "say.EV_JUMO_RETURN_1.now",
+   "group": "3say",
+   "id": "EV_JUMO_RETURN_1",
+   "variant": "current",
+   "speaker": "jumo",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "say.EV_JUMO_RETURN_1.a",
+   "group": "3say",
+   "id": "EV_JUMO_RETURN_1",
+   "variant": "say_a",
+   "speaker": "jumo",
+   "text": "도사 양반 덕에 살았쑤.",
+   "previous_text": "",
+   "next_text": "그 범이 마지막엔 도사 양반 이름을 부르더라며?"
+  },
+  {
+   "key": "say.EV_JUMO_RETURN_1.b",
+   "group": "3say",
+   "id": "EV_JUMO_RETURN_1",
+   "variant": "say_b",
+   "speaker": "jumo",
+   "text": "도사 양반 덕에 살았수우.",
+   "previous_text": "",
+   "next_text": "그 범이 마지막엔 도사 양반 이름을 부르더라며?"
+  },
+  {
+   "key": "say.EV_JUMO_RETURN_SLIP.now",
+   "group": "3say",
+   "id": "EV_JUMO_RETURN_SLIP",
+   "variant": "current",
+   "speaker": "jumo",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "say.EV_JUMO_RETURN_SLIP.a",
+   "group": "3say",
+   "id": "EV_JUMO_RETURN_SLIP",
+   "variant": "say_a",
+   "speaker": "jumo",
+   "text": "도사 양반이 구해 줄 줄 알았어… 알았쑤.",
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "say.EV_JUMO_RETURN_SLIP.b",
+   "group": "3say",
+   "id": "EV_JUMO_RETURN_SLIP",
+   "variant": "say_b",
+   "speaker": "jumo",
+   "text": "도사 양반이 구해 줄 줄 알았어… 알앗수.",
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "say.NPC_JUMO_SEED_1.now",
+   "group": "3say",
+   "id": "NPC_JUMO_SEED_1",
+   "variant": "current",
+   "speaker": "jumo",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "say.NPC_JUMO_SEED_1.a",
+   "group": "3say",
+   "id": "NPC_JUMO_SEED_1",
+   "variant": "say_a",
+   "speaker": "jumo",
+   "text": "그 불씨, 어디 좀 보여 주시우우.",
+   "previous_text": "쇠 먹는 놈을 정말 잡았수? 아니우, 잘했수. 참 잘했수.",
+   "next_text": ""
+  },
+  {
+   "key": "say.NPC_JUMO_SEED_1.b",
+   "group": "3say",
+   "id": "NPC_JUMO_SEED_1",
+   "variant": "say_b",
+   "speaker": "jumo",
+   "text": "그 불씨, 어디 좀 보여 주시 우.",
+   "previous_text": "쇠 먹는 놈을 정말 잡았수? 아니우, 잘했수. 참 잘했수.",
+   "next_text": ""
+  },
+  {
+   "key": "say.NPC_JUMO_NEWS1_HEUK.now",
+   "group": "3say",
+   "id": "NPC_JUMO_NEWS1_HEUK",
+   "variant": "current",
+   "speaker": "jumo",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "say.NPC_JUMO_NEWS1_HEUK.a",
+   "group": "3say",
+   "id": "NPC_JUMO_NEWS1_HEUK",
+   "variant": "say_a",
+   "speaker": "jumo",
+   "text": "그 개를 잡으셨쑤? 이제 다들 살겠쑤.",
+   "previous_text": "",
+   "next_text": "고개 너머 정령재로 가시거든, 쇠부리 폐광부터 들러 보시우."
+  },
+  {
+   "key": "say.NPC_JUMO_NEWS1_HEUK.b",
+   "group": "3say",
+   "id": "NPC_JUMO_NEWS1_HEUK",
+   "variant": "say_b",
+   "speaker": "jumo",
+   "text": "그 개를 잡으셨수~? 이제 다들 살겠수~",
+   "previous_text": "",
+   "next_text": "고개 너머 정령재로 가시거든, 쇠부리 폐광부터 들러 보시우."
+  },
+  {
+   "key": "say.EV_ENDING_1B.now",
+   "group": "3say",
+   "id": "EV_ENDING_1B",
+   "variant": "current",
+   "speaker": "shaman",
+   "text": "",
+   "current": true
+  },
+  {
+   "key": "say.EV_ENDING_1B.a",
+   "group": "3say",
+   "id": "EV_ENDING_1B",
+   "variant": "say_a",
+   "speaker": "shaman",
+   "text": "주모의 솥은 식었쏘. 그 곁 짚방석도 비었쏘.",
+   "previous_text": "구미호는 물러났으나 돌문 너머 틈에선 아직 금빛이 샌다오.",
+   "next_text": ""
+  },
+  {
+   "key": "say.EV_ENDING_1B.b",
+   "group": "3say",
+   "id": "EV_ENDING_1B",
+   "variant": "say_b",
+   "speaker": "shaman",
+   "text": "주모의 솥은 식엇소. 그 곁 짚방석도 비엇소.",
+   "previous_text": "구미호는 물러났으나 돌문 너머 틈에선 아직 금빛이 샌다오.",
+   "next_text": ""
+  },
+  {
+   "key": "tag.jumo.base",
+   "group": "4tag",
+   "id": "NPC_JUMO_SEED_1",
+   "variant": "base",
+   "speaker": "jumo",
+   "text": "그 불씨, 어디 좀 보여 주시우.",
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "tag.jumo.low",
+   "group": "4tag",
+   "id": "NPC_JUMO_SEED_1",
+   "variant": "tag:[low]",
+   "speaker": "jumo",
+   "text": "[low] 그 불씨, 어디 좀 보여 주시우.",
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "tag.jumo.quietly",
+   "group": "4tag",
+   "id": "NPC_JUMO_SEED_1",
+   "variant": "tag:[quietly]",
+   "speaker": "jumo",
+   "text": "[quietly] 그 불씨, 어디 좀 보여 주시우.",
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "tag.jumo.slowly",
+   "group": "4tag",
+   "id": "NPC_JUMO_SEED_1",
+   "variant": "tag:[slowly]",
+   "speaker": "jumo",
+   "text": "[slowly] 그 불씨, 어디 좀 보여 주시우.",
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "tag.jumo.quickly",
+   "group": "4tag",
+   "id": "NPC_JUMO_SEED_1",
+   "variant": "tag:[quickly]",
+   "speaker": "jumo",
+   "text": "[quickly] 그 불씨, 어디 좀 보여 주시우.",
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "tag.jumo.gentle",
+   "group": "4tag",
+   "id": "NPC_JUMO_SEED_1",
+   "variant": "tag:[gentle]",
+   "speaker": "jumo",
+   "text": "[gentle] 그 불씨, 어디 좀 보여 주시우.",
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "tag.jumo.resigned",
+   "group": "4tag",
+   "id": "NPC_JUMO_SEED_1",
+   "variant": "tag:[resigned]",
+   "speaker": "jumo",
+   "text": "[resigned] 그 불씨, 어디 좀 보여 주시우.",
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "tag.jumo.sighs",
+   "group": "4tag",
+   "id": "NPC_JUMO_SEED_1",
+   "variant": "tag:[sighs]",
+   "speaker": "jumo",
+   "text": "[sighs] 그 불씨, 어디 좀 보여 주시우.",
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "tag.jumo.pause",
+   "group": "4tag",
+   "id": "NPC_JUMO_SEED_1",
+   "variant": "tag:[pause]",
+   "speaker": "jumo",
+   "text": "그 불씨, [pause] 어디 좀 보여 주시우.",
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "tag.elder.base",
+   "group": "4tag",
+   "id": "NPC_ELDER_FIRST_2",
+   "variant": "base",
+   "speaker": "elder",
+   "text": "못골 장터가 닫힌 지 석 달이오.",
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "tag.elder.low",
+   "group": "4tag",
+   "id": "NPC_ELDER_FIRST_2",
+   "variant": "tag:[low]",
+   "speaker": "elder",
+   "text": "[low] 못골 장터가 닫힌 지 석 달이오.",
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "tag.elder.quietly",
+   "group": "4tag",
+   "id": "NPC_ELDER_FIRST_2",
+   "variant": "tag:[quietly]",
+   "speaker": "elder",
+   "text": "[quietly] 못골 장터가 닫힌 지 석 달이오.",
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "tag.elder.slowly",
+   "group": "4tag",
+   "id": "NPC_ELDER_FIRST_2",
+   "variant": "tag:[slowly]",
+   "speaker": "elder",
+   "text": "[slowly] 못골 장터가 닫힌 지 석 달이오.",
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "tag.elder.quickly",
+   "group": "4tag",
+   "id": "NPC_ELDER_FIRST_2",
+   "variant": "tag:[quickly]",
+   "speaker": "elder",
+   "text": "[quickly] 못골 장터가 닫힌 지 석 달이오.",
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "tag.elder.gentle",
+   "group": "4tag",
+   "id": "NPC_ELDER_FIRST_2",
+   "variant": "tag:[gentle]",
+   "speaker": "elder",
+   "text": "[gentle] 못골 장터가 닫힌 지 석 달이오.",
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "tag.elder.resigned",
+   "group": "4tag",
+   "id": "NPC_ELDER_FIRST_2",
+   "variant": "tag:[resigned]",
+   "speaker": "elder",
+   "text": "[resigned] 못골 장터가 닫힌 지 석 달이오.",
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "tag.elder.sighs",
+   "group": "4tag",
+   "id": "NPC_ELDER_FIRST_2",
+   "variant": "tag:[sighs]",
+   "speaker": "elder",
+   "text": "[sighs] 못골 장터가 닫힌 지 석 달이오.",
+   "previous_text": "",
+   "next_text": ""
+  },
+  {
+   "key": "tag.elder.pause",
+   "group": "4tag",
+   "id": "NPC_ELDER_FIRST_2",
+   "variant": "tag:[pause]",
+   "speaker": "elder",
+   "text": "못골 장터가 닫힌 지 [pause] 석 달이오.",
+   "previous_text": "",
+   "next_text": ""
+  }
+ ]
+}

@@ -1,0 +1,1927 @@
+{
+ "docs_official": {
+  "facts": [
+   {
+    "topic": "0. 전제 — 모델·엔드포인트",
+    "claim": "eleven_v4는 공식 문서에 실제로 있는 최신 대표 모델이고, 우리가 쓰는 Create speech(POST /v1/text-to-speech/{voice_id})로 뽑을 수 있다. 저장소 C:\\workspace\\joseon\\tools\\voice_batch.py 43·46행의 MODEL=\"eleven_v4\", stability 0.5 / similarity_boost 0.75 는 문서 기본값과 같다.",
+    "url": "https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/what-is-eleven-v4.md",
+    "quote": "You can generate with Create speech and Stream speech using model ID `eleven_v4`.",
+    "confidence": "확인"
+   },
+   {
+    "topic": "0. 전제 — 한국어 지원",
+    "claim": "Eleven v4 계열은 90개 넘는 언어를 지원하고 한국어(ko)가 목록에 있다. language_code는 ISO 639-1 두 글자 코드를 받는다.",
+    "url": "https://elevenlabs.io/docs/overview/models",
+    "quote": "The `language_code` parameter accepts ISO 639-1 two-letter codes for most languages.",
+    "confidence": "확인"
+   },
+   {
+    "topic": "1. 오디오 태그 — 지원 모델",
+    "claim": "대괄호 오디오 태그는 Eleven v4와 Eleven v3가 지원하고, 실시간용 eleven_v4_turbo도 지원한다. 같은 태그가 두 모델에서 통한다.",
+    "url": "https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/how-do-audio-tags-work-with-eleven-v3-and-v4.md",
+    "quote": "The same tags work with both models.",
+    "confidence": "확인"
+   },
+   {
+    "topic": "1. 오디오 태그 — 종류(감정·전달·반응)",
+    "claim": "도움말이 드는 갈래 셋: 감정 [curious] [crying] [mischievously] · 전달 [whispers] [shouts] · 사람 반응 [laughs] [clears throat] [sighs]. 다른 도움말에는 [happy] [sad] [angry] [happily] 도 예로 나온다.",
+    "url": "https://elevenlabs.io/docs/eleven-creative/playground/text-to-speech",
+    "quote": "Human reactions: `[laughs]` `[clears throat]` `[sighs]`",
+    "confidence": "확인"
+   },
+   {
+    "topic": "1. 오디오 태그 — 종류(프롬프트 가이드 목록)",
+    "claim": "「Prompting Eleven v4」의 목록: 목소리 계열 [laughs] [laughs harder] [starts laughing] [wheezing] [whispers] [sighs] [exhales] [sarcastic] [curious] [excited] [crying] [snorts] [mischievously] · 효과음 [gunshot] [applause] [clapping] [explosion] [swallows] [gulps] · 실험적 [strong X accent] [sings] [woo]. 실험적 태그는 목소리마다 결과가 덜 고르다고 적혀 있다.",
+    "url": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices",
+    "quote": "may be less consistent across different voices",
+    "confidence": "확인"
+   },
+   {
+    "topic": "1. 오디오 태그 — 자유 서술 태그",
+    "claim": "태그는 정해진 낱말 목록이 아니라 짧은 지시문이다. v4 문서 예시에 [casual], [under his breath], [lower, thoughtful], [sigh], [giggle] 처럼 풀어 쓴 태그가 나온다.",
+    "url": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/eleven-v4",
+    "quote": "Audio tags (e.g. `[whispering]`, `[shouting]`, `[laughing]`) let you direct delivery with fine-grained control.",
+    "confidence": "확인"
+   },
+   {
+    "topic": "1. 오디오 태그 — 자리",
+    "claim": "대괄호로 감싸 연기가 바뀌어야 할 자리에 글 안에 넣는다. Enhance 규칙은 태그가 꾸미는 대사 조각 바로 앞 또는 바로 뒤라고 적는다.",
+    "url": "https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/how-do-audio-tags-work-with-eleven-v3-and-v4.md",
+    "quote": "Wrap a short instruction in square brackets and place it in the text where the delivery should change.",
+    "confidence": "확인"
+   },
+   {
+    "topic": "1. 오디오 태그 — 권장 개수",
+    "claim": "한 줄에 태그 몇 개까지라는 공식 권장 수치는 없다. 「태그를 겹쳐 복합 연기를 만든다」는 조언(Tag combinations)만 있다.",
+    "url": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices",
+    "quote": "typically immediately before the dialogue segment they modify or immediately after.",
+    "confidence": "못 찾음"
+   },
+   {
+    "topic": "1. 오디오 태그 — 쉼",
+    "claim": "v4·v3는 SSML break 태그를 쓰지 못한다. 쉼·속도감은 오디오 태그와 문장 부호로 조절한다.",
+    "url": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices",
+    "quote": "Eleven v4 and Eleven v3 do not support SSML break tags.",
+    "confidence": "확인"
+   },
+   {
+    "topic": "1. 오디오 태그 — [pause] 태그",
+    "claim": "[pause] · [long pause] 는 문서(docs)에는 없고 공식 제품 소개 페이지 FAQ에만 나온다. 문서 근거가 아니므로 시험 뒤에 쓴다.",
+    "url": "https://elevenlabs.io/v4",
+    "quote": "Write [pause] or [long pause] where you want a break.",
+    "confidence": "추정"
+   },
+   {
+    "topic": "1. 오디오 태그 — 한국어 글에 영어 태그",
+    "claim": "한국어(비영어) 글 안에 영어 태그가 먹히는지에 대한 공식 문장은 찾지 못했다. 공식 예시의 태그는 전부 영어이고, 한국어 태그 예시는 없다.",
+    "url": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices",
+    "quote": "Eleven v4 follows audio tags more reliably than earlier models",
+    "confidence": "못 찾음"
+   },
+   {
+    "topic": "1. 오디오 태그 — 글자 과금",
+    "claim": "오디오 태그와 SSML은 요청의 글자 수에 들어간다(= 과금된다). 글자·숫자·문장 부호·공백 모두 센다.",
+    "url": "https://elevenlabs.io/docs/help-center/account/general/how-is-character-length-calculated",
+    "quote": "SSML and audio tags count toward the request's character total.",
+    "confidence": "확인"
+   },
+   {
+    "topic": "1. 오디오 태그 — 한계·목소리 맞춤",
+    "claim": "태그는 아직 완벽하지 않다고 문서가 밝힌다. 일부 태그는 연기 지시가 아니라 효과음으로 읽힐 수 있어 목소리 질감을 풀어 쓰는 편이 낫고, 목소리 성격에 맞는 태그를 써야 한다(진지한 목소리는 장난스러운 태그에 잘 안 따른다).",
+    "url": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/eleven-v4",
+    "quote": "They're not perfect yet, and we're continuing to iterate.",
+    "confidence": "확인"
+   },
+   {
+    "topic": "1. 오디오 태그 — 문맥보다 태그",
+    "claim": "문맥에만 기대는 것보다 명시적인 태그가 더 예측 가능한 결과를 낸다.",
+    "url": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices",
+    "quote": "Explicit dialogue tags yield more predictable results than relying solely on context",
+    "confidence": "확인"
+   },
+   {
+    "topic": "2. voice_settings — v4에서 쓰는 칸",
+    "claim": "Eleven v4(두 변형 모두)는 Stability와 Similarity 두 설정만 쓴다. Style·Speed는 v4에 없고 SSML도 지원하지 않는다. 우리 요청의 {stability, similarity_boost} 는 v4가 쓰는 칸 그대로다.",
+    "url": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/eleven-v4",
+    "quote": "Style and Speed sliders are not available in Eleven v4, and SSML is not supported.",
+    "confidence": "확인"
+   },
+   {
+    "topic": "2. voice_settings — stability",
+    "claim": "stability 기본 0.5. 낮추면 감정 폭이 넓어지고 생성마다 달라지며, 높이면 고정된 기준에 가까워져 단조로워질 수 있다. API 스키마에 최소·최대 값은 적혀 있지 않다(화면 슬라이더는 0~100, 기본 50).",
+    "url": "https://elevenlabs.io/docs/api-reference/text-to-speech/convert",
+    "quote": "Lower values introduce broader emotional range for the voice.",
+    "confidence": "확인"
+   },
+   {
+    "topic": "2. voice_settings — Creative/Natural/Robust 단계",
+    "claim": "현재 공식 문서(v4 안내 · best practices · 제품 가이드 · API 레퍼런스 · v3 도움말)에는 Creative/Natural/Robust 단계나 0.0/0.5/1.0만 허용한다는 문장이 없다. 검색 요약에 옛 v3 안내로만 스쳤고 원문은 확인하지 못했다 — v4에 그대로 적용된다고 볼 근거 없음.",
+    "url": "https://elevenlabs.io/docs/eleven-creative/playground/text-to-speech",
+    "quote": "The default setting of 50 is generally a great starting point for most applications.",
+    "confidence": "못 찾음"
+   },
+   {
+    "topic": "2. voice_settings — similarity_boost",
+    "claim": "similarity_boost 기본 0.75 — 원래 목소리를 얼마나 따를지. 높이면 참조에 더 붙지만 자연스러움을 잃을 수 있다. Eleven v3에서는 Similarity를 쓸 수 없다(v4는 쓴다).",
+    "url": "https://elevenlabs.io/docs/eleven-creative/playground/text-to-speech",
+    "quote": "Similarity is not available for the Eleven v3 model.",
+    "confidence": "확인"
+   },
+   {
+    "topic": "2. voice_settings — style",
+    "claim": "style 기본 0(스타일 과장). 0이 아니면 연산이 늘고 지연이 커질 수 있으며 문서는 늘 0을 권한다. v4에는 Style 칸이 없다 — API가 v4에서 style 값을 무시하는지 오류를 내는지는 문서에 없다.",
+    "url": "https://elevenlabs.io/docs/eleven-creative/playground/text-to-speech",
+    "quote": "In general, we recommend keeping this setting at 0 at all times.",
+    "confidence": "확인"
+   },
+   {
+    "topic": "2. voice_settings — speed",
+    "claim": "speed 기본 1.0, 범위 0.7~1.2(다른 모델). Eleven v3와 v4에서는 Speed를 쓸 수 없다 — 빠르기는 태그·문장 부호로 지시해야 한다.",
+    "url": "https://elevenlabs.io/docs/eleven-creative/playground/text-to-speech",
+    "quote": "Speed is not available for the Eleven v3 model.",
+    "confidence": "확인"
+   },
+   {
+    "topic": "2. voice_settings — use_speaker_boost",
+    "claim": "use_speaker_boost 기본 true(원 화자 유사도 올림 · 지연 조금 늘어남). v3에서는 쓸 수 없다. v4에 대해서는 「설정은 Stability·Similarity 둘」이라고만 하므로 v4에서도 안 쓰이는 것으로 추정 — 모델별 사용 가능 여부는 GET /v1/models 의 can_use_speaker_boost · can_use_style 칸으로 직접 확인할 수 있다.",
+    "url": "https://elevenlabs.io/docs/api-reference/models/list",
+    "quote": "Whether the model can use speaker boost.",
+    "confidence": "추정"
+   },
+   {
+    "topic": "2. voice_settings — clone_strength",
+    "claim": "clone_strength(0~1)는 v4용으로 미세 조정한 전문 음성 복제(PVC)에만 적용된다. 대부분 0에서 시작하고 문제가 있으면 0.5를 써 보라고 한다.",
+    "url": "https://elevenlabs.io/docs/api-reference/text-to-speech/convert",
+    "quote": "Applies only to professional voice clones fine-tuned for the selected v4 model.",
+    "confidence": "확인"
+   },
+   {
+    "topic": "3. previous_text / next_text",
+    "claim": "TTS 레퍼런스의 previous_text · next_text 설명에는 모델 제한 문구가 없다(이어 붙일 때 연속성을 높이는 용도). 다만 Text to Dialogue 레퍼런스는 같은 칸에 「모든 모델이 지원하지는 않는다」고 적는다. v4에서 된다고 명시한 문장은 없고, 요청 잇기 예시가 eleven_v4를 쓰는 점에서 지원으로 추정.",
+    "url": "https://elevenlabs.io/docs/api-reference/text-to-speech/convert",
+    "quote": "The text that came before the text of the current request.",
+    "confidence": "추정"
+   },
+   {
+    "topic": "3. 요청 잇기(previous_request_ids)",
+    "claim": "요청 잇기는 eleven_v3에서는 쓸 수 없다. 가이드의 예시 코드는 model_id \"eleven_v4\" 로 previous_request_ids 를 쓴다 → v4는 지원. 한 번에 최대 3개, 넘으면 400, 요청 id는 2시간 안의 것, 가장 가까운 요청을 맨 뒤에 둔다.",
+    "url": "https://elevenlabs.io/docs/eleven-api/guides/how-to/text-to-speech/request-stitching",
+    "quote": "Request stitching is not available for the `eleven_v3` model.",
+    "confidence": "확인"
+   },
+   {
+    "topic": "3. previous_text와 previous_request_ids 함께",
+    "claim": "둘 다 보내면 previous_text는 무시된다(next 쪽도 같다). 잇는 요청끼리는 같은 모델을 쓸 때 결과가 가장 좋다.",
+    "url": "https://elevenlabs.io/docs/api-reference/text-to-speech/convert",
+    "quote": "In case both previous_text and previous_request_ids is send, previous_text will be ignored.",
+    "confidence": "확인"
+   },
+   {
+    "topic": "3. previous_text 글자 과금",
+    "claim": "previous_text · next_text 가 글자 과금에 들어가는지는 글자 수 계산 도움말에 언급이 없다.",
+    "url": "https://elevenlabs.io/docs/help-center/account/general/how-is-character-length-calculated",
+    "quote": "Every letter, number, punctuation mark, and space in your input text counts toward the total.",
+    "confidence": "못 찾음"
+   },
+   {
+    "topic": "3. seed",
+    "claim": "seed는 0~4294967295 정수. 같은 seed·같은 인자면 같은 결과를 내려고 「최선」을 다하지만 결정성은 보장하지 않는다. 모델별 제한 문구는 없다(v4 전용 언급도 없음). 모델 자체가 비결정적이라 여러 번 뽑아 고르라는 안내가 따로 있다.",
+    "url": "https://elevenlabs.io/docs/api-reference/text-to-speech/convert",
+    "quote": "If specified, our system will make a best effort to sample deterministically",
+    "confidence": "확인"
+   },
+   {
+    "topic": "4. 발음 사전 — 음소 규칙 지원 모델",
+    "claim": "발음 사전의 음소(phoneme) 규칙은 eleven_v4 · eleven_v4_turbo · eleven_flash_v2 · eleven_v3 에서만 동작한다. 다른 모델은 음소 규칙을 건너뛰고 기본 발음을 쓴다(오류 없음).",
+    "url": "https://elevenlabs.io/docs/eleven-api/guides/how-to/text-to-speech/pronunciation-dictionaries",
+    "quote": "Pronunciation dictionary phoneme tags only work with eleven_v4, eleven_v4_turbo, eleven_flash_v2 and eleven_v3 models.",
+    "confidence": "확인"
+   },
+   {
+    "topic": "4. 발음 사전 — 한국어(비영어) IPA",
+    "claim": "영어가 아닌 언어에서 IPA·CMU 발음을 쓰려면 eleven_v4 또는 eleven_v4_turbo 여야 한다 → 우리 조합(eleven_v4 + ko)이 한국어 음소 사전을 쓸 수 있는 경로다. 한국어를 직접 이름 붙여 말한 문장은 없다.",
+    "url": "https://elevenlabs.io/docs/eleven-api/guides/how-to/text-to-speech/pronunciation-dictionaries",
+    "quote": "you will have to switch to the eleven_v4 or eleven_v4_turbo model",
+    "confidence": "확인"
+   },
+   {
+    "topic": "4. 발음 사전 — 요청에 넣는 법",
+    "claim": "pronunciation_dictionary_locators 에 (pronunciation_dictionary_id, version_id) 목록을 넣는다. 순서대로 적용되고 요청당 최대 3개, version_id가 없으면 최신 판. 사전은 처음부터 훑어 첫 일치 하나만 쓰고 대소문자를 구분한다. 사전 규칙이 최종 글자 수(과금)를 바꿀 수 있다.",
+    "url": "https://elevenlabs.io/docs/api-reference/text-to-speech/convert",
+    "quote": "They will be applied in order. You may have up to 3 locators per request",
+    "confidence": "확인"
+   },
+   {
+    "topic": "4. 글 안 IPA(인라인)",
+    "claim": "Eleven v4는 글 안에서 슬래시로 감싼 IPA를 이해한다(예: \"/ˌbaɪoʊˈkemɪstri/\"). 이전 모델보다 일관되지만 목소리·구절에 따라 달라질 수 있어, 여러 번 뽑아 고르고 다른 목소리로도 시험하라고 한다. 한국어 예시는 없다.",
+    "url": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices",
+    "quote": "Eleven v4 understands IPA symbols when they are wrapped in forward slashes in your text",
+    "confidence": "확인"
+   },
+   {
+    "topic": "4. SSML 음소 태그",
+    "claim": "글 안 SSML <phoneme> 태그는 eleven_flash_v2 에서만 된다(CMU Arpabet · IPA, 낱말 하나 단위). v4는 SSML 자체를 지원하지 않으므로 쓰지 않는다.",
+    "url": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices",
+    "quote": "Phoneme tags are only compatible with the `eleven_flash_v2` model.",
+    "confidence": "확인"
+   },
+   {
+    "topic": "4. 별칭(alias)",
+    "claim": "별칭 규칙은 발음 사전 안에서만 쓰며, 낱말을 원하는 소리가 나는 다른 철자·구절로 바꿔 읽게 한다. 음소를 못 쓰는 모델의 대안으로 소개된다. v4에서 별칭이 동작한다고 명시한 문장은 없지만 사전은 API 음성 합성 전반에 적용되므로 될 것으로 추정 — 한국어에서는 「소리 나는 대로 적은 별칭」이 가장 단순한 방법이다.",
+    "url": "https://elevenlabs.io/docs/eleven-api/guides/how-to/text-to-speech/pronunciation-dictionaries",
+    "quote": "use alias tags instead to substitute spellings or phrases that produce the pronunciation you need.",
+    "confidence": "추정"
+   },
+   {
+    "topic": "4. 소리 나는 대로 고쳐 쓰기",
+    "claim": "사전 없이 쓰는 우회책으로, 대본 글 자체를 더 소리 나는 대로 다른 철자로 적는 방법이 도움말에 있다(모델 무관).",
+    "url": "https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/how-can-i-force-a-certain-pronunciation-of-a-word-or-name.md",
+    "quote": "a workaround is to find an alternative spelling and write a word more phonetically.",
+    "confidence": "확인"
+   },
+   {
+    "topic": "5. 한국어 전용 권고",
+    "claim": "한국어 억양·품질에 대한 한국어 전용 공식 권고(문장 부호 · 줄 길이 · 어미 등)는 찾지 못했다. 한국어는 지원 언어 목록에만 나온다.",
+    "url": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/eleven-v4",
+    "quote": "The `language_code` parameter accepts ISO 639-1 two-letter codes for most languages.",
+    "confidence": "못 찾음"
+   },
+   {
+    "topic": "5. language_code의 쓸모",
+    "claim": "language_code는 모델의 언어를 고정하는 동시에 텍스트 정규화 규칙도 그 언어로 고른다. 짧거나 모호한 글(우리처럼 한 줄 대사)에서 특히 쓸모 있다. 모델이 그 코드를 지원하지 않으면 무시된다.",
+    "url": "https://elevenlabs.io/docs/api-reference/text-to-speech/convert",
+    "quote": "Language code (ISO 639-1) used to enforce a language for the model and text normalization.",
+    "confidence": "확인"
+   },
+   {
+    "topic": "5. apply_text_normalization",
+    "claim": "값은 auto(기본) · on · off 셋. auto는 시스템이 숫자 풀어 읽기 등을 알아서 정하고, on은 늘 적용, off는 건너뛴다. 정규화는 모든 TTS 모델에서 기본으로 켜져 있다. 켜면 처리 시간이 조금 는다.",
+    "url": "https://elevenlabs.io/docs/api-reference/text-to-speech/convert",
+    "quote": "This parameter controls text normalization with three modes: 'auto', 'on', and 'off'.",
+    "confidence": "확인"
+   },
+   {
+    "topic": "5. 숫자·날짜·기호",
+    "claim": "숫자·날짜·기호·약어는 대본에서 글자로 풀어 쓰는 것이 공식 권고다 — 같은 글자가 언어마다 다르게 읽히기 때문(한국어라면 「열두 냥」「십이 층」처럼 읽는 법을 대본에 박는 쪽).",
+    "url": "https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/why-are-numbers-dates-symbols-and-acronyms-not-properly-pronounced-or-spoken-in-the-correct-language.md",
+    "quote": "writing numbers, acronyms, dates and symbols fully, in words.",
+    "confidence": "확인"
+   },
+   {
+    "topic": "5. 문장 부호",
+    "claim": "v4는 문장 부호가 연기에 크게 작용한다: 줄임표(...)는 쉼과 무게(망설임·불안 느낌이 같이 붙을 수 있음), 대시(- / —)는 짧은 쉼, 대문자는 강조(한글엔 해당 없음), 따옴표로 강조. 문장 부호는 break·태그보다 덜 일정하다.",
+    "url": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices",
+    "quote": "Ellipses (...) add pauses and weight",
+    "confidence": "확인"
+   },
+   {
+    "topic": "5. 글 구조",
+    "claim": "v4는 글 구조에 크게 좌우된다 — 자연스러운 말투, 제대로 된 문장 부호, 분명한 감정 문맥을 주라고 한다. 모델은 앞뒤 글과의 관계로 뜻을 가늠한다.",
+    "url": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices",
+    "quote": "Use natural speech patterns, proper punctuation, and clear emotional context for best results.",
+    "confidence": "확인"
+   },
+   {
+    "topic": "5. 줄 길이",
+    "claim": "eleven_v4 한 요청 상한은 100,000자(약 100분), eleven_v3는 5,000자. 짧은 줄의 최소 길이 권고(예: 250자 이상)는 현재 문서에서 찾지 못했다. 제품 소개 페이지는 한 번 생성 10,000자라고 달리 적는다(문서와 불일치 — 문서 값이 우선).",
+    "url": "https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/whats-the-maximum-amount-of-characters-and-text-i-can-generate.md",
+    "quote": "Eleven v4 - up to 100,000 characters (~100 minutes of audio)",
+    "confidence": "확인"
+   },
+   {
+    "topic": "5. 목소리와 언어",
+    "claim": "언어는 글이 정하고 억양·발음은 목소리가 정한다. 다만 v4는 참조 목소리와 다른 언어를 뽑을 때 그 언어로 유창하게 말하고, 같은 언어면 원래 억양을 그대로 지킨다 — 한국어 대사는 한국어로 녹음된 목소리가 가장 안전하다.",
+    "url": "https://elevenlabs.io/docs/eleven-creative/playground/text-to-speech",
+    "quote": "The language is determined by the text, while the accent and pronunciation are determined by the voice itself.",
+    "confidence": "확인"
+   },
+   {
+    "topic": "5. 여러 번 뽑기",
+    "claim": "모델은 비결정적이라 원하는 연기를 얻으려면 여러 번 뽑아 고르는 것이 공식 권고다(Text to Dialogue 안내 · IPA 안내 둘 다).",
+    "url": "https://elevenlabs.io/docs/overview/capabilities/text-to-dialogue",
+    "quote": "Several generations might be required to achieve the desired results",
+    "confidence": "확인"
+   }
+  ],
+  "summary": "공식 문서(elevenlabs.io/docs — 모델 · best practices · v4 안내 · 제품 가이드 · API 레퍼런스 · 도움말)만 읽어 정리했다. 저장소 파일은 읽기만 했고 고치지 않았다(C:\\workspace\\joseon\\tools\\voice_batch.py 43·46·380~382행 확인).\n\n결론 다섯 가지.\n1) 태그: eleven_v4는 대괄호 오디오 태그를 지원하고 v3보다 잘 따른다. 갈래는 감정([curious] [crying] [mischievously] [sarcastic] [excited]) · 전달([whispers] [shouts]) · 반응([laughs] [sighs] [clears throat] [exhales]) · 효과음([applause] 등)이고, [lower, thoughtful] 같은 풀어 쓴 지시도 된다. 자리는 「연기가 바뀌는 곳」, 꾸밀 대사 조각 바로 앞이나 뒤. 권장 개수 수치는 없음. 쉼은 SSML break가 안 되므로 태그와 문장 부호로([pause]는 문서가 아닌 제품 소개 페이지에만 있어 추정). 태그는 글자 수에 들어가 과금된다. 한국어 글에 영어 태그가 먹히는지는 공식 문장을 못 찾았다(예시 태그는 전부 영어) — 시범 뽑기로 확인해야 한다.\n2) 설정: v4는 Stability와 Similarity 둘만 쓴다 — 우리 요청의 {stability, similarity_boost} 그대로가 맞고, style · speed는 v4에 없다(빠르기는 태그·문장 부호로). stability 낮춤 = 감정 폭 넓음·들쭉날쭉, 높임 = 단조로움. Creative/Natural/Robust 단계나 허용 값 제한은 현재 문서에서 못 찾음. use_speaker_boost의 v4 지원은 불명확(GET /v1/models 의 can_use_speaker_boost 로 확인 가능).\n3) 문맥: 요청 잇기(previous_request_ids)는 v3에서만 안 되고 가이드 예시가 eleven_v4를 쓴다(최대 3개 · 2시간 안). previous_text/next_text는 TTS 레퍼런스에 모델 제한이 없어 v4 지원으로 추정. 둘 다 보내면 previous_text가 무시된다. seed는 0~4294967295, 최선일 뿐 결정성 보장 없음.\n4) 발음: 발음 사전의 음소(IPA) 규칙은 v4 · v4_turbo · flash_v2 · v3에서만 되고, 영어가 아닌 언어의 IPA는 v4 계열이어야 한다 → 우리 조합이 한국어에서 쓸 수 있는 경로. 글 안에 /IPA/ 로 직접 쓰는 것도 v4가 이해한다(여러 번 뽑아 고르라는 단서). SSML phoneme 태그는 flash_v2 전용이라 못 쓴다. 가장 단순한 방법은 사전 별칭(소리 나는 대로 적은 대체 글)이나 대본 자체를 소리 나는 대로 고쳐 쓰기 — 별칭의 v4 동작은 명시가 없어 추정.\n5) 한국어: 한국어 전용 공식 권고는 없다. 일반 권고 = language_code로 언어와 정규화 규칙 고정(짧은 줄에 특히 유용), apply_text_normalization 기본 auto, 숫자·날짜·기호는 글로 풀어 쓰기, 줄임표는 쉼과 함께 망설임이 붙음, 자연스러운 말투와 분명한 감정 문맥, 여러 번 뽑아 고르기. v4 요청 상한 100,000자, 최소 길이 권고는 못 찾음.\n\n남은 불확실(시범으로 확인할 것): 한국어 글 + 영어 태그 반응 · [pause] 계열 · v4에서 style/speed/use_speaker_boost를 보냈을 때 API 동작 · previous_text의 과금 여부 · 별칭 규칙의 v4 동작.\n\n상태: 끝 · 닫아도 됨 — 조사만 했고 커밋·파일 수정 없음, PD 결정 대기 없음."
+ },
+ "docs_community": {
+  "facts": [
+   {
+    "topic": "0. 모델·엔드포인트",
+    "claim": "eleven_v4는 공식 문서에 실재하는 모델 ID이고(빠른 판 eleven_v4_turbo), 한국어(ko)가 지원 언어 목록에 있다. language_code는 ISO 639-1 두 글자를 받는다. 우리 요청의 model_id·language_code \"ko\"는 문서와 맞는다.",
+    "url": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/eleven-v4.md",
+    "quote": "(옮김) 최고 품질 모델 = `eleven_v4`, 실시간용 = `eleven_v4_turbo` · 지원 언어 목록에 Korean (ko)",
+    "confidence": "확인"
+   },
+   {
+    "topic": "0. 모델·엔드포인트",
+    "claim": "공식 문서끼리 어긋난다: 도움말·태그 문서는 v4를 Create speech(/v1/text-to-speech)에서 model_id로 고르라고 하고, 2026-09-28 변경 기록은 eleven_v4를 Text to Dialogue API로 쓰라고 한다. 커뮤니티 실측은 HTTP text-to-speech 엔드포인트가 v4를 받는다고 보고한다(웹소켓 TTS만 400으로 거절).",
+    "url": "https://elevenlabs.io/docs/changelog/2026/9/28",
+    "quote": "(옮김) 변경 기록: 콘텐츠·장편은 `eleven_v4`를 Text to Dialogue API로 / livekit PR #7516: HTTP text-to-speech는 여전히 받는다",
+    "confidence": "확인"
+   },
+   {
+    "topic": "1. 오디오 태그 — 종류",
+    "claim": "공식 프롬프트 가이드(v4·v3 공용)가 드는 태그: 목소리 계열 [laughs] [laughs harder] [starts laughing] [wheezing] [whispers] [sighs] [exhales] [sarcastic] [curious] [excited] [crying] [snorts] [mischievously] · 효과음 [gunshot] [applause] [clapping] [explosion] [swallows] [gulps] · 실험 [strong X accent] [sings] [woo]. 목록은 닫힌 집합이 아니라고 밝힌다.",
+    "url": "https://elevenlabs.io/docs/best-practices/prompting/eleven-v4",
+    "quote": "(옮김) 이 목록 밖에도 잘 먹는 태그가 더 있을 것이다 — 일부 실험 태그는 목소리마다 일관성이 떨어진다",
+    "confidence": "확인"
+   },
+   {
+    "topic": "1. 오디오 태그 — 종류",
+    "claim": "공식 블로그의 갈래: 감정(excited·playful·mad·bitter·anxious·scared·tired·bored·despair·peaceful·thoughtful 등) · 전달/음량(whispers·shouts·softly·quietly·low·threatening·hushed·barely audible) · 속도/쉼(slowly·rushed·pause·long pause·drawn out) · 반응(laughs·sighs·gasps·clears throat·crying) · 억양/캐릭터 · 효과음. 고정 목록이 아니라 자연어 묘사([starting calm, then losing patience])도 된다.",
+    "url": "https://elevenlabs.io/blog/elevenlabs-audio-tags-list",
+    "quote": "(옮김) 태그는 고정 목록에 묶이지 않는다 — 태그 개수에 정해진 상한도 없다",
+    "confidence": "확인"
+   },
+   {
+    "topic": "1. 오디오 태그 — 자리·개수",
+    "claim": "자리 = 영향을 줄 말 바로 앞(가이드의 보강 프롬프트는 「바로 앞 또는 바로 뒤」). 감정 태그는 다음 태그가 나올 때까지 그 줄에 이어진다. 한 대괄호 안에 쉼표로 묶어 조합한다([whispering, fearful]). 개수 상한은 없지만 감정이 바뀌는 지점에만 새 태그를 넣으라고 권한다. 서드파티 가이드는 「호환되는 태그 최대 2개」를 권한다(비공식).",
+    "url": "https://elevenlabs.io/blog/elevenlabs-audio-tags-list",
+    "quote": "(옮김) 태그는 영향 줄 말 앞에 · 감정은 줄을 따라 이어짐 · 한 괄호 안에 쉼표로 조합",
+    "confidence": "확인"
+   },
+   {
+    "topic": "1. 오디오 태그 — 함정",
+    "claim": "v4는 목소리 연기와 효과음을 함께 배워서 태그를 효과음 요청으로 읽을 수 있다 → 목소리 성질을 분명히 묘사하는 태그([low, gravelly voice])로 쓴다. 목소리의 성격·학습 자료와 맞는 태그를 고르라고 하며(진지한 목소리는 장난스러운 태그에 약함), 태그 준수는 「아직 완벽하지 않다」고 공식이 인정한다. 태그가 소리 내어 읽히면 모델 지원 여부·대괄호(소괄호·중괄호 아님)를 확인하고 다시 뽑는다.",
+    "url": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices.md",
+    "quote": "(옮김) v4는 태그를 가끔 효과음 요청으로 해석할 수 있다 — 목소리 성질을 분명히 적어라",
+    "confidence": "확인"
+   },
+   {
+    "topic": "1. 오디오 태그 — 한국어 글 + 영어 태그",
+    "claim": "공식 한국어 블로그의 예문이 한국어 문장 앞에 영어 태그를 그대로 붙인다([shouts] · [whispers] · [sighs] 뒤에 한국어 대사). 다만 「태그는 영어로 써야 한다 / 다른 언어에서도 같게 먹힌다」는 명시 문장은 어느 공식 페이지에도 없다 — 영어 태그가 한국어 글에 먹힌다는 것은 예문에 근거한 추정이다.",
+    "url": "https://elevenlabs.io/ko/blog/elevenlabs-audio-tags-list",
+    "quote": "(옮김) 예문 꼴: [whispers] + 한국어 대사 · [sighs] + 한국어 대사 — 태그 언어 규칙 문장은 없음",
+    "confidence": "추정"
+   },
+   {
+    "topic": "1. 오디오 태그 — 과금",
+    "claim": "태그도 요청 글자 수에 들어가 과금된다(공백·문장 부호 포함 모든 입력 글자). 커뮤니티 실측도 「[warm] Quiet.」가 태그 포함으로 과금됐다고 보고한다. v4 단가는 API 가격표상 1천 자당 $0.08(v3·Multilingual v2와 같음), /models 실측 character_cost_multiplier 1.0.",
+    "url": "https://elevenlabs.io/docs/help-center/account/general/how-is-character-length-calculated.md",
+    "quote": "SSML and audio tags count toward the request's character total.",
+    "confidence": "확인"
+   },
+   {
+    "topic": "1. 오디오 태그 — 쉼",
+    "claim": "v4·v3는 SSML break 태그를 지원하지 않는다(v4는 SSML 전체 미지원). 쉼은 말줄임표(…)·대시·문장 구조와 태그([pause]·[long pause] 등)로 만든다. 말줄임표는 쉼과 무게를, 대문자는 강조를 준다(대문자는 한글엔 해당 없음).",
+    "url": "https://elevenlabs.io/docs/best-practices/prompting/eleven-v4",
+    "quote": "(옮김) v4·v3는 SSML break 태그 미지원 — 말줄임표가 쉼과 무게를 더한다",
+    "confidence": "확인"
+   },
+   {
+    "topic": "2. voice_settings — 전체 칸",
+    "claim": "API 참조와 파이썬 SDK(VoiceSettings)의 칸은 여섯: stability(기본 0.5) · similarity_boost(기본 0.75) · style(기본 0) · use_speaker_boost(기본 true) · speed(기본 1.0) · clone_strength(0~1, v4용으로 미세조정된 PVC에만). 요청에 넣은 값은 그 요청에만 적용돼 목소리 저장값을 덮는다.",
+    "url": "https://elevenlabs.io/docs/api-reference/text-to-speech/convert.md",
+    "quote": "(옮김) stability 낮을수록 감정 폭 넓음 · clone_strength는 v4용 PVC에만 적용, 대부분 0 권장",
+    "confidence": "확인"
+   },
+   {
+    "topic": "2. voice_settings — v4에서 쓰는 칸",
+    "claim": "v4(두 판 모두)는 Stability와 Similarity 두 칸만 쓴다. Style·Speed 슬라이더는 v4에 없다. Stability = 낮을수록 표현·변화 큼, 높을수록 고정된 기준에 가까움. Similarity = 높을수록 참조 목소리에 붙지만 자연스러움을 잃을 수 있다. 우리 SETTINGS {stability, similarity_boost}는 v4가 실제로 쓰는 두 칸과 일치한다.",
+    "url": "https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/what-is-eleven-v4",
+    "quote": "(옮김) 두 판 모두 Stability·Similarity 두 설정 — Style·Speed 슬라이더는 v4에 없고 SSML 미지원",
+    "confidence": "확인"
+   },
+   {
+    "topic": "2. voice_settings — style·speed를 보내면",
+    "claim": "커뮤니티 실측: v4에 style 0.5·speed 1.1을 보내도 API가 거절하지 않고, 길이·바이트 수가 같은 소리를 돌려줬다(= 조용히 무시). /models 응답에서 eleven_v4는 can_use_style: false. 반면 공식 프롬프트 가이드에는 speed 0.7~1.2 설명이 모델 구분 없이 남아 있어 문서끼리 어긋난다.",
+    "url": "https://github.com/dougiefresh49/comic-reader/issues/213",
+    "quote": "(옮김) API가 받아들였고 길이·바이트가 같았다 — v4는 둘을 무시할 뿐 거절하지 않는다",
+    "confidence": "추정"
+   },
+   {
+    "topic": "2. voice_settings — stability 단계(Creative/Natural/Robust)",
+    "claim": "현재 공식 v4·v3 페이지와 API 참조에는 Creative/Natural/Robust 낱말도, 허용 값 목록도 없다(stability는 0~1 숫자로만 기술). 검색 요약에 잡힌 옛 v3 가이드에만 「태그엔 Creative나 Natural, Robust는 지시 반응이 줄어든다」가 있었다. 0.0/0.5/1.0만 받는다는 말은 서드파티 래퍼와 한 PR의 주장뿐이고, 다른 실측은 stability 0.3이 eleven_v4·v4_turbo·v3_conversational에서 소리를 냈고 1.5는 「1 이하」 검증 오류였다고 보고한다. 즉 v4는 0~1 연속값을 받는 것으로 보인다(0.3과 0.5가 다르게 들리는지는 미검증).",
+    "url": "https://github.com/GetStream/Vision-Agents/pull/956",
+    "quote": "(옮김) stability 0.3이 eleven_v3_conversational·eleven_v4·eleven_v4_turbo에서 소리를 냈다 — ElevenLabs 문서에 0/0.5/1 제한은 없다",
+    "confidence": "추정"
+   },
+   {
+    "topic": "2. voice_settings — v3와의 차이",
+    "claim": "v3는 Similarity·Speaker Boost·Speed를 쓸 수 없다고 공식 제품 가이드가 적는다. v4는 Similarity를 쓴다. use_speaker_boost가 v4에서 먹히는지는 공식 문서에 언급이 없다(커뮤니티 정리표는 「v4 = style·speaker boost 없음」).",
+    "url": "https://elevenlabs.io/docs/product-guides/playground/text-to-speech",
+    "quote": "(옮김) Similarity·Speaker Boost·Speed는 Eleven v3 모델에서 쓸 수 없다",
+    "confidence": "확인"
+   },
+   {
+    "topic": "3. 요청 잇기 — previous_request_ids",
+    "claim": "공식 「요청 잇기」 가이드의 예제가 text_to_speech.convert + model_id eleven_v4 + previous_request_ids를 쓴다 → v4 + /v1/text-to-speech에서 지원. 제한: 최대 3개(넘으면 400) · 가장 가까운 요청을 맨 끝에 · 2시간 이내 · 앞 요청이 완전히 끝나야 함. eleven_v3는 요청 잇기 불가. previous_text와 previous_request_ids를 같이 보내면 previous_text가 무시된다.",
+    "url": "https://elevenlabs.io/docs/eleven-api/guides/how-to/text-to-speech/request-stitching.md",
+    "quote": "(옮김) 요청 잇기는 `eleven_v3` 모델에서 쓸 수 없다 — `previous_request_ids`는 최대 3개, 2시간 이내",
+    "confidence": "확인"
+   },
+   {
+    "topic": "3. 요청 잇기 — previous_text / next_text (TTS 엔드포인트)",
+    "claim": "Create speech 참조에는 previous_text·next_text가 모델 제한 문구 없이 올라 있다(이어 붙일 때 연속성 개선용). v4가 이 두 칸을 실제로 쓰는지 밝힌 공식 문장은 못 찾았다. 커뮤니티 실측: v4 TTS 엔드포인트는 두 칸을 받고 과금하지 않지만 실제 반영 여부는 미검증. 다른 프로젝트는 v3가 두 칸을 400으로 거절해 뺐다고 적는다.",
+    "url": "https://github.com/robbe1999/chaptercast/pull/19",
+    "quote": "(옮김) 실 API: 문맥 칸은 받아들여지고 과금 안 됨 — v4가 실제로 쓰는지는 미검증",
+    "confidence": "추정"
+   },
+   {
+    "topic": "3. 요청 잇기 — Text to Dialogue 쪽 이름",
+    "claim": "Text to Dialogue 엔드포인트(v4 변경 기록에서 추가)는 이름이 다르다: previous_text · future_text(각 최대 100자) · previous_request_ids · next_request_ids(각 최대 3) — 모두 「모든 모델이 지원하지는 않음」. 설정 칸도 settings.stability · settings.similarity다. 총 입력은 요청당 2,000자 이하를 권한다. 우리 TTS 요청의 next_text는 이 엔드포인트에선 future_text에 해당한다.",
+    "url": "https://elevenlabs.io/docs/api-reference/text-to-dialogue/convert.md",
+    "quote": "(옮김) `previous_text`·`future_text` 최대 100자 — 모든 모델이 지원하지는 않음",
+    "confidence": "확인"
+   },
+   {
+    "topic": "3. seed",
+    "claim": "seed는 0~4294967295 정수, 「최선을 다한 결정적 샘플링」일 뿐 같은 결과를 보장하지 않는다. API 참조에 모델별 제한 문구는 없고, fal의 v4 스키마에도 seed가 있다. v4에서 seed가 실제로 재현성을 주는지에 대한 공식 문장은 못 찾았다.",
+    "url": "https://elevenlabs.io/docs/api-reference/text-to-speech/convert.md",
+    "quote": "(옮김) 결정성은 보장되지 않는다 — 0~4294967295 정수",
+    "confidence": "추정"
+   },
+   {
+    "topic": "4. 발음 — 모델별 지원표",
+    "claim": "공식 블로그 표: v4 · v4 Turbo · v3 = 별칭 규칙 O · 음소 규칙 O · 줄 안 IPA(/…/) O · SSML phoneme 태그 X. Flash v2 = 별칭 O · 음소 O · 줄 안 IPA X · SSML phoneme O(영어만). Multilingual v2 = 별칭만. 요청당 발음 사전은 최대 3개(pronunciation_dictionary_locators, 순서대로 적용).",
+    "url": "https://elevenlabs.io/blog/pronunciation-dictionary-guide",
+    "quote": "(옮김) v4에선 슬래시 사이에 IPA를 직접 쓴다 — ElevenAPI 요청당 발음 사전 최대 3개",
+    "confidence": "확인"
+   },
+   {
+    "topic": "4. 발음 — 한국어에서 쓸 수 있는 길",
+    "claim": "영어 밖 언어에서 IPA·CMU 발음을 쓰려면 eleven_v4 / eleven_v4_turbo로 가야 한다고 공식이 적는다 → 한국어 + v4에서 (가) 줄 안 IPA /…/ (나) 사전의 음소 규칙(IPA) (다) 사전의 별칭 규칙(다른 한글 철자로 바꿔 읽히기) 셋이 문서상 가능. IPA는 「이전보다 일관되지만 목소리·구절마다 달라질 수 있다 — 여러 번 뽑아 고르라」고 한다. 한국어 IPA 예시·품질 언급은 없다.",
+    "url": "https://elevenlabs.io/docs/ko/eleven-api/guides/how-to/text-to-speech/pronunciation-dictionaries.md",
+    "quote": "(옮김) 영어 밖 언어의 IPA·CMU 발음은 eleven_v4 또는 eleven_v4_turbo로 전환해야 한다",
+    "confidence": "확인"
+   },
+   {
+    "topic": "4. 발음 — 사전 규칙 API",
+    "claim": "POST /v1/pronunciation-dictionaries/add-from-rules 로 규칙 목록에서 사전을 만든다. 별칭 규칙 = string_to_replace · alias, 음소 규칙 = string_to_replace · phoneme · alphabet. case_sensitive 기본 true, word_boundaries 기본 true(낱말 경계에서만 일치). 사전은 처음부터 훑어 첫 일치만 쓴다.",
+    "url": "https://elevenlabs.io/docs/api-reference/pronunciation-dictionaries/create-from-rules.md",
+    "quote": "(옮김) `word_boundaries` 기본 true — 규칙이 낱말 경계에서만 일치할지 여부",
+    "confidence": "확인"
+   },
+   {
+    "topic": "4. 발음 — 한국어 낱말 경계",
+    "claim": "조사가 붙는 한국어(예: 고유명사+가/는)에서 word_boundaries true인 규칙이 일치하는지, false로 꺼야 하는지에 대한 공식·커뮤니티 자료는 없다. 실제로 한 줄 뽑아 확인해야 한다.",
+    "url": "https://elevenlabs.io/docs/api-reference/pronunciation-dictionaries/create-from-rules.md",
+    "quote": "(없음 — 한국어·CJK 일치 동작을 다룬 문장을 찾지 못함)",
+    "confidence": "못 찾음"
+   },
+   {
+    "topic": "5. 텍스트 정규화",
+    "claim": "정규화는 모든 TTS 모델에서 기본으로 켜져 있다. apply_text_normalization = auto(기본) · on · off. language_code는 모델의 언어와 정규화 언어를 함께 강제한다(지원 안 하는 코드면 무시). apply_language_text_normalization은 폐기 예정이고 일본어 전용. 한국어 숫자·날짜 정규화 품질을 다룬 공식 문장은 없다 — 공식 일반 권고는 숫자·기호를 글자로 풀어 쓰라는 것.",
+    "url": "https://elevenlabs.io/docs/best-practices/prompting/normalization",
+    "quote": "(옮김) 정규화는 모든 TTS 모델에서 기본으로 켜져 있다",
+    "confidence": "확인"
+   },
+   {
+    "topic": "5. 한국어 — 문장 부호·표기 (커뮤니티)",
+    "claim": "한국어 사용자 가이드(커뮤니티, v3·Multilingual v2 기준)의 권고: 쉼표보다 마침표를 자주 써서 호흡을 끊는다 · 긴 수식어는 문장을 나눈다 · 숫자·약어는 소리 나는 대로 한글로 미리 푼다(3.5% → 삼 점 오 퍼센트) · 알파벳+조사는 한글 발음으로(AI가 → 에이아이가) · 띄어쓰기가 결과를 바꾼다 · 태그는 장면 전환 지점에만 쓴다(남발하면 연극조).",
+    "url": "https://tilnote.io/pages/69fb2a5e61d4abc7e5bf841f",
+    "quote": "(옮김) 쉼표보다 마침표를 자주 · 숫자와 약어는 소리 나는 방식으로 미리 정리 · 감정 태그는 양념",
+    "confidence": "추정"
+   },
+   {
+    "topic": "5. 한국어 — 목소리와 억양",
+    "claim": "기본·생성 목소리는 주로 영어 기반이라 다른 언어에서 영어 억양이 묻을 수 있다(일반 문제 해결 문서). v4는 참조 목소리와 출력 언어가 다르면 원래 억양을 옮기지 않고 목표 언어의 자연스러운 발화를 낸다(의도된 변경). Voice Design 목소리는 v4에서 연기력·음질이 옛 모델보다 못할 수 있다. 한국어 억양만 다룬 공식 권고는 없다.",
+    "url": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/eleven-v4.md",
+    "quote": "(옮김) 언어가 다르면 v4는 참조 억양 대신 목표 언어의 유창한 발화를 낸다 — 버그가 아닌 의도",
+    "confidence": "확인"
+   },
+   {
+    "topic": "5. 줄 길이",
+    "claim": "요청당 글자 상한이 출처마다 다르다: 공식 모델 표 eleven_v4 = 100,000자(v3 = 5,000자) · fal = 5,000자 · 커뮤니티 PR = 10,000자. 짧은 줄이 불안정한지, 최소 글자 수 권고(옛 v3 가이드에 있었다고 알려진 것)는 현재 공식 v4·v3 페이지에서 찾지 못했다. 한 줄 대사 길이에 대한 v4 공식 권고는 없다.",
+    "url": "https://elevenlabs.io/docs/overview/models.md",
+    "quote": "(옮김) 글자 상한 표: `eleven_v4` 100,000 · `eleven_v3` 5,000 — 최소 길이 권고 문장은 없음",
+    "confidence": "못 찾음"
+   },
+   {
+    "topic": "5. 문장 구조",
+    "claim": "공식 가이드: v4에서는 문장 부호와 글 구조가 전달에 크게 작용한다 — 표준 문장 부호가 자연스러운 리듬을 주고, 서술 방식으로도 속도를 이끌 수 있다. 출력은 비결정적이므로 일관성이 중요하면 여러 번 뽑아 고르라고 한다.",
+    "url": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices.md",
+    "quote": "(옮김) 문장 부호가 v4의 전달에 크게 영향을 준다 · 글 구조가 출력을 강하게 좌우한다",
+    "confidence": "확인"
+   },
+   {
+    "topic": "실사용 어긋남 — 설정 거절 꼴",
+    "claim": "한 프로젝트는 v4가 voice_settings를 Multilingual v2와 다르게 검증하고, 설정 거절이 모델 오류가 아닌 평범한 422로 온다고 적는다(그래서 400/unsupported_model만 잡으면 놓친다). 같은 글의 「v3/v4 계열 stability는 이산값」 주장은 다른 실측(0.3 통과)과 충돌한다 — 우리 0.5 기본값은 어느 쪽이 맞아도 안전하다.",
+    "url": "https://github.com/wolfhound0376/v0-ashes-of-prometheus/pull/660",
+    "quote": "(옮김) v4는 `voice_settings`를 다르게 검증한다 — 설정 거절은 평범한 422로 온다",
+    "confidence": "추정"
+   }
+  ],
+  "summary": "조사 범위: ElevenLabs 공식 문서(v4 개요·프롬프트 가이드·API 참조·모델 표·도움말·변경 기록·블로그), 파이썬 SDK 소스, GitHub 실사용 보고, 한국어 커뮤니티 가이드. 저장소는 읽기만 했다(C:\\workspace\\joseon\\tools\\voice_batch.py 43~46행 · 380~382행 · generate_one 517행~).\n\n인용 칸 안내: 원문을 그대로 옮긴 인용은 과금 항목 하나뿐이고, 나머지는 「(옮김)」 표시를 단 한국어 요지 + 원문 식별자(칸 이름·모델 ID·숫자)다. 원문 문장은 각 URL에서 확인할 수 있다.\n\n핵심 결론\n1) 태그: v4·v4 Turbo·v3가 대괄호 태그를 지원한다. 고정 목록이 아닌 자연어 지시이고, 영향 줄 말 앞에 두며, 감정은 다음 태그까지 이어지고, 한 괄호 안에 쉼표로 조합한다. 개수 상한은 없지만 감정이 바뀌는 지점에만 넣으라는 것이 공식 권고. 태그는 글자 과금에 포함된다(확인). 한국어 글 + 영어 태그는 공식 한국어 블로그 예문이 그렇게 쓰지만 명시 규칙 문장은 없다(추정).\n2) voice_settings: v4가 실제로 쓰는 칸은 stability · similarity_boost 둘 — 우리 SETTINGS와 일치한다. style · speed는 v4에 없고, 보내면 거절 없이 무시된다는 실측이 있다(추정). Creative/Natural/Robust 단계와 0/0.5/1 제한은 현재 공식 문서에 없고, v4는 0~1 연속값을 받는다는 실측이 있다(추정).\n3) 문맥: previous_request_ids는 v4 + /v1/text-to-speech에서 공식 예제로 지원된다(최대 3 · 2시간 이내 · v3 불가). previous_text / next_text는 v4 TTS 엔드포인트가 받고 과금하지 않지만 실제 반영 여부는 공식·실측 모두 미확인이다. Text to Dialogue에서는 이름이 future_text(100자 상한)다. voice_batch.py가 영수증에 남기는 응답 request-id(537행)는 previous_request_ids 재료로 쓸 수 있다.\n4) 발음: v4는 별칭 규칙 · 음소 규칙(IPA) · 줄 안 IPA(/…/)를 모두 지원하고, 영어 밖 언어의 IPA는 v4 계열에서만 된다고 공식이 적는다. SSML phoneme · break는 안 된다. 한국어 조사 붙은 낱말에서 word_boundaries 일치 동작은 자료가 없다(못 찾음).\n5) 한국어: 한국어 전용 공식 권고는 없다. 정규화는 기본 켜짐(auto/on/off), language_code가 정규화 언어도 강제한다. 커뮤니티 권고는 마침표로 짧게 끊기 · 숫자·약어를 한글로 풀기 · 띄어쓰기 지키기 · 태그 아껴 쓰기.\n\n문서끼리·문서와 실사용이 어긋나는 곳\n- v4를 쓰는 엔드포인트: 도움말은 Create speech, 변경 기록은 Text to Dialogue. HTTP TTS는 실측상 받는다.\n- speed: 도움말은 v4에 없다고 하고, 프롬프트 가이드는 0.7~1.2 설명을 모델 구분 없이 둔다.\n- stability 이산값 여부: 한 PR은 이산이라 하고, 다른 실측은 0.3 통과.\n- 요청당 글자 상한: 공식 표 100,000자 · fal 5,000자 · 커뮤니티 10,000자.\n\n못 찾음: 태그 언어 규칙 명시 문장 · v4에서 previous_text/next_text·seed의 실제 효과 · 짧은 줄 최소 길이 권고 · 한국어 낱말 경계 일치 동작 · 한국어 억양 전용 공식 권고. 이 다섯은 실제 한 줄씩 뽑아 견줘야 확정된다."
+ },
+ "tags": {
+  "tags": [
+   {
+    "tag": "[low]",
+    "axis": "세기·높낮이 — 낮게",
+    "expect": "음높이가 평소보다 한 단 내려가고 가슴 쪽에서 울린다. 크기·빠르기는 그대로여야 한다. 주모에게서 차이가 가장 크게 들려야 한다(밝은 목 → 구미호 쪽 목). 실패 = 높이는 그대로인데 느려지기만 함 · 주모가 음산해짐."
+   },
+   {
+    "tag": "[quietly]",
+    "axis": "세기·높낮이 — 작게",
+    "expect": "음높이는 그대로 두고 크기만 줄며 숨이 조금 섞인다(혼잣말 거리). [low]와 달리 높이가 내려가지 않아야 한다. 실패 = 성대 없는 속삭임으로 넘어감 · 말끝 「-우/-오」가 뭉개져 안 들림."
+   },
+   {
+    "tag": "[slowly]",
+    "axis": "빠르기 — 느리게",
+    "expect": "줄 전체 길이가 기준보다 15~25% 길어지고 낱말 사이가 고르게 벌어진다. 실패 = 첫 낱말만 늘어지고 뒤는 같음 · 모음을 끌어 노래처럼 됨 · 슬픈 감정이 덤으로 붙음."
+   },
+   {
+    "tag": "[quickly]",
+    "axis": "빠르기 — 반 박자 빠르게",
+    "expect": "첫 음절이 바로 나오고(앞 무음이 줄어듦) 줄 길이가 짧아지며 쉼표에서 쉬지 않는다. 발음은 또렷해야 한다 — 주모의 「준비된 답」에 쓸 손잡이. 실패 = 들뜸·신남이 같이 붙음 · 받침이 뭉개짐 · 차이 없음."
+   },
+   {
+    "tag": "[gentle]",
+    "axis": "온도 — 다정",
+    "expect": "자음 닿는 힘이 풀리고 말끝이 둥글게 내려앉는다. 크기는 조금만 줄고 밝아지지는 않는다. 주모 = 달래에게 하는 엄마 말 쪽 · 할매·촌장 = 꾸짖음기가 빠진 걱정. 실패 = [quietly]와 구별 안 됨 · 아기 달래는 과한 톤(이때는 warmly·tenderly를 다음 후보로)."
+   },
+   {
+    "tag": "[cold]",
+    "axis": "온도 — 차가움",
+    "expect": "웃음기와 억양 굴곡이 빠지고 자음이 딱딱해지며 끝이 짧게 끊긴다. 화난 소리는 아니어야 한다. 실패 = 화·위협(으르렁)으로 넘어감 · 주모가 음산해짐(그러면 주모에겐 못 쓰는 태그로 적는다)."
+   },
+   {
+    "tag": "[dry]",
+    "axis": "온도 — 마름",
+    "expect": "억양 폭이 좁아지고 꾸밈이 빠진 담담한 읽기. 빠르기·크기는 그대로, [cold]와 달리 적의가 없다. 할매는 평소가 마른 목이라 기준과 차이가 작을 수 있다(그 자체가 결과). 실패 = 비꼼으로 들림 · 차이 없음."
+   },
+   {
+    "tag": "[tired]",
+    "axis": "상태 — 지침",
+    "expect": "숨이 짧고 힘이 빠져 문장 뒤로 갈수록 크기가 줄어든다. 빠르기는 조금만 느려진다. 촌장의 핵심 태그 — 말끝이 올라가지 않고 내려놓여야 한다. 실패 = 하품·졸린 소리 · 아픈 사람 신음 · 끝이 여전히 올라감."
+   },
+   {
+    "tag": "[resigned]",
+    "axis": "상태 — 내려놓는 말끝",
+    "expect": "마지막 어절(「주시우 · 달이오 · 오시오」)이 힘 없이 길게 내려앉는다. 숨소리는 없어야 [sighs]와 갈린다. 촌장의 끝 올림을 고치는지가 판정 기준. 실패 = 슬픔·울먹임으로 넘어감 · 끝이 그대로 올라감 · [tired]와 구별 안 됨."
+   },
+   {
+    "tag": "[hesitant]",
+    "axis": "상태 — 망설임",
+    "expect": "첫 낱말 앞이나 가운데에 짧은 멈칫이 하나 생기고 낱말 머리가 조심스럽다. 낱말은 대본 그대로여야 한다. 실패 = 「어…」 같은 군소리를 지어 넣음(대본과 달라지므로 탈락) · 더듬어서 낱말이 깨짐."
+   },
+   {
+    "tag": "[firm]",
+    "axis": "상태 — 단호",
+    "expect": "낱말마다 또박또박, 자음에 힘이 실리고 말끝을 짧고 단단하게 내려찍는다. 크기는 커지지 않아야 한다 — 할매의 「낮아지고 또박또박」. 실패 = 호통·호령 · 화난 소리 · 주모가 손님에게 쏘아붙이는 톤."
+   },
+   {
+    "tag": "[holding back]",
+    "axis": "상태 — 삼킴",
+    "expect": "감정이 있는데 누르는 소리 — 크기를 줄이고 낱말 사이가 팽팽하며 끝을 삼켜 짧게 닫는다. 떨림은 거의 없어야 한다. 실패 = 울음 참는 떨림이 크게 남 · [quietly]와 구별 안 됨 · 차이 없음."
+   },
+   {
+    "tag": "[casually]",
+    "axis": "상태 — 능청",
+    "expect": "박자가 느슨해지고 말끝을 툭 던지며 옅은 웃음기가 돈다. 주모 = 손님 다루는 리듬이 살아야 한다. 할매·촌장은 인물 결(농담조 금지)과 부딪치는 태그라 「망가지는지」를 보는 칸. 실패 = 건성·무례 · 요즘 젊은이 말투."
+   },
+   {
+    "tag": "[sighs]",
+    "axis": "소리 — 한숨",
+    "expect": "문장 앞에 숨 내쉬는 소리 하나(0.3~0.8초)가 나고 뒤 문장이 살짝 가라앉는다. 낱말이 더해지지 않아야 한다. 촌장 「화 대신 한숨」에 쓸 수 있는지. 실패 = 「하아」를 글자처럼 읽음 · 연극 같은 과한 한숨 · 숨소리 없이 차이 없음."
+   },
+   {
+    "tag": "[chuckles]",
+    "axis": "소리 — 웃음",
+    "expect": "문장 앞에 짧은 콧웃음 한 번 + 첫 낱말에 웃음기. 주모 = 엄살 섞인 가벼운 웃음이어야 한다. 할매·촌장은 깨지기 쉬운 칸(확인용). 실패 = 큰 웃음·악당 웃음 · 웃음만 딴사람 목소리 · 웃음 없이 그대로."
+   },
+   {
+    "tag": "[pause]",
+    "axis": "소리 — 쉼",
+    "expect": "태그 자리에 0.4~0.8초 무음. 이 태그만 문장 가운데에 놓고 잰다(주모 = 쉼표 뒤 · 촌장 = 「닫힌 지」 뒤 · 할매 = 「서거든」 뒤). 앞뒤 억양이 한 문장으로 이어져야 한다. 실패 = 쉼이 안 생김 · 두 문장으로 끊겨 앞쪽 끝이 떨어짐 · 숨소리가 끼어듦."
+   }
+  ],
+  "sentences": [
+   {
+    "speaker": "jumo",
+    "id": "NPC_JUMO_SEED_1",
+    "text": "그 불씨, 어디 좀 보여 주시우.",
+    "why": "18자 · 음성 있음(assets/audio/voice/NPC_JUMO_SEED_1.wav) · data/dialogue/npc/jumo.dialogue 207줄. 감정 낱말이 없는 부탁 한 줄이라 태그 차이만 들린다 — 길이가 맞는 다른 주모 줄은 「무서워서」「살았수」처럼 감정 낱말이 박혔거나 가면 장치(①) 줄이다. 말끝 「-시우」가 있어 「-우가 -오로 들리는」 문제(say 칸)도 같이 확인되고, 쉼표가 하나 있어 [pause]·[quickly]를 재기 좋다. 시험에선 장면 속뜻(열쇠를 얻는 기쁨)은 빼고 글만 쓴다 — 앞뒤 글(previous/next)도 끄고 뽑아야 태그만 잰다."
+   },
+   {
+    "speaker": "elder",
+    "id": "NPC_ELDER_FIRST_2",
+    "text": "못골 장터가 닫힌 지 석 달이오.",
+    "why": "18자 · 음성 있음(NPC_ELDER_FIRST_2.wav) · data/dialogue/npc/elder.dialogue 20줄. 사실을 전하는 평서문이고 감정 낱말이 없다. 촌장의 고질 문제가 「끝 올림」이라 원래 올라가는 물음 줄(「생각해 보셨소?」)이 아니라 평서 「-이오」로 끝나는 줄이어야 [tired]·[resigned]·[sighs]가 말끝을 내려놓는지 들린다. 쉼표가 없어 [pause]는 「닫힌 지」 뒤에 놓는다."
+   },
+   {
+    "speaker": "shaman",
+    "id": "NPC_SHAMAN_RESPEC_CANCEL",
+    "text": "마음이 서거든 다시 오시오.",
+    "why": "15자 · 음성 있음(NPC_SHAMAN_RESPEC_CANCEL.wav) · data/dialogue/npc/shaman.dialogue 382줄. 굿을 관둘 때 나오는 기능 줄이라 이야기 무게·속뜻이 없고 도호·귀새 판이 같은 글이다. 할매의 평소 결(느리고 마른 목 · 단정)이 그대로 실리는 평서 권유문이어서 [dry]·[firm]·[gentle]의 차이가 기준과 견줘 들리고, 「서거든」 뒤가 자연스러운 쉼 자리라 [pause]·[slowly]를 재기 좋다."
+   }
+  ]
+ },
+ "say": {
+  "lines": [
+   {
+    "id": "EV_JUMO_RETURN_1",
+    "speaker": "jumo",
+    "text": "도사 양반 덕에 살았수.",
+    "heard": "도사 양반 덕에 살았소.",
+    "say_a": "도사 양반 덕에 살았쑤.",
+    "why_a": "원리 가 = 된소리 적기. 「살았수」의 표준 발음은 [사랃쑤](ㅆ받침 뒤 ㅅ 경음화)라 소리는 그대로다. 「쑤」는 표준 어미에 없는 글자라 엔진이 흔한 하오체 「-았소」로 끌고 갈 자리가 없어진다. 근거 = 같은 조사에서 소리가 맞게 난 줄(「잖수」)을 받아쓰기가 「잖쑤」로 적었다. 위험 = 된소리가 세게 튀어 「-수 가볍게 톡」이 거칠어질 수 있다.",
+    "say_b": "도사 양반 덕에 살았수우.",
+    "why_b": "원리 나 = 끝 모음 덧적기. 끝 음절 뒤에 같은 모음 「우」를 한 번 더 적어 ㅜ가 ㅗ로 열릴 틈을 막는다(「수우」는 「소」로 읽을 수 없다). 위험 = 말끝이 늘어져 인물 결 「짧게 떨어뜨림」과 부딪힌다 — 길이가 대조군보다 0.15초 넘게 늘면 탈락."
+   },
+   {
+    "id": "EV_JUMO_RETURN_SLIP",
+    "speaker": "jumo",
+    "text": "도사 양반이 구해 줄 줄 알았어… 알았수.",
+    "heard": "도사 양반이 구해줄 줄 알았어. 알았어.",
+    "say_a": "도사 양반이 구해 줄 줄 알았어… 알았쑤.",
+    "why_a": "원리 가 = 된소리 적기. 이 줄은 엔진이 앞의 「알았어」를 그대로 되풀이해 가면 장치(반말이 샜다가 고쳐 말함)가 통째로 사라졌다. 둘째 낱말 끝을 「쑤」로 적으면 앞 낱말과 글자가 달라져 되풀이가 끊기고, 소리는 표준 발음 [아랃쑤] 그대로다. 위험 = 고쳐 말하는 낱말에 힘이 실려 「들킨 사람」처럼 들릴 수 있다(흘린 것이어야 한다).",
+    "say_b": "도사 양반이 구해 줄 줄 알았어… 알앗수.",
+    "why_b": "원리 다 = 형태 가리기(받침 ㅆ을 ㅅ으로). 「알앗수」도 소리는 [아랃쑤]로 같지만 과거 표지 「-았-」이 글자에서 사라져, 엔진이 「-았어 / -았소」 문법 꼴로 고쳐 읽을 근거가 없어진다. 끝 음절은 「수」 그대로라 된소리 과장도 없다. 위험 = 오타로 보고 다시 「알았어」로 바로잡을 수 있다."
+   },
+   {
+    "id": "NPC_JUMO_NEWS1_HEUK",
+    "speaker": "jumo",
+    "text": "그 개를 잡으셨수? 이제 다들 살겠수.",
+    "heard": "그 개를 잡으셨소? 이제 다들 살겠소.",
+    "say_a": "그 개를 잡으셨쑤? 이제 다들 살겠쑤.",
+    "why_a": "원리 가 = 된소리 적기를 물음(「-셨수?」)과 평서(「-겠수.」) 두 말끝에 한꺼번에. 둘 다 ㅆ받침 뒤라 표준 발음이 [셛쑤]·[겓쑤]다. 한 줄에서 물음 억양에도 통하는지 같이 잰다. 위험 = 된소리가 두 번 이어져 줄이 딱딱해질 수 있다.",
+    "say_b": "그 개를 잡으셨수~? 이제 다들 살겠수~",
+    "why_b": "원리 마 = 맺음 부호 바꾸기(물결). 낱말은 대본과 완전히 같고 부호만 다르다 — 통하면 새 칸 없이 지금 검사(낱말 일치)를 그대로 지난다. 「-수~」는 구어 하우체를 적을 때 흔한 꼴이라, 문어 하오체 「-소.」와 다른 쪽으로 읽힐 것을 기대한다. 위험 = 두 말끝이 다 늘어져 애교스럽게 들릴 수 있다."
+   },
+   {
+    "id": "NPC_JUMO_SEED_1",
+    "speaker": "jumo",
+    "text": "그 불씨, 어디 좀 보여 주시우.",
+    "heard": "그 불씨, 어디 좀 보여주시오.",
+    "say_a": "그 불씨, 어디 좀 보여 주시우우.",
+    "why_a": "원리 나 = 끝 모음 덧적기. 「-시우」는 받침이 없어 된소리 적기를 쓸 수 없다. 「우」를 한 번 더 적어 「-시오」로 정규화될 글자 꼴을 없앤다. 하우체 명령 「-시우」는 원래 살짝 끄는 리듬이라 인물과도 덜 부딪힌다. 위험 = 조르는 듯 늘어지면 「가벼울수록 서늘하다」가 깨진다.",
+    "say_b": "그 불씨, 어디 좀 보여 주시 우.",
+    "why_b": "원리 라 = 말끝 떼기(띄어 적기). 「우」를 홀로 세우면 [우]로밖에 읽을 수 없고, 「-시오」 어미로 묶여 읽히지 않는다. 쉼표가 아니라 띄어쓰기라 쉼은 가장 짧다. 위험 = 「주시」 뒤에서 한 번 끊기고 「우」가 따로 논다 — 끊김이 들리면 탈락."
+   },
+   {
+    "id": "NPC_JUMO_RUMOR_9",
+    "speaker": "jumo",
+    "text": "달래 그 애, 요샌 내 치마꼬리만 붙잡고 다닌다우.",
+    "heard": "달래 그 애, 요새는 내 치마꼬리만 붙잡고 다닌다오.",
+    "say_a": "달래 그 애, 요샌 내 치마꼬리만 붙잡고 다닌다우~",
+    "why_a": "원리 마 = 맺음 부호 바꾸기(물결). 전하는 말 「-다우」가 「-다오」로 들렸다. 낱말은 그대로 두고 마침표만 물결로 바꾼다. 달래 얘기를 하는 다정한 줄이라 살짝 끄는 말끝이 어울린다. 위험 = 효과가 없을 수 있다(글자가 같으니 엔진이 똑같이 고쳐 읽음).",
+    "say_b": "달래 그 애, 요샌 내 치마꼬리만 붙잡고 다닌다우우.",
+    "why_b": "원리 나 = 끝 모음 덧적기. 「다우우」는 「다오」로 읽을 수 없다. 떼어 적기(「다닌다 우.」)는 「다닌다.」로 문장을 맺고 「우」를 야유 소리처럼 따로 읽을 위험이 커서 이 줄에선 쓰지 않았다. 위험 = 늘어짐."
+   },
+   {
+    "id": "NPC_JUMO_MAIN_BLAME",
+    "speaker": "jumo",
+    "text": "다 그 개 때문이우. 그놈만 없으면 장터도 열리겠수.",
+    "heard": "다 그 개 때문이요. 그놈만 없으면 장터도 열리겠소.",
+    "say_a": "다 그 개 때무니우. 그놈만 없으면 장터도 열리겠쑤.",
+    "why_a": "원리 다 + 가 = 소리 나는 대로 적기를 말끝마다 맞는 꼴로. 「때문이우」는 [때무니우]로 이어 읽는다 — 이어 적으면 「이다」의 「이」가 글자에서 사라져 「-이오 → -이요」로 고쳐 읽을 근거가 없어진다. 「열리겠수」는 된소리 적기 [열리겓쑤]. 한 줄에 서로 다른 두 말끝이 있는 경우를 잰다. 위험 = 「때무니우」가 낯선 글자열이라 또박또박 끊어 읽을 수 있다.",
+    "say_b": "다 그 개 때문이우~ 그놈만 없으면 장터도 열리겠수~",
+    "why_b": "원리 마 = 맺음 부호 바꾸기(물결). 낱말은 대본 그대로. 살갑게 남 탓을 하는 줄이라 끄는 말끝이 말맛에 맞는다. 「-이우」와 「-겠수」 두 갈래에 부호만으로 통하는지 한 번에 본다. 위험 = 두 번 늘어져 과하게 능청스러움."
+   },
+   {
+    "id": "NPC_MERCHANT_AFTER_SOE_3_GW",
+    "speaker": "merchant",
+    "text": "허허, 놀이패 재주에 그런 것도 있었수.",
+    "heard": "하하, 놀이패 제주에 그런 것도 있었소.",
+    "say_a": "허허, 놀이패 재주에 그런 것도 있었쑤.",
+    "why_a": "원리 가 = 된소리 적기([이썯쑤] 그대로). 주모와 같은 말끝을 다른 목소리(김 영감)에서 재서, 효과가 목소리에 달렸는지 본다. 위험 = 느릿한 너스레에 된소리가 튄다.",
+    "say_b": "허허, 놀이패 재주에 그런 것도 있었수우.",
+    "why_b": "원리 나 = 끝 모음 덧적기. 김 영감은 「허허 웃음 · 느릿」이 결이라 말끝이 조금 늘어도 인물과 맞는다 — 덧적기의 부작용(늘어짐)이 가장 덜 거슬리는 화자에서 효과만 따로 본다. 위험 = 주모와 리듬이 같아지면 안 된다(인물 결의 하지 말 것)."
+   },
+   {
+    "id": "NPC_MERCHANT_GREET_2_GW",
+    "speaker": "merchant",
+    "text": "오늘은 숫돌이 통 안 나가네. 탈꾼 단검이라도 한 번 갈아 가시우.",
+    "heard": "오늘은 숫돌이 통 안 나가네. 탈꾼 단검이라도 한번 갈아가시오.",
+    "say_a": "오늘은 숫돌이 통 안 나가네. 탈꾼 단검이라도 한 번 갈아 가시우우.",
+    "why_a": "원리 나 = 끝 모음 덧적기. 주모 「주시우」 줄과 같은 말끝 · 같은 원리를 다른 화자에서 되풀이해 견준다. 두 문장짜리 긴 줄 끝에서도 통하는지 본다. 위험 = 권하는 말이 조르는 말로 늘어짐.",
+    "say_b": "오늘은 숫돌이 통 안 나가네. 탈꾼 단검이라도 한 번 갈아 가시 우.",
+    "why_b": "원리 라 = 말끝 떼기(띄어 적기). 「우」를 홀로 세워 「-시오」로 묶이지 않게 한다. 주모 줄과 같은 짝(나 / 라)이라 화자 둘의 결과를 나란히 놓을 수 있다. 위험 = 「가시」에서 끊기고 「우」가 따로 놀 수 있다 — 소리는 같아도 끊김이 들리면 탈락."
+   },
+   {
+    "id": "EV_ENDING_1B",
+    "speaker": "shaman",
+    "text": "주모의 솥은 식었소. 그 곁 짚방석도 비었소.",
+    "heard": "주모의 솥은 식었어. 그 곁 지방석도 비었어.",
+    "say_a": "주모의 솥은 식었쏘. 그 곁 짚방석도 비었쏘.",
+    "why_a": "원리 가 = 된소리 적기([시걷쏘]·[비얻쏘] 그대로). 할매의 하오체 「-었소」가 요즘 반말 「-었어」로 들렸다. 「쏘」는 「어」로 바꿔 읽을 수 없는 글자다. 엔딩의 맺는 줄이라 말끝이 반말이 되면 인물이 무너진다. 위험 = 마른 목에 된소리가 세면 꾸짖는 투가 된다.",
+    "say_b": "주모의 솥은 식엇소. 그 곁 짚방석도 비엇소.",
+    "why_b": "원리 다 = 형태 가리기(받침 ㅆ을 ㅅ으로). 소리는 같고 과거 표지 「-었-」만 글자에서 지워, 「-었어」 꼴로 고쳐 읽을 근거를 없앤다. 끝 음절이 「소」 그대로라 세기가 변하지 않는다 — 할매처럼 느리고 단정한 화자엔 늘이기 · 물결 · 떼기를 쓸 수 없어 이 둘만 남는다. 위험 = 오타로 보고 원래대로 고쳐 읽음."
+   },
+   {
+    "id": "NPC_EOKSOE_FIRST_1_GW",
+    "speaker": "eoksoe",
+    "text": "흑랑 잡은 탈꾼이유? 덕에 길이 좀 조용해졌네유.",
+    "heard": "흥랑잡은 탈꾼이요? 덕에 길이 좀 조용해졌네요.",
+    "say_a": "흑랑 잡은 탈꾼이유우? 덕에 길이 좀 조용해졌네유우.",
+    "why_a": "원리 나 = 끝 모음 덧적기. 충청 「-유」가 표준 「-요」로 들렸다(ㅠ → ㅛ). 「유우」는 「요」로 읽을 수 없다. 억쇠의 결이 「말끝 길게 -유」라 덧적기의 부작용(늘어짐)이 여기선 오히려 맞는 연기다. 위험 = 두 번 다 길면 느끼해진다.",
+    "say_b": "흑랑 잡은 탈꾼이유~? 덕에 길이 좀 조용해졌네유~",
+    "why_b": "원리 마 = 맺음 부호 바꾸기(물결). 충청 말을 글로 적을 때 가장 흔한 꼴이 「-유~」다. 낱말은 대본 그대로라 통하면 새 칸이 필요 없다. 덧적기와 같은 「끄는」 효과를 글자가 아니라 부호로 내는 것이라 두 후보의 차이가 곧 「글자를 바꿔야 하나, 부호로 되나」의 답이다. 위험 = 효과 없음."
+   }
+  ],
+  "notes": "■ 자료 주의\n- 지정된 측정 파일 C:\\Users\\FORYOUCOM\\AppData\\Local\\Temp\\claude\\s\\329325496825\\scratchpad\\va_rows.json 에는 heard · tail_ok 칸이 없었다(592줄 모두 없음 — 받아쓰기 단계가 빠진 판). 같은 폴더 va_report.py 가 하는 방식 그대로 C:\\workspace\\joseon-assets\\reports\\1476_dialogue_voice\\stt.json(214줄)과 id · 글로 이어 붙여 걸렀다. 이은 대본은 C:\\Users\\FORYOUCOM\\AppData\\Local\\Temp\\claude\\s\\329325496825\\scratchpad\\va_join.py (저장소 파일은 손대지 않음).\n- 결과: 214줄 중 말끝 2자 틀림 63줄 — 주모 「-수」 16 · 주모 「-우」 15 · 할매 「-소」 6 · 할매 「-오」 6 · 촌장 8 · 김 영감 4 · 억쇠 4 · 도호 4. 즉 받아쓰기가 있는 건 #1476 판 214줄뿐이고 나머지 378줄은 아직 못 쟀다.\n- 거짓 틀림 3곳: NPC_JUMO_MAIN_4B_GW · NPC_JUMO_NEWS2_MIRROR_GW(「잖수」 → 「잖쑤」)와 NPC_JUMO_INTRO_1 둘째 문장(「잠갔수」 → 「장것쑤」)은 소리는 맞고 적힌 글자만 다르다. 그래서 열 줄에서 뺐고, 오히려 「소리가 맞으면 쑤로 들린다」는 원리 가의 근거로 썼다.\n- 받아쓰기(Whisper) 자체가 옛 말끝을 요즘 말로 고쳐 적는 버릇이 있을 수 있다 — 특히 할매 「-소 → -어」. 그래서 아래 대조군과 귀 판정이 꼭 필요하다.\n\n■ 고른 열 줄\n주모 「-수」 3(짧은 평서 · 가면 장치 줄 · 물음+평서) · 주모 「-우」 3(명령 -시우 · 전달 -다우 · -이우와 -겠수가 섞인 줄) · 김 영감 2(-었수 · -시우) · 할매 「-소」 1(엔딩 줄, 말끝 둘) · 억쇠 「-유」 1(말끝 둘). 열 줄 모두 지금 대본(data/dialogue)과 글이 같고 음성 파일이 있다.\n\n■ 원리 다섯 (후보 스무 칸 배분)\n- 가 된소리 적기(쑤 · 쏘) — 5줄(+섞인 줄 1). ㅆ받침 뒤에만 쓸 수 있다. 소리는 표준 발음 그대로.\n- 나 끝 모음 덧적기(수우 · 우우 · 유우) — 6줄. 어디에나 쓸 수 있지만 늘어진다.\n- 다 형태 가리기(알앗수 · 식엇소 · 때무니우) — 3줄. 소리는 같고 문법 표지만 글자에서 지운다.\n- 라 말끝 떼기(주시 우) — 2줄. 끊김 위험이 커서 적게 넣었다.\n- 마 맺음 부호 바꾸기(물결) — 4줄. 낱말이 대본과 같아 새 칸 없이 지금 검사를 지난다.\n같은 말끝 · 같은 원리 짝을 주모와 김 영감에 겹쳐 놓아(-시우에 나 / 라, -었수에 가 / 나) 목소리에 따라 달라지는지 볼 수 있다.\n\n■ 일부러 안 쓴 표기 (뜻 · 인물이 바뀜)\n- 「석 달이우 → 석 다리우」: 「다리」로 읽힌다 — 이어 적기는 다른 낱말이 안 생기는 줄에만.\n- 「주시우 → 주슈」: 음절 수가 달라지고 억쇠 말끝(-슈)과 겹친다.\n- 「-우 → -유」: 충청 말끝이라 주모가 억쇠가 된다.\n- 느낌표: 세기가 올라가 주모 평소(2)를 깬다.\n- 할매 줄의 늘이기 · 물결 · 떼기: 「느리고 마른 목 · 단정」을 깬다.\n\n■ 시험 설계 제안\n- 줄마다 세 벌: 대조군(표기 없이 지금 글 그대로 다시 뽑기) + A + B. 같은 말끝이 운 좋게 맞은 줄도 있었으니(「쓰겠수」 「고맙수」는 맞게 들림) 대조군 없이는 표기 덕인지 운인지 못 가른다. 여유가 되면 두 번씩.\n- 변수 하나만: 목소리 · 모델 · stability 0.5 · 앞뒤 글(previous/next) 지금 그대로, 연기 태그 없이. 태그는 이긴 표기에 나중에 얹어 다시 확인.\n- 분량: 열 줄 약 240자 × 세 벌 ≈ 750자(두 번씩이면 약 1,500자).\n- 판정: 끝 음절의 모음만 본다(ㅜ인가 ㅗ인가 · ㅗ인가 ㅓ인가 · ㅠ인가 ㅛ인가). 지금 tail_ok(끝 2글자 일치)는 「쑤」를 틀림으로 세니 판정식을 바꿔야 한다. 받아쓰기는 보조, 정본은 귀 — 대조군 · A · B 순서를 섞어 가린 채 듣는다.\n- 부작용 감점: 길이가 대조군보다 0.15초 넘게 늘어남(나 · 마) · 말끝 앞 끊김(라) · 된소리 튐(가) · 낱말이 또박또박 끊김(다).\n- 통과선 제안: 한 원리가 적용된 줄의 80% 넘게 맞고 부작용이 없으면 채택. 어느 것도 못 넘으면 계획 §3대로 칸을 만들지 않는다.\n\n■ 통하면 이렇게 넣는다 (판정 거리)\n- 줄마다 손으로 적는 칸보다 화자 결(첫째 겹)의 「말끝 처리」에 치환 규칙 한 줄로 두는 편이 낫다 — 예: 주모 · 김 영감 「았/었/겠/셨 + 수」 → 「쑤」. 760줄에 손이 안 가고 대본이 바뀌어도 따라간다.\n- 가 · 나 · 다 · 라는 엔진에 보내는 낱말이 대본과 달라져 지금 낱말 일치 검사(DIRECTION_STALE)에 걸린다. 검사는 치환 전 글로 하고 치환은 보내기 직전에 하도록 도구를 고쳐야 한다. 마(물결)만 지금 검사를 그대로 지난다.\n- 가면 장치 줄 EV_JUMO_RETURN_SLIP 은 말끝이 틀리면 장치가 통째로 사라지는 줄이라(지금 음성은 「알았어. 알았어.」) 표기가 정해지면 가장 먼저 두 벌로 다시 뽑을 줄이다."
+ },
+ "scenes": [
+  {
+   "key": "jumo_return",
+   "final": {
+    "scene": "event/jumo_return — 주모 귀환 (도호 판 · 조건 갈래 포함 13줄) · 최종본(검수 반영)",
+    "source": "data/dialogue/event/jumo_return.dialogue (~ start · 귀새 _GW 줄 제외) — 근거: voice_direction_plan_2026-12-06 §0~§5 · storyline_d120 §2.3·§3·§4 · gumiho_reveal §1·§3·§5 · story_depth §2.3·§3·§5 · npcs_v2 §3.5~§3.7 · dialogue_v2 §4.6 · npc/jumo.dialogue(머리말 · 184~197줄 흑랑 앎 · ~seed · ~farewell) · npc/gapdol.dialogue(머리말 숨은 규칙 · ~taken · ~waiting) · npc/dallae.dialogue(~berry_offer · ~berry_done · ~waiting) · data/bosses/jangsanbeom_voices.tres · core/storyline.gd door_ready · tools/voice_batch.py plain() · ui/dialogue_band.gd(자동 넘김 끔) · data/audio/voice_direction.json(지금 쓰는 태그 낱말)",
+    "card": {
+     "where": "못골 주막 마당, 목로 앞(달래 짚방석 · 갑돌 평상이 바로 곁). 장산범을 베고 처음 마을에 선 때 한 번만 서는 강제 장면(Cut). 시간대는 대본에 없다 — 계획서 초안은 낮.",
+     "before": "도호가 정령재에 처음 들어간 때 주모가 「범에게 잡혀갔다」(엎어진 사발 · 식은 솥 · 흰 털). 마을에 들러 말을 건 판이면 갑돌이 매달려 「내 엽전 다 드리겠소」 하고 범굴 의뢰를 맡겼고, 달래는 짚방석에서 울며 기다렸다(산딸기 의뢰를 납치 동안 끝낸 판만 산딸기를 쥐고 기다렸다). 범굴 어둠에선 「살려 주시우」 목소리가 났고(실은 구미호 자신), 장산범은 싸움 중에 — 말을 잃기 전 마지막 말로 — 도호의 이름을 불렀다. 굴 안 일이고, 못골엔 도호의 이름을 아는 사람이 없다(다들 「도사 양반」). 돌아오니 주모가 목로에 흠 하나 없이 서 있다. (범굴 의뢰를 안 받은 판 = 마을에 안 들렀거나 갑돌에게 말을 안 건 판 — 갑돌이 과거형으로 소식을 쏟는다. 도호는 굴에서 이미 주모 목소리를 들었다.)",
+     "knows": "주모(= 구미호): 전부 안다. 납치는 제 계책이고, 범은 저를 막던 것이라 치워진 게 흡족하다. 굴 안 일을 다 보고 있었다. / 도호: 주모가 수상하다는 건 첫 목로부터 알았다. 흑랑 소식을 주모에게 들은 판(가장 흔한 길)이면 앎은 두 번째다 — 그때는 대놓고 물었고(「그건 어떻게 알았나? 난 말한 적 없는데.」) 이번엔 묻지 않는다. 확신은 없고, 제 눈으로 확인할 때까지 결론을 미룬다(달래 부모 찾기를 끝낸 판이면 이미 「정 주지 마라. 정 주면 먹힌다.」까지 혼잣말했다). / 달래(열 살 안팎 고아 · 주모가 거둔 아이): 엄마 같은 사람이 돌아왔다는 것뿐. 속으론 이미 「엄마」다. / 갑돌(주모에게 홀린 들뜬 총각 · 연막 인물): 제가 도사를 보내 주모를 구했다고 믿는다(의뢰 판). 주모가 제게 텅 빈 웃음만 준다는 걸 모른다. / 플레이어: 주모가 구미호인 걸 안다 — 같은 친절이 두 번 읽히는 「아는 긴장」.",
+     "wants": "주모 = 아무 일 없던 일상으로 덮는다 · 은인 대접으로 도호의 정을 끌어낸다(먹으려는데 못 먹는다 — 다정은 덮개가 아니라 사냥 방식이라 온기가 진짜로 건너와야 한다) · 한 번 건드려 반응을 본다. / 도호 = 한 번만 찔러 보고 더 묻지 않는다. / 달래 = 매달린다 · 아껴 둔 것을 내준다. / 갑돌 = 제 공을 주모 앞에 내세우고 값을 치른다(제 국 · 제 자리를 되찾는다).",
+     "arc": "매끈하고 따뜻한 반가움(2) → 앎 한 줄의 서늘함(2 · 가벼울수록 서늘) → 도호의 마른 받아침(2 · 놀라지 않는다) → 주모가 뜸 없이 빠르게 덮음(2) → [조건] 미끄러짐 = 「알았어」 한 마디만 내려앉았다가 제자리 → [조건] 작별 낌새 = 첫 문장은 평소 높이, 「정말로」 한 마디만 장면에서 가장 작은 소리 → 달래의 진짜 기쁨이 터짐(4) → [조건] 산딸기와 엄마 말(가장 느리고 낮되 온기가 가장 많은 자리) → 갑돌의 큰 목이 고요를 깸(4) → 엽전으로 가라앉음(3) → 도호 다섯 글자로 식음(2 · 이 장면에서 도호가 낮아지는 건 여기 한 번). 주모 줄은 처음부터 끝까지 한 번도 흔들리지 않는다 — 온도를 바꾸는 건 달래 · 갑돌 · 도호다.",
+     "mask_step": "L1 앎(장치 ① · 항상 — 흑랑 소식을 들은 판이면 앎 두 번째). 처치 2 이상이고 미끄러짐을 아직 안 본 판 = + L2 미끄러짐(SLIP · 여는 채널은 말씨 하나). 문 조건(장산범 + 불가살이) 참 = + 작별 낌새(FAREWELL — 직전 줄은 언제나 SLIP · 이 걸음이 작별 걸음, 마을을 떠나면 L3 빈자리). 장치 ③ 엄마 말(-니)은 달래가 산딸기를 쥐고 기다린 판만 — 구미호 반말과 소리 결이 겹치지 않게 한다. 납치 동안 멈춘 칸을 이 장면이 한 줄씩 품는다."
+    },
+    "lines": [
+     {
+      "id": "EV_JUMO_RETURN_1",
+      "speaker": "jumo",
+      "text": "도사 양반 덕에 살았수.",
+      "to": "도호 · 목로 너머 마주",
+      "before": "범에게 잡혀갔다던 사람이 목로에 멀쩡히 서 있고, 도호가 막 마당에 들어섰다",
+      "want": "안심시킨다",
+      "surface": "살아 돌아온 고마움 · 반가움 — 평소 손님 맞는 밝기 그대로, 온기는 진짜로 건너온다",
+      "under": "위험했던 적이 없다(납치는 제 계책 · 막던 범이 치워졌다) — 고마움이 너무 매끈하다. 빠지는 건 떨림뿐이고 온기는 그대로다(은인 대접 = 도호의 정을 끌어내는 길)",
+      "level": 2,
+      "pace": "평소 빠르기 · 쉼 없음",
+      "stress": "덕에",
+      "ending": "「-수」 짧게 톡 떨어뜨림 — 올리지 않는다 · 「-소」로 들리지 않게",
+      "avoid": "떨림 · 울먹임 · 숨찬 소리(정말 갇혔던 사람 연기) · 벅차서 숨 섞인 감사 · 말 앞 뜸 · 매끈함을 차갑게 또는 사무적으로 읽기 — 태연함이 단서지 차가움이 단서가 아니다",
+      "engine_text": "[warmly, brightly] 도사 양반 덕에 살았수.",
+      "stability": 0.5,
+      "two_takes": false
+     },
+     {
+      "id": "NPC_JUMO_NEWS1_KNOW_BEOM",
+      "speaker": "jumo",
+      "text": "그 범이 마지막엔 도사 양반 이름을 부르더라며?",
+      "to": "도호 · 목로 너머, 손 놀리며 소문 건네듯",
+      "before": "고맙다는 인사 바로 뒤. 도호는 굴 안 일을 아무에게도 말하지 않았다 — 범이 싸움 중에(말을 잃기 전 마지막 말로) 이름을 불렀고, 못골엔 도호의 이름을 아는 사람이 없다. 「이름을 불렀다」는 것 자체가 굴 안에서만 알 수 있는 일이다",
+      "want": "떠본다",
+      "surface": "목로에 도는 소문을 건네는 호기심 · 가벼운 놀림",
+      "under": "굴 안을 다 보고 있었다 · 도호의 반응을 즐긴다 — 「-더라며?」(전해 들은 척)가 가림막",
+      "level": 2,
+      "pace": "평소보다 살짝 가볍고 빠르게 · 줄 안 쉼 없음",
+      "stress": "이름을",
+      "ending": "「-며?」만 살짝 올림 — 길게 끌지 않는다",
+      "avoid": "의미심장하게 누르기 · 목소리 낮추기 · 「이름을」 앞 뜸 · 뼈 있는 웃음 — 가벼울수록 서늘하다",
+      "engine_text": "[curious, lightly] 그 범이 마지막엔 도사 양반 이름을 부르더라며?",
+      "stability": 0.5,
+      "two_takes": true
+     },
+     {
+      "id": "EV_JUMO_RETURN_KNOW",
+      "speaker": "doho",
+      "text": "굴 속에 갇혀 있던 사람이 잘도 들었군.",
+      "to": "주모 · 목로 너머 마주, 눈을 떼지 않고",
+      "before": "주모가 굴 안에서만 알 수 있는 일(범이 제 이름을 부른 것)을 소문처럼 말했다. 흑랑 소식을 들은 판이면 같은 일이 두 번째다 — 그때는 「그건 어떻게 알았나?」 하고 물었다",
+      "want": "찔러 본다",
+      "surface": "마른 반농담 — 감탄하는 척 · 평소 느긋함과 웃음기 반이 남아 있다",
+      "under": "또 안다 — 지난번엔 물었고 이번엔 묻지 않는다. 확신은 없다. 한 번 찌르고 물러나 제 눈으로 볼 때까지 미룬다",
+      "level": 2,
+      "pace": "줄 안은 평소 느긋함 그대로 · 뜸 없이. 처치 2 판(L2 「받아치되 한 박자 늦게」)의 늦음은 줄 앞 간격 = 재생 쪽 일이다 — 같은 음성이 L1 · L2 두 판에 쓰이니 엔진 글로는 기대하지 않는다",
+      "stress": "잘도",
+      "ending": "「-군」 내려놓음 · 끌지 않는다(이 줄에서는 목을 낮추지 않는다 — 낮아짐은 끝줄 몫)",
+      "avoid": "놀람 · 이제야 알아챈 반응 · 따지는 톤 · 추궁 · 목소리 높임 · 눈 가늘게 뜬 의심 연기 · 비꼬는 웃음 — 의심은 소리가 아니라 다음 줄의 길이로",
+      "engine_text": "[dry, casually] 굴 속에 갇혀 있던 사람이 잘도 들었군.",
+      "stability": 0,
+      "two_takes": false
+     },
+     {
+      "id": "EV_JUMO_RETURN_KNOW_ANS",
+      "speaker": "jumo",
+      "text": "무서워서 귀만 열어 뒀수.",
+      "to": "도호 · 목로 너머 마주",
+      "before": "도호가 「갇혀 있던 사람이 잘도 들었군」 하고 찔렀다",
+      "want": "흘려 넘긴다",
+      "surface": "엄살 섞인 가벼움 — 손님 농을 받아넘기는 장사 리듬",
+      "under": "준비된 답 — 찔린 자리가 없다. 생각할 틈 없이 나오는 빠르기가 단서",
+      "level": 2,
+      "pace": "줄 안에서 평소보다 빠르게 · 첫 음절 앞 숨 · 뜸 없음(반입 때 앞 무음도 가장 짧게) · 줄 안 쉼 없음. 「도호 말끝에 바로 붙는다」는 재생 쪽 일이다 — 대화 띠가 눌러 넘기는 방식이라 음성으로는 줄 안 빠르기만 만든다",
+      "stress": "귀만",
+      "ending": "「-수」 가볍게 톡 · 짧게",
+      "avoid": "당황 · 머뭇거림 · 변명조 · 말 앞 헛웃음으로 시간 벌기 · 정말 무서웠던 떨림 · 알고 웃는 웃음(뼈 있는 톤)",
+      "engine_text": "[quickly, lightly] 무서워서 귀만 열어 뒀수.",
+      "stability": 0.5,
+      "two_takes": false
+     },
+     {
+      "id": "EV_JUMO_RETURN_SLIP",
+      "speaker": "jumo",
+      "text": "도사 양반이 구해 줄 줄 알았어… 알았수.",
+      "to": "도호 · 목로 너머 마주(혼잣말이 아니다 — 「도사 양반이」는 도호를 부르며 하는 말)",
+      "before": "[조건: 처치 2 이상 · 미끄러짐 아직] 「귀만 열어 뒀수」로 넘긴 바로 뒤 — 납치 동안 못 본 L2 칸을 이 줄이 품는다",
+      "want": "추어올린다",
+      "surface": "믿고 기다렸다는 살가운 고마움",
+      "under": "「알았어」 = 제 목소리(구미호 반말) — 계책대로 움직여 준 데 대한 만족. 들킨 게 아니라 흘린 것이라 고쳐 말하되 수습하지 않는다. 이 칸이 여는 채널은 말씨 하나다 — 높이 · 빠르기까지 한꺼번에 어긋나면 흘린 게 아니라 의도한 연기가 된다",
+      "level": 2,
+      "pace": "「도사 양반이 구해 줄 줄」까지 평소 빠르기 · 평소 높이 → 「알았어」에서만 반 단 내려앉고 온기가 빠진다(늘이지 않는다) → 말줄임표에서 짧은 쉼(한 박 안 됨) → 「알았수」 평소 빠르기",
+      "stress": "알았어",
+      "ending": "「알았어」 낮고 평평하게 짧게 내려놓음 → 「알았수」 평소 높이로 톡 떨어뜨림. 엄마 말 줄과 가르는 기준: 엄마 말 = 낮고 느리되 온기가 가장 많다 / 미끄러짐 = 낮되 평평하고 짧다",
+      "avoid": "허둥댐 · 헛기침 · 말 더듬(들켜서 수습하는 연기) · 문장 전체를 낮고 느리게(구절 내내 구미호 목) · 「알았어」를 음산하게 또는 속삭임으로 · 엄마 말 줄과 같은 소리 결 · 쉼을 길게 끌기 · 「알았수」를 만회하듯 지나치게 밝게 · 매끈함을 차갑게 읽기",
+      "engine_text": "[warmly] 도사 양반이 구해 줄 줄 알았어… [lightly] 알았수.",
+      "stability": 0.5,
+      "two_takes": true
+     },
+     {
+      "id": "EV_JUMO_RETURN_FAREWELL",
+      "speaker": "jumo",
+      "text": "이제 다 됐수. 정말로.",
+      "to": "도호에게 하는 말 꼴 · 「정말로」는 눈이 도호에게서 떠난 혼잣말",
+      "before": "[조건: 문 조건 참 = 장산범 + 불가살이] 직전 줄은 언제나 미끄러짐 「구해 줄 줄 알았어… 알았수.」 — 평소 높이로 고쳐 말한 바로 뒤. 이 걸음이 작별 걸음이 된다",
+      "want": "다독인다",
+      "surface": "고생이 끝났다는 안도 · 수고했다는 다독임",
+      "under": "제 준비가 끝났다(막던 범 없음 · 불씨는 도사 손에 있다 · 문 열 손) — 매듭은 자기 일에 짓는 것이고, 「정말로」는 자기에게 하는 확인",
+      "level": 2,
+      "pace": "「이제 다 됐수.」는 평소 하우체 높이 · 빠르기로 다독이듯 맺는다 · 마침표에서 한 박 · 가라앉는 건 「정말로」 한 마디만(세기 1 · 작게)",
+      "stress": "다",
+      "ending": "「됐수」 부드럽게 내려놓음 · 「정말로」 작고 낮게, 흐리지 않고 맺는다",
+      "avoid": "첫 문장부터 가라앉기(미끄러짐에 이어 두 줄 내리 가라앉으면 주모가 흔들린 것으로 들린다) · 슬픔 · 아쉬움 · 작별의 물기 · 한숨 · 「정말로」를 의미심장한 속삭임으로 · 예언조",
+      "engine_text": "[warmly, calm] 이제 다 됐수. [quietly] 정말로.",
+      "stability": 0.5,
+      "two_takes": true
+     },
+     {
+      "id": "EV_JUMO_RETURN_DALLAE",
+      "speaker": "dallae",
+      "text": "엄마! 아니, 주모!",
+      "to": "주모 · 달려와 치마폭에 얼굴을 묻으며",
+      "before": "지문 — 달래가 달려와 주모 치마폭에 안긴다. 납치 동안 짚방석에서 울며 기다렸다(말을 건 판이면 「엄마, 아니, 주모가 없어요.」를 한 번 들었다)",
+      "want": "매달린다",
+      "surface": "터지는 반가움 → 제풀에 멈칫(부끄러움) → 그래도 기쁨",
+      "under": "속으론 이미 엄마다 — 먼저 나온 「엄마」가 진심(주모는 고쳐 주지 않는다)",
+      "level": 4,
+      "pace": "숨차게 빠름 · 「엄마!」 뒤 숨 한 번 · 「아니,」만 짧고 작게 · 「주모!」 다시 크게",
+      "stress": "엄마",
+      "ending": "「주모!」 짧게 올려 터뜨림 — 울음으로 늘어지지 않는다",
+      "avoid": "통곡 · 울음 섞인 늘임 · 아기 말투 · 「아니,」를 혼날까 봐 겁먹은 정정으로(부끄러워서다) · 「주모!」까지 멈칫한 작은 소리로 · 세 마디를 같은 크기로",
+      "engine_text": "[excited, breathless] 엄마! [flustered] 아니. [happily] 주모!",
+      "stability": 0.35,
+      "two_takes": true
+     },
+     {
+      "id": "EV_JUMO_RETURN_BERRY",
+      "speaker": "dallae",
+      "text": "산딸기요. 안 먹고 기다렸어요.",
+      "to": "주모 · 품 안에서 올려다보며 손바닥을 펴 내밀고",
+      "before": "[조건: 산딸기를 쥐고 기다린 판] 안긴 채. 주모가 기침을 해서 낫게 하려고 달래가 부탁한 산딸기다(도호가 따다 줬다). 납치 동안 「주모 오면 줄래요. 안 먹고 기다릴래요」 하고 쥐고 있었다",
+      "want": "내준다",
+      "surface": "아껴 둔 것을 내주는 뿌듯함 · 수줍음",
+      "under": "안 올까 봐 참아 온 걱정 — 「기다렸어요」에만 묻어난다",
+      "level": 2,
+      "pace": "「산딸기요.」 짧고 또박 · 숨 한 번 · 둘째 문장은 조금 느리게",
+      "stress": "안 먹고",
+      "ending": "「-어요」 살짝 젖어 낮게 떨어짐 — 터뜨리지 않는다",
+      "avoid": "울음 터짐 · 훌쩍임 · 칭찬을 조르는 톤 · 제 공 자랑(바로 뒤 갑돌의 「내가 보냈소」와 갈려야 한다 — 달래는 내주는 마음) · 말끝을 길게 늘이는 응석(품에 기댄 작은 응석은 된다) · 아기 말투 · 또박또박 선언하는 어른스러운 담담함",
+      "engine_text": "[shyly] 산딸기요. [softly] 안 먹고 기다렸어요.",
+      "stability": 0.5,
+      "two_takes": false
+     },
+     {
+      "id": "EV_JUMO_RETURN_BERRY_JUMO",
+      "speaker": "jumo",
+      "text": "우리 달래가 이걸 다 쥐고 있었니?",
+      "to": "달래 · 품에 안은 아이에게 얼굴 가까이 — 곁에 누가 있든 아이에게만",
+      "before": "[조건: 산딸기 판] 달래가 산딸기를 내밀며 「안 먹고 기다렸어요」",
+      "want": "받아 준다",
+      "surface": "꾸밈없는 엄마의 다정 · 대견함 — 이 장면에서 가장 느리고 낮되 온기가 가장 많다",
+      "under": "정을 통째로 내준 아이 = 먹이가 익어 간다. 다정이 진짜라서 무섭다 — 소리로는 아무것도 새지 않는다",
+      "level": 2,
+      "pace": "장면에서 가장 느리게(느림은 이 줄 한 곳에만 둔다) · 「우리 달래가」 뒤 짧은 숨",
+      "stress": "다",
+      "ending": "「-니?」 부드럽게 살짝만 올림 — 하우체 「-수」 리듬도, 구미호 반말(-어 · -네 · -지)도 아닌 엄마 말. 미끄러짐 줄의 「알았어」(낮되 평평하고 짧다)와 소리 결이 겹치지 않게 온기를 가득 싣는다",
+      "avoid": "음산함 한 방울 · 탐내는 낮은 숨이나 속삭임 · 온기 빠진 평평한 낮음(미끄러짐 줄의 결) · 손님 대하는 장사 리듬 · 과장된 아이 어르기 · 울컥함",
+      "engine_text": "[gentle, slowly] 우리 달래가 이걸 다 쥐고 있었니?",
+      "stability": 0.5,
+      "two_takes": true
+     },
+     {
+      "id": "EV_JUMO_RETURN_GAP_PAST",
+      "speaker": "gapdol",
+      "text": "주모가 범한테 잡혀갔었다오! 도사 양반이 구했다지?",
+      "to": "도호 · 평상에서 뛰어와 코앞에서",
+      "before": "[조건: 범굴 의뢰를 안 받은 판 — 마을에 안 들렀거나 갑돌에게 말을 안 건 판] 주모가 돌아와 달래를 안고 있다. 갑돌은 도사가 모르는 줄 알고 소식을 쏟는다. 도호는 앞에서 이미 「갇혀 있던 사람」이라 받았고 굴에서 주모 목소리도 들었다",
+      "want": "알린다",
+      "surface": "큰일 소식을 신나서 떠벌리는 들뜬 흥분 → 감탄 섞인 확인",
+      "under": "",
+      "level": 4,
+      "pace": "빠르게 쏟음(서두름은 느낌표와 짧은 문장이 만든다) · 두 문장 사이 숨 한 번",
+      "stress": "잡혀갔었다오",
+      "ending": "「-다오!」 크게 터뜨림 · 「구했다지?」 감탄하며 올림",
+      "avoid": "지금 벌어지는 일처럼 다급한 구조 요청 톤(이미 끝난 일이다) · 달래 줄과 같은 숨찬 흥분(갑돌은 큰 목이다) · 「내가 보냈소」 줄의 자랑과 울먹임을 옮겨 오기(이 판에선 보낸 적이 없다) · 점잖은 보고조 · 의심 섞인 물음",
+      "engine_text": "[excited, eager] 주모가 범한테 잡혀갔었다오! [amazed] 도사 양반이 구했다지?",
+      "stability": 0.35,
+      "two_takes": true
+     },
+     {
+      "id": "EV_JUMO_RETURN_GAP",
+      "speaker": "gapdol",
+      "text": "주모! 살아 왔소! 내가 도사 양반을 보냈소!",
+      "to": "주모 · 평상에서 뛰어들며 — 세 마디 다 주모를 향한다(도호는 곁에서 듣는다)",
+      "before": "달래가 주모에게 안겨 있는 조용한 자리(산딸기 판이면 엄마 말 바로 뒤) — 그 고요를 큰 목이 깬다",
+      "want": "내세운다",
+      "surface": "큰 목의 기쁨 → 울먹이는 제 공 자랑",
+      "under": "나를 봐 달라 — 숨기지도 못한다. 주모는 대답하지 않는다(그에겐 웃음만 흘리는 얼굴)",
+      "level": 4,
+      "pace": "빠름 · 세 마디가 계단처럼 커짐 · 앞 두 마디는 큰 목 · 셋째 앞에서 목이 멘 숨",
+      "stress": "내가",
+      "ending": "「보냈소!」 목이 메어 끝이 갈라짐 — 「-소」는 또렷이",
+      "avoid": "점잖음 · 절제 · 세 마디를 같은 크기로 · 첫 마디부터 말이 뭉개지는 통곡 · 셋째 마디를 울음기 없는 또렷한 자랑으로 · 웃기려는 희극 과장 · 느끼한 구애 톤",
+      "engine_text": "[overjoyed, loud] 주모! 살아 왔소! [tearful, proud] 내가 도사 양반을 보냈소!",
+      "stability": 0.3,
+      "two_takes": true
+     },
+     {
+      "id": "EV_JUMO_RETURN_GAP_PAY",
+      "speaker": "gapdol",
+      "text": "약조한 엽전이오. 이제 주모 국을 다시 먹겠소.",
+      "to": "첫 문장 = 도호(꾸러미를 내밀며) · 둘째 문장 = 반은 주모 들으라고",
+      "before": "의뢰가 끝났다. 의뢰 판 = 납치 때 「내 엽전 다 드리겠소」 하고 약조했고 방금 울며 자랑했다 / 과거형 판 = 약조도 울음도 없이 바로 이 줄이 온다(같은 음성이 두 갈래에 다 쓰인다). 납치 동안엔 「주모가 없으니 국도 없소. 내 아침은 누가 퍼 주오?」 했다",
+      "want": "갚는다",
+      "surface": "가라앉은 또박한 셈 → 들뜬 웃음",
+      "under": "내 국 · 내 자리를 되찾았다(주모를 다시 갖는다) — 숨기지 못하고 다 보인다. 기쁨의 한가운데는 주모의 무사가 아니라 제 몫이다",
+      "level": 3,
+      "pace": "앞 줄보다 느려짐 · 첫 문장 또박 · 둘째 문장은 웃음이 섞여 조금 빨라진다",
+      "stress": "주모",
+      "ending": "「먹겠소」 웃으며 밝게 떨어뜨림",
+      "avoid": "주모가 무사해 다행이라는 헌신 톤 · 웃기는 헤벌쭉(우스꽝스럽게 쓰지 않는다) · 「약조한」에 힘 싣기(의뢰를 안 받은 판에도 쓰인다) · 사무적인 셈 치르기 · 점잖은 인사 · 여전히 울부짖기 · 도호에게 깍듯한 감사 연설",
+      "engine_text": "[sincerely] 약조한 엽전이오. [happily] 이제 주모 국을 다시 먹겠소.",
+      "stability": 0.5,
+      "two_takes": false
+     },
+     {
+      "id": "EV_JUMO_RETURN_DOHO",
+      "speaker": "doho",
+      "text": "멀쩡하구먼.",
+      "to": "주모 · 엽전을 받아 들고 주모를 위아래로 한 번 본 뒤 — 반은 혼잣말",
+      "before": "갑돌의 엽전과 「주모 국을 다시 먹겠소」 — 마당이 다 기쁘다. 범에게 잡혀갔다 온 사람 몸에 흠 하나 없다",
+      "want": "짚는다",
+      "surface": "무심한 안부 한마디 — 다행이라는 말 꼴",
+      "under": "「범굴에 갇혔던 사람치곤 너무」를 삼켰다 — 의심은 말이 아니라 짧아짐으로(앞 줄 스무 자 → 다섯 자). 이 장면에서 도호의 목이 낮아지는 유일한 자리",
+      "level": 2,
+      "pace": "줄 안에선 한 호흡에 툭, 느리지 않게. 앞 줄을 받기 전 반 박자는 재생 쪽 일이다(눌러 넘기는 대화 띠라 음성으로는 못 만든다)",
+      "stress": "멀쩡",
+      "ending": "「-구먼」 낮고 평평하게 떨어뜨림 · 끌지 않는다",
+      "avoid": "평소 「-구먼」의 흥과 웃음기 · 앞 줄(갑돌의 기쁨)에 끌려 올라간 밝은 톤 · 적대 · 비꼼 · 의미심장하게 늘이기 · 다행이라는 따뜻함 · 한숨",
+      "engine_text": "[flat, low] 멀쩡하구먼.",
+      "stability": 0,
+      "two_takes": false
+     }
+    ],
+    "notes": "저장소 파일은 고치지 않았다(읽기만). 13줄 모두 assets/audio/voice에 기존 wav가 있어 다시 뽑으면 덮어쓴다. 반영 뒤 13줄의 engine_text를 voice_batch.py의 plain()과 같은 식으로 대본(jumo_return.dialogue)과 다시 대조했다 — 전부 일치, 태그는 줄당 셋 이하 · 태그당 두 낱말 이하. 소리 태그는 이 장면에 0개다.\n\n■ 고쳐야 함 — 전부 반영(대본·문서로 확인함)\n- 도호가 아는 것(카드 knows · KNOW): 「처음 드는 의심」을 걷었다. jumo.dialogue 184~197줄에서 흑랑 소식을 들은 판의 도호는 이미 「그건 어떻게 알았나? 난 말한 적 없는데.」 하고 물었다. 이 장면은 「이번엔 묻지 않는다」다. under · avoid(놀람 · 이제야 알아챈 반응) · pace를 고치고 mask_step에 「앎 두 번째」를 넣었다.\n- KNOW_ANS: 단서인 빠르기를 음성 안으로 옮겼다 → `[quickly, lightly]`. 「말끝에 붙는다」는 재생 쪽 일이라고 갈라 적었다(dialogue_band.gd auto_advance = false 확인).\n- GAP_PAST: `hurried`가 avoid의 「다급한 구조 요청」을 부른다 → `[excited, eager]`. 두 벌째는 `[loud, excited]`.\n\n■ 권함 · 참고 — 반영\n- 주모 목적에 D-120 「끝까지 다정 — 먹으려는데 못 먹는다」를 넣고, 첫 줄 · SLIP의 avoid에 「차갑게 · 사무적으로 읽기」를 보탰다. 첫 줄 태그는 `[warmly, brightly]`(grateful = 벅찬 감사 위험).\n- 도호 첫 줄 `[dry, casually]`(둘 다 이미 쓰는 낱말). low는 끝줄 `[flat, low]`에만 둬 낮아짐이 한 번만 일어난다.\n- BERRY: 「칭찬받고 싶다 · 자랑」을 걷고 「내주는 마음」으로 — before에 기침 · 도호가 땄다는 사실, avoid에 칭찬 조르기 · 제 공 자랑. 태그 `[shyly]`.\n- BERRY_JUMO: `tenderly` → 이미 쓰는 `gentle`. 「뭉개진」 삭제. 미끄러짐 줄과 가르는 기준을 두 줄에 다 적었다.\n- GAP: 울먹임을 셋째 마디로 옮기고 앞에 큰 목을 실었다. GAP_PAY: 두 갈래에 다 맞게 `[sniffles]`를 빼고 `[sincerely]` · under = 「내 국 · 내 자리를 되찾았다」 · 「약조한」에 힘 금지.\n- DALLAE: 「아니,」만 멈칫하도록 마침표로 나눈 판(태그 셋 = 상한)을 첫 벌로. 두 벌째 = 초안 `[excited, breathless] 엄마! [flustered] 아니, 주모!`.\n- before 사실 맞춤: GAP_PAST 조건(「마을에 안 들른 판」이 아니라 「의뢰를 안 받은 판」) · 달래 인용을 대본 글로 · 카드에 「산딸기 판만」.\n- 새 낱말 줄이기: KNOW_BEOM `playful` → `[curious, lightly]`(두 벌째 `[curious, teasing]` — 둘 다 쓰던 낱말). slowly는 엄마 말 한 곳, quietly · softly는 한 번씩만.\n\n■ 물리치거나 고쳐 받은 것\n- BERRY의 want를 「칭찬을 청한다」로(검수 2): 물리쳤다. gapdol.dialogue 머리말과 story_depth §5가 달래 = 내주는 마음 / 갑돌 = 갖고 싶은 마음으로 가르고, 이 장면이 바로 그 대비다. 다만 「건넨다」가 손동작이라는 지적은 옳아 want = 「내준다」로 했다.\n- SLIP 첫 벌 `[warmly, low]`(검수 2): 첫 벌은 `[warmly]`만. 태그는 문장 앞에 붙어 「구해 줄 줄」 전체가 낮아지는데, gumiho_reveal §1 · §3 L2는 이 칸이 여는 채널을 말씨 하나로 정했다. `[warmly, low]`는 두 벌째로 견준다.\n- FAREWELL `[softly, slowly]` 한 태그(검수 2): 첫 벌로는 물리쳤다. 대본 27~36줄과 storyline.gd door_ready로 확인하니 이 줄 앞은 언제나 SLIP이라, 줄 전체가 가라앉으면 주모가 두 줄 내리 가라앉는다. 첫 벌 = `[warmly, calm] 이제 다 됐수. [quietly] 정말로.`, 두 벌째 = 둘째 태그 없는 판(속삭임 걱정 견줌). want = 「다독인다」는 받았다.\n- KNOW 태그 `[dry, low]` 그대로(검수 1): 검수 2의 근거(인물 결 「오르면 낮아진다」)를 따라 바꿨다.\n- 「범이 싸움 막바지에」(검수 1): jangsanbeom_voices.tres를 보니 이름 부름은 2단계 셋째 줄이고 3단계는 말이 없다 → 「말을 잃기 전 마지막 말」로 적었다. 주모의 「마지막엔」과도 맞는다.\n- GAP `shouting`(검수 2): 갑돌 두 줄의 큰 목 낱말을 하나로 맞추려 `loud`로 했다. 두 벌째 = 초안 판.\n\n■ 시범에서 재야 할 것(엔진 글로는 못 푸는 것)\n- 앞뒤 글이 비는 일곱 줄(SLIP · FAREWELL · DALLAE · GAP_PAST · GAP · GAP_PAY · DOHO): voice_batch.py가 조건문 · 지문에서 앞 글을 끊는다. voice_pilot.py에서 previous_text를 손으로 채워 [빈 판 / 채운 판]을 견주기를 권한다 — SLIP ← 「무서워서 귀만 열어 뒀수.」 · FAREWELL ← SLIP 글 · DOHO ← 「이제 주모 국을 다시 먹겠소.」. 「멀쩡하구먼」은 기쁜 앞 줄이 톤을 끌어올릴 수 있어 꼭 둘 다 듣는다.\n- 줄별 안정 값 0.3 · 0.35: voice_pilot.py만 받고 voice_batch.py는 화자 단위다. 엔진이 중간값을 받는지는 확인하지 못했다 — 시범 첫 호출을 달래 0.35 한 줄로 해 보고, 거절되면 세 줄을 0.0 두 벌로.\n- 아직 시험 안 된 낱말: warmly · brightly · lightly · quickly · breathless · flustered · happily · shyly · softly · eager · amazed · overjoyed · loud · tearful · proud · sincerely · flat · slowly. 주모 낱말은 warmly · lightly 중심으로 모았다.\n- GAP_PAY의 코 먹은 소리는 `[sniffles]` 판을 따로 한 벌 뽑아 의뢰 판에서만 견준다(채택하려면 과거형 판에서도 들어 본다). KNOW_ANS는 웃음기가 모자라면 `[lightly, amused]` 한 벌.\n- 도호 두 줄은 규칙대로 two_takes = false. 안정 0.0 · 다섯 글자 줄은 벌마다 편차가 크니 견줌 한 벌은 PD 판단.\n- 말끝 「-수」가 「-소」로 들리는 문제는 ending 칸에만 적었다(읽기 표기 칸은 시범 몫).\n- 줄 사이 박자(도호 한 박자 늦음 · 「멀쩡하구먼」 앞 반 박자 · 갑돌이 고요를 깸 · 주모가 바로 받음)는 전부 재생 쪽 일로 표시했다.\n\n■ 계획서에 돌려줄 것(고치지 않음)\n- §5의 「처음 드는 의심」과 §4의 주모 엄마 말 · 구미호 목이 둘 다 「한 단 낮고 느리게」인 것은 이 견본과 어긋난다 — 다른 마디의 틀로 쓰기 전에 같이 고쳐야 한다.\n- 대본 거리: GAP_PAST 판에서도 다음 줄이 「약조한 엽전이오」인데 그 판의 갑돌은 약조한 적이 없다.\n- 줄기 표는 「…멀쩡하구먼.」인데 대본엔 말줄임표가 없다(줄 첫머리 「…」 금지). 시간대(낮)와 시선(북쪽)은 대본에 없다."
+   },
+   "reviews": [
+    {
+     "findings": [
+      {
+       "id": "scene",
+       "severity": "고쳐야 함",
+       "problem": "장면 카드 knows의 도호 칸 「말한 적 없는 굴 안 일을 주모가 아는 데 처음 걸린다 · 정체는 모른다」가 대본·근거 문서와 어긋난다. 흑랑을 먼저 베고 마을에서 주모 소식을 들은 판(가장 흔한 길 — 흑랑은 자연히 먼저, 정령재 전)에서 도호는 이미 같은 장치(L1 앎)를 한 번 겪었고 그때는 대놓고 물었다. 의심 자체도 첫 목로(L0)부터 있었다. 이 장면의 앎은 그 판에서 두 번째이고, 도호의 변화는 「처음 걸림」이 아니라 「이번엔 묻지 않는다」다. 또 「정체는 모른다」는 단정이 세다 — 근거 문서의 도호는 「수상한 건 알지만 제 눈으로 확인하려는」 사람이고, 부모 찾기를 끝낸 판이면 이미 「정 주지 마라. 정 주면 먹힌다.」까지 말했다.",
+       "fix": "knows 도호 칸을 이렇게 고친다: 「주모가 수상하다는 건 첫 목로부터 알았다. 흑랑 소식을 들은 판이면 앎은 두 번째 — 그때는 물었고(그건 어떻게 알았나? 난 말한 적 없는데) 이번엔 묻지 않는다. 확신은 없고, 제 눈으로 확인할 때까지 결론을 미룬다.」 mask_step에도 「흑랑 소식을 들은 판 = 앎 두 번째」 한 마디를 보탠다.",
+       "evidence": "C:\\workspace\\joseon\\data\\dialogue\\npc\\jumo.dialogue 머리말 9~10줄(㉠ 흑랑만(정령재 전) = L1 앎) · 184~197줄(NPC_JUMO_NEWS1_KNOW_HEUK → 도호 NPC_JUMO_NEWS1_KNOW_ASK · NPC_JUMO_NEWS1_END) / gumiho_reveal_2026-10-26.md §3 L0·L1 도호 칸 · §5 / gumiho_psychological_villain_2026-10-11.md 37줄 / story_depth_2026-10-29.md §3 끝 줄 / data\\dialogue\\npc\\dallae.dialogue 99줄(NPC_DALLAE_DOHO_WARN) / storyline_d120.md §2.5"
+      },
+      {
+       "id": "EV_JUMO_RETURN_KNOW",
+       "severity": "고쳐야 함",
+       "problem": "under 「처음 드는 의심」이 위 카드 문제를 그대로 물려받았다. 「처음」으로 읽히면 놀람·깨달음이 섞인 톤으로 가기 쉬운데, 흔한 판에서 이 줄은 두 번째 앎을 받는 줄이다. 또 처치 2 판(흑랑 → 장산범)의 도호 칸은 L2 「받아치되 한 박자 늦게」인데 pace가 「뜸 들이지 않는다」뿐이라 그 늦음이 어디서 나는지 비어 있다.",
+       "fix": "under = 「또 안다 — 지난번엔 물었고 이번엔 묻지 않는다. 확신은 없다」. avoid에 「놀람 · 이제야 알아챈 반응」을 보탠다. pace에 「줄 안은 뜸 없이 · 처치 2 판의 한 박자 늦음은 줄 앞 재생 간격으로」라고 적는다(같은 음성이 L1·L2 두 판에 쓰인다). 태그 [dry, low]는 그대로 좋다.",
+       "evidence": "jumo.dialogue 189줄 「그건 어떻게 알았나? 난 말한 적 없는데.」 · 197줄 「그 소문, 발 한번 빠르네.」 / gumiho_reveal §3 표 L1 「짧게 받아침」 · L2 「받아치되 한 박자 늦게」 · §5 / jumo_return.dialogue 25줄"
+      },
+      {
+       "id": "scene",
+       "severity": "권함",
+       "problem": "카드 wants의 주모 칸이 「일상으로 덮는다 + 반응을 즐긴다」뿐이라 D-120의 뼈대가 빠졌다. 주모는 도호의 혼을 먹고 싶고(정을 안 주는 유일한 혼), 그래서 도호에게 「끝까지 다정」하다 — 다정은 덮개가 아니라 사냥 방식이다. 이 겹이 없으면 EV_JUMO_RETURN_1의 「고마움이 너무 매끈하다」와 SLIP의 「계책대로 움직여 준 만족」이 차갑고 사무적인 매끈함으로 읽힐 수 있다. 근거 문서의 주모는 살가움이 진짜로 건너와야 한다.",
+       "fix": "wants 주모 = 「일상으로 덮는다 · 은인 대접으로 도호의 정을 끌어낸다(먹으려는데 못 먹는다) · 한 번 건드려 반응을 본다」. EV_JUMO_RETURN_1 · EV_JUMO_RETURN_SLIP의 avoid에 「매끈함을 차갑게 · 사무적으로 읽기」를 보탠다(온기는 그대로, 빠지는 건 떨림뿐). 태그는 바꿀 것 없다.",
+       "evidence": "story_depth_2026-10-29.md §2.3(「주모가 정 많은 건 연기가 아니라 사냥 방식」) · §3(「주모는 도호에게 끝까지 다정하고, 끝까지 실패한다」) / npcs_v2.md §3.5 (D-120 · #989) 줄 / jumo.dialogue 머리말 5줄 · 234줄(「정 한 번 안 주는 손님」)"
+      },
+      {
+       "id": "EV_JUMO_RETURN_SLIP",
+       "severity": "권함",
+       "problem": "① 가면 사다리 L2가 여는 채널은 「말씨」 하나다(한 번에 하나의 어긋남). 초안은 문장 첫머리부터 [low, slowly]라 말씨 · 높이 · 빠르기 셋이 한꺼번에 어긋나고, 「알았어」 한 마디가 미끄러지는 게 아니라 문장 전체가 구미호 목소리가 된다 — 「흘린 것」이 아니라 의도한 연기로 들린다. ② 같은 장면의 엄마 말(BERRY_JUMO)도 「가장 느리고 낮게」라 두 줄의 소리 결이 겹친다. 대본은 엄마 말과 구미호 반말을 「안 겹치게」 하라고 PD가 확정했다 — 소리가 겹치면 「엄마 목소리 = 구미호 목소리」가 귀로 이어져 속뜻이 샌다. ③ to의 「앞 절반은 혼잣말」은 대본과 안 맞는다 — 「도사 양반이 구해 줄 줄」은 도호를 부르며 하는 말이다.",
+       "fix": "pace = 「도사 양반이 구해 줄 줄」까지 평소 빠르기 · 평소 높이, 「알았어」에서만 반 단 내려앉고 온기가 빠진다(느려지지 않는다). to = 도호 · 목로 너머 마주(혼잣말 아님). 엄마 말과 가르는 기준을 적는다: 엄마 말 = 낮고 느리되 온기가 가장 많다 / 미끄러짐 = 낮되 평평하고 짧다. 두 벌 견줌은 「[pause] 넣은 판」보다 「태그 없이 말씨만 미끄러지는 판」과 견주기를 권한다(예: 첫 태그를 빼고 `도사 양반이 구해 줄 줄 알았어… [lightly] 알았수.`).",
+       "evidence": "gumiho_reveal_2026-10-26.md §1 「한 번에 하나의 어긋남」 · §3 L2 「말씨가 한 번 미끄러진다 — 반말 한 마디 뒤 고쳐 말함」 / jumo_return.dialogue 8줄(③ 엄마 말 — 구미호 반말과 안 겹치게, PD 확정 2026-10-29) · 29~33줄 / voice_direction_plan §4 주모 결 「달래에게만 한 단 낮고 느린 엄마 말」"
+      },
+      {
+       "id": "EV_JUMO_RETURN_FAREWELL",
+       "severity": "권함",
+       "problem": "before가 「앎(과 미끄러짐) 뒤」라 미끄러짐을 있을 수도 없을 수도 있는 것처럼 적었다. 문 조건이 참이면 처치는 반드시 2 이상이고, 미끄러짐은 귀환 전에는 볼 길이 없으니(주모가 마을에 있을 수 있는 처치 소식은 흑랑 하나뿐) 이 줄의 직전 줄은 언제나 SLIP 「…알았수.」다. 그러면 SLIP에서 가라앉고 바로 다음 줄도 [softly, calm] · 느리게로 시작해 주모가 두 줄 내리 가라앉는다 — 카드의 「주모 줄은 한 번도 흔들리지 않는다」와 어긋난다. under의 「사슬 불씨」도 순서가 앞선다 — 주모가 불씨를 받아 드는 건 이 장면 뒤 ~seed다.",
+       "fix": "before = 「[조건: 문 조건 참] 직전 줄은 언제나 미끄러짐 「구해 줄 줄 알았어… 알았수.」 — 밝게 고쳐 말한 바로 뒤」. 첫 문장 「이제 다 됐수.」는 평소 하우체 높이 · 빠르기로 다독이듯 맺고, 가라앉는 건 「정말로.」 한 마디만(세기 1). 엔진 글 예: `[warmly] 이제 다 됐수. [quietly] 정말로.` under의 「사슬 불씨」는 「불씨는 도사 손에 있다」로 고친다.",
+       "evidence": "jumo_return.dialogue 27~36줄(kills ≥ 2 → SLIP, door_ready → FAREWELL) / jumo.dialogue 머리말 9~11줄(㉠㉡㉢) · 199~218줄(~seed는 귀환 뒤) / C:\\workspace\\joseon\\core\\storyline.gd 56줄 door_ready = 범 + 불가살이 / storyline_d120.md §2.3 겹침 규칙"
+      },
+      {
+       "id": "EV_JUMO_RETURN_BERRY",
+       "severity": "권함",
+       "problem": "surface 「수줍은 자랑 — 칭찬받고 싶다」와 태그 [shy, proud]가 달래를 「받고 싶은 쪽」으로 그린다. 대본에서 산딸기는 주모 기침을 낫게 하려는 것이고(달래가 부탁, 도호가 땄다), 안 먹고 참은 건 내주는 마음이다. D-120의 규칙은 「내준 마음」이 먹힌다는 것이고, 이 장면은 바로 뒤 갑돌의 「내가 보냈소」(갖고 싶은 마음 — 안 먹힌다)와 맞세워진다. 자랑 · 칭찬 조르기로 읽히면 그 대비가 흐려진다. avoid의 「응석으로 말끝 늘이기」도 인물 결(주모 앞에서만 응석)과 살짝 부딪힌다.",
+       "fix": "before에 「주모가 기침을 해서 낫게 하려고 부탁한 산딸기(도호가 따다 줬다)」를 넣는다. surface = 「아껴 둔 것을 내주는 뿌듯함 · 수줍음」, want 「건넨다」는 그대로. avoid에 「칭찬을 조르는 톤 · 제 공 자랑」을 보태고, 응석은 「말끝을 길게 늘이는 응석만 금지 — 품에 기댄 작은 응석은 된다」로 좁힌다. 태그는 [shy, earnest]와 견준다.",
+       "evidence": "data\\dialogue\\npc\\dallae.dialogue 108 · 114~115줄(「주모가 기침을 했거든요」 「산딸기 먹으면 낫는대요」) · 137줄(NPC_DALLAE_BERRY_HOLD) / storyline_d120.md §5.1-9 / story_depth §2.3 · §5(갑돌 = 갖고 싶은 마음이지 내주는 마음이 아니다) / shaman.dialogue 163줄 「마음으로 옮소. 내준 마음으로.」 / voice_direction_plan §4 달래 결"
+      },
+      {
+       "id": "EV_JUMO_RETURN_GAP_PAY",
+       "severity": "권함",
+       "problem": "surface 「코 먹은 진심 → 헤벌쭉한 웃음」이 갑돌 대본의 숨은 규칙 둘과 닿는다. ① 갑돌은 「바라는 말」만 한다 — 「이제 주모 국을 다시 먹겠소」는 납치 중 「주모가 없으니 국도 없소. 내 아침은 누가 퍼 주오?」의 되받음이라, 기쁨의 한가운데는 주모의 무사가 아니라 제 몫을 되찾은 것이다. 「진심」이 주모를 위한 헌신으로 읽히면 「왜 이 사람은 안 먹혔나」가 무너진다. ② 「우스꽝스럽게 쓰지 않는다」 — 훌쩍임 뒤 헤벌쭉은 희극으로 미끄러지기 쉽다.",
+       "fix": "under = 「내 국 · 내 자리를 되찾았다(주모를 다시 갖는다) — 숨기지 못하고 다 보인다」. avoid에 「주모가 무사해 다행이라는 헌신 톤 · 웃기는 헤벌쭉」을 보탠다. surface의 「헤벌쭉한 웃음」은 「들뜬 웃음」으로. 같은 음성이 의뢰를 안 받은 판에도 쓰이니 「약조한」에는 힘을 싣지 않는다(stress 「주모」 유지).",
+       "evidence": "C:\\workspace\\joseon\\data\\dialogue\\npc\\gapdol.dialogue 머리말 5~6줄(★ 숨은 규칙 · 우스꽝스럽게 쓰지 않는다) · 83줄(NPC_GAPDOL_WAIT_1) / story_depth §5 / npcs_v2.md §3.7 / jumo_return.dialogue 45~57줄"
+      },
+      {
+       "id": "EV_JUMO_RETURN_GAP_PAST",
+       "severity": "참고",
+       "problem": "조건과 「도호는 납치 소식을 지금 처음 듣는다」가 대본과 다르다. 갈래 조건은 「마을에 안 들른 판」이 아니라 「범굴 의뢰를 안 받은 판」이다(마을에 들렀어도 갑돌에게 말을 안 걸었으면 여기로 온다). 또 도호는 같은 장면 앞쪽에서 이미 「굴 속에 갇혀 있던 사람이」라고 받았고, 범굴 어둠에서 「살려 주시우」도 들었다 — 이 자리에서 처음 듣는 게 아니다. 카드 before 끝의 괄호 글도 같다.",
+       "fix": "before = 「[조건: 범굴 의뢰를 안 받은 판 — 마을에 안 들렀거나 갑돌에게 말을 안 건 판] 갑돌은 도사가 모르는 줄 알고 소식을 쏟는다. 도호는 앞에서 이미 「갇혀 있던 사람」이라 받았다」. want 「알린다」는 갑돌 눈으로 맞으니 그대로 둔다.",
+       "evidence": "jumo_return.dialogue 25줄(도호 KNOW) → 45~50줄(Talk.state_of(\"beomgul_seal\") == \"none\") / gapdol.dialogue 18~21줄 / storyline_d120.md §2.3(범굴 1·2층 「살려 주시우」)"
+      },
+      {
+       "id": "NPC_JUMO_NEWS1_KNOW_BEOM",
+       "severity": "참고",
+       "problem": "before의 「범이 이름을 부른 건 죽기 직전, 굴엔 둘뿐이었다」가 실제 연출과 다르다. 이름을 부르는 건 싸움 2단계의 줄 「도호. 문 앞엔 내가 서 있다.」이고(전투 중 바크), 창귀도 「도호야」를 세 번 부른다. 연기에 미치는 영향은 없다. 오히려 빠진 근거가 하나 있다 — 못골엔 도호의 이름을 아는 사람이 없다(다들 「도사 양반」). 그래서 「이름을 불렀다」는 것 자체가 굴 안에서만 알 수 있는 일이고, stress 「이름을」의 근거가 된다.",
+       "fix": "before = 「도호는 굴 안 일을 아무에게도 말하지 않았다 — 범이 싸움 막바지에 이름을 불렀고, 못골엔 도호의 이름을 아는 사람이 없다」. 카드 before의 「죽기 직전」도 「싸움 막바지」로.",
+       "evidence": "C:\\workspace\\joseon\\data\\bosses\\jangsanbeom_voices.tres 10줄(p2 셋째 줄) · 18줄(call_lines) / data\\event_db.gd 142줄(「이름 처음 부름은 전투 중 바크」) / shaman.dialogue 170~171줄(「내 이름 부를 사람이 이 동네에 또 있었나」)"
+      },
+      {
+       "id": "scene",
+       "severity": "참고",
+       "problem": "before 칸의 잔 어긋남 셋. ① DALLAE before의 인용 「엄마… 아니 주모가 없어요」는 줄기 표 가안이고 대본 글은 「엄마, 아니, 주모가 없어요.」다(둘 중 하나로 굴리는 줄이라 말을 건 판만 들었다). ② BERRY_JUMO before의 「뭉개진 산딸기」는 대본·문서 어디에도 없는 묘사다. ③ 카드 before는 「달래가 산딸기를 쥐고 기다렸다」를 사실처럼 적었지만 산딸기 의뢰를 납치 중에 끝낸 판만 그렇다(mask_step에는 맞게 적혀 있다).",
+       "fix": "① 대본 글대로 고치고 「(말을 건 판)」을 붙인다. ② 「뭉개진」을 뺀다. ③ 카드 before에 「(산딸기 판만)」을 붙인다. 연기 지시는 바뀌지 않는다.",
+       "evidence": "data\\dialogue\\npc\\dallae.dialogue 150~155줄(~ waiting 굴림 2) · 135~137줄(dallae_berry_held) / storyline_d120.md §4 K 칸 / jumo_return.dialogue 40~44줄"
+      }
+     ],
+     "verdict": "고칠 곳 둘, 나머지는 다듬기다. 초안은 가면 장치 줄의 속뜻을 태그로 새게 하지 않았고(suspicious · sinister류 없음), 엄마 말 줄 · 도호 끝줄 · 갑돌의 「내가 보냈소」는 근거 문서와 잘 맞는다.\n\n꼭 고칠 것은 도호가 무엇을 아는가다. 초안(계획서 §5도 같다)은 이 장면을 도호의 「처음 드는 의심」으로 적었는데, 대본을 대조하면 흑랑 소식을 들은 판(가장 흔한 길)에서 도호는 이미 같은 장치를 한 번 겪고 대놓고 물었다. 이 장면은 「처음 걸림」이 아니라 「이번엔 묻지 않는다」이고, 카드 knows와 EV_JUMO_RETURN_KNOW의 under · avoid가 그렇게 바뀌어야 한다.\n\n권하는 것은 넷이다.\n- **주모의 목적**: 카드에 D-120의 「도호에게 끝까지 다정 — 먹으려는데 못 먹는다」를 넣는다. 매끈함이 차가움으로 읽히지 않게 한다.\n- **SLIP**: 문장 전체를 낮고 느리게 하면 한 칸에 어긋남이 셋이 되고, 엄마 말과 소리가 겹쳐 속뜻이 샌다. 「알았어」 한 마디만 내려앉게 한다.\n- **FAREWELL**: 직전 줄은 언제나 SLIP이다. 첫 문장은 평소 높이로 두고 「정말로.」만 가라앉힌다.\n- **달래 산딸기 · 갑돌 엽전**: 달래는 「내주는 마음」, 갑돌은 「갖고 싶은 마음」으로 갈라야 장면의 대비가 선다.\n\n나머지 셋은 before 칸의 사실 맞춤이라 연기 지시는 그대로다. 계획서 §4 · §5 자체가 같은 문제(「처음 드는 의심」, 주모 엄마 말과 구미호 목소리가 둘 다 「한 단 낮고 느리게」)를 갖고 있으니, 이 견본을 다른 마디의 틀로 쓰기 전에 계획서도 같이 고쳐야 한다. 저장소 파일은 읽기만 했다."
+    },
+    {
+     "findings": [
+      {
+       "id": "EV_JUMO_RETURN_KNOW_ANS",
+       "severity": "고쳐야 함",
+       "problem": "노트가 스스로 「단서」라고 적은 빠르기(도호 말끝에 반 박자 빨리 붙는다)가 엔진 글에 하나도 안 옮겨졌다. 태그는 `[lightly, amused]`뿐이라 겉(웃음기)만 가고 속뜻을 싣는 손잡이가 비었다. 게다가 「말끝에 바로 붙는다」는 줄 사이 간격인데, 대화 띠는 플레이어가 눌러 넘기는 방식(자동 넘김 기본 끔)이라 재생으로도 못 만든다. amused는 모델이 「알고 웃는 웃음」으로 읽으면 avoid의 「뼈 있는 톤」으로 간다.",
+       "fix": "빠르기를 wav 안으로 옮긴다: `[quickly, lightly] 무서워서 귀만 열어 뒀수.` — 첫 음절이 숨·뜸 없이 바로 들어가게(반입 때 앞 무음도 가장 짧게). pace 칸은 「줄 안에서 평소보다 빠르게 · 첫 음절 앞 숨 없음」으로 고쳐 적고, 「말끝에 붙인다」는 재생 쪽 일이라고 따로 밝힌다. 웃음기가 모자라면 견줌 한 벌만 `[lightly, amused]`.",
+       "evidence": "voice_direction_plan §3 표(태그 = surface · level · pace) · §5 KNOW_ANS 줄(「쉼 없이 바로 — 반 박자 빠름이 단서」) · ui/dialogue_band.gd:38 `auto_advance = false` · dialogue_v2.md:79(자동 넘김 기본 끔)"
+      },
+      {
+       "id": "EV_JUMO_RETURN_GAP_PAST",
+       "severity": "고쳐야 함",
+       "problem": "avoid 첫머리가 「지금 벌어지는 일처럼 다급한 구조 요청 톤」인데 태그가 `[excited, hurried]`다. 「잡혀갔었다오!」라는 글에 hurried가 붙으면 모델은 바로 그 다급한 알림으로 읽는다 — 태그가 avoid를 부른다. 또 마을을 건너뛴 판에서는 달래 `[excited, breathless]` 바로 뒤에 이 줄이 와서 두 줄이 같은 excited + 숨찬 낱말로 이어진다(갑돌이 「큰 목으로 고요를 깬다」는 차이가 안 난다).",
+       "fix": "`[excited, eager] 주모가 범한테 잡혀갔었다오! [amazed] 도사 양반이 구했다지?` — 서두름은 느낌표와 짧은 문장에 맡기고, 태그는 「신나서 떠벌림」 쪽으로. 두 벌째는 `[loud, excited]`로 큰 목을 견준다.",
+       "evidence": "초안 GAP_PAST avoid 칸 · voice_direction_plan §2(「감정 낱말만 있으면 모델은 가장 흔한 꼴로 읽는다」) · §4 갑돌(큰 목) · jumo_return.dialogue:39·50(달래 줄 → 과거형 갈래 순서)"
+      },
+      {
+       "id": "EV_JUMO_RETURN_SLIP",
+       "severity": "권함",
+       "problem": "첫 태그 `[low, slowly]`에 겉(살가운 고마움)이 없다. 태그가 문장 앞이라 「도사 양반이 구해 줄 줄」 전체가 낮고 느려지는데, 낮게 + 느리게는 인물 결 표의 구미호 목(한 단 낮게 · 느리게) 그대로다 — 「알았어」 한 마디만 미끄러져야 할 것이 구절 내내 구미호 목으로 간다. 여자 목에 low + slowly는 avoid의 「음산하게 · 속삭임」으로 읽힐 위험도 크다. 또 `slowly`가 엄마 말 줄(BERRY_JUMO `[tenderly, slowly]`)과 겹쳐 카드가 말한 「가장 느린 자리」가 갈리지 않는다(미끄러짐과 엄마 말이 같은 손잡이).",
+       "fix": "첫 벌 `[warmly, low] 도사 양반이 구해 줄 줄 알았어… [lightly] 알았수.` — 겉(warmly)을 싣고 한 단만 낮춘다. 느려짐은 말줄임표와 반말 어미에 맡기고 slowly는 엄마 말 줄에만 남긴다. 두 벌째로 지금 초안(`[low, slowly]`)을 견준다.",
+       "evidence": "voice_direction_plan §3(under는 빼는 쪽으로) · §4 주모·구미호 줄 · §5 SLIP(「알았어」 = 한 단 낮고 느리게 → 「알았수」 원래 높이) · 초안 SLIP avoid · 초안 card.arc(산딸기 = 가장 느리고 낮은 자리)"
+      },
+      {
+       "id": "EV_JUMO_RETURN_1",
+       "severity": "권함",
+       "problem": "`grateful`은 모델이 흔히 「벅차서 숨 섞인 감사」로 읽는다 — avoid의 「벅찬 감격 · 정말 갇혔던 사람 연기」 쪽이다. 초안이 relieved를 뺀 이유와 같은 위험이 낱말만 바뀌어 남았다. 노트의 겉은 「평소 손님 맞는 밝기 그대로」인데 밝기를 싣는 낱말이 없다.",
+       "fix": "`[warmly, brightly] 도사 양반 덕에 살았수.` — 고마움은 글이 이미 말한다. 태그는 평소 밝기만 싣는다(너무 매끈함 = 속뜻을 빼는 쪽).",
+       "evidence": "voice_direction_plan §4 주모(밝고 살가움 · 손님 다루는 리듬) · §3(속뜻은 빼는 쪽) · 초안 avoid 칸 · 초안 notes(relieved를 뺀 이유)"
+      },
+      {
+       "id": "EV_JUMO_RETURN_FAREWELL",
+       "severity": "권함",
+       "problem": "① `[softly, calm]` → `[quietly]`는 거의 같은 낱말이라 차이가 안 들리거나, 한 낱말 문장 「정말로.」 앞의 quietly가 속삭임으로 간다 — avoid가 금한 「의미심장한 속삭임」이다. ② 노트의 「평소보다 느리게」가 태그에 없다. ③ want 「매듭짓는다」는 상황에 하는 일이지 도호에게 하는 일이 아니다. 겉은 「수고했다는 다독임」인데 동사가 속뜻(제 준비가 끝남) 쪽으로 가 있다.",
+       "fix": "want = 「다독인다」(매듭은 under에 남긴다). 첫 벌 `[softly, slowly] 이제 다 됐수. 정말로.` — 둘째 태그 없이 마침표와 짧은 문장이 저절로 작아지게. 두 벌째로 초안(`[quietly]` 든 판)을 견준다.",
+       "evidence": "voice_direction_plan §2(want = 상대에게 하려는 일 · 동사 하나) · §3 표(pace → 태그) · §4 주모(의미심장한 뜸 금지) · 초안 FAREWELL pace·avoid 칸"
+      },
+      {
+       "id": "EV_JUMO_RETURN_GAP",
+       "severity": "권함",
+       "problem": "노트는 「셋째 앞에서 목이 멘 숨 · 「보냈소!」 끝이 갈라짐」인데 태그는 거꾸로다 — tearful이 앞 두 마디에 붙고 셋째는 깨끗한 `[proudly]`로 갈린다. 셋째 마디가 울음기 없는 또렷한 자랑이 되면 avoid의 「점잖음 · 느끼한 구애 톤」에 가까워진다. 세기 4 「큰 목」과 「계단처럼 커짐」을 싣는 낱말도 없다. 안정 0.3에 tearful이 줄 맨 앞이면 첫 마디부터 「말이 뭉개지는 통곡」으로 갈 위험이 있다.",
+       "fix": "`[overjoyed, shouting] 주모! 살아 왔소! [tearful, proud] 내가 도사 양반을 보냈소!` — 앞은 큰 목, 울먹임은 셋째 마디로 옮긴다. 두 벌이니 한 벌은 초안 그대로 견줘도 된다.",
+       "evidence": "초안 GAP pace·ending·avoid 칸 · voice_direction_plan §4 갑돌(울먹이며 자랑 · 목이 멘다) · §5 GAP(「세 마디가 점점 커짐 · 셋째에서 목이 멘다」)"
+      },
+      {
+       "id": "EV_JUMO_RETURN_GAP_PAY",
+       "severity": "권함",
+       "problem": "이 키는 wav 하나로 두 갈래 뒤에 다 온다. 「내가 보냈소」 판은 울고 난 뒤라 `[sniffles]`가 맞지만, 과거형 판(GAP_PAST)은 초안이 스스로 「울먹임 없음」으로 갈랐으니 코 훌쩍임에 까닭이 없다. 또 첫 문장에 소리 태그만 있고 연기 태그가 없어 「가라앉음 · 또박 · 앞 줄보다 느려짐」이 엔진으로 안 간다. sniffles는 아직 시험 안 된 소리 태그다.",
+       "fix": "두 갈래에 다 맞는 판으로: `[sincerely] 약조한 엽전이오. [happily] 이제 주모 국을 다시 먹겠소.` 코 먹은 소리는 시범에서 따로 한 벌(`[sniffles]` 판)을 뽑아 본 줄기에서만 견주고, 채택하려면 과거형 갈래에서도 들어 본다.",
+       "evidence": "jumo_return.dialogue:45~57(두 갈래 뒤 같은 줄 EV_JUMO_RETURN_GAP_PAY) · 초안 GAP_PAST avoid(「자랑과 울먹임을 옮겨 오지 않는다」) · voice_direction_plan §3 표(소리 태그는 한 장면 한두 번 · pace → 태그)"
+      },
+      {
+       "id": "EV_JUMO_RETURN_DALLAE",
+       "severity": "권함",
+       "problem": "`[flustered]`가 「아니, 주모!」 전체에 걸린다. 노트는 「아니,」만 짧고 작게, 「주모!」는 다시 크게인데 태그대로면 「주모!」까지 멈칫한 작은 소리가 된다 — 「그래도 기쁨」이 사라지고, avoid의 「겁먹은 정정」으로 들릴 수 있다.",
+       "fix": "두 벌 가운데 한 벌을 마침표로 나눈 판으로: `[excited, breathless] 엄마! [flustered] 아니. [happily] 주모!` (낱말은 같고 쉼표 → 마침표만 · 태그 셋 = 상한). 안정 0.35에 세 낱말 · 세 태그라 흔들릴 수 있으니 다른 한 벌은 초안 그대로 두고 고른다.",
+       "evidence": "voice_direction_plan §3 표(끊음 = 마침표로 나눔 · 한 줄 태그 셋 이하) · §5 DALLAE(「아니,」 제풀에 멈칫 → 「주모!」 그래도 기쁨) · tools/voice_batch.py:140~142 `plain()`(문장 부호 차이는 통과)"
+      },
+      {
+       "id": "EV_JUMO_RETURN_KNOW",
+       "severity": "권함",
+       "problem": "도호 두 줄이 `[dry, low]` → `[flat, low]`로 둘 다 low다. 인물 결은 「오르면 짧아지고 낮아진다」인데 첫 줄부터 낮으면 끝줄에서 내려갈 자리가 없다. 노트도 이 줄은 「평소 느긋함 그대로」라 했지 낮추라 하지 않았다. flat과 dry의 차이만으로 「웃음기 반 → 0」을 가르는데 flat은 아직 시험 안 된 낱말이다.",
+       "fix": "`[dry, casually] 굴 속에 갇혀 있던 사람이 잘도 들었군.` — 둘 다 이미 쓰는 낱말이고 웃음기 반이 남는다. low는 끝줄 `[flat, low] 멀쩡하구먼.`에만 둬 「낮아짐」이 한 번만 일어나게 한다.",
+       "evidence": "voice_direction_plan §4 도호(오르면 말이 짧아지고 낮아진다) · §3(지금 쓰는 태그 = low · dry · casually …) · gumiho_reveal §5(농담 길이로 긴장을 잰다) · 초안 KNOW pace 칸"
+      },
+      {
+       "id": "EV_JUMO_RETURN_BERRY",
+       "severity": "참고",
+       "problem": "① want 「건넨다」는 손이 하는 일이다. 이 말로 주모에게 얻으려는 것은 칭찬 · 알아줌이다(surface에 「칭찬받고 싶다」고 적혀 있다). ② `[shy, proud]`는 서로 반대 낱말이라 모델이 하나만 고른다 — proud가 이기면 열 살 아이가 또박또박 선언하는 「어른스러운 담담함」(avoid)으로 간다. ③ 둘째 문장 「조금 느리게」는 태그에 없다(작은 일).",
+       "fix": "want = 「칭찬을 청한다」 또는 「내보인다」. 엔진 글 `[shyly] 산딸기요. [softly] 안 먹고 기다렸어요.` — 자랑은 글(「안 먹고」)이 이미 한다.",
+       "evidence": "voice_direction_plan §2(want = 이 말로 상대에게 하려는 일) · §5 BERRY(「내민다 — 칭찬받고 싶다」) · §4 달래(울음을 참는다 · 주모 앞에서만 응석)"
+      },
+      {
+       "id": "scene",
+       "severity": "권함",
+       "problem": "[앞뒤 글이 비는 줄] 지금 `voice_batch.py`는 조건문 · 지문 · `$>` 줄마다 앞뒤 글을 끊는다. 이 장면에서 앞뒤 글이 이어지는 것은 「살았수 → 이름을 부르더라며 → 잘도 들었군 → 귀만 열어 뒀수」와 「산딸기요 → 쥐고 있었니」 둘뿐이고, SLIP · FAREWELL · DALLAE · GAP_PAST · GAP · GAP_PAY · DOHO 일곱 줄은 앞뒤 글 없이 혼자 읽힌다. 초안 before 칸(「귀만 열어 뒀수」 바로 뒤 · 엄마 말 뒤의 고요 · 갑돌의 엽전 뒤)이 엔진에 닿지 않는다. 특히 「멀쩡하구먼.」은 안정 0.0 · 다섯 글자 · 문맥 없음이 겹친다.",
+       "fix": "시범(`voice_pilot.py`)에서는 일곱 줄의 `previous_text`를 가장 흔한 길의 앞 줄로 손으로 채워 [빈 판 / 채운 판]을 견준다(SLIP ← 「무서워서 귀만 열어 뒀수.」 · DOHO ← 「이제 주모 국을 다시 먹겠소.」 등). 「멀쩡하구먼」은 기쁜 앞 줄이 톤을 끌어올릴 수 있으니 꼭 둘 다 들어 본다. 본 뽑기 쪽은 계획서 §6에 「조건 갈래 줄의 앞 글 칸」을 판정 거리로 올린다.",
+       "evidence": "tools/voice_batch.py:229~242(조건 · 지문에서 previous = None) · 273~275(들여쓰기가 바뀌면 끊음) · jumo_return.dialogue:27~62 · tools/voice_pilot.py:11~12·50(previous_text를 직접 줄 수 있음) · voice_direction_plan §3 표(지문을 앞 글에 넣을지 = 시범에서 잰다)"
+      },
+      {
+       "id": "scene",
+       "severity": "참고",
+       "problem": "[태그 낱말] 13줄에 새 낱말이 스무 개 가깝고, 이미 쓰는 표의 낱말은 low · dry 둘뿐이다. 한 장면에서 다 처음 쓰면 시범에서 「노트가 틀렸나 · 낱말이 안 먹혔나」를 가를 수 없다. 또 가장 긴 길(처치 2 + 문 조건 + 산딸기)은 `[low, slowly]` → `[softly, calm]` `[quietly]` → 달래 `[softly]` → `[tenderly, slowly]`로 작게 · 느리게 낱말이 다섯 줄 이어진다. 카드는 「작별 낌새 = 가장 작은 소리 · 엄마 말 = 가장 느리고 낮은 자리」로 갈랐는데 태그로는 다 비슷한 부드러운 소리다.",
+       "fix": "뜻이 같으면 이미 쓰는 낱말로 바꿔 변수를 줄인다(tenderly → gentle · 도호 flat 앞줄은 casually). slowly는 엄마 말 줄 한 곳, quietly/softly는 장면에 한 번씩만 남긴다. 새 낱말은 장면 줄이 아니라 「먹히는 태그 표」 시험 묶음에서 먼저 가른다.",
+       "evidence": "voice_direction_plan §3(먹히는 태그 표 — 「통과한 낱말만 쓴다」 · 지금 쓰는 것 low · dry · casually · thoughtful · somber · gentle …) · data/audio/voice_direction.json lines · 초안 card.arc"
+      },
+      {
+       "id": "scene",
+       "severity": "참고",
+       "problem": "[안정 값] 줄별 0.3 · 0.35(달래 「엄마!」 · 갑돌 두 줄)는 규칙 ⑥에는 맞지만, 지금 `voice_batch.py`는 화자 단위 설정만 읽는다(lines = 키 → 글 하나). 시범 도구 `voice_pilot.py`만 줄별 값을 받는다. 엔진(eleven_v4)이 0.5 아닌 중간값을 받는지는 저장소에서 확인되지 않는다 — 앞 세대 모델은 0.0 / 0.5 / 1.0 셋만 받은 전례가 있다. [줄 사이 박자] 「멀쩡하구먼」의 「반 박자 두고」와 갑돌의 「고요를 깬다」도 눌러 넘기는 대화 띠에서는 wav로 못 만든다(초안 notes는 도호 줄만 적었다).",
+       "fix": "시범 첫 호출을 중간값 한 줄(달래 0.35)로 해서 받는지 먼저 본다. 거절되면 세 줄을 0.0 두 벌로 돌리고, 통곡 · 뭉개짐은 벌 고르기로 거른다. 줄 사이 박자는 노트에 「재생 쪽 일」로 표시만 해 두고 엔진 글에서 기대하지 않는다.",
+       "evidence": "tools/voice_batch.py:46·145~161·382(화자 설정만) · tools/voice_pilot.py:51(줄별 stability) · voice_direction_plan §3 표(줄별 덮어쓰기 = 새 칸) · §6 · ui/dialogue_band.gd:38"
+      }
+     ],
+     "verdict": "엔진 규칙(가)은 13줄 모두 통과했다. 연기 가능성(나)에서 고쳐야 할 줄이 둘, 권하는 고침이 줄 일곱과 장면 하나, 참고가 줄 하나와 장면 둘이다.\n\n- **통과한 것**: 태그를 뺀 글이 대본(`data/dialogue/event/jumo_return.dialogue` 22~62줄)과 13줄 다 같다 — 눈으로 대조하고 `voice_batch.py`의 `plain()`과 같은 식으로도 돌렸다. 태그는 모두 영어 · 문장 앞 · 두 낱말 이하 · 줄당 둘 이하다. 속뜻 낱말(sinister 등)은 없고, 소리 태그는 `[sniffles]` 하나다. 안정 값과 두 벌 표시도 규칙 ⑥ · ⑦에 맞는다. 13줄 모두 기존 wav가 있다.\n- **고쳐야 함 2**:\n  - 「귀만 열어 뒀수」: 단서인 「반 박자 빠름」이 태그에 없다. 눌러 넘기는 대화 띠라 재생으로도 못 만든다.\n  - 갑돌 과거형 줄: `hurried`가 avoid의 「다급한 구조 요청 톤」을 그대로 부른다.\n- **권함**:\n  - 미끄러짐 줄은 겉이 빠진 채 구절 전체가 낮고 느려진다. `slowly`가 엄마 말 줄과 겹친다.\n  - 첫 줄 `grateful`은 벅찬 감사로 읽힐 위험이 있다.\n  - 작별 줄은 softly와 quietly가 겹치고, want가 상대에게 하는 일이 아니다.\n  - 갑돌 「보냈소」는 울먹임이 노트와 반대 자리에 붙었다.\n  - 갑돌 엽전 줄의 `[sniffles]`는 과거형 갈래에서 까닭이 없다.\n  - 달래 「주모!」가 flustered에 묶였다.\n  - 도호 두 줄이 다 low다.\n  - 장면: 조건 갈래 일곱 줄은 앞뒤 글 없이 혼자 읽힌다.\n- **참고**: 산딸기 줄의 want와 `[shy, proud]` · 새 태그 낱말이 스무 개 가까움 · 줄별 안정 값 0.3 · 0.35는 시범 도구만 받고, 엔진이 받는지는 확인하지 못했다.\n\n저장소 파일은 고치지 않았다. 대조용 대본만 scratchpad에 두었다."
+    }
+   ]
+  },
+  {
+   "key": "elder_first",
+   "final": {
+    "scene": "npc/elder — 촌장 첫 만남(~ start 도호 갈래) → 소탕 부탁(~ offer) → 범인 지목(~ culprit) · 도호 판 11줄",
+    "source": "data/dialogue/npc/elder.dialogue (~ start 19~21행 · ~ offer 77~91행 · ~ culprit 95~107행 — 귀새 _GW 갈래 제외 · 11줄 모두 assets/audio/voice/<키>.wav 있음)",
+    "card": {
+     "where": "못골 기와집 대문 앞(평상 곁) · 장터가 닫힌 지 석 달째. 두 걸음으로 나뉜다 — (가) 첫 만남과 소탕 부탁 = 첫 마을 도착 직후(1~7번 줄) · (나) 범인 지목 = 흑랑 굴 어귀를 비우고 돌아와 소탕을 보고한 같은 대화의 끝(8~11번 줄, 그 사이에 들녘 전투 한 판이 끼어 있다).",
+     "before": "(가) 할매가 다가와 주모·촌장·달래를 일러 줬고(「검은 개 일로 속이 타는 건 촌장이오」), 주모가 「다들 그 개 탓이라우 · 촌장 어른이 그 개 때문에 속이 타우」 하며 도호를 이리 보냈다(건너뛰고 와도 장면은 선다). 촌장은 석 달째 장을 못 열었고 괴질에 장정 셋을 잃었다. (나) 간밤에 굴 어귀가 조용했다. 촌장은 값으로 옛 도사가 두고 간 책을 막 건넸다(「가져가시오. 굴 어귀 값이오.」) — 그 숨에 이어 말한다.",
+     "knows": "촌장 = 「검은 개가 든 뒤로 사람들이 앓기 시작했다」는 앞뒤 순서만 안다. 병 옮기는 걸 본 사람은 없지만 촌장은 의심하지 않는다 — 온 마을이 아는 일이다. 그 말을 굳혀 준 입이 주모인 줄 모른다(부추김은 화면 밖 · storyline §2.2). 촌장에게 주모는 가장 믿는 이웃이다(「이 장터를 혼자 지켰소」). 도호 = 못골이 처음이다. (할매를 만난 판) 병의 뿌리로 봉인·구미호 얘기를 이미 들었다 — 「또 봉인 타령이네」로 반은 흘렸지만 개 탓 말고 다른 설명을 쥐고 있다. 개 한 마리가 병을 몰고 왔다는 말은 안 믿되 따지지 않는다. 플레이어 = 주모가 구미호인 것(금빛 눈)과 병의 뿌리가 구미호라는 것(할매 설명)을 안다 → 개 탓이 시선 돌리기임을 안다(아는 긴장). 흑랑이 병과 무관하다는 확인은 흑랑을 벤 뒤에 온다(할매 「병은 개 이빨로 옮지 않소」 · 촌장 ~ still_sick).",
+     "wants": "촌장 = (가) 칼 쓸 사람을 붙잡되 떠돌이에게 청할 수 있는 만큼만 청한다(어귀 요괴) → (나) 탓할 곳 하나를 굳힌다(「그 개만 없으면」). 도호 = (가) 어차피 가는 길이니 무겁지 않게 받는다(산책) → (나) 한 번만 떠보고 접는다.",
+     "arc": "경계(낯선 도사를 가늠) → 담담한 사정 한 줄 → 느려지는 부탁 → 도호의 가벼운 승낙으로 숨이 트임 ‖ (보고 뒤) 한 단 살아난 기운 → 이 장면의 꼭대기 「살겠소」(세기 3 — 크기가 아니라 가장 느린 줄로 세운다) → 도호의 마른 물음 한 줄 → 촌장이 남의 입(마을 · 주모)에 기대어 담담히 닫는다. 촌장은 끝까지 화내지 않고 의심하지도 않는다 — 오르는 건 소리가 아니라 느려짐과 한숨이다. 촌장이 처음 흔들리는 자리는 이 장면이 아니라 흑랑 뒤 ~ still_sick(「그런데 왜 아직도」)이다 — 여기서 미리 쓰지 않는다.",
+     "mask_step": "L0 완벽한 가면(보스 처치 0). 주모는 이 자리에 없다. 장치는 마지막 줄 하나 — 「주모도 그리 말했소」. 지금 흐름(#1404)에서 플레이어가 이 장면 전에 듣는 주모 말은 첫 대화의 NPC_JUMO_INTRO_DOG 「다들 그 개 탓이라우」다(옛 부추김 줄 NPC_JUMO_MAIN_BLAME은 흑랑 보고 뒤 마디에 있고 흑랑 굴을 안 비운 옛 세이브에서만 나온다). 그래서 장치는 메아리가 아니라 돌려 대기다 — 주모는 「다들」을 대고, 촌장은 「마을 사람 다」와 주모를 댄다. 소문의 출처가 서로를 가리킨다. 주모를 안 만나고 촌장부터 온 판에선 이 줄이 주모 이름의 첫 등장이다. 촌장은 모르고 말한다 → 뜸·누름 없이 아무렇지 않게. 9번 줄 「살겠소」의 짝은 앞이 아니라 뒤에 있다 — 흑랑을 벤 뒤 주모 NPC_JUMO_NEWS1_HEUK 「이제 다들 살겠수」와 촌장 ~ still_sick."
+    },
+    "lines": [
+     {
+      "id": "NPC_ELDER_FIRST_1",
+      "speaker": "elder",
+      "text": "떠돌이 도사가 웬일이오.",
+      "to": "도호 · 대문 앞에서 두어 걸음 떨어져 마주",
+      "before": "석 달째 외지 발길이 끊긴 마을에 칼 찬 도사가 대문 앞까지 걸어 들어왔다",
+      "want": "가늠한다",
+      "surface": "경계 — 반기지도 내치지도 않고 재 본다",
+      "under": "칼 쓸 사람을 기다리고 있었다 — 기대를 내색하지 않으려고 무심하게 낸다",
+      "level": 2,
+      "pace": "평소(느릿) · 쉼 없이 한 호흡",
+      "stress": "「웬일」",
+      "ending": "물음 꼴이지만 묻는 말이 아니다. 「웬」이 가장 높고 「-이오」까지 계단으로 내려가 「오」를 짧게 놓는다(끌지 않는다 · 들지 않는다). 대본도 물음표가 아니라 마침표다.",
+      "avoid": "반가운 손님맞이 · 궁금해서 끝을 올리는 물음 · 수상한 자를 세워 놓고 묻는 호령 · 무관심하게 글만 읽기(가늠하는 눈이 있어야 한다)",
+      "engine_text": "[guarded, flat] 떠돌이 도사가 웬일이오.",
+      "stability": 0.5,
+      "two_takes": false
+     },
+     {
+      "id": "NPC_ELDER_FIRST_2",
+      "speaker": "elder",
+      "text": "못골 장터가 닫힌 지 석 달이오.",
+      "to": "도호 · 마주(눈은 닫힌 장터 쪽으로 한 번 간다)",
+      "before": "도사의 대답을 기다리지 않고 제 사정부터 꺼낸다 — 답을 들을 기운이 없다",
+      "want": "붙든다",
+      "surface": "담담한 사실 — 탄식이 아니라 장부 읽듯. 도사가 그냥 지나가지 못하게 사정을 내놓는다(부탁의 밑자리)",
+      "under": "석 달을 하루씩 세어 온 사람의 무게",
+      "level": 2,
+      "pace": "앞줄보다 한 단 느리게 · 쉼표 없이 한 호흡(「닫힌 지」 뒤에서 끊으면 이어 올림이 생긴다)",
+      "stress": "「석 달」",
+      "ending": "「-이오」를 이 장면에서 가장 낮은 자리에 툭 내려놓는다. 앞줄과 말끝이 같으니(「-이오」 연달아) 앞줄은 중간 높이에서 내려오고 이 줄은 처음부터 낮게 시작해 높이로 가른다.",
+      "avoid": "하소연 · 울먹임 · 탄식 · 방 붙이듯 알리는 고지 톤 · 끝을 올려 맞장구 구하기",
+      "engine_text": "[matter-of-fact] 못골 장터가 닫힌 지 석 달이오.",
+      "stability": 0.5,
+      "two_takes": false
+     },
+     {
+      "id": "NPC_ELDER_OFFER_1",
+      "speaker": "elder",
+      "text": "부탁이 하나 있소. 흑랑 굴 말이오.",
+      "to": "도호 · 마주 · 한 걸음 다가서며",
+      "before": "사정을 말한 김에 곧장 용건으로 넘어간다 — 도사는 아직 한마디도 안 했다",
+      "want": "청한다",
+      "surface": "조심스러운 부탁 — 어른이 낯선 젊은이에게 숙이는 어색함(망설임·더듬기가 아니다)",
+      "under": "거절을 들을 각오를 하고 있다 — 그래서 매달리지 않고 짧게 낸다",
+      "level": 2,
+      "pace": "인물 결대로 부탁에서 느려진다 · 첫 문장 느리게 → 마침표에서 숨 한 번 → 둘째 문장은 짧고 평평하게",
+      "stress": "「부탁」",
+      "ending": "「있소」 = 「소」를 누르듯 짧게 닫는다 · 「말이오」 = 운을 떼는 말이라 가장 올라가기 쉬운 자리 — 「굴」에서 내려와 「-이오」를 평평하게 놓는다(「말이오?」로 되묻는 꼴 금지).",
+      "avoid": "장사꾼 흥정 톤 · 「말이오」를 올려 이야기꾼처럼 운 떼기 · 명령 · 더듬거나 「어…」 섞는 망설임",
+      "engine_text": "[carefully, slowly] 부탁이 하나 있소. [flat] 흑랑 굴 말이오.",
+      "stability": 0.5,
+      "two_takes": false
+     },
+     {
+      "id": "NPC_ELDER_OFFER_CULPRIT_1",
+      "speaker": "elder",
+      "text": "들녘 굴에 검은 개가 하나 들었는데, 그놈이 온 뒤로 사람들이 앓기 시작했소.",
+      "to": "도호 · 마주",
+      "before": "굴 이름을 꺼낸 직후 — 왜 그 굴인지 까닭을 댄다",
+      "want": "납득시킨다",
+      "surface": "일어난 차례대로 대는 설명 — 「온 뒤로 → 앓기 시작」을 까닭으로 믿는 사람. 온 마을이 아는 일로 말한다",
+      "under": "",
+      "level": 2,
+      "pace": "평소 · 긴 줄이라 쉼표에서 숨을 한 번 갈아 쉰다(숨이 짧은 사람)",
+      "stress": "「온 뒤로」",
+      "ending": "「시작했소」 = 「-했」에서 내려가 「소」를 짧게 닫는다. 숨이 모자라 끝이 살짝 꺼져도 좋다 — 올라가는 것보다 낫다. 쉼표 앞 「들었는데」도 치켜들지 않고 평평하게 걸쳐 둔다.",
+      "avoid": "괴담 들려주는 음산함(검은 개에 으스스한 힘) · 고발하는 분노 · 「들었는데,」를 올려 구연동화처럼 읽기 · 머뭇거리는 단정(촌장은 의심이 없다 — 힘이 없는 건 못 믿어서가 아니라 지쳐서다)",
+      "engine_text": "[plainly] 들녘 굴에 검은 개가 하나 들었는데, 그놈이 온 뒤로 사람들이 앓기 시작했소.",
+      "stability": 0.5,
+      "two_takes": false
+     },
+     {
+      "id": "NPC_ELDER_OFFER_2",
+      "speaker": "elder",
+      "text": "밤마다 굴 어귀에서 요괴들이 기어 나와, 밭을 헤집고 외양간을 비우오.",
+      "to": "도호 · 마주(손이 들녘 쪽을 가리킨다)",
+      "before": "병 얘기에 이어 살림 피해를 댄다 — 이쪽은 제 눈으로 본 일이다",
+      "want": "짚어 보인다",
+      "surface": "한숨 섞인 살림 걱정 — 본 일이라 병 얘기보다 또렷하다",
+      "under": "속이 타는 건 개(병)지만 그건 아직 못 청한다 — 밭과 외양간은 지금 청할 수 있는 몫이다(다음 줄로 이어진다)",
+      "level": 3,
+      "pace": "줄 앞에 한숨 한 번(이 장면의 유일한 소리 태그) · 「밤마다」를 눌러 시작 · 쉼표에서 숨 · 「밭을 헤집고 / 외양간을 비우오」 두 토막",
+      "stress": "「밤마다」",
+      "ending": "나열의 끝이라 올라가기 쉽다 — 둘째 토막 「외양간을」을 첫 토막보다 낮게 시작하고, 「비우오」는 「비」에서 떨어뜨려 「-우오」를 놓는다(끌지 않는다).",
+      "avoid": "분통 · 호령(화 대신 한숨인 인물) · 체념해서 기운 빠진 읽기(앞뒤 줄보다 낮아지면 틀렸다) · 징징대는 하소연 · 요괴를 무섭게 그리는 이야기꾼 톤 · 나열 끝 올림",
+      "engine_text": "[sighs] [worried, plainly] 밤마다 굴 어귀에서 요괴들이 기어 나와, 밭을 헤집고 외양간을 비우오.",
+      "stability": 0.5,
+      "two_takes": false
+     },
+     {
+      "id": "NPC_ELDER_CLEAR_ASK",
+      "speaker": "elder",
+      "text": "개는 둘째 치고, 굴 어귀 요괴부터 좀 비워 주시오.",
+      "to": "도호 · 마주 · 고개를 조금 숙이며",
+      "before": "병과 살림 사정을 다 댔다 — 이제 실제 부탁 한 가지로 줄인다",
+      "want": "맡긴다",
+      "surface": "낮춘 간청 — 「좀」에 체면을 접는 기색",
+      "under": "큰 것(개)은 감히 못 청한다 — 떠돌이에게 청할 수 있는 만큼만 청한다",
+      "level": 2,
+      "pace": "(가) 걸음에서 가장 느리게 · 쉼표 뒤 반 박자",
+      "stress": "「요괴부터」",
+      "ending": "청이지만 끝을 들지 않는다. 「주」에 살짝 힘을 주고 「-시오」는 고개 숙이듯 내려, 끌지 않고 놓는다.",
+      "avoid": "「비워 주시오!」 하는 명령 · 애걸 · 떨림 · 끝을 올려 눈치 보는 「주시오?」",
+      "engine_text": "[earnest, slowly] 개는 둘째 치고, 굴 어귀 요괴부터 좀 비워 주시오.",
+      "stability": 0.5,
+      "two_takes": false
+     },
+     {
+      "id": "NPC_ELDER_OFFER_4",
+      "speaker": "doho",
+      "text": "개 잡으러 가는 길에 산책도 하지.",
+      "to": "촌장 · 마주(돌아서지 않는다 — 바로 뒤에 일 메뉴가 뜨고 촌장이 「그 산책, 부디 무사히 끝내시오」로 되받는다)",
+      "before": "촌장이 「개는 둘째 치고」 어귀만 청했다 — 도호는 그걸 뒤집어 개를 본론으로, 어귀를 산책으로 받는다. 개 일은 할매·주모에게 이미 듣고 온 길이다(주모를 거친 판이면 「국물 값은 개 일 보고 치르지」까지 했다)",
+      "want": "덜어 준다",
+      "surface": "느긋한 능청 — 큰일을 작은 일처럼 말한다",
+      "under": "어차피 가는 길이다 — 생색도 위로도 얹지 않는다. 정은 안 주되 일은 받는다(D-120)",
+      "level": 2,
+      "pace": "느긋 · 쉼 없음 · L0라 농담에 여유가 있다(도호 반응 곡선 — 아직 길고 가볍다)",
+      "stress": "「산책」",
+      "ending": "「하지」를 툭 던지고 내려놓는다 — 웃음기는 반만, 웃음소리는 없다.",
+      "avoid": "영웅의 장담(「내가 처리하지」) · 촌장을 깔보는 비웃음 · 딱해서 건네는 따뜻한 위로 톤 · 줄 끝 웃음소리",
+      "engine_text": "[casually] 개 잡으러 가는 길에 산책도 하지.",
+      "stability": 0,
+      "two_takes": false
+     },
+     {
+      "id": "NPC_ELDER_OFFER_CULPRIT_LEAD",
+      "speaker": "elder",
+      "text": "어귀가 비니 알겠소. 그 개들을 부리는 놈이 굴 끝에 있소.",
+      "to": "도호 · 마주 · 책을 건넨 손을 거두며",
+      "before": "소탕 보고를 받고 책을 값으로 막 건넸다(「가져가시오. 굴 어귀 값이오.」) — 간밤이 조용했다",
+      "want": "지목한다",
+      "surface": "첫 만남보다 한 단 살아난 기운 — 석 달 만에 처음 「되는구나」 싶다. (가) 걸음과 다르게 들려야 장면이 두 걸음으로 나뉜다",
+      "under": "굴 끝을 본 적이 없다 — 「알겠소」는 본 것이 아니라 짐작이다. 희망이 생기자 짐작이 확신으로 굳는다(득의는 없다)",
+      "level": 3,
+      "pace": "평소보다 조금 빠르게(기운이 났다) · 마침표에서 숨",
+      "stress": "「굴 끝」",
+      "ending": "「알겠소」 = 고개 끄덕이듯 짧게 내린다 · 「있소」 = 손가락으로 짚듯 단단히 닫는다(이 장면에서 하나뿐인 단단한 끝). 둘 다 「소」를 들지 않는다.",
+      "avoid": "추리를 밝히는 득의양양 · 음모를 속삭이는 톤 · 숨 섞인 안도의 한숨(가라앉는다) · 「있소」를 올려 확인 구하기",
+      "engine_text": "[heartened, brisk] 어귀가 비니 알겠소. [firm] 그 개들을 부리는 놈이 굴 끝에 있소.",
+      "stability": 0.5,
+      "two_takes": false
+     },
+     {
+      "id": "NPC_ELDER_OFFER_CULPRIT_2",
+      "speaker": "elder",
+      "text": "그 검은 개만 없으면 살겠소. 굴 끝까지 가서 그놈을 베어 주시오.",
+      "to": "도호 · 마주 · 한 걸음 더 다가서며",
+      "before": "표적을 지목했다. 「그 개만 없으면 살겠소」는 석 달 내내 마을이 되뇌던 말이다 — 어귀가 비자 처음으로 손에 잡힐 듯하다",
+      "want": "매달린다",
+      "surface": "간절함 — 장면에서 감정이 가장 실린 줄이지만 입에 붙은 말이라 꾸밈없이 나온다. 화가 아니라 지친 사람의 기대. 크게가 아니라 느리게",
+      "under": "석 달 동안 굳어진 마을의 입버릇이다(부추김은 화면 밖 — storyline §2.2). 탓할 곳이 하나여야 버틴다. 플레이어는 빗나갈 걸 안다 → 연기는 온전한 진심으로(빗나갈 줄 아는 기색을 뺀다)",
+      "level": 3,
+      "pace": "이 장면에서 가장 느린 줄 · 「없으면」 뒤 짧은 숨 → 「살겠소」를 내쉬는 숨에 싣는다 · 마침표에서 쉼 · 둘째 문장은 또박또박",
+      "stress": "「살겠소」",
+      "ending": "「살겠소」 = 탄식처럼 내쉬며 내려놓는다(올리면 「살겠소?」 — 남에게 묻는 꼴이 된다) · 「베어 주시오」 = 「베어」에 힘, 「주시오」는 눌러 닫는다.",
+      "avoid": "복수심 · 살기(「베어」를 내지름) · 통곡 · 울먹임 · 웅변 · 처음 터뜨리는 고백처럼 무겁게 · 아련한 그리움 · 끝을 올리는 애원",
+      "engine_text": "[heartfelt, slowly] 그 검은 개만 없으면, 살겠소. [earnest] 굴 끝까지 가서 그놈을 베어 주시오.",
+      "stability": 0.45,
+      "two_takes": false
+     },
+     {
+      "id": "NPC_ELDER_OFFER_CULPRIT_3",
+      "speaker": "doho",
+      "text": "개 한 마리가 병까지 몰고 왔나?",
+      "to": "촌장 · 마주(반은 혼잣말)",
+      "before": "촌장이 「그 검은 개만 없으면 살겠소」 하고 매달렸다",
+      "want": "떠본다",
+      "surface": "마른 반농담 — 고개를 한 번 갸웃하는 정도",
+      "under": "개 탓은 안 믿는다(할매에게 다른 얘기를 들었다) — 그래도 한 번 떠보고 접는다. 능청은 그대로",
+      "level": 2,
+      "pace": "느긋 · 쉼 없이 한 호흡(물음표가 이미 속도를 늦춘다)",
+      "stress": "「병까지」",
+      "ending": "「왔나?」 = 진짜 물음이지만 살짝만 올린다 — 답을 조르지 않는 혼잣말 물음으로 던져 둔다.",
+      "avoid": "추궁 · 따지는 톤 · 비웃음 · 탐정의 의미심장한 뜸 · 길게 끌거나 「흠…」을 얹기 — 여기서 무거우면 L0 능청이 깨진다",
+      "engine_text": "[dry, lightly] 개 한 마리가 병까지 몰고 왔나?",
+      "stability": 0,
+      "two_takes": false
+     },
+     {
+      "id": "NPC_ELDER_OFFER_CULPRIT_4",
+      "speaker": "elder",
+      "text": "마을 사람 다 그리 말하오. 주모도 그리 말했소.",
+      "to": "도호 · 마주(끝까지 도호에게 — 주모 이름을 제게 삼키지 않는다)",
+      "before": "도호가 「개 한 마리가 병까지 몰고 왔나?」 하고 물었다(그 사이 의뢰 받기 알림이 뜬다)",
+      "want": "매듭짓는다",
+      "surface": "당연한 걸 묻는다는 듯 담담히 — 온 마을이 그리 말하니 그걸로 끝난 얘기",
+      "under": "그 맨 끝 증인이 시선을 돌리는 입인 줄 모른다 — 믿는 이웃을 증인으로 댈 뿐이라 「주모도」를 누르지도 뜸 들이지도 않는다(아무렇지 않을수록 서늘하다). 「근거가 남의 말뿐」은 촌장이 느끼는 게 아니라 플레이어가 듣는 것이다",
+      "level": 2,
+      "pace": "첫 문장 평소 · 마침표에서 숨 · 둘째 문장은 덧붙이듯 같은 빠르기 · 같은 음색으로(앞에 뜸 없음) · 또렷하게",
+      "stress": "「다」",
+      "ending": "「말하오」 = 평평하게 내려놓는다 · 「말했소」 = 한 단 더 낮게 시작해 조용히 닫는다(같은 말 「그리 말」이 두 번 — 계단으로 내려간다). 둘째 문장을 올리면 도호에게 되묻는 꼴이 되어 장치가 깨진다.",
+      "avoid": "「주모도」 앞 의미심장한 뜸 · 낮춘 속삭임(반전이 샌다) · 발끈하는 항변 · 근거가 약한 줄 아는 사람의 맥 빠진 변명 · 음산함 · 끝 올림",
+      "engine_text": "[calm, matter-of-fact] 마을 사람 다 그리 말하오. 주모도 그리 말했소.",
+      "stability": 0.5,
+      "two_takes": true
+     }
+    ],
+    "notes": "【최종본 — 검수 반영 요약】 「고쳐야 함」 셋은 전부 반영했다. 「권함」·「참고」는 아래 물리친 것만 빼고 반영했다. 줄 수 11 그대로. 11줄 모두 engine_text에서 태그를 뺀 낱말이 대본과 같은지 tools/voice_batch.py의 plain()으로 다시 대조했다(전부 일치 · 화자 일치 · 음성 파일 11개 있음).\n\n【고쳐야 함 — 반영】\n1. 가면 칸: 메아리 원본을 NPC_JUMO_MAIN_BLAME → NPC_JUMO_INTRO_DOG로 바꿨다. jumo.dialogue 83·125~130행을 열어 확인 — MAIN_BLAME은 흑랑 보고 뒤 마디(offer_main)에 있고 「흑랑 굴을 안 비운 판」 조건이라 지금 흐름에선 옛 세이브에서만 나온다. 장치를 「메아리」가 아니라 「돌려 대기」(주모는 다들을, 촌장은 마을과 주모를 댄다)로 고쳐 쓰고, 9번 줄의 짝을 뒤(주모 「이제 다들 살겠수」 · 촌장 still_sick)로 옮겼다. 연기 지시(뜸·누름 없이)는 그대로다.\n2. 촌장 태그 단조: tired·weary·resigned를 촌장 줄 태그에서 전부 뺐다(지침은 인물 결 = 바탕). 통째로 같던 태그 두 쌍도 풀었다. 음량을 깎는 낱말이 줄어 「촌장이 가장 작다」 문제에도 맞는다.\n3. OFFER_2: `[sighs] [worried, plainly]`로 바꾸고 want를 「짚어 보인다」로 고쳤다(세기 3 · 또렷함이 태그에 실리게).\n\n【권함·참고 — 반영】 1번 `[guarded, flat]` · 2번 want 「붙든다」 + `[matter-of-fact]` · 3번 hesitant → carefully · 8번 `[heartened, brisk]`(조금 빠르게를 태그로) · 4번 under 비움(의심 없음은 avoid로 옮김) · 9번 before(석 달 내내 되뇌던 입버릇) · 세기 4 → 3 · 10번 under에서 「길이로」 구절 뺌 · 뜸 뺌 · `[dry, lightly]` · 5번 under(지금 청할 수 있는 몫) · 7번 to(돌아서지 않는다) · under(어차피 가는 길 — 동정 아님) · `[casually]` 하나 · 장면 카드 knows(도호·플레이어가 이미 들은 것) · arc(「맥없이」 → 「담담히」).\n\n【물리치거나 반만 받은 것】\n- 9번 `[heavy, heartfelt]` + 안정 0.35/0.5 두 벌(연기 검수): 이야기 검수의 세기 3이 옳다고 봤다(인물 결 = 화 대신 한숨 · 진짜 흔들림은 still_sick 몫 · storyline §2.2가 이 말을 「마을 전체의 목소리」로 적음). 세기 3이면 규칙 ⑦대로 두 벌이 아니다. heavy는 음량과 기운을 깎아 뺐고, 꼭대기는 `[heartfelt, slowly]`(가장 느린 줄)로 세웠다. 안정 값은 0.45. 「촌장 대표 줄이니 0.35 / 0.5 두 벌로 말끝을 견줄지」는 PD 판정 거리로 남긴다.\n- 11번 tired 남기기 · want 「넘긴다」(연기 검수): 이야기 검수의 읽기(촌장은 속는 쪽이라 의심이 없고 주모는 가장 믿는 증인 — elder.dialogue 67·71·175행)와 부딪쳐 tired를 뺐다. want는 「못 박는다」(누름 위험)와 「넘긴다」(피하는 꼴) 사이에서 「매듭짓는다」로 정했다.\n- 11번 「엔진 글 그대로 좋다」(이야기 검수): 연기 검수의 지적이 옳다 — 「주모도」 앞에 둘째 태그가 놓이면 금지한 뜸이 그 자리에 생길 수 있다. 태그 하나 `[calm, matter-of-fact]`로 줄 전체를 덮었다. 두 벌은 「태그 하나 판 / 둘째 문장 앞에 태그를 둔 판」으로 뽑아 어느 쪽에서 장치가 덜 새는지 듣기를 권한다.\n- 10번 「숨 고르는 정도의 뜸」(이야기 검수): 뜸을 아예 뺐다(연기 검수 안 — 노트 안에서 뜸을 넣으라 하고 넣지 말라 하는 모순을 없앤다).\n- 2번 「닫힌 지, 석 달이오」 쉼표: 최종본에서 뺐다(의존명사 뒤 쉼표가 이어 올림을 부를 수 있다). 쉼표 판은 시범에서 한 벌 더 뽑아 tools/voice_measure.py로 말끝 높이를 잰다. 9번 「없으면, 살겠소」 쉼표는 남겼다.\n- 촌장 낱말을 6~7개로 줄이기: 겹치는 쌍 둘(tired≈weary · steady≈firm)은 정리했지만 낱말 수는 줄지 않았다(촌장 13개 — guarded · flat · matter-of-fact · plainly · carefully · slowly · worried · earnest · heartened · brisk · firm · heartfelt · calm). flat · matter-of-fact · plainly 셋은 뜻이 가까워 시범 표에서 하나로 줄일 후보다.\n\n【확인하지 못한 것】\n- 음성은 듣지 않았다. guarded · carefully · plainly · worried · earnest · heartened · brisk · firm · heartfelt · flat · slowly · lightly는 계획 §3 「먹히는 태그 표」를 아직 안 지난 후보다(지금 판에서 쓰는 것 = casually · dry · calm · matter-of-fact · sighs). 실제로 끝이 내려가는지는 시범 생성으로 재야 한다.\n- 그래도 끝이 올라가면 촌장 화자 기본 안정 값을 0.5 → 0.6~0.65로 올리는 안이 있다(PD 판정 거리).\n- 「68%가 올라간다」는 계획 §4의 숫자를 그대로 받았다.\n- 「# 대역」 표시 두 줄(NPC_ELDER_CLEAR_ASK · NPC_ELDER_OFFER_CULPRIT_LEAD)은 다듬기 전 글이라 대본이 바뀌면 지시도 다시 써야 한다.\n- 1·2번 줄이 「-이오」로 연달아 끝난다(dialogue_v2 §4.6과 어긋남). 글은 건드리지 않고 높이로 갈랐다.\n\n【앞뒤 글 — 직접 돌려 확인】 voice_batch의 파서로 재 보니 11줄 중 7줄(1 · 3 · 4 · 7 · 8 · 10 · 11번)의 앞 글이 비어 있다(갈래·건너뜀·실행 줄·들여쓰기 바뀜에서 끊김). 앞 글이 잡히는 건 2 · 5 · 6 · 9번뿐이다. 초안이 물은 8번 줄 앞 글은 빈칸이다. 시범은 tools/voice_pilot.py 항목의 previous_text를 손으로 채우기를 권한다 — 7번 ← CLEAR_ASK 글 · 8번 ← 「가져가시오. 굴 어귀 값이오.」 · 10번 ← CULPRIT_2 글 · 11번 ← CULPRIT_3 글. 채운 판과 빈 판을 견줘 본 생성 때 파서를 고칠지 판정한다.\n\n【도호 두 줄】 지금 판 = `[casually, smug]` · `[skeptical]`. 제안 = `[casually]` · `[dry, lightly]`. smug는 지친 어른을 깔보는 소리로, skeptical은 따지는 소리로 샐 수 있다. 견줄 후보로 `[casually, wry]`를 하나 더 둘 수 있다.\n\n【장면 고른 이유 · 뺀 줄】 ~ culprit은 감정 폭(살아난 기운 → 꼭대기 → 도호의 물음 → 남의 입에 기대어 닫힘)과 대본 주석이 짚은 장치가 함께 있다. ~ still_sick 「그런데 왜 아직도 앓는 사람이 나오오?」는 이 장면의 되받음이라 다음 카드에서 짝으로 쓰기를 권한다 — 9번 줄과 같은 사람 소리로 들리되 촌장이 처음 흔들리는 자리여야 한다. 받기 메뉴의 NPC_ELDER_ACCEPT_1과 보고 세 줄(REPORT_1~3)은 범위 밖이라 뺐다.\n\n【두 벌】 11번(가면 장치) 한 줄만.\n\n저장소 파일은 고치지 않았다. 대조용 대본 하나만 임시 폴더에 두었다: C:\\Users\\FORYOU~1\\AppData\\Local\\Temp\\claude\\s\\329325496825\\scratchpad\\check_elder.py"
+   },
+   "reviews": [
+    {
+     "findings": [
+      {
+       "id": "scene",
+       "severity": "고쳐야 함",
+       "problem": "가면 칸(mask_step)이 메아리의 원본으로 댄 NPC_JUMO_MAIN_BLAME(「다 그 개 때문이우. 그놈만 없으면 장터도 열리겠수」)은 지금 흐름(#1404)에서 이 장면 전에 들리지 않는다. 그 줄은 ~ offer_main 끝에 있고, offer_main은 흑랑 보고가 끝난 뒤(세계 열림)에만 열리는데 「흑랑 굴을 아직 안 비운 판」 조건이 붙어 있어 개편 전 세이브에서만 나온다. 플레이어가 (나) 전에 실제로 듣는 주모 말은 ~ first_talk의 NPC_JUMO_INTRO_DOG 「다들 그 개 탓이라우」와 NPC_JUMO_INTRO_ELDER 「촌장 어른이 그 개 때문에 속이 타우」다. 그래서 「9번 줄도 주모 말과 같은 꼴이라 짝으로 듣는다」는 성립하지 않는다(초안 before 칸은 INTRO 두 줄을 맞게 적어 놓고 mask_step만 옛 줄을 가리킨다).",
+       "fix": "mask_step의 원본 키를 NPC_JUMO_INTRO_DOG로 바꾼다. 실제 장치는 돌려 대기다 — 주모는 「다들」을 대고(「다들 그 개 탓이라우」), 촌장은 「다」와 주모를 댄다(「마을 사람 다 그리 말하오. 주모도 그리 말했소」). 소문의 출처가 서로를 가리킨다. 9번 줄의 짝은 앞이 아니라 뒤에 있다 — 흑랑을 벤 뒤 주모 NPC_JUMO_NEWS1_HEUK 「이제 다들 살겠수」와 촌장 ~ still_sick. 9번 줄 under의 「주모가 심어 준 말과 같은 꼴」은 「석 달 동안 굳어진 마을의 입버릇(부추김은 화면 밖 — storyline §2.2)」으로 고친다. 촌장부터 찾아간 판(할매·주모 건너뜀)에선 11번 줄이 주모 이름의 첫 등장이라는 것도 한 줄 적는다. 연기 지시(뜸·누름 없이 아무렇지 않게)는 그대로 둔다.",
+       "evidence": "data/dialogue/npc/jumo.dialogue 55~69행(first_talk) · 83행·122~130행(`if not Talk.den_cleared(\"heukrang_gul\")` 아래 MAIN_BLAME) · 181행(NEWS1_HEUK) / core/tutorial.gd 36~42행 world_open(범인 의뢰 완료 또는 옛 세이브) / tests/test_town.gd 382행(새 판 주모 첫 대화 줄 순서) / docs/design/tutorial_flow_2026-11-19.md §4.1(66·80행)"
+      },
+      {
+       "id": "NPC_ELDER_OFFER_CULPRIT_2",
+       "severity": "권함",
+       "problem": "① before의 「석 달 만에 처음 입에 올리는 살겠소」가 대본과 어긋난다. 두 줄 뒤 촌장이 「마을 사람 다 그리 말하오」라고 하고, storyline §2.2도 이 말을 「마을 전체의 목소리」로 적는다 — 처음 꺼내는 속말이 아니라 석 달 내내 되뇐 입버릇이다. ② 세기 4가 인물 결(평소 2~3 · 화 대신 한숨)과 이 카드의 흐름(「오르는 건 소리가 아니라 느려짐과 한숨」), 이 줄의 pace(「내쉬는 숨에 싣는다」)와 맞지 않는다. 세기 4 + 안정 0.35면 초안이 스스로 금지한 울먹임·웅변·끝 올림 쪽으로 밀린다. 촌장이 정말 흔들리는 자리는 ~ still_sick(「그런데 왜 아직도」)인데 여기서 4를 쓰면 그 줄이 갈 데가 없다.",
+       "fix": "before = 「석 달 내내 마을이 되뇌던 말 — 어귀가 비자 처음으로 손에 잡힐 듯하다」. surface에 「입에 붙은 말이라 꾸밈없이 나온다」를 보탠다. 세기 3 · 안정 0.45~0.5. 꼭대기는 크기가 아니라 가장 느린 줄로 세운다. 두 벌은 규칙(세기 4 이상·가면 장치 줄)대로면 뺀다 — 촌장 대표 줄로 남길지는 PD 판정.",
+       "evidence": "data/dialogue/npc/elder.dialogue 100·106·183행 / docs/design/storyline_d120.md §2.2(52행 「촌장(마을 전체의 목소리) — 저 굴의 검은 개만 없으면 살겠소」) / voice_direction_plan §4 촌장 줄 · §2 세기 눈금"
+      },
+      {
+       "id": "NPC_ELDER_OFFER_CULPRIT_4",
+       "severity": "권함",
+       "problem": "want 「막는다」 · surface 「맥이 빠진 대답」 · before 「댈 증거가 없다」 · to 「둘째 문장은 반쯤 제게」 · 카드 arc 「맥없이 닫힌다」가 모이면 촌장이 제 근거가 약한 줄 아는 사람으로 읽힌다. 이야기에서 촌장은 속는 쪽이라 의심이 없다 — 「간밤에 또 하나 앓아누웠소. 그 개 짓이오」로 단정하고, 흑랑이 죽은 뒤에야 처음 「그런데 왜 아직도」로 놀란다. 또 촌장에게 주모는 가장 믿는 증인이다(「할매도 주모도 못골을 오래 지킨 사람들이오. 그 말을 새겨들으시오」 · 「이 장터를 혼자 지켰소」). 「반쯤 제게」는 주모 이름을 낮게 삼키는 소리가 되어 초안 avoid(낮춘 속삭임 · 반전이 샌다)와 스스로 부딪친다.",
+       "fix": "to = 도호 · 마주(끝까지 도호에게). want = 「못 박는다」. surface = 「당연한 걸 묻는다는 듯 담담히 — 온 마을이 그리 말하니 그걸로 끝난 얘기」. under = 「그 맨 끝 증인이 시선을 돌리는 입인 줄 모른다. 믿는 이웃을 증인으로 댈 뿐」(「근거가 남의 말뿐」은 화자가 느끼는 게 아니라 플레이어가 듣는 것이라고 적는다). 카드 arc의 「맥없이 닫힌다」는 「남의 입에 기대어 담담히 닫는다」로. 엔진 글(`[tired, flat]` · `[matter-of-fact]`)은 그대로 좋다.",
+       "evidence": "data/dialogue/npc/elder.dialogue 67·71·106·175·183행 / docs/design/storyline_d120.md §2.2 「마을 사람들이 속는다, 플레이어는 처음부터 안다」 / docs/design/gumiho_reveal_2026-10-26.md §1 아는 긴장 · §3 L0 마을 증언"
+      },
+      {
+       "id": "NPC_ELDER_OFFER_CULPRIT_1",
+       "severity": "권함",
+       "problem": "under 「병 옮기는 걸 본 사람은 없다 — 힘주어 단정하지 못한다」가 촌장에게 처음부터 의심을 심는다. under 칸은 「화자가 숨긴 것」인데 촌장은 숨기는 게 없고, 같은 줄 surface(「까닭으로 믿는 사람」)와 엔진 태그 matter-of-fact(당연한 사실)와도 반대다. 검수자가 이 노트로 들으면 「머뭇거리는가」를 기준으로 삼게 되고, 그렇게 뽑히면 흑랑 뒤 「그런데 왜 아직도」의 놀람이 약해진다.",
+       "fix": "under = 비움, 또는 「의심 없음 — 온 마을이 아는 일로 말한다. 힘이 없는 건 못 믿어서가 아니라 지쳐서다」. 「본 사람이 없다」는 사실은 장면 카드 knows에만 둔다(이미 있음).",
+       "evidence": "data/dialogue/npc/elder.dialogue 82·71·183행 / voice_direction_plan §2 under 칸 뜻 / docs/design/story_depth_2026-10-29.md §5b.1(123~126행)"
+      },
+      {
+       "id": "scene",
+       "severity": "참고",
+       "problem": "knows 칸에 도호·플레이어가 이미 들은 것이 빠져 있다. 할매 안내를 들은 판이면 도호는 촌장을 만나기 전에 「봉인이 흔들리오 · 구미호의 기운이오 · 마음을 내준 사람의 혼만 거두오」와 「검은 개 일로 속이 타는 건 촌장이오」를 들었고 「또 봉인 타령이네」로 받았다. 「개 한 마리가 병까지 몰고 왔나?」는 그걸 들은 사람의 물음이다. 또 「플레이어 = 흑랑은 무관한 굶주린 불개 · 베어도 병은 그대로」는 설계 문서의 사실이지 이 시점에 플레이어가 들은 정보가 아니다.",
+       "fix": "knows에 보탠다 — 「도호 = (할매를 만난 판) 병의 뿌리로 봉인·구미호 얘기를 이미 들었다. 반은 흘려들었지만 개 탓 말고 다른 설명을 쥐고 있다」 · 「플레이어 = 주모가 구미호인 것(금빛 눈)과 병의 뿌리가 구미호라는 것(할매)을 안다 → 개 탓이 시선 돌리기임을 안다. 흑랑이 무관하다는 확인은 흑랑 뒤(할매 「병은 개 이빨로 옮지 않소」 · 촌장 still_sick)」.",
+       "evidence": "data/dialogue/npc/shaman.dialogue OFFER_3~3D · OFFER_5 · GUIDE_2 / docs/design/gumiho_reveal_2026-10-26.md §0 / docs/design/storyline_d120.md §2.2 「뒤」 칸"
+      },
+      {
+       "id": "NPC_ELDER_OFFER_CULPRIT_3",
+       "severity": "참고",
+       "problem": "under의 「(의심은 소리가 아니라 길이로)」는 도호 반응 곡선(§5)의 L1 뒤 규칙이고, 주모를 향한 긴장을 재는 눈금이다. 이 줄은 L0이고 상대도 주모가 아니라 마을의 개 탓이다 — 초안 스스로 7번 줄에 「L0라 아직 길고 가볍다」고 적었다. 그대로 두면 다음 카드들이 L0 도호 줄을 짧고 낮게 뽑는 근거로 물려받는다.",
+       "fix": "괄호 구절을 뺀다. under = 「개 탓은 안 믿는다(할매에게 다른 얘기를 들었다) — 그래도 한 번 떠보고 접는다. 능청은 그대로」. pace의 「아주 짧은 뜸」도 avoid의 「의미심장한 뜸」과 헷갈리니 「숨 고르는 정도」로 적는다.",
+       "evidence": "docs/design/gumiho_reveal_2026-10-26.md §5(L0 약 20자 → L1 10자) · §3 L0 도호 칸 「능청 길게」 / data/dialogue/npc/elder.dialogue 104행"
+      },
+      {
+       "id": "NPC_ELDER_OFFER_2",
+       "severity": "참고",
+       "problem": "under의 「이게 진짜 부탁이다」가 이야기와 맞지 않는다. 할매(「검은 개 일로 속이 타는 건 촌장이오」)와 주모(「촌장 어른이 그 개 때문에 속이 타우」)가 둘 다 촌장의 속을 개 일로 댔고, 초안도 9번 줄에서 「이제 제 속을 연다」고 적었다. 밭·외양간은 속마음이 아니라 지금 청할 수 있는 몫이다.",
+       "fix": "under = 「속이 타는 건 개(병)지만 그건 아직 못 청한다 — 밭과 외양간은 지금 청할 수 있는 몫이다(다음 줄로 이어진다)」. 6번 줄 under(「큰 것은 감히 못 청한다」)와 한 줄기가 된다.",
+       "evidence": "data/dialogue/npc/shaman.dialogue NPC_SHAMAN_GUIDE_2 / data/dialogue/npc/jumo.dialogue 63행 / data/dialogue/npc/elder.dialogue 83·85·100행"
+      },
+      {
+       "id": "NPC_ELDER_OFFER_4",
+       "severity": "참고",
+       "problem": "① to의 「이미 반쯤 돌아서며」가 대본 흐름과 다르다. 이 줄 바로 뒤에 일 메뉴가 뜨고 「의뢰를 받는다」를 누르면 촌장이 「그 산책, 부디 무사히 끝내시오」로 되받는다 — 아직 마주 서 있다. ② under 「딱한 사정을 알아들었다 — 그래서 값도 조건도 묻지 않는다」는 동정을 까닭으로 댄다. 주모를 거친 판이면 도호는 이미 「국물 값은 개 일 보고 치르지」라고 했다 — 개는 어차피 가는 길이고 셈도 따로 있다. 동정으로 읽으면 따뜻한 소리가 나와 「정을 안 주는 도호」(D-120)와 멀어진다.",
+       "fix": "to = 촌장 · 마주(돌아서지 않는다). before에 「개 일은 할매·주모에게 이미 듣고 온 길」을 보탠다. under = 「어차피 가는 길이다 — 생색도 위로도 얹지 않는다. 정은 안 주되 일은 받는다」. want(덜어 준다)·엔진 글은 그대로 둬도 된다.",
+       "evidence": "data/dialogue/npc/elder.dialogue 90·137~142행 / data/dialogue/npc/jumo.dialogue 68행 / docs/design/DECISIONS D-120(도호 = 정을 안 줌)"
+      }
+     ],
+     "verdict": "이야기 단계·가면 칸(L0)·도호 곡선 큰 틀은 대본과 맞고, 엔진 글에 속뜻이 새는 태그는 없다. before 칸도 실제 직전 줄(보고 세 줄 → 범인 지목, 의뢰 받기 알림 자리)과 맞는다. 고칠 사실 오류는 하나 — 메아리 원본으로 댄 주모 줄(NPC_JUMO_MAIN_BLAME)이 지금 흐름에선 옛 세이브에서만 나오므로 NPC_JUMO_INTRO_DOG로 바꾸고 「9번 줄 짝」 설명을 고쳐야 한다. 권함 셋은 한 뿌리다 — 촌장은 속는 사람이라 의심이 없는데, 4·9·11번 줄 노트가 「근거가 약한 줄 아는 사람」·「처음 터뜨리는 속말(세기 4)」로 읽혀 흑랑 뒤 「그런데 왜 아직도」의 놀람을 미리 깎는다. 나머지 넷은 카드 문구 다듬기(참고)다. 1·2·3·6·8번 줄은 문제없다. 음성은 듣지 않았고 대본·문서 대조만 했다."
+    },
+    {
+     "findings": [
+      {
+       "id": "scene",
+       "severity": "고쳐야 함",
+       "problem": "촌장 9줄 가운데 6줄(1·2·4·5·9·11번)이 tired/weary로 시작한다. 2번과 4번은 태그가 `[weary, matter-of-fact]`로 똑같고, 1번과 11번도 `[tired, flat]`로 똑같다. 「지친 어른」은 인물 결(바탕)인데 줄마다 다시 적은 꼴이라 줄 사이 차이가 태그로 안 간다 — 장면 흐름(경계 → 사정 → 부탁 → 숨 트임)이 전부 같은 「지침」으로 읽힐 위험. 게다가 tired · weary · flat · resigned는 low · quietly를 안 썼어도 기운·음량을 같이 끌어내리는 낱말이라, 노트가 스스로 걱정한 「촌장 음성이 가장 작다」를 더 키운다.",
+       "fix": "지침은 줄 태그에서 빼고 그 줄만의 다른 점만 남긴다. 제안 — 1번 `[guarded, flat]` · 2번 `[matter-of-fact]` · 4번 `[plainly]` · 5번은 아래 줄 지적대로 · 9번은 아래 줄 지적대로 · 11번에만 `tired`를 남긴다(맥이 빠지는 게 이 줄의 다른 점). tired와 weary는 뜻이 같으니 하나만 쓴다.",
+       "evidence": "C:\\workspace\\joseon\\docs\\design\\voice_direction_plan_2026-12-06.md §1 19행 「줄 지시는 장면 카드와 다른 점만 쓴다 — 장면이 지친 보고면 줄마다 지침을 다시 적지 않는다」 · §4 65행 촌장 결(지친 어른 = 평소) · 초안 notes 【안 들림】"
+      },
+      {
+       "id": "NPC_ELDER_OFFER_2",
+       "severity": "고쳐야 함",
+       "problem": "노트는 세기 3 · 「본 일이라 병 얘기보다 또렷하다」 · 속뜻 「밭과 외양간은 지키고 싶다 — 이게 진짜 부탁」인데, 엔진 지시는 `[sighs] [tired, resigned]`로 장면에서 가장 기운 없는 조합이다. resigned(체념)는 속뜻과 정반대이고, 세기 3과 또렷함은 태그 어디에도 없다. 앞뒤 세기 2 줄보다 오히려 낮게 나온다. want 「하소연한다」도 2번 줄 avoid에 적은 「하소연」과 부딪치고, 징징대는 끝 올림을 부르기 쉽다. 덧붙여 한 문장 앞에 대괄호 둘(`[sighs]` + 연기 태그)인데 계획 §5 견본에 같은 꼴이 있어 허용 범위로 본다.",
+       "fix": "engine_text = `[sighs] [worried, plainly] 밤마다 굴 어귀에서 요괴들이 기어 나와, 밭을 헤집고 외양간을 비우오.` (낱말 그대로). want = 「짚어 보인다」(본 일을 손으로 가리켜 보인다 — to 칸의 손짓과 맞음).",
+       "evidence": "초안 NPC_ELDER_OFFER_2 surface · under · level 칸 ↔ engine_text · 계획 §3 44행(태그 = surface · level · pace를 받는다) · §5 83행 `[chuckles] [lightly]` 선례"
+      },
+      {
+       "id": "NPC_ELDER_FIRST_1",
+       "severity": "권함",
+       "problem": "want 「가늠한다」와 surface 「지친 경계」의 알맹이(경계 · 재 보는 눈)가 `[tired, flat]`에 없다. 이대로면 가늠이 아니라 무관심한 읽기가 된다.",
+       "fix": "`[guarded, flat] 떠돌이 도사가 웬일이오.` — wary는 avoid에 적은 「수상한 자를 세워 놓고 묻는」 쪽으로 샐 수 있어 guarded를 권한다.",
+       "evidence": "초안 NPC_ELDER_FIRST_1 want · surface 칸 ↔ engine_text · 계획 §2 37행(감정 낱말만 있으면 가장 흔한 꼴로 읽는다)"
+      },
+      {
+       "id": "NPC_ELDER_FIRST_2",
+       "severity": "권함",
+       "problem": "want 「털어놓는다」는 상대에게 하는 일이 아니라 제 속을 푸는 쪽이고, 같은 줄 surface 「탄식이 아니라 장부 읽듯」 · avoid 「하소연」과 어긋난다. 장면 카드의 촌장 목적은 「칼 쓸 사람을 붙잡는다」다. 태그의 weary도 「탄식 아님」과 반대로 끈다.",
+       "fix": "want = 「붙든다」(부탁의 밑자리를 깐다 — 도사가 그냥 지나가지 못하게 사정을 내놓는다). engine_text = `[matter-of-fact] 못골 장터가 닫힌 지, 석 달이오.`",
+       "evidence": "초안 card.wants(촌장 (가)) ↔ FIRST_2 want · surface · avoid 칸"
+      },
+      {
+       "id": "NPC_ELDER_OFFER_1",
+       "severity": "권함",
+       "problem": "`hesitant`는 모델이 더듬기 · 군소리(어…) · 떨림 · 확신 없는 올림으로 읽기 쉬운 낱말이다. 촌장의 가장 큰 문제(끝 올림)와 이 줄 avoid(「말이오」 올림)를 바로 건드린다. 속뜻도 「매달리지 않고 짧게 낸다」라 망설임이 아니라 조심스러움이다.",
+       "fix": "`[carefully, slowly] 부탁이 하나 있소. [flat] 흑랑 굴 말이오.` — 시범에서 hesitant 판과 한 번 견주면 낱말 표도 채워진다.",
+       "evidence": "초안 NPC_ELDER_OFFER_1 surface · under · ending · avoid 칸 · 계획 §4 65행(끝 올림 68%)"
+      },
+      {
+       "id": "NPC_ELDER_OFFER_CULPRIT_LEAD",
+       "severity": "권함",
+       "problem": "pace 「평소보다 조금 빠르게(기운이 났다)」가 태그에 없고, 오히려 `steady`가 반대로 붙었다. `relieved`는 안도의 한숨 · 숨 섞인 부드러운 소리로 나오기 쉬워 surface 「한 단 살아난 기운」보다 가라앉는다. (나) 걸음의 첫 줄이 (가)와 다르게 들려야 장면이 두 걸음으로 나뉜다.",
+       "fix": "`[heartened, brisk] 어귀가 비니 알겠소. [firm] 그 개들을 부리는 놈이 굴 끝에 있소.` — heartened가 안 먹히면 `[relieved, brisk]`.",
+       "evidence": "초안 NPC_ELDER_OFFER_CULPRIT_LEAD surface · pace 칸 ↔ engine_text · card.arc 「(보고 뒤) 한 단 살아난 기운」"
+      },
+      {
+       "id": "NPC_ELDER_OFFER_CULPRIT_2",
+       "severity": "권함",
+       "problem": "장면 꼭대기(세기 4)인데 첫 태그가 `[weary, longing]`이다. weary는 2·4번과 같은 낱말이라 꼭대기가 안 갈리고, longing은 그리움 · 아련함(숨 섞인 작은 소리)으로 읽힐 위험이 커서 want 「매달린다」가 안 실린다. 세기 4는 stability 0.35 하나에만 걸려 있는데, 그 값은 노트가 스스로 적은 끝 올림 대책(안정 값을 올린다)과 방향이 반대다 — 「살겠소」가 올라가면 「살겠소?」가 되는 바로 그 줄이다.",
+       "fix": "첫 문장 = `[heavy, heartfelt] 그 검은 개만 없으면, 살겠소.` · 둘째는 그대로 `[earnest, steady] …`. 두 벌은 같은 값 두 번이 아니라 stability 0.35 / 0.5로 한 벌씩 뽑아 말끝이 내려가는 쪽을 고른다.",
+       "evidence": "초안 NPC_ELDER_OFFER_CULPRIT_2 want · level · ending 칸 ↔ engine_text · stability · 초안 notes 【확인하지 못한 것】 둘째 항 · 계획 §3 47행"
+      },
+      {
+       "id": "NPC_ELDER_OFFER_CULPRIT_3",
+       "severity": "권함",
+       "problem": "pace 「개 한 마리가 뒤 아주 짧은 뜸」이 engine_text에 없다(쉼표 없음). 같은 줄 avoid 「탐정의 의미심장한 뜸」과도 부딪친다 — 노트 안에서 뜸을 넣으라 하고 넣지 말라 한다. `musing`은 안정 0.0에서 길게 끌거나 「흠…」을 덧붙일 수 있어 L0의 가벼움(농담은 길고 가볍게)이 무거워질 수 있다.",
+       "fix": "노트 pace에서 뜸을 뺀다(쉼 없이 한 호흡 — 물음표가 이미 속도를 늦춘다). 태그는 `[dry, lightly]`를 musing 판 · 지금 판 `[skeptical]`과 셋이 견준다.",
+       "evidence": "초안 NPC_ELDER_OFFER_CULPRIT_3 pace ↔ avoid 칸 · C:\\workspace\\joseon\\docs\\design\\gumiho_reveal_2026-10-26.md §3 38행(L0 도호 = 능청 길게) · §5 63행 · C:\\workspace\\joseon\\data\\audio\\voice_direction.json 26행"
+      },
+      {
+       "id": "NPC_ELDER_OFFER_CULPRIT_4",
+       "severity": "권함",
+       "problem": "노트는 「둘째 문장 앞에 뜸 없이 · 주모도를 누르지 않는다」인데, 엔진 지시는 바로 그 자리(「주모도」 앞)에 둘째 태그 `[matter-of-fact]`를 넣었다. 문장 사이 태그 바꿈은 숨 · 음색 바뀜을 만들기 쉬워 금지한 「의미심장한 뜸」이 그 자리에 생길 수 있다. 또 want 「막는다」는 발끈하는 항변(avoid에 있음)을 부른다 — 카드 흐름은 「맥없이 닫힌다」다.",
+       "fix": "태그 하나로 줄 전체를 덮는다 — `[tired, matter-of-fact] 마을 사람 다 그리 말하오. 주모도 그리 말했소.` 두 벌은 「태그 하나 판 / 지금 둘 판」으로 뽑아 장치가 어느 쪽에서 덜 새는지 듣는다. want = 「넘긴다」.",
+       "evidence": "초안 NPC_ELDER_OFFER_CULPRIT_4 pace · avoid 칸 ↔ engine_text · C:\\workspace\\joseon\\data\\dialogue\\npc\\elder.dialogue 93행 주석 · C:\\workspace\\joseon\\docs\\design\\voice_direction_plan_2026-12-06.md §3 50행(속뜻은 빼는 쪽으로)"
+      },
+      {
+       "id": "scene",
+       "severity": "권함",
+       "problem": "엔진의 앞뒤 글(previous/next)이 이 장면 11줄 가운데 6줄에서 비어 있다. 대본 파서가 if/else · => · $> · 들여쓰기 바뀜마다 앞 글을 끊기 때문이다. 앞 글이 비는 줄 = 1 · 3 · 4 · 7 · 8 · 10 · 11번(앞 글이 잡히는 건 2 · 5 · 6 · 9번뿐). 특히 받아치는 줄(7번 도호 「산책도 하지」 · 10번 도호 물음 · 11번 촌장 대답)이 무엇에 답하는지 엔진은 모른다. 초안이 물은 8번 줄의 앞 글은 7번도 보고 대사도 아니고 빈칸이다.",
+       "fix": "시범 생성은 tools/voice_pilot.py 항목의 previous_text · next_text 칸에 손으로 채워 넣는다 — 7번 ← CLEAR_ASK 글 · 8번 ← REPORT_3 「가져가시오. 굴 어귀 값이오.」 · 10번 ← CULPRIT_2 글 · 11번 ← CULPRIT_3 글. 채운 판과 빈 판 차이를 재서, 본 생성 때 파서가 갈래 너머 앞 글을 잇게 할지 판정 거리로 올린다.",
+       "evidence": "C:\\workspace\\joseon\\tools\\voice_batch.py 51행 CONTROL_RE · 229~235행 · 273~281행 · C:\\workspace\\joseon\\data\\dialogue\\npc\\elder.dialogue 18~21 · 80~90 · 96~106행 · C:\\workspace\\joseon\\tools\\voice_pilot.py 12 · 50행(항목별 previous_text 칸 있음)"
+      },
+      {
+       "id": "scene",
+       "severity": "참고",
+       "problem": "11줄짜리 장면에 검증 안 된 새 태그 낱말이 13개 들어갔다(hesitant · earnest · longing · resigned · relieved · steady · firm · easygoing · musing · weary · flat · tired · matter-of-fact · 더해 slowly). 뜻이 겹치는 쌍이 셋이다 — tired≈weary · flat≈matter-of-fact · steady≈firm. 이대로 뽑으면 끝이 내려갔을 때 어느 낱말 덕인지 가를 수 없다.",
+       "fix": "겹치는 쌍은 하나만 남겨 촌장용 낱말을 6~7개로 줄인다(예: flat · matter-of-fact 중 하나 · firm · slowly · carefully · earnest · worried). 남는 후보는 계획 §3의 「먹히는 태그 표」 시범으로 넘긴다.",
+       "evidence": "C:\\workspace\\joseon\\docs\\design\\voice_direction_plan_2026-12-06.md §3 51행(통과한 낱말만 쓴다 · 지금 쓰는 것 = low dry casually thoughtful somber gentle sighs chuckles pause) · 초안 notes 【확인하지 못한 것】 첫 항"
+      },
+      {
+       "id": "NPC_ELDER_OFFER_4",
+       "severity": "참고",
+       "problem": "`[casually, easygoing]`은 두 낱말이 같은 뜻이라 둘째 칸이 버려진다. 노트의 「웃음기는 반만」 · 「산책」에 힘은 태그로 안 간다.",
+       "fix": "`[casually]` 하나, 또는 `[casually, wry]`를 지금 판 `[casually, smug]`과 견준다.",
+       "evidence": "초안 NPC_ELDER_OFFER_4 surface · ending 칸 · C:\\workspace\\joseon\\data\\audio\\voice_direction.json 25행"
+      },
+      {
+       "id": "NPC_ELDER_FIRST_2",
+       "severity": "참고",
+       "problem": "「닫힌 지, 석 달이오.」의 쉼표는 의존명사 「지」 뒤라 우리말 끊김으로는 어색하다. 쉼표 앞 「지」가 이어 주는 올림으로 읽혀 끝 내림 대책이 거꾸로 먹을 수 있다(「없으면, 살겠소.」는 이음 마디 뒤라 괜찮다).",
+       "fix": "시범에서 쉼표 있는 판 / 없는 판을 한 벌씩 뽑아 말끝 높이를 잰다(tools/voice_measure.py).",
+       "evidence": "초안 NPC_ELDER_FIRST_2 engine_text · notes 【촌장 끝 올림 대책】 (2)"
+      }
+     ],
+     "verdict": "엔진 규칙(가)은 통과, 연기 옮김(나)에서 고쳐야 할 것 둘 · 권할 것 일곱 · 참고 셋이다.\n\n(가) 통과한 것 — 11줄 모두 engine_text에서 태그를 뺀 낱말이 대본(C:\\workspace\\joseon\\data\\dialogue\\npc\\elder.dialogue 19·20·81·82·83·85·90·99·100·104·106행)과 같다(voice_batch의 plain() 방식으로 직접 대조 · 쉼표 두 군데만 더해짐). 화자도 맞다. 태그는 전부 영어 · 문장 앞 · 줄당 둘 이하 · 한 태그 두 낱말 이하. 속뜻이 태그로 샌 낱말(sinister 류) 없음. 소리 태그는 [sighs] 한 번뿐. 안정 값(촌장 0.5 · 도호 0.0 · 꼭대기 줄 0.35)과 두 벌(9번 세기 4 · 11번 가면 장치)도 규칙대로다. 장면 카드의 사실(보고 → 범인 지목이 같은 대화로 이어짐 · 주모 부추김 줄 NPC_JUMO_MAIN_BLAME 글 · L0)도 대본 · 문서와 맞는다. 11줄 음성 파일도 다 있다.\n\n(나) 고쳐야 할 것 — ① 촌장 9줄 중 6줄이 tired/weary로 시작하고 태그가 통째로 같은 줄이 두 쌍 있다(바탕인 「지침」을 줄마다 다시 적어 단조롭고, 음량을 더 깎는다). ② OFFER_2는 세기 3 · 「또렷」 · 「지키고 싶다」인데 태그는 `[tired, resigned]`로 정반대다.\n\n권하는 것 — want가 상대에게 하는 일이 아닌 줄 셋(털어놓는다 · 하소연한다 · 막는다) · 노트의 빠르기나 겉 감정이 태그로 안 간 줄(1번 경계 · 8번 「조금 빠르게」 · 9번 세기 4) · 모호해서 흔한 꼴로 읽힐 낱말(hesitant · longing · musing · relieved) · 11번은 금지한 뜸 자리에 태그 경계가 놓임 · 앞뒤 글이 6줄에서 비어 받아치는 줄이 문맥 없이 뽑힘(시범은 voice_pilot의 previous_text를 손으로 채울 것 — 초안이 물은 8번 줄 앞 글은 빈칸이다).\n\n확인 못 한 것 — 태그 낱말이 실제로 어떻게 들리는지는 듣지 않았다. 낱말 위험 판단은 읽기 검수이고, 제안한 대체 낱말(guarded · carefully · heartened · heartfelt · worried · plainly)도 시범 생성으로 재야 한다. 저장소 파일은 고치지 않았다."
+    }
+   ]
+  },
+  {
+   "key": "shaman_kill_news",
+   "final": {
+    "scene": "npc/shaman ~ kill_news (도호 판) — 할매 처치 소식: 흑랑 · 장산범 · 불가살이 · 주모 의심",
+    "source": "data/dialogue/npc/shaman.dialogue 150~219행(머리 주석 1~9행 · 갈래 순서 76~83행 · 출처 되묻기 222~231행) · 음성 assets/audio/voice/NPC_SHAMAN_*.wav 12줄 · 문 조건 core/storyline.gd 77~78행",
+    "card": {
+     "where": "못골 신당 앞 할매 자리 · 굴에서 돌아온 걸음. 말을 걸면 방울 소리와 함께 몸이 먼저 채워지고(heal_full), 그 뒤 할매가 먼저 입을 뗀다. 보통은 한 걸음에 한 묶음이지만, 굴 여럿을 몰아 베고 오면 흑랑 → 장산범 → 불가살이 → 주모 의심 순으로 한 대화에 이어 붙는다(순서 자유 D-093). 할매 9줄 중 7줄(HEUK_1 · HEUK_3 · BEOM_1 · BEOM_2 · SOE_1 · SMELL_1B · SMELL_2)은 주인공 무관 = 도호 판 · 귀새 판 공용 음성이다 — 이 줄들의 연기는 도호에게만 맞는 속뜻에 기대지 않는다.",
+     "before": "묶음마다 다르다. 흑랑 = 촌장이 범인으로 지목한 개를 베었는데 마을은 여전히 앓는다. 장산범 = 갑돌 의뢰로 주모를 구하러 범굴에 들어 산의 주인을 베었고 주모는 멀쩡히 돌아왔다(구미호의 계책 · storyline §2.3). 불가살이 = 주모 의뢰로 뱃속 불씨를 얻었다(주모가 없는 날이면 할매가 보고를 대신 받고 곧바로 이어진다). 출처 되묻기(~src 「누구한테 들었소?」 → 「주모한테」 → 눈이 목로에 머문다)는 첫 처치 소식 다음에 할매에게 한 번 더 말을 건 판이면 이미 지났다 — 대개 불씨 줄보다 앞이지만, 굴을 연달아 베고 온 판 · 불가살이가 첫 처치인 판 · 주모를 안 만난 판은 아직이다. 주모 의심 = 보스 둘 이상 · 주모를 만난 판 · 납치 중 아님 · 주모가 떠나기 전, 소식 묶음 맨 뒤에 한 번.",
+     "knows": "할매 = 역병의 규칙(마음을 내준 사람만 거둔다)과 문 · 사슬을 안다. 범의 성질(산에 든 자만 해친다 · 여우를 산에 들이지 않는다)도 알고 있었으나 그것이 문의 자물쇠라는 데까지 잇지 못했고 미리 말하지 않았다 — 벤 뒤에야 잇는다(머리 주석 5행). 주모가 수상하다는 감은 있으나 단정하지 못하고, 정체를 입에 올리지 않는다(「여우」는 문 안의 것에만 쓴다 — 머리 주석 6행 · D-115 §2). 불씨 얘기의 출처가 주모라는 것은 대신 받기(DONE_1)나 출처 되묻기를 지난 판이면 이미 들었다. 도호 = 규칙을 첫 만남에 이미 들었고, 그보다 먼저 제 일로 안다(D-120 §3 — 화면엔 기미만). 주모 얼굴은 모른다. 할매는 도호의 그 사연을 모른다. 플레이어 = 주모가 구미호인 것을 처음부터 안다(아는 긴장).",
+     "wants": "할매 = 주인공을 살려 두려 한다 — 헛짚은 범인을 바로잡고, 규칙을 귀에 박고, 목로에 마음 붙이지 말라고 일러둔다. 걱정이 꾸짖음 꼴로 나온다(마른 목 · 농담 없음 · 한 줄 한 호흡). 도호 = 깊이 들어가지 않으려 한다 — 가볍게 받아넘긴다(능청 = 갑옷).",
+     "arc": "흑랑: 마른 바로잡음 → 주제 줄 「마음으로 옮소. 내준 마음으로.」에서 이 장면 가장 낮고 느림 → 범굴 당부로 한 단 가벼워져 실무로. 장산범: 무거운 보고 → 옛일을 되짚는 말끝으로 더 느려지되 또박또박(풀리거나 흐려지지 않는다 — 할매는 감정이 오르면 낮아지고 또렷해진다). 불가살이: 가장 건조한 사실 짚기 → 엄한 단서(도사 손으로만). 주모 의심: 거리를 당기고 목소리를 한 단 낮춤(속삭임 아님) → 맺지 못하고 흐린 말 → 도호가 한 박자 늦게 농으로 덮으며 식는다. 할매는 「낮음」을 네 줄(주제 줄 · 범 보고 · 의심 두 줄)에만 쓴다. 도호의 받아침은 길이가 줄지 않는다 — 받는 때가 늦어지고 웃음기가 빠진다(가볍게 → 마르게 → 평평하게).",
+     "mask_step": "흑랑 소식 = 보통 L1(처치 1) · 장산범 · 불가살이 소식 = L1~L2, 둘을 다 벤 판은 문 조건이 찬 작별 걸음(처치 2~3)이다 · 주모 의심 = L2 「사람 냄새가 너무 진하오」(D-115 §3 표의 마을 칸 · 처치 둘부터 한 번) — 작별 걸음에서도 나올 수 있다. 납치(K) 중과 L3 뒤엔 의심 줄이 안 나온다(그래서 「문 앞에 설 때가 왔소」와는 한 대화에 서지 않는다 — 그 줄은 L3 뒤에만). 도호 반응 = L1 짧게 받아침 → L2 받아치되 한 박자 늦게(§5)."
+    },
+    "lines": [
+     {
+      "id": "NPC_SHAMAN_HEUK_1",
+      "speaker": "shaman",
+      "text": "개가 사람을 물어 죽이긴 했소. 허나 병은 개 이빨로 옮지 않소.",
+      "to": "주인공(도호 판 = 도호) · 신당 앞 마주 선 거리(두어 걸음)",
+      "before": "[이 줄이 나오는 판] 흑랑 굴을 비우고 처음 말 건 판(한 번 · shaman_heuk) · 주인공 무관(두 판 공용 음성). 방울 소리로 몸을 채워 준 직후 할매가 먼저 뗀다. 마을은 「그 개만 없으면」이라 믿었는데 여전히 앓는 사람이 나온다.",
+      "want": "헛짚은 범인을 바로잡는다",
+      "surface": "마른 단정 — 칭찬도 타박도 아닌 사실 정리(할매 평소 목 그대로)",
+      "under": "개 하나 잡았다고 마음 놓지 마라. 마을이 엉뚱한 데를 짚은 것이 답답하다 — 걱정이 꾸짖음 꼴로 나온다.",
+      "level": 2,
+      "pace": "할매 평소 빠르기(느림) · 첫 문장 끝에서 한 호흡 · 「허나」 뒤를 짧게 끊고(엔진 글 쉼표) 둘째 문장을 또박또박",
+      "stress": "「이빨로」 — 다음 줄 「마음으로」와 짝이 된다",
+      "ending": "「했소」는 가볍게 놓고 · 「않소」는 딱 떨어뜨림(끌지 않는다 · 여기서 낮추지 않는다 — 낮음은 주제 줄 몫)",
+      "avoid": "수고했다는 위로조 · 예언자처럼 뜸 들이는 신비한 가락 · 주인공을 나무라는 호통(꾸짖음은 높이가 아니라 단단함으로) · 옛이야기 들려주는 할머니 말씨",
+      "engine_text": "[matter-of-fact] 개가 사람을 물어 죽이긴 했소. [firm] 허나, 병은 개 이빨로 옮지 않소.",
+      "stability": 0.5,
+      "two_takes": false
+     },
+     {
+      "id": "NPC_SHAMAN_HEUK_2",
+      "speaker": "doho",
+      "text": "그럼 무엇으로 옮나?",
+      "to": "할매 · 마주",
+      "before": "[이 줄이 나오는 판] 같은 흑랑 소식 · 도호 판만(귀새 판은 다른 세 줄). 할매가 「개 이빨로 옮지 않소」로 끊은 직후. 도호는 답을 첫 만남에 이미 들었다(「마음을 내준 사람의 혼만 거두오」).",
+      "want": "아는 답을 할매 입으로 넘긴다",
+      "surface": "가벼운 맞장구 — 반쯤 건성으로 툭 던지는 물음",
+      "under": "답을 안다. 첫 만남에 들었고 그 전에 제 일로 겪었다(D-120 §3). 그 말을 깊이 받고 싶지 않아 가볍게 던진다.",
+      "level": 2,
+      "pace": "평소 느긋 · 할매 말끝에 뜸 없이 바로(L1 — 아직 늦지 않는다) · 쉼 없음",
+      "stress": "「무엇으로」",
+      "ending": "「옮나?」 살짝만 올림 — 캐묻는 올림이 아니라 툭 던지는 물음",
+      "avoid": "눈 반짝이는 진짜 궁금증(지금 판 [curious]가 이쪽 — 모르는 사람처럼 들린다) · 심문조 · 비꼬는 반문 · 웃음 섞기",
+      "engine_text": "[casually] 그럼 무엇으로 옮나?",
+      "stability": 0,
+      "two_takes": false
+     },
+     {
+      "id": "NPC_SHAMAN_HEUK_3",
+      "speaker": "shaman",
+      "text": "마음으로 옮소. 내준 마음으로.",
+      "to": "주인공 · 반 걸음 다가선 거리 — 장터 들으라는 말이 아니라 이 사람 귀에",
+      "before": "[이 줄이 나오는 판] 흑랑 소식 · 주인공 무관(도호 판은 「그럼 무엇으로 옮나?」, 귀새 판은 「그럼 뭘로 옮는지 말해.」 뒤 · 같은 음성). 첫 만남에 규칙(「그 여우는 마음을 내준 사람의 혼만 거두오」)을 이미 일러 줬다 — 이 줄은 같은 규칙을 이 사람에게 다시 박는 두 번째 말이다.",
+      "want": "규칙을 듣는 이 귀에 못 박는다",
+      "surface": "낮고 단단한 단정 — 사실을 일러 주는 말씨 그대로인데 평소보다 한 단 낮고 느리다. 담담하다",
+      "under": "「그것이 어느 얼굴로 와 있는지 모르니, 함부로 마음 내주지 마시오.」 걱정인데 꾸짖음 꼴로 나온다. 병이 이웃끼리 옮는다는 뜻도, 정 일반이 병이라는 뜻도 아니다(PD가 기각한 해석 · story_depth §2.6 · story_audit S103) — 옮는 길은 여우에게 제 손으로 내준 마음 하나뿐이고(§2.3), 할매가 넓게 이르는 까닭은 그 얼굴이 누군지 단정하지 못해서다. 그래서 둘째 문장이 첫 문장을 고쳐 좁히는 본론이다. (도호 판에서만) 할매는 모르지만 이 말은 도호의 옛 상처를 정통으로 친다(§3) — 노리고 하는 말이 아니니 담담해야 아프다.",
+      "level": 2,
+      "pace": "이 장면에서 가장 느림. 첫 문장을 평평하게 내려놓고 → 온전한 한 박 쉼 → 둘째 문장은 높아지지 않게, 느리고 단단하게(메아리로 흘리지 않는다) · 「내준」 뒤에 아주 짧은 틈",
+      "stress": "「내준」 — 「마음」이 아니다",
+      "ending": "「옮소.」 낮게 닫음 · 「마음으로.」 더 낮게 내려 닫는다 — 끌거나 흐리지 않는다(여운은 뒤의 침묵이 맡는다)",
+      "avoid": "신들린 떨림 · 주문 외는 가락 · 속삭여 으스스하게 만들기 · 슬픔 · 연민 섞인 한숨 · 격언 낭송하듯 멋 부리기(무거운 낱말을 겹치면 이쪽으로 간다) · 「마음」에 힘을 줘 「정이 곧 병」으로 들리게 하기 · 둘째 문장을 첫 문장의 메아리처럼 약하게 흘리기",
+      "engine_text": "[low, slowly] 마음으로 옮소. [pause] [firm] 내준 마음으로.",
+      "stability": 0.5,
+      "two_takes": false
+     },
+     {
+      "id": "NPC_SHAMAN_AFTER_LAST_BEOM_2",
+      "speaker": "shaman",
+      "text": "굴 안에서 누가 도사 양반 이름을 부르거든, 그건 사람이 아니오.",
+      "to": "도호 · 마주(다가섰던 반 걸음을 도로 물린 거리)",
+      "before": "[이 줄이 나오는 판] 흑랑 소식을 듣는 때 범굴을 아직 안 비운 판만(흑랑이 자연히 먼저라 대부분의 판) · 도호 판. 주제 줄 뒤에 숨을 돌리고 붙는다. 범이 아는 사람 목소리를 흉내 낸다는 옛말이 깔려 있다. 할매는 범의 약조는 아직 말하지 않는다.",
+      "want": "굴에 들 사람에게 일러둔다",
+      "surface": "실무 당부 — 주제 줄보다 한 단 가벼워져 평소 할매로 돌아온다",
+      "under": "할매는 모른다 — 범이 도호 이름을 부르는 것은 다시 읽으면 경고였고(D-097 · D-120 §5b.2), 이 당부는 주모의 「범굴에선 대답 마시우」와 같은 쪽으로 도호를 민다. 그러니 복선 티를 내지 않는다: 그냥 걱정 어린 당부.",
+      "level": 2,
+      "pace": "평소 · 「부르거든,」 쉼표에서 숨 한 번 · 뒷절을 또박또박",
+      "stress": "「사람이」",
+      "ending": "「아니오」 평소 높이에서 딱 끊음",
+      "avoid": "괴담 들려주듯 으스스하게 · 겁주는 속삭임 · 앞 줄(주제 줄)의 무게와 낮음을 그대로 끌고 오기 · 뒷절을 의미심장하게 늘이기 · 호통",
+      "engine_text": "[matter-of-fact] 굴 안에서 누가 도사 양반 이름을 부르거든, 그건 사람이 아니오.",
+      "stability": 0.5,
+      "two_takes": false
+     },
+     {
+      "id": "NPC_SHAMAN_AFTER_LAST_BEOM_3",
+      "speaker": "doho",
+      "text": "내 이름 부를 사람이 이 동네에 또 있었나.",
+      "to": "할매 · 마주 — 눈은 비껴도 말은 할매에게 건넨다(혼잣말 아님)",
+      "before": "[이 줄이 나오는 판] 같은 판(범굴 전 · 도호 판). 할매 당부 직후. 못골에서 도호 이름을 아는 사람은 없다 — 다들 「도사 양반」이라 부른다(이름은 장산범이 처음 부른다 · D-097).",
+      "want": "당부를 농으로 눙친다",
+      "surface": "마른 농담 — 이름 불러 줄 사람이 있기나 했나",
+      "under": "이름을 내준 사람이 없다 = 정을 준 적 없는 떠돌이(D-120 §3). 자조가 살짝 비치되 본인은 농으로 덮는다. 나중에 범이 그 이름을 부를 때 이 줄이 돌아온다. 자조는 소리로 내지 않는다 — 끝을 올리지 않고 떨어뜨리는 것으로만.",
+      "level": 2,
+      "pace": "평소 느긋 · 뜸 없이 받는다(L1) · 가운데 쉼 없음",
+      "stress": "「또」",
+      "ending": "「있었나.」 물음 꼴이지만 올리지 않고 툭 떨어뜨림",
+      "avoid": "쓸쓸함을 연기하기(한숨 · 처연함 · 중얼거리는 독백) · 답을 기다리는 진짜 질문 · 껄껄 웃음 · 할매를 놀리는 톤",
+      "engine_text": "[dry] 내 이름 부를 사람이 이 동네에 또 있었나.",
+      "stability": 0,
+      "two_takes": false
+     },
+     {
+      "id": "NPC_SHAMAN_BEOM_1",
+      "speaker": "shaman",
+      "text": "범굴 흰 범이 쓰러진 뒤로 북쪽이 더 무거워졌소.",
+      "to": "주인공 · 마주 — 눈은 북쪽 산 쪽",
+      "before": "[이 줄이 나오는 판] 범굴을 비우고 처음 말 건 판(한 번 · shaman_beom) · 주인공 무관(두 판 공용 음성). 머리 주석은 「귀환 장면에서 못 들은 판만」이라 하지만 귀환 장면은 목로 앞만 다뤄 할매 줄이 없다 — 실제로는 모든 판이 여기서 처음 듣는다. 주모는 「범에게 잡혀갔다 구출된 사람」으로 돌아와 있다. 흑랑 소식이 같은 대화 앞에 붙었을 수 있다.",
+      "want": "북쪽의 이상을 알린다",
+      "surface": "무거운 보고 — 기운을 읽는 사람의 근심",
+      "under": "잘 벤 것이 아니라는 감이 온다. 범의 성질은 알고 있었으나 그것을 문에까지 잇지 못했고 미리 일러 주지 않았다(다음 줄에서 이어진다). 주인공을 탓하지 않는다.",
+      "level": 2,
+      "pace": "평소보다 느림 · 「쓰러진 뒤로」 뒤에 짧은 틈",
+      "stress": "「더」",
+      "ending": "「무거워졌소」 낮게, 조금 길게 내려놓음",
+      "avoid": "보스를 벤 치하의 기색 · 점괘 읊는 신비한 가락 · 탄식(아이고) · 겁먹은 떨림",
+      "engine_text": "[low, somber] 범굴 흰 범이 쓰러진 뒤로 북쪽이 더 무거워졌소.",
+      "stability": 0.5,
+      "two_takes": false
+     },
+     {
+      "id": "NPC_SHAMAN_BEOM_2",
+      "speaker": "shaman",
+      "text": "그 범은 산의 주인이었소. 여우를 산에 들이지 않았지.",
+      "to": "주인공 · 마주 — 둘째 문장은 눈이 북쪽으로 가지만 여전히 이 사람에게 일러 주는 말",
+      "before": "[이 줄이 나오는 판] 같은 판 · 앞 줄에 바로 이어 · 주인공 무관(두 판 공용 음성). 할매는 범의 약조를 미리 말한 적이 없다 — 벤 뒤인 지금에야 알던 것을 잇는다(머리 주석 5행).",
+      "want": "벤 것이 무엇이었는지 일러 준다",
+      "surface": "첫 문장 = 평소의 단정한 사실 · 둘째 문장 = 옛일을 되짚는 말끝(「-지」는 할매가 옛일을 짚을 때 늘 쓰는 끝 — 「오래 시끄러운 자리였지」 · 「늘 웃고 있지」와 같은 결)으로 더 느려지되 또박또박",
+      "under": "여우를 막던 것이 없어졌다. 그 범을 베게 한 손이 누구였나가 짚이기 시작하지만 입 밖에 내지 않는다(주모를 단정하지 않는다 — 「여우」는 문 안의 것). 미리 일러 주지 않은 건 자기라는 자책 한 방울 — 소리로는 내지 않는다.",
+      "level": 2,
+      "pace": "느림 · 첫 문장 뒤 한 호흡 · 둘째 문장은 한 단 더 느리게, 낱말은 또렷이",
+      "stress": "「주인」",
+      "ending": "「주인이었소」 단정하게 닫음 · 「않았지」 낮게 떨어뜨림(흐리지 않는다 · 끌지 않는다)",
+      "avoid": "주인공을 나무라는 톤(당신이 죽였다는 기색) · 통곡 · 한탄 · 「여우」에 의미심장한 힘(주모를 가리키는 것처럼 들린다) · 옛이야기 가락 · 혼잣말로 꺼지며 웅얼거리기(할매는 풀리지 않는다)",
+      "engine_text": "그 범은 산의 주인이었소. [slowly] 여우를 산에 들이지 않았지.",
+      "stability": 0.5,
+      "two_takes": false
+     },
+     {
+      "id": "NPC_SHAMAN_SOE_1",
+      "speaker": "shaman",
+      "text": "쇠 먹는 놈 뱃속 불씨라. 그 불은 쇠를 녹이오.",
+      "to": "주인공 · 마주 — 눈은 품의 불씨",
+      "before": "[이 줄이 나오는 판] 쇠부리 폐광을 비우고 처음 온 판(한 번 · shaman_soe) · 주인공 무관(두 판 공용 음성). 두 길 — ㉠ 주모가 없는 날(보통 납치 중) 할매가 불씨 보고를 대신 받고(「불씨라. 주모가 기다리던 것이라 했소?」 → 「그 불은 도사 양반이 지니시오」) 곧바로 이어지는 판: 불씨를 이미 봤고 「불씨라.」가 한 대화에 두 번째다 ㉡ 주모가 보고를 받은 뒤 할매에게 들른 판. 출처 되묻기(「그런 얘긴 나도 처음 듣소. 누구한테 들었소?」 → 「주모한테」)는 대개 이미 지났다 — 흑랑 소식 뒤 할매에게 한 번 더 말을 건 판. 굴을 연달아 베고 온 판 · 불가살이가 첫 처치인 판 · 주모를 안 만난 판만 아직 안 물었다. 범 소식이 같은 대화 앞에 붙었을 수 있다.",
+      "want": "불씨가 무엇에 쓰이는지 일러 준다",
+      "surface": "불씨를 짚어 사실을 맞춰 보는 마른 말(㉠ 길이면 이미 본 물건을 다시 짚어 확인하는 말) — 이 장면에서 가장 건조",
+      "under": "처음 듣는다던 얘기가 맞아떨어졌다 — 일러 준 그대로 불씨가 나왔다. (출처를 들은 판이면) 그 사람이 어찌 알았나가 걸리지만 드러내지 않는다. 걸림은 「-라.」 끝의 곱씹는 틈에만 있고 소리로 내지 않는다.",
+      "level": 2,
+      "pace": "평소 · 「불씨라.」 뒤 한 호흡(곱씹는 틈) · 둘째 문장은 짧고 단정",
+      "stress": "「쇠를」",
+      "ending": "「불씨라.」 혼잣말처럼 평평하게 놓음(올리지 않는다 — 물음이 아니다) · 「녹이오」 딱 끊음",
+      "avoid": "감탄 · 반가움 · 치하 · 수수께끼 내는 가락 · 「불씨라?」로 올려 묻기 · 의심을 실은 뜸",
+      "engine_text": "[thoughtful, dry] 쇠 먹는 놈 뱃속 불씨라. [matter-of-fact] 그 불은 쇠를 녹이오.",
+      "stability": 0.5,
+      "two_takes": false
+     },
+     {
+      "id": "NPC_SHAMAN_AFTER_HAND_1",
+      "speaker": "shaman",
+      "text": "다만 그 사슬은 도력 있는 손으로만 풀리오. 요괴는 불씨를 쥘 수는 있어도 사슬에 대지는 못하오.",
+      "to": "도호 · 마주 — 도호의 손을 짚어 말하듯",
+      "before": "[이 줄이 나오는 판] 같은 판 · 도호 판만(귀새 판은 「살 선 칼」 줄) · 앞 줄 바로 뒤. ㉠ 길이면 방금 「사슬은 도력 있는 손이라야 풀리오」를 한 번 말한 뒤라 되풀이 다짐이 된다.",
+      "want": "불씨를 제 손에 쥐고 있으라고 다짐받는다",
+      "surface": "「다만」으로 여는 엄한 단서 — 할매 평소보다 한 단 또렷. 둘째 문장까지 같은 또렷함이 이어진다",
+      "under": "그 불씨를 남의 손에 넘기지 마시오. (출처가 주모임을 들은 판이면) 걸리는 손이 있지만 이름을 대지 않는다 — 규칙의 꼴로만 말한다. 플레이어 귀에만 「그래서 여우가 도사를 부린다」(D-096 · storyline §2.1)와 주모의 「도사 양반 손에 있어야 쓸모가 있겠수」가 겹친다.",
+      "level": 3,
+      "pace": "평소보다 조금 느리고 또박또박 · 문장 사이 마침표에서 숨 · 「쥘 수는 있어도」 뒤 짧은 틈(엔진 글 쉼표)",
+      "stress": "「손으로만」",
+      "ending": "「풀리오」 단단히 · 「못하오」도 힘이 빠지지 않게 단단히 닫음",
+      "avoid": "설명서 읽듯 줄줄 읽기(정보 줄의 가장 흔한 실패) · 둘째 문장에서 힘이 빠져 흐려짐(웅얼거림) · 「요괴」에 음산한 힘 · 호통",
+      "engine_text": "[firm, deliberate] 다만 그 사슬은 도력 있는 손으로만 풀리오. 요괴는 불씨를 쥘 수는 있어도, 사슬에 대지는 못하오.",
+      "stability": 0.5,
+      "two_takes": false
+     },
+     {
+      "id": "NPC_SHAMAN_SMELL_1B",
+      "speaker": "shaman",
+      "text": "주모를 보고 오셨소? 그 사람은 늘 웃고 있지.",
+      "to": "주인공 · 한 걸음 당겨 선 거리 — 장터 쪽에 안 들리게 한 단 낮춘다(작게가 아니라 낮게)",
+      "before": "[이 줄이 나오는 판] 보스 둘 이상 벤 뒤 한 번(shaman_smell) · 주모를 만난 판 · 납치 중 아님 · 주모가 떠나기(L3) 전 · 그날 주모가 목로에 서 있는 판(안 선 날은 SMELL_1 「요새 통 안 보이는구려」가 대신) · 주인공 무관(두 판 공용 음성). 처치 소식 묶음 맨 뒤 — 바로 앞에 올 수 있는 줄은 처치 소식 · 폐광 귀띔(AFTER_LAST_SOE_2·3) · 암자 안내(AFTER_ALL_AMJA_1·2 — 문 조건은 찼고 암자가 남은 판)다. 문 조건이 찬 작별 걸음에서도 나올 수 있다. 「문 앞에 설 때가 왔소」 뒤에는 오지 않는다(그 줄은 L3 뒤에만 나오고, 이 묶음은 L3 뒤엔 건너뛴다). 화제가 굴에서 사람으로 바뀌는 자리.",
+      "want": "듣는 이가 목로에 마음을 붙였는지 떠본다",
+      "surface": "낮춘 목으로 건네는 안부 꼴 물음 → 평평한 관찰 한 줄",
+      "under": "석 달째 사람이 비어 가는 마을에서 늘 웃는 사람은 이상하다. 「웃고 있지」는 칭찬이 아니라 걸리는 점이다.",
+      "level": 2,
+      "pace": "평소 · 물음 뒤 답을 기다리지 않고 반 호흡 만에 둘째 문장(대답을 들으려는 물음이 아니다 — 태그로 못 옮기니 청취 검수 항목)",
+      "stress": "「늘」",
+      "ending": "「오셨소?」 살짝만 올림 · 「있지」 = 할매가 옛일 · 본 것을 짚을 때 쓰는 끝, 웃음기 없이 평평하게 내려놓음",
+      "avoid": "험담하는 수군거림 · 숨 섞인 속삭임(낮추되 숨을 섞지 않는다) · 비꼬는 톤 · 「웃고 있지」에 따뜻한 미소 싣기(칭찬으로 들린다) · 의미심장하게 길게 끄는 뜸",
+      "engine_text": "[low] 주모를 보고 오셨소? [flat] 그 사람은 늘 웃고 있지.",
+      "stability": 0.5,
+      "two_takes": false
+     },
+     {
+      "id": "NPC_SHAMAN_SMELL_2",
+      "speaker": "shaman",
+      "text": "그 사람한테선 사람 냄새가 너무 진하오. 일부러 덧칠한 것처럼.",
+      "to": "주인공 · 이 장면에서 가장 가까운 거리, 낮게(속삭임 아님)",
+      "before": "[이 줄이 나오는 판] 같은 주모 의심 판 · 주인공 무관(두 판 공용 음성) — 주모가 선 날(SMELL_1B)이든 안 선 날(SMELL_1)이든 이 줄로 모인다. D-115 사다리 L2의 마을 칸 장치.",
+      "want": "걸리는 것을 귀띔한다",
+      "surface": "무당의 코가 맡은 것을 그대로 일러 주는 낮은 말 — 확신이 아니라 「걸린다」",
+      "under": "그 사람은 사람이 아닐지도 모른다 — 그러나 단정하지 않는다(정체를 주모에게 붙이지 않는다 · 머리 주석 6행). 속뜻은 「그 목로에 마음 주지 마시오」 — 주제 줄의 구체판이다. 플레이어는 이미 아니, 할매가 조심스러울수록 아는 긴장이 선다.",
+      "level": 2,
+      "pace": "느림 · 「너무」 앞에 아주 짧은 틈 · 문장 사이 한 호흡 · 둘째 문장은 더듬어 찾은 비유처럼 조금 더 느리게(작아지지는 않는다)",
+      "stress": "「너무」",
+      "ending": "「진하오」 낮게 닫음 · 「것처럼」 닫지 않고 낮게 흐림 — 단정 못 하는 자리라 말을 맺지 않은 채 둔다(엔진 글 끝 = 줄임표 · 견줌 벌은 마침표)",
+      "avoid": "폭로 · 고발하는 톤 · 공포를 만드는 속삭임(작게 + 느리게 + 흐림이 겹치면 「으스스한 귀띔」이 된다) · 신들린 떨림 · 확신에 찬 단정 · 혐오(코 찡그리는 소리)",
+      "engine_text": "[low, thoughtful] 그 사람한테선 사람 냄새가 너무 진하오. [slowly] 일부러 덧칠한 것처럼…",
+      "stability": 0.5,
+      "two_takes": true
+     },
+     {
+      "id": "NPC_SHAMAN_SMELL_3",
+      "speaker": "doho",
+      "text": "국솥 김이 진해서 그렇겠지.",
+      "to": "할매 · 가까이 선 채 — 눈은 할매가 아니라 목로 쪽",
+      "before": "[이 줄이 나오는 판] 같은 주모 의심 판 · 도호 판만(귀새 판은 「덧칠한 얼굴이면 탈이다」 세 줄). 할매의 「것처럼」이 맺지 않고 흐려진 직후 — 한 박 침묵이 먼저 있다(이 늦음은 음성 파일이 아니라 대화 띠 재생 쪽 일). 처치 둘째지만 주모 쪽 L1 · L2 장치(알 수 없는 것을 앎 · 말씨 미끄러짐 · 거울말)는 겪었을 수도, 아직일 수도 있다 — 할매 소식과 주모 소식은 따로 세고, 할매를 먼저 들른 걸음이나 굴을 몰아 벤 판은 아직 못 봤다.",
+      "want": "할매의 의심을 농으로 덮는다",
+      "surface": "마른 농 — 국밥집이니 사람 냄새가 진하지",
+      "under": "할매 말이 걸린다 — 저도 짚이는 데가 있다. 아직 제 입으로 이름 붙이지 않는다(인정하면 사실이 되니 농으로 덮는다 · D-120 §3 · D-115 §5의 까닭). 농이 예전처럼 매끄럽게 안 나온다 — 한 박자 늦고 웃음기가 빠졌다. 겁먹은 것은 아니다. 확신은 아직 아니다(L3 「말없이 장부를 덮는다」까지 낙차를 남긴다).",
+      "level": 2,
+      "pace": "줄 앞에 한 박 늦음(L2 반응 곡선 「받아치되 한 박자 늦게」) — 늦는 것은 받는 때이지 말 빠르기가 아니다. 말은 평소 빠르기로 짧게, 가운데 쉼 없음",
+      "stress": "「김이」",
+      "ending": "「그렇겠지.」 낮게 툭 떨어뜨림 — 「-겠지」를 끌지 않는다(끌면 미련 · 불안으로 들린다)",
+      "avoid": "L0 때의 느긋한 웃음기 · 주모를 감싸는 변호조나 발끈 · 불안 · 떨림 · 줄 앞의 숨 · 한숨 소리 · 의심을 소리로 드러내기(의심은 늦음과 길이로만) · 말 가운데 뜸(「국솥 김이… 진해서」) · 무겁게 가라앉은 확신",
+      "engine_text": "[flat, low] 국솥 김이 진해서 그렇겠지.",
+      "stability": 0,
+      "two_takes": true
+     }
+    ],
+    "notes": "최종본 = 초안 12줄 그대로(뺀 줄 · 더한 줄 없음)에 검수 두 벌을 반영했다. 반영 뒤 다시 확인: 12줄 전부 엔진 글에서 태그를 뺀 낱말 = 대본 글(tools/voice_batch.py 142행과 같은 셈법으로 스크립트 대조 · 12/12 일치) · 대본 12줄 모두 shaman.dialogue에 있음 · 음성 파일 12개 있음 · 줄당 태그 0~3개 · [pause]는 장면에 한 번(주제 줄) · 속뜻 낱말(sinister · ominous · suspicious 류) 0.\n\n「고쳐야 함」 4건 — 전부 반영\n1. SOE_1(검수 1): 속뜻의 앞뒤를 바로잡았다 — 「누가 시켰나」가 아니라 「처음 듣는다던 얘기가 맞아떨어졌다 · 그 사람이 어찌 알았나」. ㉠ 길은 불씨를 이미 봤고 「불씨라.」가 두 번째임을 적었다. want도 「일러 준다」로(검수 2 참고).\n2. SMELL_1B(검수 1): 「문 앞에 설 때가 왔소」 뒤라는 말을 지웠다. core/storyline.gd 77~78행에서 gate_ready = 자물쇠 둘 + 암자 + L3(jumo_left)임을 직접 확인 — 의심 묶음은 jumo_left면 건너뛰므로 한 대화에 못 선다. 앞에 올 수 있는 줄(처치 소식 · 폐광 귀띔 · 암자 안내)로 고쳤다.\n3. HEUK_3 two_takes(검수 2): false로. 주제 줄이라 두 벌이 아깝지 않다고 보지만 규칙 ⑦ · 계획서 §3(53행)대로 PD가 「락 줄」로 지정할 때만 true — PD 판정 거리로 남긴다(지정되면 B = 태그 없이 부호만 「마음으로 옮소. … 내준 마음으로.」).\n4. BEOM_2 stability(검수 2): 0.5로. 이제 12줄에 줄별 덮어쓰기가 없다(할매 0.5 · 도호 0.0) — voice_batch가 화자 단위 설정만 읽는 지금 구조로도 그대로 뽑힌다.\n\n「권함」 — 받은 것\n- 태그 되풀이(검수 2): low는 할매 네 줄(HEUK_3 · BEOM_1 · SMELL_1B · SMELL_2)에만 남겼다. 초안 low 7 · dry 6 · firm 4 · quietly 3 → low 5(도호 SMELL_3 포함) · dry 2 · firm 3 · quietly 0. 도호 세 줄 = [casually] → [dry] → [flat, low](웃음기가 빠지는 순서).\n- HEUK_3 태그: 겹치는 deliberate를 빼고 `[low, slowly] … [pause] [firm] …`로. pace 칸도 「둘째 문장을 더 낮고 더 느리게」에서 「높아지지 않게, 느리고 단단하게」로 맞췄다.\n- HEUK_2 [casually] · AFTER_LAST_BEOM_3 [dry](to himself 뺌 — 자조가 태그로 새는 꼴) · AFTER_HAND_1 둘째 태그 뺌 + 쉼표 · SMELL_1B [low] / [flat](작게가 아니라 낮게) · SMELL_2 quietly 뺌 + 끝 줄임표 · HEUK_1 쉼표.\n- SMELL_3: 줄 맨 앞 [pause]를 뺐다. 「한 박자 늦게」는 대화 띠에서 이 줄 음성 시작을 0.4초쯤 늦추는 재생 쪽 일로 따로 메모(구현 카드 거리). under는 「맞다는 걸 안다」 → 「걸린다 · 짚이는 데가 있다 · 이름 붙이지 않는다」로 한 칸 낮췄다(계획서 §5 「처음 드는 의심」 · L3까지 낙차). before는 주모 쪽 장치를 「겪었을 수도 아직일 수도」로.\n- BEOM_2: 「-지 = 통제 풀림」 읽기를 버렸다. shaman.dialogue 140 · 147 · 209행에서 「-지 · -다지」가 할매의 평소 말끝임을 확인. 말끝 = 낮게 떨어뜨림(흐리지 않음) · want = 「일러 준다」 · 장면 카드 arc도 같은 말로.\n- 참고 지적(BEOM_1 「알던 것을 잇지 못했다」 · AFTER_HAND_1 「이름을 대지 않는다」 · HEUK_3 속뜻 첫머리 · 장면 카드 세 군데 · 공용 음성 7줄)도 모두 넣었다.\n\n물리치거나 고쳐 받은 것\n- SOE_1의 「보통 판은 출처 되묻기를 이미 지났다」(검수 1)는 보장이 아니다. ~ start 갈래 순서가 kill_news(80행)가 src(82행)보다 앞이라, 흑랑 소식을 들은 뒤 할매에게 다시 말을 걸지 않고 폐광을 베고 오면 SOE_1이 출처 되묻기보다 먼저 나온다. 그래서 「대개 지났다 · 연달아 벤 판도 아직」으로 쓰고, SOE_1 · AFTER_HAND_1의 속뜻에 「출처를 들은 판이면」 단서를 달았다.\n- BEOM_2 둘째 문장 태그는 검수 둘이 엇갈렸다(검수 1 = [low, slowly] · 검수 2 = [quietly, to herself]). 검수 2 안은 물리쳤다 — 「혼잣말로 꺼진다」는 읽기가 검수 1이 대본 근거로 뒤집은 바로 그 읽기이고, 검수 2 스스로 다른 줄에서 quietly = 속삭임 · to himself = 쓸쓸한 독백이라고 지적했다. 검수 1 안에서도 low는 뺐다(앞 줄 BEOM_1이 이미 [low, somber]이고 low 되풀이 지적과 부딪친다) → [slowly] 하나. [low, slowly]는 시범 견줌 후보로 남긴다.\n- AFTER_LAST_BEOM_2 「태그 없음」(검수 2의 첫째 안) 대신 둘째 안 [matter-of-fact] 하나를 골랐다 — 앞 줄 글이 자동으로 앞 글(previous)로 들어가 주제 줄의 무게가 넘어올 수 있어, 평소로 돌아온다는 신호를 남겼다.\n- HEUK_1 첫 문장은 검수 2 고침안의 [dry, matter-of-fact]에서 dry를 뺐다(같은 검수의 「평소 값은 쓰지 않는다」 쪽을 따름). SOE_1의 [thoughtful, dry]는 그대로 뒀다(thoughtful만 남기면 「불씨라?」로 올라갈 위험).\n\n두 벌(가면 장치 줄 둘)\n- SMELL_2: A = 엔진 글 그대로(끝 줄임표 = 흐림) / B = 같은 글에 끝만 마침표(닫음).\n- SMELL_3: A = [flat, low] / B = `[dry] 국솥 김이 진해서 그렇겠지.`\n\n불확실한 점 · PD 판정 거리\n1. 새 태그 낱말 = slowly · deliberate(AFTER_HAND_1 한 곳) · flat(계획서 §5 견줌 후보). firm · matter-of-fact · casually는 도호 판에서 이미 쓰지만 안정 0.5인 할매에게 먹히는지는 시범에서 잰다. 안 먹히면 low · dry · thoughtful · somber로 접는다.\n2. 태그 없는 문장(BEOM_2 첫 문장 · AFTER_HAND_1 둘째 문장)이 앞 태그를 물려받는지, 기본 목으로 돌아가는지 모른다 — 청취 확인.\n3. HEUK_2: 지금 판 [curious] → [casually] 제안. 「답을 아는 사람의 물음」 해석(D-120 §3)에 기대므로 PD가 나란히 듣고 고른다.\n4. SMELL_1B 「물음 뒤 반 호흡 만에 잇는다」 · SOE_1 「불씨라.」가 물음처럼 올라가는지 = 태그로 못 옮긴 청취 검수 항목.\n5. 대본 머리 주석(150행) 「귀환 장면에서 못 들은 판만」은 조건식에 없다 — 주석과 코드의 어긋남은 따로 확인할 거리(이번 과제는 읽기만).\n6. 줄별 지시는 묶음 단독 재생 기준이다. 굴을 몰아 벤 판은 주제 줄 뒤에 범 소식이 바로 붙는다.\n7. 같은 장면에 음성이 있지만 지정 밖이라 다루지 않은 줄: SMELL_1 · AFTER_LAST_SOE_2 · 3 · AFTER_ALL_1 · 2 · AFTER_ALL_AMJA_1 · 2.\n\n저장소 파일은 고치지 않았다(대조 스크립트만 임시 폴더 C:\\Users\\FORYOU~1\\AppData\\Local\\Temp\\claude\\s\\329325496825\\scratchpad\\chk.py 에 뒀다)."
+   },
+   "reviews": [
+    {
+     "findings": [
+      {
+       "id": "NPC_SHAMAN_SOE_1",
+       "severity": "고쳐야 함",
+       "problem": "under의 「누가 이걸 알고 시켰나 하는 걸림 · 뒤의 『누구한테 들었소?』의 씨」가 본 줄기에서 앞뒤가 뒤집혀 있다. 출처 되묻기(~src)는 주모를 만난 판에서 첫 처치 소식 바로 다음 대화에 나오므로, 흑랑을 먼저 벤 보통 판은 SOE_1보다 먼저 「그런 얘긴 나도 처음 듣소. 누구한테 들었소?」→ 도호 「주모한테」→ 「주모라… 그렇소」(눈이 목로에 머문다)를 이미 지났다. ㉠ 길(대신 받기)도 바로 앞에서 「불씨라. 주모가 기다리던 것이라 했소?」를 말한다. 즉 이 줄의 할매는 「누가」를 이미 안다. 덧붙여 ㉠ 길에선 불씨를 이미 봤고 「불씨라.」가 한 대화에 두 번째라 surface의 「물건을 들여다보며」가 맞지 않는다.",
+       "fix": "under = 「처음 듣는다던 얘기가 맞아떨어졌다 — 주모가 일러 준 그대로 불씨가 나왔다. 그 사람이 어찌 알았나가 걸리지만 드러내지 않는다」. before에 「보통 판은 ~src(누구한테 들었소 → 주모한테)를 이미 지났다 · 불가살이를 첫 번째로 벤 판과 주모를 안 만난 판만 아직 안 물었다」를 적는다. surface는 ㉠ 길 기준으로 「이미 본 물건을 다시 짚어 확인하는 마른 말」로 고친다. 엔진 글·태그는 그대로 둬도 된다(걸림은 소리로 내지 않는다).",
+       "evidence": "data/dialogue/npc/shaman.dialogue 80~83행(kill_news 다음 갈래가 src) · 222~231행(~src) · 108~110행(DONE_1) · 176~178행 · gumiho_reveal_2026-10-26.md §3 L1 칸(「누구한테 들었소?」 = L1 장치) · storyline_d120.md §2.5(흑랑이 자연히 먼저)"
+      },
+      {
+       "id": "NPC_SHAMAN_SMELL_1B",
+       "severity": "고쳐야 함",
+       "problem": "before의 「『문 앞에 설 때가 왔소』가 끝난 맨 뒤」는 일어날 수 없다. AFTER_ALL_1은 Talk.gate_ready()일 때만 나오는데 gate_ready = 자물쇠 둘 + 암자 봉인 방 + L3(jumo_left)이고, 주모 의심 묶음은 jumo_left가 서면 건너뛴다. 두 줄은 같은 대화에 함께 서지 않는다.",
+       "fix": "before를 「처치 소식 묶음 맨 뒤 — 바로 앞에 올 수 있는 줄은 처치 소식 · 폐광 귀띔(AFTER_LAST_SOE_2·3) · 암자 안내(AFTER_ALL_AMJA_1·2 — 문 조건은 찼고 암자가 남은 판)」로 고친다. 문 조건이 찬 작별 걸음에서도 나올 수 있음을 한마디 적는다.",
+       "evidence": "core/storyline.gd 77~78행(gate_ready = door_ready and seal_room_done and left) · actors/npc_talk.gd 120~121행 · shaman.dialogue 192~206행 · storyline_d120.md §3(「문은 L3 뒤에만 열린다」)"
+      },
+      {
+       "id": "NPC_SHAMAN_SMELL_3",
+       "severity": "권함",
+       "problem": "① under 「할매 말이 맞다는 걸 안다」는 L2 칸치고 확신이 앞선다. 계획서 §5 견본 카드는 귀환 장면(처치 1~3)의 도호를 「이상하다고 느끼기 시작 · 처음 드는 의심」으로 잡았고, D-120 §3은 「도호는 주모 얼굴을 모른다 · 눈앞에서 다시 일어나는 걸 알아봐서 농담이 짧아진다」까지만 말한다. 여기서 확신으로 쓰면 L3(말없이 장부를 덮는다)까지의 낙차가 없어지고 검수 기준이 무거운 연기 쪽으로 기운다. ② before 「알 수 없는 것을 아는 것(L1)을 이미 겪었고」는 보장되지 않는다 — 할매 소식과 주모 소식은 따로 세고(shaman_kills · jumo_kills), 그 걸음에 할매를 먼저 들르거나 굴 둘을 몰아 벤 판은 주모 쪽 장치를 아직 안 봤다. 조건은 here_today뿐이다.",
+       "fix": "under = 「할매 말이 걸린다 — 저도 짚이는 데가 있다. 아직 제 입으로 이름 붙이지 않는다(인정하면 사실이 되니 농으로 덮는다)」. before = 「주모 쪽 L1·L2 장치를 겪었을 수도, 아직일 수도 있다(할매를 먼저 들른 걸음 · 몰아 벤 판)」. 늦게 받는 지시와 엔진 글은 그대로.",
+       "evidence": "voice_direction_plan_2026-12-06.md §5 장면 카드 · EV_JUMO_RETURN_KNOW 줄 · story_depth_2026-10-29.md §3(70·73행) · gumiho_reveal §5 · data/dialogue/npc/jumo.dialogue 12행 · 164행 · shaman.dialogue 153행 · 206~209행"
+      },
+      {
+       "id": "NPC_SHAMAN_BEOM_2",
+       "severity": "권함",
+       "problem": "「않았지」를 「하오체를 벗은 유일한 말끝 · 할매의 통제가 한 번 풀리는 자리」로 읽고 말끝 흐림 + stability 0.4를 준 것이 인물 결과 어긋난다. 「-지 · -다지」는 할매가 옛일을 짚을 때 늘 쓰는 말끝이다(「오래 시끄러운 자리였지. 잘했소.」 · 「넋이 나갔다지.」 · 같은 장면 SMELL_1B 「늘 웃고 있지.」) — 풀림의 표지가 아니다. 계획서 §4의 할매는 감정이 오르면 「낮아지고 또박또박」이고, 초안 notes도 그 이유로 0.5를 유지한다고 써 놓고 이 줄만 반대로 갔다. notes의 「유일한 자리」도 SMELL_1B와 맞지 않는다.",
+       "fix": "「통제가 풀린다」 대신 「옛일을 되짚는 말끝 — 더 낮고 느려지되 또박또박」으로 쓴다. ending은 「낮게 떨어뜨림(흐리지 않는다)」, stability 0.5 유지. 둘째 문장 태그는 [quietly, to herself]보다 [low, slowly] 쪽을 먼저 견준다. arc의 「혼잣말로 꺼진다(통제가 풀리는 자리)」도 같은 말로 맞춘다.",
+       "evidence": "shaman.dialogue 140행 · 147행 · 175행 · 209행 · voice_direction_plan §4 무당 할매 칸 · dialogue_v2.md §4.6 말씨 표(할매 = 하오체 · 농담 없음) · 초안 notes 「안정 값」 항"
+      },
+      {
+       "id": "NPC_SHAMAN_BEOM_1",
+       "severity": "참고",
+       "problem": "under 「자기도 미리 몰랐다」가 대본과 살짝 다르다. 할매는 범의 성질을 알고 있었다(납치 동안 「범은 산에 든 자만 해치오」 · 다음 줄 「여우를 산에 들이지 않았지」). 몰랐던 것이 아니라 그 숨이 문의 자물쇠라는 데까지 잇지 못했고 말하지 않았다 — 초안 BEOM_2의 「일러 주지 못한 자책」과도 안에서 엇갈린다.",
+       "fix": "「알던 것을 잇지 못했다 — 미리 일러 주지 않았다」로 고친다. 연기 지시는 그대로.",
+       "evidence": "shaman.dialogue 5행(머리 주석) · 236~237행(~taken) · 175행 · storyline_d120.md §2.1(산군의 약조 · 「산에 들어온 자만 해친다」)"
+      },
+      {
+       "id": "NPC_SHAMAN_AFTER_HAND_1",
+       "severity": "참고",
+       "problem": "under 「일반 규칙으로 말할 뿐 누구를 겨냥하지 않는다」는 보통 판의 앎 상태보다 약하다. 이 줄에 닿을 때 할매는 불씨 얘기의 출처가 주모임을 이미 들었고(~src · DONE_1), 줄 자체가 「요괴는 불씨를 쥘 수는 있어도」로 쥐는 손을 짚는다. 「겨냥하지 않는다」가 아니라 「이름을 대지 않는다」가 정확하다.",
+       "fix": "under = 「걸리는 손이 있지만 이름을 대지 않는다 — 규칙의 꼴로만 말한다」. 소리는 지금 지시(또렷한 단서 · 「요괴」에 힘 금지) 그대로 둔다 — 정체를 주모에게 붙이지 않는 선은 그대로 지켜진다.",
+       "evidence": "shaman.dialogue 6행 · 110행 · 125행 · 182행 · 222~231행 · gumiho_reveal §2(NPC는 정체를 말하지 않는다)"
+      },
+      {
+       "id": "NPC_SHAMAN_HEUK_3",
+       "severity": "참고",
+       "problem": "under 인용 「누구에게든 마음 내주지 마시오」는 초안이 스스로 막으려는 해석(정 일반이 병 · 사람끼리 옮음 — PD 기각)과 같은 쪽으로 읽힐 수 있다. 규칙은 「여우에게 내준 마음」이고, 할매가 넓게 이르는 까닭은 그 얼굴이 누군지 단정하지 못해서다. 또 이 줄은 귀새 판에서도 같은 음성으로 나오므로(「그럼 뭘로 옮는지 말해.」 뒤) 「도사 양반도 예외가 아니오」는 도호 판 설명으로만 둔다.",
+       "fix": "under 첫머리를 「그것이 어느 얼굴로 와 있는지 모르니, 함부로 마음 내주지 마시오」로 바꾼다. 힘줄 말 「내준」 · 둘째 문장이 본론이라는 지시는 맞다.",
+       "evidence": "story_depth_2026-10-29.md §2.3 · §2.6(55행) · story_audit_2026-11-02_log.md S103(278행) · shaman.dialogue 32행(「얼굴 빌린 것이 드나드오」) · 157~163행"
+      },
+      {
+       "id": "scene",
+       "severity": "참고",
+       "problem": "장면 카드 세 군데가 대본과 조금 다르다. ① arc 「도호의 받아침은 갈수록 짧고 늦어진다」 — 이 장면 도호 줄은 9자 → 20자 → 13자라 길이는 줄지 않는다(늦어지는 것만 맞다). ② mask_step 「장산범 · 불가살이 소식 = L1~L2」 — 둘을 다 벤 판은 문 조건이 찬 작별 걸음(처치 2~3)이고, 주모 의심도 그 걸음에 나올 수 있다. ③ 할매 9줄 중 7줄(HEUK_1 · HEUK_3 · BEOM_1 · BEOM_2 · SOE_1 · SMELL_1B · SMELL_2)은 귀새 판과 같은 음성이다 — to · under를 도호에만 기대어 쓰면 안 된다(지금 지시는 대체로 안전).",
+       "fix": "① 「길이가 아니라 받는 때가 늦어지고 웃음기가 빠진다」로 고친다. ② mask_step에 「문 조건이 찬 작별 걸음 포함」을 더한다. ③ 카드에 「주인공 무관 7줄 = 두 판 공용 음성」 한 줄을 적는다.",
+       "evidence": "shaman.dialogue 156~218행(hero_is 갈래) · gumiho_reveal §5 · storyline_d120.md §3(L2 = 처치 2 · 문 조건 아직 / 작별 걸음)"
+      }
+     ],
+     "verdict": "대체로 정합 — 고쳐야 함 2 · 권함 2 · 참고 4. 엔진 글은 BEOM_2의 안정 값(0.4 → 0.5)과 둘째 문장 태그만 손보면 되고, 나머지는 연기 노트(before · under) 고침이다.\n\n맞는 것(대본·문서와 대조해 확인): 12줄 전부 음성 파일 있음 · 처치 소식 갈래 조건과 줄 순서 · 도호 판/귀새 판 가름 · 첫 만남에 규칙을 이미 들었다는 것(OFFER_3C) · 못골에서 도호 이름을 부르는 사람이 없다는 것 · 주모 소문 줄 「범굴에선 누가 이름을 불러도 대답 마시우」와 「도사 양반 손에 있어야 쓸모가 있겠수」 · 「귀환 장면에서 못 들은 판만」 머리 주석이 낡았다는 지적(귀환 장면 머리 주석 7행이 할매 깨달음을 처치 소식에 맡긴다) · 주모 의심이 L2 마을 칸 장치라는 것 · 도호 L1 바로 받음 → L2 한 박 늦음. 속뜻을 소리로 새게 하는 태그는 없다(의심·정체 낱말 0 · 「여우」에 힘 금지 지시 있음).\n\n고칠 것의 뿌리는 둘이다. 첫째, 「누가 무엇을 언제 아나」를 대화 갈래 순서와 안 맞춰 봤다 — 할매는 불씨 줄 전에 출처(주모)를 이미 듣고, 「문 앞에 설 때」 줄은 주모 의심과 한 대화에 못 선다. 둘째, 속뜻을 한 칸 세게 썼다 — 도호의 L2를 확신으로, 할매의 「-지」 말끝을 통제 풀림으로 읽었다.\n\n검수 범위 밖이라 판정하지 않은 것: HEUK_3 두 벌(초안이 스스로 판정 거리로 올림) · 아직 시험 안 한 태그 낱말 · 줄 첫머리 [pause]가 실제 무음으로 나오는지."
+    },
+    {
+     "findings": [
+      {
+       "id": "NPC_SHAMAN_HEUK_3",
+       "severity": "고쳐야 함",
+       "problem": "two_takes = true인데 level 2이고 가면 사다리 장치 줄이 아니다. 과제 규칙 ⑦(level 4 이상 · 가면 장치 줄만)에 어긋난다. 초안 스스로도 「엄격히 적용하면 false」라고 적었다.",
+       "fix": "two_takes를 false로. 두 벌이 꼭 필요하면 PD가 이 줄을 「락 줄」로 지정한 뒤에만 true(계획서 §3 예외) — 그 판정은 PD 몫으로 따로 올린다.",
+       "evidence": "과제 규칙 ⑦ · voice_direction_plan_2026-12-06.md §3 마지막 줄(53행 「level 4 이상 · 가면 장치 줄 · PD 락 줄만」) · 초안 notes 「두 벌」 항"
+      },
+      {
+       "id": "NPC_SHAMAN_BEOM_2",
+       "severity": "고쳐야 함",
+       "problem": "stability 0.4 — level 2 줄이라 「감정 큰 줄만 0.3 안팎으로 낮춘다」에 안 맞는다(0.5도 0.3도 아닌 어중간한 값). 초안 notes도 「할매는 감정이 오르면 또박또박해지는 인물이라 낮추면 결과가 반대」라고 써서 제 근거와 부딪친다. 또 지금 voice_batch는 화자 단위 설정만 읽어 줄별 값은 아직 먹지도 않는다.",
+       "fix": "stability 0.5로 되돌린다. 혼잣말로 풀리는 느낌은 둘째 문장 태그 [quietly, to herself] 하나로 옮긴다. 낮춘 값이 궁금하면 notes 4번처럼 시범에서 따로 견준다(기본 판에 섞지 않는다).",
+       "evidence": "과제 규칙 ⑥ · 계획서 §3 표 「안정 값」 칸(47행) · tools/voice_batch.py 158행(화자 설정만) · 초안 notes 「안정 값」 항"
+      },
+      {
+       "id": "scene",
+       "severity": "권함",
+       "problem": "태그 낱말이 줄마다 되풀이된다 — 12줄에 low 7 · dry 6 · firm 4 · matter-of-fact 3 · quietly 3. 할매 9줄 중 6줄에 low가 붙어, 장면 카드가 말한 「주제 줄에서 가장 낮고 느림」「갈수록 낮아짐」이 소리로 구분되지 않는다. low · dry는 할매 인물 결의 평소 값(느리고 마른 목)이라 「장면·인물과 다른 점만 쓴다」(계획서 §1)에도 어긋난다. 도호 세 줄도 전부 [dry, …]로 시작해 「받아침이 갈수록 짧고 늦어진다」는 흐름이 태그에 없다.",
+       "fix": "① 노트가 「평소」라고 쓴 문장은 태그를 비운다(할매 0.5 기본 목이 곧 마른 단정). ② low는 낮아져야 하는 줄에만 남긴다 — HEUK_3 · BEOM_1 · SMELL_1B · SMELL_2. HEUK_1 둘째 문장 · BEOM_2 첫 문장 · AFTER_HAND_1 둘째 문장에서는 뺀다. ③ 도호는 줄마다 다르게: HEUK_2 [casually] → AFTER_LAST_BEOM_3 [dry] → SMELL_3 [flat, low](웃음기가 빠지는 순서).",
+       "evidence": "초안 engine_text 12줄 낱말 집계 · 계획서 §1(19행 「다른 점만」) · §4 인물 결 무당 할매 줄 · 초안 card.arc"
+      },
+      {
+       "id": "NPC_SHAMAN_SMELL_3",
+       "severity": "권함",
+       "problem": "줄 맨 앞 [pause] + [dry, low]. 계획서 견본에서 [pause]는 모두 문장과 문장 사이에만 있다 — 줄 첫머리 쉼은 엔진이 무음으로 낸다는 보장이 없고, 도호(안정 0.0)에서는 숨·한숨 소리로 바뀔 위험이 있다(avoid의 「불안 · 미련」 쪽). 「한 박자 늦게」는 줄과 줄 사이의 때라 음성 파일이 아니라 재생 쪽 일이다. 또 노트의 「웃음기가 빠졌다」가 태그에 없다(dry는 L0 능청에도 쓰는 낱말).",
+       "fix": "A = `[flat, low] 국솥 김이 진해서 그렇겠지.` / B = `[dry] 국솥 김이 진해서 그렇겠지.` 두 벌로 견준다(계획서 §5가 「멀쩡하구먼」에 [flat, low]를 견주는 것과 같은 결). 늦음은 대화 띠에서 이 줄 음성 시작을 늦추는 쪽으로 따로 메모한다. [pause]를 남기려면 시범에서 실제 무음이 나오는지 먼저 잰다.",
+       "evidence": "계획서 §5 견본(84·85행 — [pause]는 문장 사이) · gumiho_reveal_2026-10-26.md §5(L2 한 박자 늦게) · data/audio/voice_direction.json speakers.doho 0.0 · 초안 notes 불확실 1번"
+      },
+      {
+       "id": "NPC_SHAMAN_HEUK_3",
+       "severity": "권함",
+       "problem": "두 짧은 문장(각 두 어절)에 태그 셋 · 연기 낱말 넷(low · deliberate · slowly · firm)이 모두 「무겁게」 한 방향이다. 여기에 [pause]까지 겹치면 avoid에 적은 「격언 낭송하듯 멋 부리기」로 읽힐 가능성이 가장 크다. 노트 핵심인 「담담해야 아프다」를 옮긴 낱말이 없다. deliberate와 slowly는 뜻이 겹친다.",
+       "fix": "`[low, slowly] 마음으로 옮소. [pause] [firm] 내준 마음으로.` — 겹치는 deliberate를 빼고, 둘째 문장은 메아리로 흘리지 않게 [firm]만. 그래도 낭송조면 [pause]를 빼고 부호만 쓴 판(초안 notes 2번의 B)으로 간다.",
+       "evidence": "초안 HEUK_3 avoid · under(「노리고 하는 말이 아니니 담담해야 아프다」) · 계획서 §2(37행 — 감정 낱말만 있으면 가장 흔한 꼴로 읽는다)"
+      },
+      {
+       "id": "NPC_SHAMAN_HEUK_2",
+       "severity": "권함",
+       "problem": "[dry, casually] — 물음 문장에 dry를 붙이면 모델이 비꼬는 반문으로 읽기 쉽다. 그런데 avoid에 「비꼼」이 있다. 노트 겉은 「가벼운 맞장구 · 툭 던지는 물음」이라 dry가 필요 없다.",
+       "fix": "`[casually] 그럼 무엇으로 옮나?` — 지금 판 [curious]와 나란히 들려 PD가 고르게 한다(초안 notes 7번의 판정 거리 그대로).",
+       "evidence": "초안 HEUK_2 surface · avoid · data/audio/voice_direction.json 38행(지금 [curious])"
+      },
+      {
+       "id": "NPC_SHAMAN_AFTER_LAST_BEOM_3",
+       "severity": "권함",
+       "problem": "[dry, to himself] — want는 「당부를 농으로 눙친다」(할매에게 하는 일)인데 to himself는 줄 전체를 혼잣말 중얼거림으로 만든다. 이 글에 혼잣말 태그가 붙으면 쓸쓸한 독백이 되어 avoid의 「쓸쓸함을 연기하기」로 간다 — 속뜻(자조)이 태그로 샌 꼴이다. 지금 판에서 to himself는 진짜 혼잣말 바크(BARK_DOHO_GATE_LOOK_1)에만 쓴다.",
+       "fix": "`[dry] 내 이름 부를 사람이 이 동네에 또 있었나.` — 자조는 끝을 올리지 않고 떨어뜨리는 것(마침표 그대로)으로만 둔다.",
+       "evidence": "초안 AFTER_LAST_BEOM_3 want · avoid · under · data/audio/voice_direction.json 42행 · 계획서 §3(50행 — under는 태그로 쓰지 않는다)"
+      },
+      {
+       "id": "NPC_SHAMAN_AFTER_LAST_BEOM_2",
+       "severity": "권함",
+       "problem": "노트는 「주제 줄보다 한 단 가벼워져 평소 할매로 돌아온다 · 앞 줄의 무게를 끌고 오지 않는다」인데 태그는 [firm, …]. 바로 앞 HEUK_3 둘째 문장도 firm이라 주제 줄과 실무 당부가 같은 색으로 이어진다. firm은 호통 쪽으로 읽힐 위험도 있다.",
+       "fix": "태그 없이 `굴 안에서 누가 도사 양반 이름을 부르거든, 그건 사람이 아니오.`(평소 = 기본 목) 또는 [matter-of-fact] 하나만. 쉼표는 그대로 둔다.",
+       "evidence": "초안 AFTER_LAST_BEOM_2 surface · avoid · card.arc(「범굴 당부로 한 단 가벼워져 실무로」) · 계획서 §1(19행)"
+      },
+      {
+       "id": "NPC_SHAMAN_BEOM_2",
+       "severity": "권함",
+       "problem": "① want 「깨우친다」가 흐리다 — 상대를 깨우쳐 준다는 뜻인지 스스로 깨닫는다는 뜻인지 갈리고, 노트 본문(뒤늦은 깨달음 · 혼잣말)은 뒤쪽이라 「상대에게 하려는 일」이 아니라 상태다. ② 첫 문장 노트는 「사실 · 단정하게 닫음」인데 태그는 [low, heavy] — 앞 줄 [low, somber]와 같은 색이 이어지고 heavy는 avoid의 「한탄」으로 읽히기 쉽다. 첫 문장이 이미 무거우면 둘째 문장에서 풀리는 차이가 안 들린다.",
+       "fix": "want = 「벤 것이 무엇이었는지 일러 준다」(둘째 문장은 to 칸에 적은 대로 혼잣말로 꺼짐). engine_text = `그 범은 산의 주인이었소. [quietly, to herself] 여우를 산에 들이지 않았지.` — 첫 문장은 태그 없이 평소 단정, 꺾이는 자리에만 태그 하나.",
+       "evidence": "계획서 §2 want 칸(27행 「상대에게 하려는 일 — 동사 하나」) · 초안 BEOM_2 surface · ending · avoid · 초안 BEOM_1 engine_text"
+      },
+      {
+       "id": "NPC_SHAMAN_AFTER_HAND_1",
+       "severity": "권함",
+       "problem": "avoid가 「둘째 문장에서 힘이 빠져 흐려짐」인데 둘째 문장 태그가 [low] 하나다 — 긴 정보 문장에 low만 주면 바로 그 실패(기운이 빠진 웅얼거림)를 부른다. pace의 「쥘 수는 있어도 뒤 짧은 틈」도 엔진 글에 없다.",
+       "fix": "`[firm, deliberate] 다만 그 사슬은 도력 있는 손으로만 풀리오. 요괴는 불씨를 쥘 수는 있어도, 사슬에 대지는 못하오.` — 둘째 태그를 빼 첫 태그의 또렷함을 잇고, 틈은 쉼표로 옮긴다.",
+       "evidence": "초안 AFTER_HAND_1 avoid · pace · 계획서 §3 표 「문장 부호」 칸(46행 — 쉼 = 쉼표)"
+      },
+      {
+       "id": "NPC_SHAMAN_SMELL_2",
+       "severity": "권함",
+       "problem": "① ending은 「것처럼. 닫지 않고 낮게 흐림」인데 엔진 글은 마침표로 닫혀 있다 — 말끝은 부호 손잡이인데 안 옮겼다. ② 둘째 문장 [quietly, slowly]는 모델이 속삭임으로 읽기 쉬워 avoid의 「공포를 만드는 속삭임」으로 간다. 속삭임 + 느림 + 흐림이 겹치면 가장 흔한 「으스스한 귀띔」 꼴이 된다.",
+       "fix": "A = `[low, thoughtful] 그 사람한테선 사람 냄새가 너무 진하오. [slowly] 일부러 덧칠한 것처럼…` / B = 같은 글에 끝만 마침표. 두 벌(가면 장치 줄)로 「흐림」과 「닫음」을 견준다. quietly는 뺀다.",
+       "evidence": "초안 SMELL_2 ending · avoid · 계획서 §3 표(46행 — ending은 문장 부호로) · gumiho_reveal §2(25행 「섬뜩함은 조용한 어긋남으로만」)"
+      },
+      {
+       "id": "NPC_SHAMAN_SMELL_1B",
+       "severity": "권함",
+       "problem": "to 칸은 「장터에 안 들리게 한 단 낮춘다」, surface는 「지나가는 안부 물음」, avoid는 「험담하는 수군거림」 — 노트 안에서 방향이 갈리는데 태그 [quietly]는 숨 섞인 작은 소리 = 수군거림 쪽으로 읽힌다. 다음 줄(SMELL_2)에도 quietly가 이어진다.",
+       "fix": "`[low] 주모를 보고 오셨소? [flat] 그 사람은 늘 웃고 있지.` — 작게가 아니라 낮게. 노트에는 「낮추되 숨을 섞지 않는다(속삭임 아님)」 한 줄을 avoid에 보탠다. 「물음 뒤 반 호흡 만에 잇는다」는 태그로 못 옮기니 청취 검수 항목으로 적어 둔다.",
+       "evidence": "초안 SMELL_1B to · surface · avoid · pace"
+      },
+      {
+       "id": "NPC_SHAMAN_HEUK_1",
+       "severity": "참고",
+       "problem": "pace의 「허나 뒤를 짧게 끊고」가 엔진 글에 없다(부호로 옮길 수 있는 자리). 둘째 문장 [low, firm]은 장면 전체 low 되풀이의 시작점이다.",
+       "fix": "`[dry, matter-of-fact] 개가 사람을 물어 죽이긴 했소. [firm] 허나, 병은 개 이빨로 옮지 않소.`",
+       "evidence": "초안 HEUK_1 pace · 계획서 §3 표(46행)"
+      },
+      {
+       "id": "NPC_SHAMAN_SOE_1",
+       "severity": "참고",
+       "problem": "want 「불씨의 쓰임을 확인한다」는 상대가 아니라 물건·자기에게 하는 일이다. 이어지는 둘째 문장(「그 불은 쇠를 녹이오」)은 도호에게 일러 주는 말이다.",
+       "fix": "want = 「불씨가 무엇에 쓰이는지 일러 준다」. 엔진 글은 그대로 둬도 된다(「불씨라.」가 물음처럼 올라가는지는 청취로 확인).",
+       "evidence": "계획서 §2 want 칸(27행) · 초안 SOE_1 avoid(「불씨라?」로 올려 묻기)"
+      },
+      {
+       "id": "scene",
+       "severity": "참고",
+       "problem": "notes 3번의 「아직 표에 없는 후보 낱말」 목록이 실제와 다르다 — firm · matter-of-fact · quietly · to himself는 지금 도호 판에서 이미 쓰고 있고, flat은 계획서 §5 견줌 후보다. 정말 새 낱말은 deliberate · heavy · slowly · to herself 넷이다. 그중 deliberate · heavy는 뜻이 넓어 모델이 흔한 꼴(느릿한 낭독 · 한탄)로 읽을 위험이 크다.",
+       "fix": "시범 「먹히는 태그 표」에는 새 넷만 후보로 올리고, deliberate · heavy는 위 고침안대로 쓰는 자리를 줄인다(AFTER_HAND_1 한 곳만 남음).",
+       "evidence": "data/audio/voice_direction.json 12 · 20 · 23 · 42행 · 계획서 §3(51행) · §5(82 · 91행)"
+      }
+     ],
+     "verdict": "엔진 규칙은 대부분 통과, 고칠 것은 값 두 군데다. 12줄 전부 태그를 뺀 낱말이 대본(data/dialogue/npc/shaman.dialogue 156~218행)과 글자까지 같음을 스크립트로 다시 대조했고, 음성 파일 12개도 있다. 태그는 모두 영어 · 문장 앞 · 줄당 셋 이하이고, [pause]는 장면에 두 번, 속뜻을 직접 쓴 낱말(sinister · ominous · suspicious 류)은 없다.\n\n「고쳐야 함」 2건: HEUK_3의 two_takes(level 2 · 가면 장치 아님 → false, PD가 락 줄로 지정하면 예외)와 BEOM_2의 stability 0.4(→ 0.5).\n\n연기 쪽 「권함」 10건의 뼈대는 세 가지다.\n- **단조로움**: low 7 · dry 6 · firm 4번으로, 주제 줄이 「가장 낮은 줄」로 들리지 않는다. 노트가 「평소」라 쓴 문장은 태그를 비우고, low는 네 줄에만 남기길 권한다.\n- **태그가 avoid를 부르는 줄**: HEUK_2(dry + 물음 = 비꼼), AFTER_LAST_BEOM_3(to himself = 쓸쓸한 독백), AFTER_HAND_1(둘째 문장 low = 힘 빠짐), SMELL_1B · SMELL_2(quietly = 속삭임), HEUK_3(무거운 낱말 넷 + 쉼 = 낭송조).\n- **노트가 엔진 글로 안 옮겨진 자리**: SMELL_2 말끝 흐림(마침표로 닫힘), SMELL_3 「한 박자 늦게」(줄 첫머리 [pause]는 불확실 — 재생 지연 쪽 일), HEUK_1 · AFTER_HAND_1의 쉼표 자리.\n\nwant는 BEOM_2(「깨우친다」가 상태로 읽힘)와 SOE_1(「확인한다」가 상대 향한 일이 아님)만 손보면 된다. 고침안의 엔진 글은 모두 대본과 낱말이 같고 문장 부호만 다르다. 저장소 파일은 고치지 않았다."
+    }
+   ]
+  }
+ ]
+}

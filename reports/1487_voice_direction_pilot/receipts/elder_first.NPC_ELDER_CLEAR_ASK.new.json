@@ -1,0 +1,22 @@
+{
+  "key": "elder_first.NPC_ELDER_CLEAR_ASK.new",
+  "id": "NPC_ELDER_CLEAR_ASK",
+  "variant": "new",
+  "speaker": "elder",
+  "voice_id": "s4H03ZZyLWvCo7Z3vvPm",
+  "request": {
+    "text": "[earnest, slowly] 개는 둘째 치고, 굴 어귀 요괴부터 좀 비워 주시오.",
+    "model_id": "eleven_v4",
+    "language_code": "ko",
+    "previous_text": "밤마다 굴 어귀에서 요괴들이 기어 나와, 밭을 헤집고 외양간을 비우오.",
+    "next_text": "",
+    "voice_settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75
+    }
+  },
+  "request_sha256": "2ba74891f4dba606b5d69e35603225d0908fabdaf073c518961e5141ed2c0253",
+  "raw_sha256": "5340a07dae5f3c6bd5df274ae969cbe61c617d846833e1e48ca5fad3f01fb334",
+  "bytes": 72767,
+  "dur": 4.48
+}
