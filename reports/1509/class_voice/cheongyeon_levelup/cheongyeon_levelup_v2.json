@@ -1,0 +1,69 @@
+{
+ "cue": "cheongyeon_levelup",
+ "v": 2,
+ "prompt": "Single calm grateful female breath, a soft clear 'ha' of quiet relief and resolve, a young shaman woman in her early twenties, no words, dry close-up recording, isolated, no music, no reverb",
+ "seconds": 1.0,
+ "influence": 0.45,
+ "loop": false,
+ "model": "eleven_text_to_sound_v2",
+ "format": "pcm_44100",
+ "request_id": "",
+ "made": "2026-12-17 06:18",
+ "source": "elevenlabs direct api (tools/sfx_gen.py)",
+ "duration": 0.993016,
+ "lufs": "-11.1",
+ "peak": "0.4",
+ "clean": {
+  "by": "tools/sfx_gen.py #399",
+  "raw": {
+   "clipped": 8,
+   "sub20_pct": 0.0,
+   "dc": [
+    -0.0,
+    -0.0
+   ],
+   "sample_peak_db": 0.0,
+   "file": "_raw/cheongyeon_levelup_v2.wav",
+   "duration": 1.0,
+   "lufs": "-11.1",
+   "true_peak": "0.4"
+  },
+  "tail": {
+   "cut": true,
+   "keep": 43792,
+   "at": 0.993,
+   "removed_ms": 7.0,
+   "floor_db": -92.3,
+   "jump_db": 19.4,
+   "channels": "LR"
+  },
+  "highpass": {
+   "hz": 25.0,
+   "applied": true,
+   "plr_change_lu": 0.03,
+   "why": "트루피크 여유 +0.0 LU",
+   "intake_i": [
+    -11.11,
+    -11.11
+   ],
+   "intake_tp": [
+    3.44,
+    3.41
+   ]
+  },
+  "out": {
+   "over_full": 3,
+   "sub20_pct": 0.0,
+   "dc": [
+    -0.0,
+    -0.0
+   ],
+   "sample_peak_db": 0.06,
+   "lufs": "-11.1",
+   "true_peak": "0.4"
+  },
+  "warn": [
+   "CLIP 8"
+  ]
+ }
+}

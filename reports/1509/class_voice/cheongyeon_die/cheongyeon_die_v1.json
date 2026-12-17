@@ -1,0 +1,67 @@
+{
+ "cue": "cheongyeon_die",
+ "v": 1,
+ "prompt": "Female death breath, a woman in her early twenties with a clear calm voice, one soft broken inhale then a long quiet exhale fading into silence, peaceful not screaming, no words, dry close-up recording, isolated, no music, no reverb",
+ "seconds": 1.8,
+ "influence": 0.4,
+ "loop": false,
+ "model": "eleven_text_to_sound_v2",
+ "format": "pcm_44100",
+ "request_id": "",
+ "made": "2026-12-17 06:18",
+ "source": "elevenlabs direct api (tools/sfx_gen.py)",
+ "duration": 1.749002,
+ "lufs": "-17.3",
+ "peak": "-3.2",
+ "clean": {
+  "by": "tools/sfx_gen.py #399",
+  "raw": {
+   "clipped": 0,
+   "sub20_pct": 0.0,
+   "dc": [
+    -0.0,
+    0.0
+   ],
+   "sample_peak_db": -3.51,
+   "file": "_raw/cheongyeon_die_v1.wav",
+   "duration": 1.76,
+   "lufs": "-17.3",
+   "true_peak": "-3.4"
+  },
+  "tail": {
+   "cut": true,
+   "keep": 77131,
+   "at": 1.749,
+   "removed_ms": 11.0,
+   "floor_db": -93.1,
+   "jump_db": 32.1,
+   "channels": "LR"
+  },
+  "highpass": {
+   "hz": 25.0,
+   "applied": true,
+   "plr_change_lu": -0.17,
+   "why": "트루피크 여유 -0.2 LU",
+   "intake_i": [
+    -17.33,
+    -17.33
+   ],
+   "intake_tp": [
+    -0.42,
+    -0.25
+   ]
+  },
+  "out": {
+   "over_full": 0,
+   "sub20_pct": 0.0,
+   "dc": [
+    -0.0,
+    -0.0
+   ],
+   "sample_peak_db": -3.41,
+   "lufs": "-17.3",
+   "true_peak": "-3.2"
+  },
+  "warn": []
+ }
+}

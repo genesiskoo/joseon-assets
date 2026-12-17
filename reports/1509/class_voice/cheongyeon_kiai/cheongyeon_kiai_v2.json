@@ -1,0 +1,67 @@
+{
+ "cue": "cheongyeon_kiai",
+ "v": 2,
+ "prompt": "A young Korean shaman woman's short firm exertion as she swings a ritual blade, one clear steady breath-driven 'hap!', woman in her early twenties with a clear straight voice, controlled not screaming, no words, dry close-up recording, isolated, no music, no reverb",
+ "seconds": 0.6,
+ "influence": 0.45,
+ "loop": false,
+ "model": "eleven_text_to_sound_v2",
+ "format": "pcm_44100",
+ "request_id": "",
+ "made": "2026-12-17 06:18",
+ "source": "elevenlabs direct api (tools/sfx_gen.py)",
+ "duration": 0.574014,
+ "lufs": "-14.0",
+ "peak": "-4.3",
+ "clean": {
+  "by": "tools/sfx_gen.py #399",
+  "raw": {
+   "clipped": 0,
+   "sub20_pct": 0.0,
+   "dc": [
+    -0.0001,
+    -0.0003
+   ],
+   "sample_peak_db": -4.35,
+   "file": "_raw/cheongyeon_kiai_v2.wav",
+   "duration": 0.6,
+   "lufs": "-14.0",
+   "true_peak": "-4.3"
+  },
+  "tail": {
+   "cut": true,
+   "keep": 25314,
+   "at": 0.574,
+   "removed_ms": 26.0,
+   "floor_db": -87.7,
+   "jump_db": 23.7,
+   "channels": "LR"
+  },
+  "highpass": {
+   "hz": 25.0,
+   "applied": true,
+   "plr_change_lu": -0.08,
+   "why": "트루피크 여유 -0.1 LU",
+   "intake_i": [
+    -14.06,
+    -14.06
+   ],
+   "intake_tp": [
+    -1.81,
+    -1.73
+   ]
+  },
+  "out": {
+   "over_full": 0,
+   "sub20_pct": 0.0,
+   "dc": [
+    0.0,
+    0.0
+   ],
+   "sample_peak_db": -4.28,
+   "lufs": "-14.0",
+   "true_peak": "-4.3"
+  },
+  "warn": []
+ }
+}

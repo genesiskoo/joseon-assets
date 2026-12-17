@@ -1,0 +1,67 @@
+{
+ "cue": "doho_hurt",
+ "v": 4,
+ "prompt": "Single short male pain grunt after taking a hit, a man in his thirties with a low relaxed voice, sharp 'ugh' through the teeth then a short breath, no scream, no words, dry close-up recording, isolated, no music, no reverb",
+ "seconds": 0.8,
+ "influence": 0.45,
+ "loop": false,
+ "model": "eleven_text_to_sound_v2",
+ "format": "pcm_44100",
+ "request_id": "",
+ "made": "2026-12-17 06:18",
+ "source": "elevenlabs direct api (tools/sfx_gen.py)",
+ "duration": 0.792018,
+ "lufs": "-25.1",
+ "peak": "-9.2",
+ "clean": {
+  "by": "tools/sfx_gen.py #399",
+  "raw": {
+   "clipped": 0,
+   "sub20_pct": 0.0,
+   "dc": [
+    0.0,
+    0.0
+   ],
+   "sample_peak_db": -9.21,
+   "file": "_raw/doho_hurt_v4.wav",
+   "duration": 0.8,
+   "lufs": "-25.1",
+   "true_peak": "-9.2"
+  },
+  "tail": {
+   "cut": true,
+   "keep": 34928,
+   "at": 0.792,
+   "removed_ms": 8.0,
+   "floor_db": -92.4,
+   "jump_db": 38.9,
+   "channels": "LR"
+  },
+  "highpass": {
+   "hz": 25.0,
+   "applied": true,
+   "plr_change_lu": 0.08,
+   "why": "트루피크 여유 +0.1 LU",
+   "intake_i": [
+    -25.15,
+    -25.15
+   ],
+   "intake_tp": [
+    -6.82,
+    -6.9
+   ]
+  },
+  "out": {
+   "over_full": 0,
+   "sub20_pct": 0.0,
+   "dc": [
+    -0.0,
+    -0.0
+   ],
+   "sample_peak_db": -9.35,
+   "lufs": "-25.1",
+   "true_peak": "-9.2"
+  },
+  "warn": []
+ }
+}

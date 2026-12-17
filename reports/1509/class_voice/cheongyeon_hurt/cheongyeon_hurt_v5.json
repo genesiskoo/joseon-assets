@@ -1,0 +1,69 @@
+{
+ "cue": "cheongyeon_hurt",
+ "v": 5,
+ "prompt": "Single short female pain sound after taking a hit, a quick sharp inhale and a restrained low 'nn' held back, woman in her early twenties with a clear calm voice, no scream, no words, dry close-up recording, isolated, no music, no reverb",
+ "seconds": 0.8,
+ "influence": 0.45,
+ "loop": false,
+ "model": "eleven_text_to_sound_v2",
+ "format": "pcm_44100",
+ "request_id": "",
+ "made": "2026-12-17 06:18",
+ "source": "elevenlabs direct api (tools/sfx_gen.py)",
+ "duration": 0.788005,
+ "lufs": "-8.1",
+ "peak": "0.1",
+ "clean": {
+  "by": "tools/sfx_gen.py #399",
+  "raw": {
+   "clipped": 14,
+   "sub20_pct": 0.0,
+   "dc": [
+    -0.0001,
+    -0.0001
+   ],
+   "sample_peak_db": 0.0,
+   "file": "_raw/cheongyeon_hurt_v5.wav",
+   "duration": 0.8,
+   "lufs": "-8.1",
+   "true_peak": "0.0"
+  },
+  "tail": {
+   "cut": true,
+   "keep": 34751,
+   "at": 0.788,
+   "removed_ms": 12.0,
+   "floor_db": -95.6,
+   "jump_db": 22.5,
+   "channels": "LR"
+  },
+  "highpass": {
+   "hz": 25.0,
+   "applied": true,
+   "plr_change_lu": 0.0,
+   "why": "트루피크 여유 +0.0 LU",
+   "intake_i": [
+    -8.1,
+    -8.1
+   ],
+   "intake_tp": [
+    3.04,
+    3.04
+   ]
+  },
+  "out": {
+   "over_full": 7,
+   "sub20_pct": 0.0,
+   "dc": [
+    -0.0,
+    -0.0
+   ],
+   "sample_peak_db": 0.09,
+   "lufs": "-8.1",
+   "true_peak": "0.1"
+  },
+  "warn": [
+   "CLIP 14"
+  ]
+ }
+}

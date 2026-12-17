@@ -1,0 +1,67 @@
+{
+ "cue": "gwisae_kiai",
+ "v": 5,
+ "prompt": "A young Korean woman assassin's single short sharp exertion as she slashes with a dagger, one low husky breathy 'hah!' through clenched teeth, woman in her mid-twenties, low dry voice, no words, dry close-up recording, isolated, no music, no reverb",
+ "seconds": 0.5,
+ "influence": 0.45,
+ "loop": false,
+ "model": "eleven_text_to_sound_v2",
+ "format": "pcm_44100",
+ "request_id": "",
+ "made": "2026-12-17 06:18",
+ "source": "elevenlabs direct api (tools/sfx_gen.py)",
+ "duration": 0.465011,
+ "lufs": "-14.4",
+ "peak": "-1.6",
+ "clean": {
+  "by": "tools/sfx_gen.py #399",
+  "raw": {
+   "clipped": 0,
+   "sub20_pct": 0.0,
+   "dc": [
+    -0.0002,
+    -0.0003
+   ],
+   "sample_peak_db": -1.7,
+   "file": "_raw/gwisae_kiai_v5.wav",
+   "duration": 0.48,
+   "lufs": "-14.4",
+   "true_peak": "-1.7"
+  },
+  "tail": {
+   "cut": true,
+   "keep": 20507,
+   "at": 0.465,
+   "removed_ms": 15.0,
+   "floor_db": -89.4,
+   "jump_db": 14.0,
+   "channels": "LR"
+  },
+  "highpass": {
+   "hz": 25.0,
+   "applied": true,
+   "plr_change_lu": -0.07,
+   "why": "트루피크 여유 -0.1 LU",
+   "intake_i": [
+    -14.46,
+    -14.46
+   ],
+   "intake_tp": [
+    1.16,
+    1.23
+   ]
+  },
+  "out": {
+   "over_full": 0,
+   "sub20_pct": 0.0,
+   "dc": [
+    0.0,
+    0.0
+   ],
+   "sample_peak_db": -1.65,
+   "lufs": "-14.4",
+   "true_peak": "-1.6"
+  },
+  "warn": []
+ }
+}

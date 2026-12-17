@@ -1,0 +1,67 @@
+{
+ "cue": "gwisae_hurt",
+ "v": 3,
+ "prompt": "Single short female pain grunt after taking a hit, sharp inward gasp then a low stifled groan, woman in her mid-twenties with a low dry voice, no words, dry close-up recording, isolated, no music, no reverb",
+ "seconds": 0.8,
+ "influence": 0.45,
+ "loop": false,
+ "model": "eleven_text_to_sound_v2",
+ "format": "pcm_44100",
+ "request_id": "",
+ "made": "2026-12-17 06:18",
+ "source": "elevenlabs direct api (tools/sfx_gen.py)",
+ "duration": 0.793016,
+ "lufs": "-9.8",
+ "peak": "-1.1",
+ "clean": {
+  "by": "tools/sfx_gen.py #399",
+  "raw": {
+   "clipped": 0,
+   "sub20_pct": 0.0,
+   "dc": [
+    -0.0001,
+    -0.0
+   ],
+   "sample_peak_db": -1.14,
+   "file": "_raw/gwisae_hurt_v3.wav",
+   "duration": 0.8,
+   "lufs": "-9.8",
+   "true_peak": "-1.1"
+  },
+  "tail": {
+   "cut": true,
+   "keep": 34972,
+   "at": 0.793,
+   "removed_ms": 7.0,
+   "floor_db": -92.8,
+   "jump_db": 17.3,
+   "channels": "LR"
+  },
+  "highpass": {
+   "hz": 25.0,
+   "applied": true,
+   "plr_change_lu": 0.02,
+   "why": "트루피크 여유 +0.0 LU",
+   "intake_i": [
+    -9.83,
+    -9.83
+   ],
+   "intake_tp": [
+    1.73,
+    1.71
+   ]
+  },
+  "out": {
+   "over_full": 0,
+   "sub20_pct": 0.0,
+   "dc": [
+    -0.0,
+    -0.0
+   ],
+   "sample_peak_db": -1.17,
+   "lufs": "-9.8",
+   "true_peak": "-1.1"
+  },
+  "warn": []
+ }
+}
