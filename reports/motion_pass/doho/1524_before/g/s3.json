@@ -1,0 +1,66 @@
+{
+  "model": "doho",
+  "px_per_m": 65.4545454545455,
+  "rows": [
+    {
+      "bones": "Spine02–Waist",
+      "clip": "skill_leap",
+      "edges": 20814,
+      "m": 0.183074107393622,
+      "px": 11.9830324839462,
+      "rest_cm": 1.27907935529947,
+      "springs": false,
+      "t": 1.01666666666667
+    },
+    {
+      "bones": "L_Calf–Hem_L",
+      "clip": "skill_leap",
+      "edges": 20814,
+      "m": 0.302631251513958,
+      "px": 19.8085910081863,
+      "rest_cm": 6.32987692952156,
+      "springs": true,
+      "t": 0.45
+    },
+    {
+      "bones": "Hem_L–Pelvis",
+      "clip": "skill_whirl",
+      "edges": 20814,
+      "m": 0.125947028398514,
+      "px": 8.24380549517545,
+      "rest_cm": 21.02390229702,
+      "springs": false,
+      "t": 0.916666666666668
+    },
+    {
+      "bones": "L_Calf–Hem_L",
+      "clip": "skill_whirl",
+      "edges": 20814,
+      "m": 0.285376004874706,
+      "px": 18.679156682708,
+      "rest_cm": 6.32987692952156,
+      "springs": true,
+      "t": 1.75
+    },
+    {
+      "bones": "R_Upperarm–Spine01",
+      "clip": "cast",
+      "edges": 20814,
+      "m": 0.145745977759361,
+      "px": 9.53973672606728,
+      "rest_cm": 3.45955342054367,
+      "springs": false,
+      "t": 1.48333333333333
+    },
+    {
+      "bones": "R_Calf–Hem_R",
+      "clip": "cast",
+      "edges": 20814,
+      "m": 0.23210845887661,
+      "px": 15.1925536719236,
+      "rest_cm": 8.01787227392197,
+      "springs": true,
+      "t": 0.55
+    }
+  ]
+}

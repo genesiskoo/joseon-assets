@@ -1,0 +1,371 @@
+{
+  "chains": [
+    {
+      "chain": [
+        "attack",
+        "attack2",
+        "attack3"
+      ],
+      "seams": [
+        "2",
+        "2",
+        "2"
+      ],
+      "worst": 2.4326175982402
+    }
+  ],
+  "hitstop": 0.07,
+  "info": {
+    "attack": {
+      "L": 1.53333330154419,
+      "dur": 0.909090909090909,
+      "impact": 0.165000002492558,
+      "speed": 1.68666663169861,
+      "u_hit": 0.923,
+      "warped": true
+    },
+    "attack2": {
+      "L": 1.39999997615814,
+      "dur": 0.909090909090909,
+      "impact": 0.165000002492558,
+      "speed": 1.53999997377396,
+      "u_hit": 0.923,
+      "warped": true
+    },
+    "attack3": {
+      "L": 1.28333330154419,
+      "dur": 0.909090909090909,
+      "impact": 0.165000002492558,
+      "speed": 1.41166663169861,
+      "u_hit": 0.923,
+      "warped": true
+    }
+  },
+  "interval": 0.909090909090909,
+  "limit": 15.0,
+  "model": "doho",
+  "rows": {
+    "attack": {
+      "attack": {
+        "hit": {
+          "body": 65.1488599012952,
+          "body_bone": "R_Ring3",
+          "hips_cm": 0.0,
+          "joint": 48.9786008716561,
+          "joint_bone": "R_Hand",
+          "joint_mean": 6.2497587451954,
+          "tip_cm": 98.0759024620056
+        },
+        "miss": {
+          "body": 65.2786018079684,
+          "body_bone": "R_Thumb1",
+          "hips_cm": 0.0,
+          "joint": 49.8055818948466,
+          "joint_bone": "R_Hand",
+          "joint_mean": 6.35003719555944,
+          "tip_cm": 97.7077126502991
+        }
+      },
+      "attack2": {
+        "hit": {
+          "body": 3.11291708256813,
+          "body_bone": "R_ElbowShareBone",
+          "hips_cm": 0.0,
+          "joint": 2.4326175982402,
+          "joint_bone": "R_Calf",
+          "joint_mean": 0.229187244066519,
+          "tip_cm": 1.5905637294054
+        },
+        "miss": {
+          "body": 2.03218068654063,
+          "body_bone": "L_ThighTwist02",
+          "hips_cm": 0.0,
+          "joint": 2.95711485560575,
+          "joint_bone": "L_Calf",
+          "joint_mean": 0.144050530055653,
+          "tip_cm": 1.44351124763489
+        }
+      },
+      "attack3": {
+        "hit": {
+          "body": 28.4178852794041,
+          "body_bone": "R_Index2",
+          "hips_cm": 0.0,
+          "joint": 22.2184944251571,
+          "joint_bone": "R_Forearm",
+          "joint_mean": 1.7223554724474,
+          "tip_cm": 35.2838099002838
+        },
+        "miss": {
+          "body": 26.8417532960832,
+          "body_bone": "R_Mid3",
+          "hips_cm": 0.0,
+          "joint": 22.4246446578044,
+          "joint_bone": "R_Forearm",
+          "joint_mean": 1.70759283967992,
+          "tip_cm": 34.0314328670502
+        }
+      },
+      "idle": {
+        "hit": {
+          "body": 152.816645123782,
+          "body_bone": "L_Index2",
+          "hips_cm": 0.0,
+          "joint": 138.467782635779,
+          "joint_bone": "L_Hand",
+          "joint_mean": 12.1385528539984,
+          "tip_cm": 53.7280440330505
+        },
+        "miss": {
+          "body": 152.976132072791,
+          "body_bone": "L_Index2",
+          "hips_cm": 0.0,
+          "joint": 138.517427914398,
+          "joint_bone": "L_Hand",
+          "joint_mean": 12.2087800595698,
+          "tip_cm": 52.9856145381927
+        }
+      }
+    },
+    "attack2": {
+      "attack": {
+        "hit": {
+          "body": 82.1353518975245,
+          "body_bone": "R_Clavicle",
+          "hips_cm": 0.0,
+          "joint": 48.7469242500369,
+          "joint_bone": "L_Calf",
+          "joint_mean": 6.86133159401456,
+          "tip_cm": 81.2831461429596
+        },
+        "miss": {
+          "body": 82.1597869333454,
+          "body_bone": "R_Clavicle",
+          "hips_cm": 0.0,
+          "joint": 48.7564144479357,
+          "joint_bone": "L_Calf",
+          "joint_mean": 6.86776451574246,
+          "tip_cm": 81.5495252609253
+        }
+      },
+      "attack2": {
+        "hit": {
+          "body": 26.9926643865322,
+          "body_bone": "R_Thumb1",
+          "hips_cm": 0.0,
+          "joint": 22.3493204403304,
+          "joint_bone": "R_Forearm",
+          "joint_mean": 1.77325802183532,
+          "tip_cm": 34.2398524284363
+        },
+        "miss": {
+          "body": 26.8417544196151,
+          "body_bone": "R_Thumb2",
+          "hips_cm": 0.0,
+          "joint": 22.4246567824648,
+          "joint_bone": "R_Forearm",
+          "joint_mean": 1.75613178220422,
+          "tip_cm": 34.0143233537674
+        }
+      },
+      "attack3": {
+        "hit": {
+          "body": 1.82046342983838,
+          "body_bone": "L_ToeBase",
+          "hips_cm": 0.0,
+          "joint": 1.82197000735844,
+          "joint_bone": "L_ToeBase",
+          "joint_mean": 0.0730784784220537,
+          "tip_cm": 0.809399224817753
+        },
+        "miss": {
+          "body": 0.755010755271205,
+          "body_bone": "Hem_L",
+          "hips_cm": 0.0,
+          "joint": 1.10302833012989,
+          "joint_bone": "L_Calf",
+          "joint_mean": 0.0377436565221289,
+          "tip_cm": 0.556659698486328
+        }
+      },
+      "idle": {
+        "hit": {
+          "body": 155.654158116038,
+          "body_bone": "L_Index2",
+          "hips_cm": 0.0,
+          "joint": 145.492338020767,
+          "joint_bone": "L_Hand",
+          "joint_mean": 12.7388626797662,
+          "tip_cm": 47.2101956605911
+        },
+        "miss": {
+          "body": 155.715007241376,
+          "body_bone": "L_Index2",
+          "hips_cm": 0.0,
+          "joint": 145.620808466347,
+          "joint_bone": "L_Hand",
+          "joint_mean": 12.725269102142,
+          "tip_cm": 47.0436543226242
+        }
+      }
+    },
+    "attack3": {
+      "attack": {
+        "hit": {
+          "body": 1.85559549661635,
+          "body_bone": "R_ForearmTwist01",
+          "hips_cm": 0.0,
+          "joint": 2.41925972646789,
+          "joint_bone": "R_Calf",
+          "joint_mean": 0.191828290964905,
+          "tip_cm": 1.86131428927183
+        },
+        "miss": {
+          "body": 1.37436830089572,
+          "body_bone": "R_CalfTwist02",
+          "hips_cm": 0.0,
+          "joint": 2.60332812280665,
+          "joint_bone": "R_Calf",
+          "joint_mean": 0.0947009224451859,
+          "tip_cm": 0.886929035186768
+        }
+      },
+      "attack2": {
+        "hit": {
+          "body": 64.8437492881196,
+          "body_bone": "R_Clavicle",
+          "hips_cm": 0.0,
+          "joint": 50.1395873339422,
+          "joint_bone": "R_Hand",
+          "joint_mean": 6.2312689929572,
+          "tip_cm": 96.4994251728058
+        },
+        "miss": {
+          "body": 65.2787101761572,
+          "body_bone": "R_Thumb1",
+          "hips_cm": 0.0,
+          "joint": 49.8055915239953,
+          "joint_bone": "R_Hand",
+          "joint_mean": 6.31368136711291,
+          "tip_cm": 97.2632110118866
+        }
+      },
+      "attack3": {
+        "hit": {
+          "body": 81.9205329926351,
+          "body_bone": "R_Clavicle",
+          "hips_cm": 0.0,
+          "joint": 50.1155683567584,
+          "joint_bone": "L_Calf",
+          "joint_mean": 6.86622627878637,
+          "tip_cm": 82.4025690555573
+        },
+        "miss": {
+          "body": 82.1597690101235,
+          "body_bone": "R_Clavicle",
+          "hips_cm": 0.0,
+          "joint": 50.6803471044184,
+          "joint_bone": "L_Calf",
+          "joint_mean": 6.95430825650605,
+          "tip_cm": 82.904988527298
+        }
+      },
+      "idle": {
+        "hit": {
+          "body": 164.534039878043,
+          "body_bone": "L_Index2",
+          "hips_cm": 0.0,
+          "joint": 137.468713414462,
+          "joint_bone": "L_Hand",
+          "joint_mean": 10.1337757897646,
+          "tip_cm": 122.013401985168
+        },
+        "miss": {
+          "body": 164.592515676619,
+          "body_bone": "L_Index2",
+          "hips_cm": 0.0,
+          "joint": 136.897557912639,
+          "joint_bone": "L_Hand",
+          "joint_mean": 10.1743299509528,
+          "tip_cm": 122.794020175934
+        }
+      }
+    },
+    "idle": {
+      "attack": {
+        "max": {
+          "body": 165.066835428319,
+          "body_bone": "L_Index2",
+          "hips_cm": 0.0,
+          "joint": 138.413875765573,
+          "joint_bone": "L_Hand",
+          "joint_mean": 10.4409364759905,
+          "tip_cm": 119.804131984711
+        },
+        "mean_joint": 133.126110939612
+      },
+      "attack2": {
+        "max": {
+          "body": 153.625267263339,
+          "body_bone": "L_Index2",
+          "hips_cm": 0.0,
+          "joint": 139.525707935697,
+          "joint_bone": "L_Hand",
+          "joint_mean": 12.2779390891221,
+          "tip_cm": 53.5097360610962
+        },
+        "mean_joint": 134.643499903966
+      },
+      "attack3": {
+        "max": {
+          "body": 156.452036731827,
+          "body_bone": "L_Index2",
+          "hips_cm": 0.0,
+          "joint": 146.561218864716,
+          "joint_bone": "L_Hand",
+          "joint_mean": 12.920242974457,
+          "tip_cm": 46.4502602815628
+        },
+        "mean_joint": 140.945473458467
+      }
+    },
+    "run": {
+      "attack": {
+        "max": {
+          "body": 173.980306962613,
+          "body_bone": "L_Pinky2",
+          "hips_cm": 0.0,
+          "joint": 113.016946873246,
+          "joint_bone": "L_Index2",
+          "joint_mean": 16.9176390383268,
+          "tip_cm": 146.981132030487
+        },
+        "mean_joint": 113.016946873246
+      },
+      "attack2": {
+        "max": {
+          "body": 179.575929143384,
+          "body_bone": "L_Ring3",
+          "hips_cm": 0.0,
+          "joint": 113.016946328015,
+          "joint_bone": "L_Index2",
+          "joint_mean": 16.7137874423313,
+          "tip_cm": 55.0791501998901
+        },
+        "mean_joint": 113.016946328015
+      },
+      "attack3": {
+        "max": {
+          "body": 174.758653209192,
+          "body_bone": "L_Mid3",
+          "hips_cm": 0.0,
+          "joint": 113.016946572214,
+          "joint_bone": "L_Index2",
+          "joint_mean": 17.0287404259341,
+          "tip_cm": 81.6757500171661
+        },
+        "mean_joint": 113.016946572214
+      }
+    }
+  }
+}

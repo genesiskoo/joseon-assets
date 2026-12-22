@@ -1,0 +1,66 @@
+{
+  "model": "doho",
+  "px_per_m": 65.4545454545455,
+  "rows": [
+    {
+      "bones": "Spine02–Waist",
+      "clip": "attack3",
+      "edges": 20814,
+      "m": 0.187685569748282,
+      "px": 12.2848736562512,
+      "rest_cm": 1.27907935529947,
+      "springs": false,
+      "t": 0.65
+    },
+    {
+      "bones": "R_Calf–Hem_R",
+      "clip": "attack3",
+      "edges": 20814,
+      "m": 0.265652194619179,
+      "px": 17.3881436478008,
+      "rest_cm": 8.01787227392197,
+      "springs": true,
+      "t": 0.416666666666667
+    },
+    {
+      "bones": "Spine02–Waist",
+      "clip": "skill_strike",
+      "edges": 20814,
+      "m": 0.199519475921988,
+      "px": 13.0594566058029,
+      "rest_cm": 1.27907935529947,
+      "springs": false,
+      "t": 0.883333333333334
+    },
+    {
+      "bones": "Hem_R–R_Calf",
+      "clip": "skill_strike",
+      "edges": 20814,
+      "m": 0.255625326186419,
+      "px": 16.7318395322019,
+      "rest_cm": 5.56165389716625,
+      "springs": true,
+      "t": 0.55
+    },
+    {
+      "bones": "R_Upperarm–Spine01",
+      "clip": "idle",
+      "edges": 20814,
+      "m": 0.102404072880745,
+      "px": 6.7028120431033,
+      "rest_cm": 3.45955342054367,
+      "springs": false,
+      "t": 7.28333333333331
+    },
+    {
+      "bones": "R_Upperarm–Spine01",
+      "clip": "idle",
+      "edges": 20814,
+      "m": 0.102404072880745,
+      "px": 6.7028120431033,
+      "rest_cm": 3.45955342054367,
+      "springs": true,
+      "t": 7.28333333333331
+    }
+  ]
+}

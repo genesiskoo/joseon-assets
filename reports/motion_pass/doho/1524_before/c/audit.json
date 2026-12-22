@@ -1,0 +1,446 @@
+[
+	{
+		"body": {
+			"drop_cm": 11.5,
+			"end_ratio": -0.016,
+			"foot_cm": 32.6,
+			"lean_deg": 11.2,
+			"pelvis_fwd_cm": 10.8,
+			"pelvis_fwd_ratio": 0.138,
+			"twist_deg": 89.7
+		},
+		"cast": "",
+		"chain": true,
+		"clip": "attack",
+		"effect_s": 0.165,
+		"grade": 0,
+		"id": "평타1",
+		"iv": 0.909090909090909,
+		"kind": "평타흐름",
+		"len_s": 0.909,
+		"lock_s": 0.6,
+		"motion": {
+			"bad": [],
+			"drop": 0.156,
+			"end": 0.782,
+			"kind": "평타흐름",
+			"lead": 7.503,
+			"peak": 7.655,
+			"still": 0.0,
+			"top": -9.548,
+			"turn": 134.237,
+			"twist": 19.329
+		},
+		"name": "평타 1타",
+		"problems": [],
+		"sil": 1.57,
+		"speed": 1.6867
+	},
+	{
+		"body": {
+			"drop_cm": 1.8,
+			"end_ratio": -0.006,
+			"foot_cm": 7.4,
+			"lean_deg": 23.8,
+			"pelvis_fwd_cm": 11.7,
+			"pelvis_fwd_ratio": 0.171,
+			"twist_deg": 88.3
+		},
+		"cast": "",
+		"chain": true,
+		"clip": "attack2",
+		"effect_s": 0.165,
+		"grade": 1,
+		"id": "평타2",
+		"iv": 0.909090909090909,
+		"kind": "평타흐름",
+		"len_s": 0.909,
+		"lock_s": 0.6,
+		"motion": {
+			"bad": [
+				"낙차",
+				"뾰족"
+			],
+			"drop": 0.042,
+			"end": 0.861,
+			"kind": "평타흐름",
+			"lead": -0.446,
+			"peak": 7.741,
+			"still": 0.0,
+			"top": -11.683,
+			"turn": 99.748,
+			"twist": 10.908
+		},
+		"name": "평타 2타",
+		"problems": [
+			[
+				1,
+				"몸 순서(평타흐름) 미달 — 낙차 · 뾰족"
+			]
+		],
+		"sil": 1.2,
+		"speed": 1.54
+	},
+	{
+		"body": {
+			"drop_cm": 0.0,
+			"end_ratio": 0.025,
+			"foot_cm": 9.8,
+			"lean_deg": 14.0,
+			"pelvis_fwd_cm": 12.0,
+			"pelvis_fwd_ratio": 0.183,
+			"twist_deg": 119.9
+		},
+		"cast": "",
+		"chain": true,
+		"clip": "attack3",
+		"effect_s": 0.165,
+		"grade": 1,
+		"id": "평타3",
+		"iv": 0.909090909090909,
+		"kind": "평타흐름",
+		"len_s": 0.909,
+		"lock_s": 0.6,
+		"motion": {
+			"bad": [
+				"낙차"
+			],
+			"drop": 0.037,
+			"end": 0.823,
+			"kind": "평타흐름",
+			"lead": 82.062,
+			"peak": 7.037,
+			"still": 0.0,
+			"top": -11.769,
+			"turn": 96.422,
+			"twist": 33.85
+		},
+		"name": "평타 3타",
+		"problems": [
+			[
+				1,
+				"몸 순서(평타흐름) 미달 — 낙차"
+			]
+		],
+		"sil": 1.44,
+		"speed": 1.4117
+	},
+	{
+		"body": {
+			"drop_cm": 6.0,
+			"end_ratio": 0.0,
+			"foot_cm": 66.7,
+			"lean_deg": 22.5,
+			"pelvis_fwd_cm": 33.5,
+			"pelvis_fwd_ratio": 0.522,
+			"twist_deg": 58.5
+		},
+		"cast": "",
+		"chain": false,
+		"clip": "skill_whirl",
+		"effect_s": 0.894,
+		"grade": 1,
+		"id": "blade_storm",
+		"kind": "회전",
+		"len_s": 2.533,
+		"loop": true,
+		"motion": {
+			"bad": [
+				"선행",
+				"잔심"
+			],
+			"drop": 0.089,
+			"end": 0.675,
+			"kind": "회전",
+			"lead": 34.232,
+			"peak": 6.594,
+			"still": 0.0,
+			"top": 21.396,
+			"turn": 361.653,
+			"twist": 36.383
+		},
+		"name": "칼바람",
+		"problems": [
+			[
+				1,
+				"몸 순서(회전) 미달 — 선행 · 잔심"
+			]
+		],
+		"sil": 1.19,
+		"speed": 1.0
+	},
+	{
+		"body": {
+			"drop_cm": 35.8,
+			"end_ratio": 0.0,
+			"foot_cm": 102.7,
+			"lean_deg": 47.4,
+			"pelvis_fwd_cm": 3.1,
+			"pelvis_fwd_ratio": 0.042,
+			"twist_deg": 71.8
+		},
+		"cast": "",
+		"chain": false,
+		"clip": "skill_leap",
+		"effect_s": 0.36,
+		"grade": 1,
+		"id": "dash_strike",
+		"kind": "도약",
+		"len_s": 0.7,
+		"loop": false,
+		"motion": {
+			"bad": [
+				"팔",
+				"잔심",
+				"뾰족"
+			],
+			"drop": 1.269,
+			"end": 0.459,
+			"kind": "도약",
+			"lead": -16.191,
+			"peak": 6.994,
+			"still": 0.0,
+			"top": 23.959,
+			"turn": 360.627,
+			"twist": 41.658
+		},
+		"name": "돌진베기",
+		"problems": [
+			[
+				1,
+				"박자 — 효과 0.360초 > 0.32"
+			],
+			[
+				1,
+				"몸 순서(도약) 미달 — 팔 · 잔심 · 뾰족"
+			],
+			[
+				1,
+				"겹침 — dash_strike · leap_slash 가 같은 클립 「skill_leap」 × 1.15"
+			]
+		],
+		"sil": 1.37,
+		"speed": 1.15
+	},
+	{
+		"body": {
+			"drop_cm": 11.5,
+			"end_ratio": -0.016,
+			"foot_cm": 32.6,
+			"lean_deg": 11.2,
+			"pelvis_fwd_cm": 10.8,
+			"pelvis_fwd_ratio": 0.138,
+			"twist_deg": 89.7
+		},
+		"cast": "",
+		"chain": false,
+		"clip": "attack",
+		"effect_s": 0.278,
+		"grade": 1,
+		"id": "flurry",
+		"kind": "평타흐름",
+		"len_s": 1.533,
+		"loop": true,
+		"motion": {
+			"bad": [
+				"팔"
+			],
+			"drop": 0.149,
+			"end": 0.79,
+			"kind": "평타흐름",
+			"lead": 7.61,
+			"peak": 8.059,
+			"still": 0.0,
+			"top": -0.219,
+			"turn": 134.381,
+			"twist": 19.328
+		},
+		"name": "연속 베기",
+		"problems": [
+			[
+				1,
+				"몸 순서(평타흐름) 미달 — 팔"
+			]
+		],
+		"sil": 1.57,
+		"speed": 1.0
+	},
+	{
+		"body": {
+			"drop_cm": 35.8,
+			"end_ratio": 0.0,
+			"foot_cm": 102.7,
+			"lean_deg": 47.4,
+			"pelvis_fwd_cm": 3.1,
+			"pelvis_fwd_ratio": 0.042,
+			"twist_deg": 71.8
+		},
+		"cast": "",
+		"chain": false,
+		"clip": "skill_leap",
+		"effect_s": 0.36,
+		"grade": 1,
+		"id": "leap_slash",
+		"kind": "도약",
+		"len_s": 0.7,
+		"loop": false,
+		"motion": {
+			"bad": [
+				"팔",
+				"잔심",
+				"뾰족"
+			],
+			"drop": 1.269,
+			"end": 0.459,
+			"kind": "도약",
+			"lead": -16.191,
+			"peak": 6.994,
+			"still": 0.0,
+			"top": 23.959,
+			"turn": 360.627,
+			"twist": 41.658
+		},
+		"name": "도약 베기",
+		"problems": [
+			[
+				1,
+				"박자 — 효과 0.360초 > 0.32"
+			],
+			[
+				1,
+				"몸 순서(도약) 미달 — 팔 · 잔심 · 뾰족"
+			],
+			[
+				1,
+				"겹침 — dash_strike · leap_slash 가 같은 클립 「skill_leap」 × 1.15"
+			]
+		],
+		"sil": 1.37,
+		"speed": 1.15
+	},
+	{
+		"body": {
+			"drop_cm": 15.1,
+			"end_ratio": 0.003,
+			"foot_cm": 11.4,
+			"lean_deg": 20.2,
+			"pelvis_fwd_cm": 18.1,
+			"pelvis_fwd_ratio": 0.282,
+			"twist_deg": 89.3
+		},
+		"cast": "",
+		"chain": false,
+		"clip": "skill_strike",
+		"effect_s": 0.3,
+		"grade": 1,
+		"id": "slash",
+		"kind": "강타",
+		"len_s": 0.78,
+		"loop": false,
+		"motion": {
+			"bad": [
+				"잔심"
+			],
+			"drop": 0.267,
+			"end": 0.57,
+			"kind": "강타",
+			"lead": 0.464,
+			"peak": 8.217,
+			"still": 0.0,
+			"top": 31.397,
+			"turn": 96.104,
+			"twist": 88.79
+		},
+		"name": "참격",
+		"problems": [
+			[
+				1,
+				"몸 순서(강타) 미달 — 잔심"
+			]
+		],
+		"sil": 1.29,
+		"speed": 1.7094
+	},
+	{
+		"body": {
+			"drop_cm": 6.0,
+			"end_ratio": 0.0,
+			"foot_cm": 66.7,
+			"lean_deg": 22.4,
+			"pelvis_fwd_cm": 33.5,
+			"pelvis_fwd_ratio": 0.522,
+			"twist_deg": 58.4
+		},
+		"cast": "",
+		"chain": false,
+		"clip": "skill_whirl",
+		"effect_s": 0.3,
+		"grade": 1,
+		"id": "whirl",
+		"kind": "회전",
+		"len_s": 0.85,
+		"loop": false,
+		"motion": {
+			"bad": [
+				"선행",
+				"잔심"
+			],
+			"drop": 0.208,
+			"end": 0.675,
+			"kind": "회전",
+			"lead": 9.015,
+			"peak": 6.313,
+			"still": 0.0,
+			"top": 20.942,
+			"turn": 361.525,
+			"twist": 36.316
+		},
+		"name": "회오리베기",
+		"problems": [
+			[
+				1,
+				"몸 순서(회전) 미달 — 선행 · 잔심"
+			]
+		],
+		"sil": 1.19,
+		"speed": 2.9804
+	},
+	{
+		"body": {
+			"drop_cm": 11.7,
+			"end_ratio": 0.045,
+			"foot_cm": 44.3,
+			"lean_deg": 13.0,
+			"pelvis_fwd_cm": 3.9,
+			"pelvis_fwd_ratio": 0.045,
+			"twist_deg": 45.2
+		},
+		"cast": "",
+		"cast_m": {
+			"foot_cm": 44.3,
+			"gap_u": 0.0,
+			"hand_over_chest_px": -11.5,
+			"hand_peak_ms": 26.15,
+			"hand_peak_s": 0.244,
+			"lead_s": 0.044,
+			"old_gap_u": 0.157,
+			"rel_s": 0.288
+		},
+		"chain": false,
+		"clip": "cast",
+		"effect_s": 0.288,
+		"grade": 1,
+		"id": "귀환부",
+		"kind": "시전",
+		"len_s": 0.86,
+		"name": "귀환부",
+		"problems": [
+			[
+				1,
+				"시전 — 발동 − 손 최고속 0.044초 (D2R 0.06~0.20 밖)"
+			]
+		],
+		"sil": 2.25,
+		"speed": 1.0
+	}
+]

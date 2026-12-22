@@ -1,0 +1,30 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+== attack_seam doho.glb — 끝 자세 → 다음 첫 자세 (게임이 트는 대로: 임포트본 · 시간 왜곡 입힘 · 섞기 0.10초)
+   간격 0.909초 (공속 1.10/s = 새 캐릭터 철검·무명옷) · 명중 멈춤 0.07초 · 뼈 83개 · 판정선 관절 ≤ 15°
+   attack   길이 1.533초 × 배율 1.69 = 0.909초 · 타격 +0.165초 · 명중이면 다음 휘두름 때 u = 0.923
+   attack2  길이 1.400초 × 배율 1.54 = 0.909초 · 타격 +0.165초 · 명중이면 다음 휘두름 때 u = 0.923
+   attack3  길이 1.283초 × 배율 1.41 = 0.909초 · 타격 +0.165초 · 명중이면 다음 휘두름 때 u = 0.923
+
+-- 관절° 표 (명중 끝 → 첫 · 대기·달리기 줄 = 훑은 최대/평균)
+끝＼첫	attack	attack2	attack3	idle
+idle	138/133	140/135	147/141	-
+run	113/113	113/113	113/113	-
+attack	49 (같은 클립)	3	22	138
+attack2	50	22 (같은 클립)	2	145
+attack3	3	50	48 (같은 클립)	137
+
+-- 이어지는 자리 (명중 / 헛스윙)
+끝 → 첫	관절° 명중 (뼈)	관절° 헛스윙 (뼈)	몸° 명중/헛	칼끝cm 명중/헛	골반cm 명중/헛	판정
+attack → attack2	3 L_Calf	3 L_Calf	4/2	3/1	0/0	PASS
+attack2 → attack3	2 L_ToeBase	1 L_Calf	2/1	1/1	0/0	PASS
+attack3 → attack	3 R_Calf	3 R_Calf	3/1	5/1	0/0	PASS
+attack3 → idle	137 L_Hand	137 L_Hand	165/165	120/123	0/0	✗
+idle → attack	최대 138 L_Hand	평균 133	165	120	0	✗
+run → attack	최대 113 L_Index2	평균 113	174	147	0	✗
+
+-- 순서 후보 (명중 끝 기준 — 이음새 셋 · 대기·달리기에서 1타 · 3타 → 대기)
+   attack → attack2 → attack3 → attack : 이음새 3 · 2 · 3 → 최대 3° PASS · idle→1타 최대 138 · run→1타 최대 113 · 3타→대기 137
+ATTACK_SEAM done
+[DevMode] ON
+[godot_ai game_helper] registered mcp capture (debugger active=false, logger=true)

@@ -1,0 +1,37 @@
+{
+  "fails": 0,
+  "limit_deg_s": 400.0,
+  "model": "doho",
+  "pairs": [
+    {
+      "blend": 0.1,
+      "from": "run",
+      "limit": 997.583094811105,
+      "max_tip_cm_s": 1771.83097600937,
+      "mean_turn_deg": 96.419912456332,
+      "own_sweep": 978.022641971671,
+      "pass": true,
+      "sweep_max": 567.546372855206,
+      "sweep_mean": 358.018234899102,
+      "tick_max": 1194.16824712496,
+      "tick_mean": 637.402565881636,
+      "to": "idle",
+      "worst_phase": 0.685714290385343
+    },
+    {
+      "blend": 0.18,
+      "from": "idle",
+      "limit": 997.583094811105,
+      "max_tip_cm_s": 1054.5007288456,
+      "mean_turn_deg": 97.7520540555323,
+      "own_sweep": 978.022641971671,
+      "pass": true,
+      "sweep_max": 591.582013450156,
+      "sweep_mean": 573.261272583298,
+      "tick_max": 731.026814035677,
+      "tick_mean": 697.91719550306,
+      "to": "run",
+      "worst_phase": 0.504484300617813
+    }
+  ]
+}

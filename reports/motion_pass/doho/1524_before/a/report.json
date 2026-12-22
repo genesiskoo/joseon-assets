@@ -1,0 +1,42 @@
+{
+ "id": "doho",
+ "when": "2026-12-22 22:04",
+ "layers": {
+  "L0": [
+   {
+    "name": "model_check",
+    "value": "WARN",
+    "pass": true,
+    "note": ""
+   }
+  ],
+  "L1": [
+   {
+    "name": "전환 쓸기 run>idle",
+    "value": 568,
+    "pass": true,
+    "note": "판정선 998°/s · 평균 358 · 섞기 0.10초"
+   },
+   {
+    "name": "전환 쓸기 idle>run",
+    "value": 592,
+    "pass": true,
+    "note": "판정선 998°/s · 평균 573 · 섞기 0.18초"
+   },
+   {
+    "name": "평타 순환 attack>attack2>attack3",
+    "value": 1.8,
+    "pass": true,
+    "note": "관절° (명중 끝)"
+   }
+  ],
+  "ref": [
+   {
+    "name": "loco_probe",
+    "value": "",
+    "pass": true,
+    "note": "     → 남길 끝 키 K = 66 (1.1000초 · 넘김 1.3cm ≈ 앞뒤 1.3 · 1.6) → 길이 1.1167초 /   → ModelDef.step_phases = {\"run\": Vector2(0.340, 0.840), \"walk\": Vector2(0.204, 0.704)} /   → 지면 속도 = run 2.506 · walk 0.899 /   → ModelDef.loop_end = {\"run\": 0.5667, \"walk\": 1.1000} / [DevMode] ON / [godot_ai game_helper] registered mcp capture (debugger active=false, logger=true)"
+   }
+  ]
+ }
+}

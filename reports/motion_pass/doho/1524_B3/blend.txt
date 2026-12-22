@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+== blend_probe doho.glb — 클립 바뀔 때 칼이 도는 빠르기 (게임 섞기 그대로 · 1/60초 표본 · 판정선 ≤ 400°/s)
+  run>idle  섞기 0.10초 · 쓸기 최대 568°/s (위상 0.69) · 평균 358 · 틱 최대 1194 · 평균 637 · 칼끝 최대 1772cm/s · 돈 각 평균 96° (12자리)
+      클립 제 빠르기 run 쓸기 978 · 틱 1344 / idle 쓸기 9 · 틱 9 → 판정선(쓸기) 998°/s  PASS
+  idle>run  섞기 0.18초 · 쓸기 최대 592°/s (위상 0.50) · 평균 573 · 틱 최대 731 · 평균 698 · 칼끝 최대 1055cm/s · 돈 각 평균 98° (149자리)
+      클립 제 빠르기 idle 쓸기 9 · 틱 9 / run 쓸기 978 · 틱 1344 → 판정선(쓸기) 998°/s  PASS
+BLEND_PROBE PASS fails=0
+[DevMode] ON
+[godot_ai game_helper] registered mcp capture (debugger active=false, logger=true)

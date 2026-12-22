@@ -1,0 +1,207 @@
+{
+ "src": "C:\\workspace\\joseon\\.claude\\worktrees\\1524-motion-doho\\assets\\models\\doho\\doho.glb",
+ "fps": 24,
+ "meshes": [
+  {
+   "name": "tripo_node_ad1f6802",
+   "verts": 9860,
+   "unweighted": 0,
+   "rest_floor_cm": 0.0
+  }
+ ],
+ "clips": {
+  "attack": {
+   "len_s": 1.533,
+   "stretch": {
+    "cm": 12.86,
+    "pct": 1005.5,
+    "bone": "Waist",
+    "frame": 18.4
+   },
+   "floor_min_cm": -7.14,
+   "floor_max_cm": -0.99
+  },
+  "attack2": {
+   "len_s": 1.4,
+   "stretch": {
+    "cm": 14.32,
+    "pct": 1119.7,
+    "bone": "Waist",
+    "frame": 14.0
+   },
+   "floor_min_cm": -2.92,
+   "floor_max_cm": 0.41
+  },
+  "attack3": {
+   "len_s": 1.283,
+   "stretch": {
+    "cm": 17.95,
+    "pct": 1403.4,
+    "bone": "Waist",
+    "frame": 15.4
+   },
+   "floor_min_cm": -3.48,
+   "floor_max_cm": 0.42
+  },
+  "attack4": {
+   "len_s": 1.9,
+   "stretch": {
+    "cm": 10.98,
+    "pct": 136.9,
+    "bone": "R_Calf",
+    "frame": 3.8
+   },
+   "floor_min_cm": -1.97,
+   "floor_max_cm": 0.07
+  },
+  "cast": {
+   "len_s": 0.8,
+   "stretch": {
+    "cm": 10.06,
+    "pct": 786.4,
+    "bone": "Waist",
+    "frame": 1.6
+   },
+   "floor_min_cm": -0.49,
+   "floor_max_cm": -0.46
+  },
+  "die": {
+   "len_s": 3.7,
+   "stretch": {
+    "cm": 9.67,
+    "pct": 120.6,
+    "bone": "R_Calf",
+    "frame": 29.6
+   },
+   "floor_min_cm": -17.34,
+   "floor_max_cm": 7.9
+  },
+  "guard": {
+   "len_s": 1.9,
+   "stretch": {
+    "cm": 12.55,
+    "pct": 981.5,
+    "bone": "Waist",
+    "frame": 45.6
+   },
+   "floor_min_cm": 18.88,
+   "floor_max_cm": 19.35
+  },
+  "hit": {
+   "len_s": 1.617,
+   "stretch": {
+    "cm": 13.78,
+    "pct": 1077.0,
+    "bone": "Waist",
+    "frame": 12.9
+   },
+   "floor_min_cm": -2.74,
+   "floor_max_cm": -1.92
+  },
+  "idle": {
+   "len_s": 7.433,
+   "stretch": {
+    "cm": 10.05,
+    "pct": 785.6,
+    "bone": "Waist",
+    "frame": 0.0
+   },
+   "floor_min_cm": -0.53,
+   "floor_max_cm": -0.46,
+   "seam_deg": 0.07,
+   "seam_hip_cm": 0.0
+  },
+  "idle_out": {
+   "len_s": 7.433,
+   "stretch": {
+    "cm": 10.05,
+    "pct": 785.6,
+    "bone": "Waist",
+    "frame": 0.0
+   },
+   "floor_min_cm": -0.53,
+   "floor_max_cm": -0.46
+  },
+  "kick_spin": {
+   "len_s": 0.5,
+   "stretch": {
+    "cm": 14.22,
+    "pct": 383.4,
+    "bone": "Hem_L",
+    "frame": 3.0
+   },
+   "floor_min_cm": -0.85,
+   "floor_max_cm": 2.99
+  },
+  "run": {
+   "len_s": 0.633,
+   "stretch": {
+    "cm": 12.56,
+    "pct": 338.6,
+    "bone": "Hem_L",
+    "frame": 2.5
+   },
+   "floor_min_cm": -1.38,
+   "floor_max_cm": 7.78,
+   "seam_deg": 0.0,
+   "seam_hip_cm": 0.0
+  },
+  "skill_leap": {
+   "len_s": 2.0,
+   "stretch": {
+    "cm": 18.74,
+    "pct": 1465.4,
+    "bone": "Waist",
+    "frame": 20.0
+   },
+   "floor_min_cm": 1.77,
+   "floor_max_cm": 44.55
+  },
+  "skill_strike": {
+   "len_s": 1.333,
+   "stretch": {
+    "cm": 19.83,
+    "pct": 1550.4,
+    "bone": "Waist",
+    "frame": 13.3
+   },
+   "floor_min_cm": 14.34,
+   "floor_max_cm": 22.39
+  },
+  "skill_thrust": {
+   "len_s": 1.5,
+   "stretch": {
+    "cm": 13.28,
+    "pct": 383.9,
+    "bone": "R_Upperarm",
+    "frame": 24.0
+   },
+   "floor_min_cm": 11.0,
+   "floor_max_cm": 15.14
+  },
+  "skill_whirl": {
+   "len_s": 2.533,
+   "stretch": {
+    "cm": 12.58,
+    "pct": 59.9,
+    "bone": "Pelvis",
+    "frame": 25.3
+   },
+   "floor_min_cm": 18.35,
+   "floor_max_cm": 27.29
+  },
+  "walk": {
+   "len_s": 1.167,
+   "stretch": {
+    "cm": 7.65,
+    "pct": 221.0,
+    "bone": "R_Upperarm",
+    "frame": 0.0
+   },
+   "floor_min_cm": -0.99,
+   "floor_max_cm": 1.85,
+   "seam_deg": 0.0,
+   "seam_hip_cm": 0.0
+  }
+ }
+}

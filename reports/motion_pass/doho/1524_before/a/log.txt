@@ -1,0 +1,6 @@
+L0   model_check                  WARN         PASS  
+L1   전환 쓸기 run>idle               568          PASS  판정선 998°/s · 평균 358 · 섞기 0.10초
+L1   전환 쓸기 idle>run               592          PASS  판정선 998°/s · 평균 573 · 섞기 0.18초
+L1   평타 순환 attack>attack2>attack3 1.8          PASS  관절° (명중 끝)
+ref  loco_probe                                참고         → 남길 끝 키 K = 66 (1.1000초 · 넘김 1.3cm ≈ 앞뒤 1.3 · 1.6) → 길이 1.1167초 /   → ModelDef.step_phases = {"run": Vec
+MOTION_PASS doho PASS fails=0 → C:/workspace/joseon-assets/reports/motion_pass/doho/1524_before/a\report.json

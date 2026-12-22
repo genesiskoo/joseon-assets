@@ -1,0 +1,45 @@
+[
+	{
+		"body": {
+			"drop_cm": 11.5,
+			"end_ratio": -0.016,
+			"foot_cm": 32.6,
+			"lean_deg": 11.2,
+			"pelvis_fwd_cm": 10.8,
+			"pelvis_fwd_ratio": 0.138,
+			"twist_deg": 89.7
+		},
+		"cast": "",
+		"chain": false,
+		"clip": "attack",
+		"effect_s": 0.278,
+		"grade": 1,
+		"id": "flurry",
+		"kind": "평타흐름",
+		"len_s": 1.533,
+		"loop": true,
+		"motion": {
+			"bad": [
+				"팔"
+			],
+			"drop": 0.149,
+			"end": 0.79,
+			"kind": "평타흐름",
+			"lead": 7.608,
+			"peak": 8.06,
+			"still": 0.0,
+			"top": -0.219,
+			"turn": 134.381,
+			"twist": 19.328
+		},
+		"name": "연속 베기",
+		"problems": [
+			[
+				1,
+				"몸 순서(평타흐름) 미달 — 팔"
+			]
+		],
+		"sil": 1.57,
+		"speed": 1.0
+	}
+]
