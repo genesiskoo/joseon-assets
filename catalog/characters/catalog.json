@@ -4852,28 +4852,22 @@
       {
         "runtime_id": "dallae_abi",
         "resource_path": "data/enemies/dallae_abi.tres",
-        "model_id": "plague_miner",
-        "model_resource": "data/models/plague_miner.tres",
+        "model_id": "dallae_abi",
+        "model_resource": "data/models/dallae_abi.tres",
         "model_resources": [
-          "data/models/plague_miner.tres"
+          "data/models/dallae_abi.tres"
         ],
         "model_variants": null,
-        "attachments": {
-          "weapon_scene": "\"res://assets/models/weapons/miner_pickaxe.glb\"",
-          "weapon_placeholder": "false",
-          "weapon_bone": "\"RightHand\"",
-          "weapon_offset_pos": "Vector3(0.0184, 0.1074, 0.0015)",
-          "weapon_offset_rot_deg": "Vector3(-15, 5, 50)"
-        },
+        "attachments": {},
         "loadout": {
           "status": "not_checked",
           "reason": "Player equipment is mutable runtime state; static resources do not establish capture loadout."
         },
-        "scene_path": "assets/models/plague_miner/plague_miner.glb",
+        "scene_path": "assets/models/plague_villager/plague_villager.glb",
         "portrait_id": null,
         "portrait_resource": null,
         "definition_config": "script = ExtResource(\"1\")\nid = \"dallae_abi\"\ndisplay_name = \"달래 아비\"\nbehavior = 0\nmax_hp = 126.0\ndefense = 0.0\nevasion = 5.0\nxp = 60\ndmg_min = 5.0\ndmg_max = 8.0\naccuracy = 65.0\nattack_range = 1.3\nattack_cooldown = 1.4\nwindup = 0.45\nknockback = 0.22\nresist_fire = -25.0\nresist_sal = 75.0\nattack_element = &\"sal\"\nelement_share = 0.4\nmove_speed = 2.1\naggro_range = 8.0\ncolor = Color(0.36, 0.3, 0.3, 1)\nheight = 1.5\nradius = 0.35\nmodel = ExtResource(\"2\")\nmodel_tint = Color(0.7, 0.62, 0.6, 1)\nfamily = &\"plague_folk\"\nplague = true\nregion_tier = 1\ntint_stage = 4\nsize_mult = 1.3\ndrop_class = 1\nfirst_kill_items = PackedStringArray(\"namu_sae\")\nelite_ok = false\ncan_freeze = false",
-        "model_config": "script = ExtResource(\"1\")\nid = \"plague_miner\"\nscene_path = \"res://assets/models/plague_miner/plague_miner.glb\"\nscale = 1.0\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.7\npixel_filter = false\nweapon_scene = \"res://assets/models/weapons/miner_pickaxe.glb\"\nweapon_placeholder = false\nweapon_bone = \"RightHand\"\nweapon_offset_pos = Vector3(0.0184, 0.1074, 0.0015)\nweapon_offset_rot_deg = Vector3(-15, 5, 50)\nwalk_speed = 1.286\nrun_speed = 4.507\nrun_threshold = 0.0\nstep_phases = {\n\"run\": Vector2(0.291, 0.791),\n\"walk\": Vector2(0.242, 0.742)\n}\nattack_impact = {\n\"attack\": 0.525\n}\nswing_knots = {\n\"attack\": PackedVector2Array(0, 0, 0.1525, 0.1279, 0.1713, 0.4767, 0.26, 0.6221, 0.5625, 0.8663, 0.6875, 1, 1, 1)\n}\nhit_speed = 1.0\nrun_idle_blend = 0.25\ndie_fall_from = 1.85\ndie_drop_from = 1.3\ndie_lie_reach = 1.46\nstance_lock = PackedStringArray(\"walk\", \"run\")\nclip_cut = {\n\"attack\": Vector4(0.28, 2, 0.8, 0.25),\n\"hit\": Vector4(0, 0.27, 0.3, 0.1),\n\"idle\": Vector4(0, 1.3, 0, 0.45),\n\"run\": Vector4(0.0333, 0.6667, 0, 0),\n\"walk\": Vector4(0.0333, 1.0667, 0, 0)\n}\nroot_align = PackedStringArray(\"attack\")\nattack_fit = true\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_run = \"run\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+        "model_config": "script = ExtResource(\"1\")\nid = \"dallae_abi\"\nscene_path = \"res://assets/models/plague_villager/plague_villager.glb\"\nscale = 1.0\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.7\npixel_filter = false\nwalk_speed = 1.5\nrun_speed = 4.507\nrun_threshold = 99.0\nloco_scale_min = 0.45\nstep_phases = {\n\"da_walk\": Vector2(0.5, 0.985),\n\"run\": Vector2(0.291, 0.791)\n}\nattack_impact = {\n\"da_attack\": 0.5294\n}\nhit_speed = 1.0\nrun_idle_blend = 0.25\ndie_fall_from = 1.85\ndie_drop_from = 1.3\ndie_lie_reach = 1.46\nclip_cut = {\n\"hit\": Vector4(0, 0.27, 0.3, 0.1),\n\"idle\": Vector4(0, 1.3, 0, 0.45)\n}\nattack_fit = true\nattack_prefix = \"da_attack\"\nclip_files = {\n\"da_attack\": \"res://assets/models/plague_villager/da_attack.res\",\n\"da_walk\": \"res://assets/models/plague_villager/da_walk.res\",\n\"pv_die\": \"res://assets/models/plague_villager/pv_die.res\"\n}\nanim_idle = \"idle\"\nanim_walk = \"da_walk\"\nanim_run = \"run\"\nanim_attack = \"da_attack\"\nanim_hit = \"hit\"\nanim_die = \"pv_die\"",
         "tint": "Color(0.7, 0.62, 0.6, 1)",
         "usage_evidence": [
           "data/fields/galbat_naru.tres"
@@ -4905,24 +4899,38 @@
           },
           {
             "repository": "game",
-            "path": "assets/models/plague_miner/plague_miner.glb",
+            "path": "assets/models/plague_villager/da_attack.res",
             "exists": true,
-            "sha256": "a84049aec415beba37e065f82c2956fb74a226262eee8b5f804595efe2cdfd7a",
+            "sha256": "3107e823ec1f76ba8db0086d7662d9c76805d8eb328d4d26a575987edf7348c9",
+            "bytes": 12124
+          },
+          {
+            "repository": "game",
+            "path": "assets/models/plague_villager/da_walk.res",
+            "exists": true,
+            "sha256": "e5669235a49cabf06af4320492f5b9a96acc0073694d002ffbff35bad8ce6123",
+            "bytes": 11694
+          },
+          {
+            "repository": "game",
+            "path": "assets/models/plague_villager/plague_villager.glb",
+            "exists": true,
+            "sha256": "db9b6374cd584e60d3fe55a774e232640d5a5c11d5337737b015e5d9db08e7c1",
             "bytes": 3119472
           },
           {
             "repository": "game",
-            "path": "assets/models/weapons/miner_pickaxe.glb",
+            "path": "assets/models/plague_villager/pv_die.res",
             "exists": true,
-            "sha256": "88d2948571d71321e19b2fa01be895ef9a474ce8abc0a0a4819270d4fe118809",
-            "bytes": 45324
+            "sha256": "72f17f66cba7b27ff7fb2f029f81f9cf9c4eff3b7ffade46b9ead6ffcaea6ae2",
+            "bytes": 41962
           },
           {
             "repository": "game",
             "path": "data/enemies/dallae_abi.tres",
             "exists": true,
-            "sha256": "0df9d6d6a9bf029f34d64ea6d8ea59da0a610feb2d6a9f97ec7d715d8b7b86de",
-            "bytes": 919
+            "sha256": "7998e4b9cab12d07dcb4904f64f12d37708d962036753ca436870a6d673198df",
+            "bytes": 917
           },
           {
             "repository": "game",
@@ -4933,10 +4941,10 @@
           },
           {
             "repository": "game",
-            "path": "data/models/plague_miner.tres",
+            "path": "data/models/dallae_abi.tres",
             "exists": true,
-            "sha256": "d05d72c58f12da38701c6db03a5ce403621f0bca760865620694e75245c1e4df",
-            "bytes": 3099
+            "sha256": "aeb76e27a05d56e41253cc676e2468eae22611e379b547ce831ff1fea6864714",
+            "bytes": 1905
           },
           {
             "repository": "game",
@@ -4946,7 +4954,7 @@
             "bytes": 24417
           }
         ],
-        "fingerprint": "552056bc0c8c45285dd1614ae7e2c5d60c14b3f07bc0157f52543da1e545e880",
+        "fingerprint": "8b4d5d8c72954f9f3d6d699e88e4399f16d49945a87e1458ecc743783f906591",
         "dependency_complete": true
       },
       {
@@ -6342,28 +6350,22 @@
       {
         "runtime_id": "hollin_saram",
         "resource_path": "data/enemies/hollin_saram.tres",
-        "model_id": "plague_miner",
-        "model_resource": "data/models/plague_miner.tres",
+        "model_id": "hollin_saram",
+        "model_resource": "data/models/hollin_saram.tres",
         "model_resources": [
-          "data/models/plague_miner.tres"
+          "data/models/hollin_saram.tres"
         ],
         "model_variants": null,
-        "attachments": {
-          "weapon_scene": "\"res://assets/models/weapons/miner_pickaxe.glb\"",
-          "weapon_placeholder": "false",
-          "weapon_bone": "\"RightHand\"",
-          "weapon_offset_pos": "Vector3(0.0184, 0.1074, 0.0015)",
-          "weapon_offset_rot_deg": "Vector3(-15, 5, 50)"
-        },
+        "attachments": {},
         "loadout": {
           "status": "not_checked",
           "reason": "Player equipment is mutable runtime state; static resources do not establish capture loadout."
         },
-        "scene_path": "assets/models/plague_miner/plague_miner.glb",
+        "scene_path": "assets/models/plague_villager/plague_villager.glb",
         "portrait_id": null,
         "portrait_resource": null,
         "definition_config": "script = ExtResource(\"1\")\nid = \"hollin_saram\"\ndisplay_name = \"홀린 사람\"\nbehavior = 0\nmax_hp = 48.0\ndefense = 0.0\nevasion = 5.0\nxp = 7\ndmg_min = 7.0\ndmg_max = 11.0\naccuracy = 65.0\nattack_range = 1.3\nattack_cooldown = 1.4\nwindup = 0.45\nknockback = 0.22\nresist_fire = -25.0\nresist_sal = 75.0\nattack_element = &\"sal\"\nelement_share = 0.4\nmove_speed = 2.1\naggro_range = 8.0\ncolor = Color(0.36, 0.3, 0.3, 1)\nheight = 1.5\nradius = 0.35\nmodel = ExtResource(\"2\")\nmodel_tint = Color(0.82, 0.66, 0.64, 1)\nfamily = &\"plague_folk\"\nplague = true\nregion_tier = 4\ntint_stage = 3\nsize_mult = 1.1\npack_min = 4\npack_max = 6",
-        "model_config": "script = ExtResource(\"1\")\nid = \"plague_miner\"\nscene_path = \"res://assets/models/plague_miner/plague_miner.glb\"\nscale = 1.0\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.7\npixel_filter = false\nweapon_scene = \"res://assets/models/weapons/miner_pickaxe.glb\"\nweapon_placeholder = false\nweapon_bone = \"RightHand\"\nweapon_offset_pos = Vector3(0.0184, 0.1074, 0.0015)\nweapon_offset_rot_deg = Vector3(-15, 5, 50)\nwalk_speed = 1.286\nrun_speed = 4.507\nrun_threshold = 0.0\nstep_phases = {\n\"run\": Vector2(0.291, 0.791),\n\"walk\": Vector2(0.242, 0.742)\n}\nattack_impact = {\n\"attack\": 0.525\n}\nswing_knots = {\n\"attack\": PackedVector2Array(0, 0, 0.1525, 0.1279, 0.1713, 0.4767, 0.26, 0.6221, 0.5625, 0.8663, 0.6875, 1, 1, 1)\n}\nhit_speed = 1.0\nrun_idle_blend = 0.25\ndie_fall_from = 1.85\ndie_drop_from = 1.3\ndie_lie_reach = 1.46\nstance_lock = PackedStringArray(\"walk\", \"run\")\nclip_cut = {\n\"attack\": Vector4(0.28, 2, 0.8, 0.25),\n\"hit\": Vector4(0, 0.27, 0.3, 0.1),\n\"idle\": Vector4(0, 1.3, 0, 0.45),\n\"run\": Vector4(0.0333, 0.6667, 0, 0),\n\"walk\": Vector4(0.0333, 1.0667, 0, 0)\n}\nroot_align = PackedStringArray(\"attack\")\nattack_fit = true\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_run = \"run\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+        "model_config": "script = ExtResource(\"1\")\nid = \"hollin_saram\"\nscene_path = \"res://assets/models/plague_villager/plague_villager.glb\"\nscale = 1.0\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.7\npixel_filter = false\nwalk_speed = 1.9\nrun_speed = 4.507\nrun_threshold = 99.0\nloco_scale_min = 0.45\nstep_phases = {\n\"hs_walk\": Vector2(0.5, 0.985),\n\"run\": Vector2(0.291, 0.791)\n}\nattack_impact = {\n\"hs_attack\": 0.5294\n}\nhit_speed = 1.0\nrun_idle_blend = 0.25\ndie_fall_from = 1.85\ndie_drop_from = 1.3\ndie_lie_reach = 1.46\nclip_cut = {\n\"hit\": Vector4(0, 0.27, 0.3, 0.1),\n\"idle\": Vector4(0, 1.3, 0, 0.45)\n}\nattack_fit = true\nattack_prefix = \"hs_attack\"\nclip_files = {\n\"hs_attack\": \"res://assets/models/plague_villager/hs_attack.res\",\n\"hs_walk\": \"res://assets/models/plague_villager/hs_walk.res\",\n\"pv_die\": \"res://assets/models/plague_villager/pv_die.res\"\n}\nanim_idle = \"idle\"\nanim_walk = \"hs_walk\"\nanim_run = \"run\"\nanim_attack = \"hs_attack\"\nanim_hit = \"hit\"\nanim_die = \"pv_die\"",
         "tint": "Color(0.82, 0.66, 0.64, 1)",
         "usage_evidence": [
           "data/dungeons/bongmil_gul.tres",
@@ -6400,17 +6402,31 @@
           },
           {
             "repository": "game",
-            "path": "assets/models/plague_miner/plague_miner.glb",
+            "path": "assets/models/plague_villager/hs_attack.res",
             "exists": true,
-            "sha256": "a84049aec415beba37e065f82c2956fb74a226262eee8b5f804595efe2cdfd7a",
+            "sha256": "93b00366809a793669a845d54bb40200b425de216a49f97bd0c2da211c5a7c72",
+            "bytes": 12160
+          },
+          {
+            "repository": "game",
+            "path": "assets/models/plague_villager/hs_walk.res",
+            "exists": true,
+            "sha256": "c87651eb14d22376b25330adabab21f54408e5503dd57e1480247e124ad9948b",
+            "bytes": 8560
+          },
+          {
+            "repository": "game",
+            "path": "assets/models/plague_villager/plague_villager.glb",
+            "exists": true,
+            "sha256": "db9b6374cd584e60d3fe55a774e232640d5a5c11d5337737b015e5d9db08e7c1",
             "bytes": 3119472
           },
           {
             "repository": "game",
-            "path": "assets/models/weapons/miner_pickaxe.glb",
+            "path": "assets/models/plague_villager/pv_die.res",
             "exists": true,
-            "sha256": "88d2948571d71321e19b2fa01be895ef9a474ce8abc0a0a4819270d4fe118809",
-            "bytes": 45324
+            "sha256": "72f17f66cba7b27ff7fb2f029f81f9cf9c4eff3b7ffade46b9ead6ffcaea6ae2",
+            "bytes": 41962
           },
           {
             "repository": "game",
@@ -6437,7 +6453,7 @@
             "repository": "game",
             "path": "data/enemies/hollin_saram.tres",
             "exists": true,
-            "sha256": "e2baae87fe30cb745b7481447bea59009f45b7ec6dd026fa7fba654e91ead026",
+            "sha256": "09e9f0a18bb0de7339c444c7aef254a1140af34d719cf0e3147cd6b61c26d426",
             "bytes": 848
           },
           {
@@ -6456,10 +6472,10 @@
           },
           {
             "repository": "game",
-            "path": "data/models/plague_miner.tres",
+            "path": "data/models/hollin_saram.tres",
             "exists": true,
-            "sha256": "d05d72c58f12da38701c6db03a5ce403621f0bca760865620694e75245c1e4df",
-            "bytes": 3099
+            "sha256": "671ba58050c91028042a5ba525d47dbd99d654d8f2d727128db120e56afa728c",
+            "bytes": 1907
           },
           {
             "repository": "game",
@@ -6476,7 +6492,7 @@
             "bytes": 24417
           }
         ],
-        "fingerprint": "3b694c4c7a19c7cfba21666e18803f1254c29c5da80a7b535d525dd8c56eec11",
+        "fingerprint": "2909786aed94da53505d6989e8debb62bc1104844cd935a745d82c6d06afe867",
         "dependency_complete": true
       },
       {
@@ -7940,28 +7956,22 @@
       {
         "runtime_id": "plague_ghoul",
         "resource_path": "data/enemies/plague_ghoul.tres",
-        "model_id": "plague_miner",
-        "model_resource": "data/models/plague_miner.tres",
+        "model_id": "plague_ghoul",
+        "model_resource": "data/models/plague_ghoul.tres",
         "model_resources": [
-          "data/models/plague_miner.tres"
+          "data/models/plague_ghoul.tres"
         ],
         "model_variants": null,
-        "attachments": {
-          "weapon_scene": "\"res://assets/models/weapons/miner_pickaxe.glb\"",
-          "weapon_placeholder": "false",
-          "weapon_bone": "\"RightHand\"",
-          "weapon_offset_pos": "Vector3(0.0184, 0.1074, 0.0015)",
-          "weapon_offset_rot_deg": "Vector3(-15, 5, 50)"
-        },
+        "attachments": {},
         "loadout": {
           "status": "not_checked",
           "reason": "Player equipment is mutable runtime state; static resources do not establish capture loadout."
         },
-        "scene_path": "assets/models/plague_miner/plague_miner.glb",
+        "scene_path": "assets/models/plague_villager/plague_villager.glb",
         "portrait_id": null,
         "portrait_resource": null,
         "definition_config": "script = ExtResource(\"1\")\nid = \"plague_ghoul\"\ndisplay_name = \"역병귀\"\nbehavior = 0\nmax_hp = 33.0\ndefense = 0.0\nevasion = 5.0\nxp = 7\ndmg_min = 5.0\ndmg_max = 7.0\naccuracy = 63.0\nattack_range = 1.3\nattack_cooldown = 1.4\nwindup = 0.45\nknockback = 0.22\nresist_fire = -25.0\nresist_sal = 75.0\nattack_element = &\"sal\"\nelement_share = 0.4\nmove_speed = 2.1\naggro_range = 8.0\ncolor = Color(0.4, 0.38, 0.32, 1)\nheight = 1.5\nradius = 0.35\nmodel = ExtResource(\"2\")\nmodel_tint = Color(0.78, 0.74, 0.66, 1)\nfamily = &\"plague_folk\"\nplague = true\nregion_tier = 2\ntint_stage = 2\npack_min = 3\npack_max = 5",
-        "model_config": "script = ExtResource(\"1\")\nid = \"plague_miner\"\nscene_path = \"res://assets/models/plague_miner/plague_miner.glb\"\nscale = 1.0\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.7\npixel_filter = false\nweapon_scene = \"res://assets/models/weapons/miner_pickaxe.glb\"\nweapon_placeholder = false\nweapon_bone = \"RightHand\"\nweapon_offset_pos = Vector3(0.0184, 0.1074, 0.0015)\nweapon_offset_rot_deg = Vector3(-15, 5, 50)\nwalk_speed = 1.286\nrun_speed = 4.507\nrun_threshold = 0.0\nstep_phases = {\n\"run\": Vector2(0.291, 0.791),\n\"walk\": Vector2(0.242, 0.742)\n}\nattack_impact = {\n\"attack\": 0.525\n}\nswing_knots = {\n\"attack\": PackedVector2Array(0, 0, 0.1525, 0.1279, 0.1713, 0.4767, 0.26, 0.6221, 0.5625, 0.8663, 0.6875, 1, 1, 1)\n}\nhit_speed = 1.0\nrun_idle_blend = 0.25\ndie_fall_from = 1.85\ndie_drop_from = 1.3\ndie_lie_reach = 1.46\nstance_lock = PackedStringArray(\"walk\", \"run\")\nclip_cut = {\n\"attack\": Vector4(0.28, 2, 0.8, 0.25),\n\"hit\": Vector4(0, 0.27, 0.3, 0.1),\n\"idle\": Vector4(0, 1.3, 0, 0.45),\n\"run\": Vector4(0.0333, 0.6667, 0, 0),\n\"walk\": Vector4(0.0333, 1.0667, 0, 0)\n}\nroot_align = PackedStringArray(\"attack\")\nattack_fit = true\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_run = \"run\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+        "model_config": "script = ExtResource(\"1\")\nid = \"plague_ghoul\"\nscene_path = \"res://assets/models/plague_villager/plague_villager.glb\"\nscale = 1.0\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.7\npixel_filter = false\nwalk_speed = 2.1\nrun_speed = 4.507\nrun_threshold = 99.0\nloco_scale_min = 0.45\nstep_phases = {\n\"pg_walk\": Vector2(0.5, 0.985),\n\"run\": Vector2(0.291, 0.791)\n}\nattack_impact = {\n\"pv_attack_claw\": 0.5294,\n\"pv_attack_grab\": 0.5294\n}\nhit_speed = 1.0\nrun_idle_blend = 0.25\ndie_fall_from = 1.85\ndie_drop_from = 1.3\ndie_lie_reach = 1.46\nclip_cut = {\n\"hit\": Vector4(0, 0.27, 0.3, 0.1),\n\"idle\": Vector4(0, 1.3, 0, 0.45)\n}\nattack_fit = true\nattack_prefix = \"pv_attack\"\nclip_files = {\n\"pg_walk\": \"res://assets/models/plague_villager/pg_walk.res\",\n\"pv_attack_claw\": \"res://assets/models/plague_villager/pv_attack_claw.res\",\n\"pv_attack_grab\": \"res://assets/models/plague_villager/pv_attack_grab.res\",\n\"pv_die\": \"res://assets/models/plague_villager/pv_die.res\"\n}\nanim_idle = \"idle\"\nanim_walk = \"pg_walk\"\nanim_run = \"run\"\nanim_attack = \"pv_attack_claw\"\nanim_hit = \"hit\"\nanim_die = \"pv_die\"",
         "tint": "Color(0.78, 0.74, 0.66, 1)",
         "usage_evidence": [
           "data/enemies/yeoksin.tres",
@@ -7994,31 +8004,52 @@
           },
           {
             "repository": "game",
-            "path": "assets/models/plague_miner/plague_miner.glb",
+            "path": "assets/models/plague_villager/pg_walk.res",
             "exists": true,
-            "sha256": "a84049aec415beba37e065f82c2956fb74a226262eee8b5f804595efe2cdfd7a",
+            "sha256": "a9f580599b5a6358a2037c493fe5431e7cbc327d508ebe35ee3cdc2821e09613",
+            "bytes": 7916
+          },
+          {
+            "repository": "game",
+            "path": "assets/models/plague_villager/plague_villager.glb",
+            "exists": true,
+            "sha256": "db9b6374cd584e60d3fe55a774e232640d5a5c11d5337737b015e5d9db08e7c1",
             "bytes": 3119472
           },
           {
             "repository": "game",
-            "path": "assets/models/weapons/miner_pickaxe.glb",
+            "path": "assets/models/plague_villager/pv_attack_claw.res",
             "exists": true,
-            "sha256": "88d2948571d71321e19b2fa01be895ef9a474ce8abc0a0a4819270d4fe118809",
-            "bytes": 45324
+            "sha256": "3efc097dbc1524b04a62db1e06896e74521df5247a5ffb9b4e236ab640f7688d",
+            "bytes": 12190
+          },
+          {
+            "repository": "game",
+            "path": "assets/models/plague_villager/pv_attack_grab.res",
+            "exists": true,
+            "sha256": "5654faa08e001ddd3e767a3d869f69a5d252cb558ef093d4511c2d57f7c5778a",
+            "bytes": 11454
+          },
+          {
+            "repository": "game",
+            "path": "assets/models/plague_villager/pv_die.res",
+            "exists": true,
+            "sha256": "72f17f66cba7b27ff7fb2f029f81f9cf9c4eff3b7ffade46b9ead6ffcaea6ae2",
+            "bytes": 41962
           },
           {
             "repository": "game",
             "path": "data/enemies/plague_ghoul.tres",
             "exists": true,
-            "sha256": "d8a8da0e6432f0bcd5d3dd4b949e162f086423c5a850b34bfcf23e907959d345",
+            "sha256": "4a555ab0f60707a6639e16187bf1cb218294c0b9cf122fe04b37e67309284a3e",
             "bytes": 828
           },
           {
             "repository": "game",
             "path": "data/enemies/yeoksin.tres",
             "exists": true,
-            "sha256": "f46a2831d054054b8ab951ddab85429b52eb3c8cbc1a0c51ce7694bbb44abce3",
-            "bytes": 1056
+            "sha256": "f49ddd7cc0d463a8febf1739c212dde6cd84517bbd329e9c4de5866e424fe4b7",
+            "bytes": 1051
           },
           {
             "repository": "game",
@@ -8029,10 +8060,10 @@
           },
           {
             "repository": "game",
-            "path": "data/models/plague_miner.tres",
+            "path": "data/models/plague_ghoul.tres",
             "exists": true,
-            "sha256": "d05d72c58f12da38701c6db03a5ce403621f0bca760865620694e75245c1e4df",
-            "bytes": 3099
+            "sha256": "fcf75dd6c90f70b0dd8c4ed437c8fed714400fc84d5e6a31dc07b9ea9aa9487e",
+            "bytes": 2048
           },
           {
             "repository": "game",
@@ -8042,7 +8073,7 @@
             "bytes": 24417
           }
         ],
-        "fingerprint": "608631aa94c431ac31f83501d324782585ceb8935e35176ddf3dabda36bb9c05",
+        "fingerprint": "ba795261e005edf780947e0b73513d50ca2f9516db8f115fd9c22deaffe7a9c2",
         "dependency_complete": true
       },
       {
@@ -8069,7 +8100,7 @@
         "portrait_id": null,
         "portrait_resource": null,
         "definition_config": "script = ExtResource(\"1\")\nid = \"plague_miner\"\ndisplay_name = \"역병 든 광부\"\nbehavior = 0\nmax_hp = 40.0\ndefense = 0.0\nevasion = 5.0\nxp = 7\ndmg_min = 6.0\ndmg_max = 10.0\naccuracy = 60.0\nattack_range = 1.3\nattack_cooldown = 1.4\nwindup = 0.45\nknockback = 0.22\nresist_fire = -25.0\nresist_sal = 75.0\nattack_element = &\"sal\"\nelement_share = 0.4\nmove_speed = 2.1\naggro_range = 8.0\ncolor = Color(0.3, 0.34, 0.28, 1)\nheight = 1.5\nradius = 0.35\nmodel = ExtResource(\"2\")\nfamily = &\"plague_folk\"\nplague = true\nregion_tier = 3\ntint_stage = 3\nsize_mult = 1.1\npack_min = 4\npack_max = 6\ngimmick = &\"spew\"",
-        "model_config": "script = ExtResource(\"1\")\nid = \"plague_miner\"\nscene_path = \"res://assets/models/plague_miner/plague_miner.glb\"\nscale = 1.0\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.7\npixel_filter = false\nweapon_scene = \"res://assets/models/weapons/miner_pickaxe.glb\"\nweapon_placeholder = false\nweapon_bone = \"RightHand\"\nweapon_offset_pos = Vector3(0.0184, 0.1074, 0.0015)\nweapon_offset_rot_deg = Vector3(-15, 5, 50)\nwalk_speed = 1.286\nrun_speed = 4.507\nrun_threshold = 0.0\nstep_phases = {\n\"run\": Vector2(0.291, 0.791),\n\"walk\": Vector2(0.242, 0.742)\n}\nattack_impact = {\n\"attack\": 0.525\n}\nswing_knots = {\n\"attack\": PackedVector2Array(0, 0, 0.1525, 0.1279, 0.1713, 0.4767, 0.26, 0.6221, 0.5625, 0.8663, 0.6875, 1, 1, 1)\n}\nhit_speed = 1.0\nrun_idle_blend = 0.25\ndie_fall_from = 1.85\ndie_drop_from = 1.3\ndie_lie_reach = 1.46\nstance_lock = PackedStringArray(\"walk\", \"run\")\nclip_cut = {\n\"attack\": Vector4(0.28, 2, 0.8, 0.25),\n\"hit\": Vector4(0, 0.27, 0.3, 0.1),\n\"idle\": Vector4(0, 1.3, 0, 0.45),\n\"run\": Vector4(0.0333, 0.6667, 0, 0),\n\"walk\": Vector4(0.0333, 1.0667, 0, 0)\n}\nroot_align = PackedStringArray(\"attack\")\nattack_fit = true\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_run = \"run\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+        "model_config": "script = ExtResource(\"1\")\nid = \"plague_miner\"\nscene_path = \"res://assets/models/plague_miner/plague_miner.glb\"\nscale = 1.0\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.7\npixel_filter = false\nweapon_scene = \"res://assets/models/weapons/miner_pickaxe.glb\"\nweapon_placeholder = false\nweapon_bone = \"RightHand\"\nweapon_offset_pos = Vector3(0.0184, 0.1074, 0.0015)\nweapon_offset_rot_deg = Vector3(-15, 5, 50)\nwalk_speed = 1.9\nrun_speed = 4.507\nrun_threshold = 99.0\nloco_scale_min = 0.45\nstep_phases = {\n\"run\": Vector2(0.291, 0.791),\n\"pm_walk\": Vector2(0.5, 0.985)\n}\nattack_impact = {\n\"attack\": 0.525\n}\nswing_knots = {\n\"attack\": PackedVector2Array(0, 0, 0.1525, 0.1279, 0.1713, 0.4767, 0.26, 0.6221, 0.5625, 0.8663, 0.6875, 1, 1, 1)\n}\nhit_speed = 1.0\nrun_idle_blend = 0.25\ndie_fall_from = 1.85\ndie_drop_from = 1.3\ndie_lie_reach = 1.46\nstance_lock = PackedStringArray(\"run\")\nclip_cut = {\n\"attack\": Vector4(0.28, 2, 0.8, 0.25),\n\"hit\": Vector4(0, 0.27, 0.3, 0.1),\n\"idle\": Vector4(0, 1.3, 0, 0.45),\n\"run\": Vector4(0.0333, 0.6667, 0, 0)\n}\nroot_align = PackedStringArray(\"attack\")\nattack_fit = true\nclip_files = {\n\"pm_walk\": \"res://assets/models/plague_miner/pm_walk.res\",\n\"pv_die\": \"res://assets/models/plague_villager/pv_die.res\"\n}\nanim_idle = \"idle\"\nanim_walk = \"pm_walk\"\nanim_run = \"run\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"pv_die\"",
         "tint": null,
         "usage_evidence": [
           "data/dungeons/hyeongung.tres",
@@ -8110,6 +8141,20 @@
           },
           {
             "repository": "game",
+            "path": "assets/models/plague_miner/pm_walk.res",
+            "exists": true,
+            "sha256": "929459c7a49227d1bcf7fb44ceca2f87dbf39628534eb664ebfff836fbc4c293",
+            "bytes": 9835
+          },
+          {
+            "repository": "game",
+            "path": "assets/models/plague_villager/pv_die.res",
+            "exists": true,
+            "sha256": "72f17f66cba7b27ff7fb2f029f81f9cf9c4eff3b7ffade46b9ead6ffcaea6ae2",
+            "bytes": 41962
+          },
+          {
+            "repository": "game",
             "path": "assets/models/weapons/miner_pickaxe.glb",
             "exists": true,
             "sha256": "88d2948571d71321e19b2fa01be895ef9a474ce8abc0a0a4819270d4fe118809",
@@ -8147,8 +8192,8 @@
             "repository": "game",
             "path": "data/models/plague_miner.tres",
             "exists": true,
-            "sha256": "d05d72c58f12da38701c6db03a5ce403621f0bca760865620694e75245c1e4df",
-            "bytes": 3099
+            "sha256": "1043a4143145f65ac902686011c0af19b37d8f2858ec67e48f2f8be80803530e",
+            "bytes": 3479
           },
           {
             "repository": "game",
@@ -8158,7 +8203,7 @@
             "bytes": 24417
           }
         ],
-        "fingerprint": "33dfae37c989cb25d8f3c33177df871cfa6dae02d1f091111a1dd464922036bf",
+        "fingerprint": "4e471a604b17e7a1be2cdae8b4cb6dec9a0147b52aac7a793a48b378164a8b09",
         "dependency_complete": true
       },
       {
@@ -8179,7 +8224,7 @@
         "portrait_id": null,
         "portrait_resource": null,
         "definition_config": "script = ExtResource(\"1\")\nid = \"plague_villager\"\ndisplay_name = \"역병 든 마을 사람\"\nbehavior = 0\nmax_hp = 25.0\ndefense = 0.0\nevasion = 5.0\nxp = 7\ndmg_min = 4.0\ndmg_max = 6.0\naccuracy = 60.0\nattack_range = 1.3\nattack_cooldown = 1.4\nwindup = 0.45\nknockback = 0.22\nresist_fire = -25.0\nresist_sal = 75.0\nattack_element = &\"sal\"\nelement_share = 0.4\nmove_speed = 2.1\naggro_range = 8.0\ncolor = Color(0.46, 0.42, 0.34, 1)\nheight = 1.5\nradius = 0.35\nmodel = ExtResource(\"2\")\nmodel_tint = Color(0.86, 0.8, 0.7, 1)\nfamily = &\"plague_folk\"\nplague = true\nregion_tier = 1\ntint_stage = 1\npack_min = 3\npack_max = 5",
-        "model_config": "script = ExtResource(\"1\")\nid = \"plague_villager\"\nscene_path = \"res://assets/models/plague_villager/plague_villager.glb\"\nscale = 1.0\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.7\npixel_filter = false\nwalk_speed = 2.1\nrun_speed = 4.507\nrun_threshold = 99.0\nloco_scale_min = 0.45\nstep_phases = {\n\"pv_walk\": Vector2(0.557, 0.984),\n\"run\": Vector2(0.291, 0.791)\n}\nattack_impact = {\n\"pv_attack_claw\": 0.5294,\n\"pv_attack_grab\": 0.5294\n}\nhit_speed = 1.0\nrun_idle_blend = 0.25\ndie_fall_from = 1.85\ndie_drop_from = 1.3\ndie_lie_reach = 1.46\nclip_cut = {\n\"hit\": Vector4(0, 0.27, 0.3, 0.1),\n\"idle\": Vector4(0, 1.3, 0, 0.45)\n}\nattack_fit = true\nattack_prefix = \"pv_attack\"\nclip_files = {\n\"pv_attack_claw\": \"res://assets/models/plague_villager/pv_attack_claw.res\",\n\"pv_attack_grab\": \"res://assets/models/plague_villager/pv_attack_grab.res\",\n\"pv_walk\": \"res://assets/models/plague_villager/pv_walk.res\"\n}\nanim_idle = \"idle\"\nanim_walk = \"pv_walk\"\nanim_run = \"run\"\nanim_attack = \"pv_attack_claw\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+        "model_config": "script = ExtResource(\"1\")\nid = \"plague_villager\"\nscene_path = \"res://assets/models/plague_villager/plague_villager.glb\"\nscale = 1.0\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.7\npixel_filter = false\nwalk_speed = 2.1\nrun_speed = 4.507\nrun_threshold = 99.0\nloco_scale_min = 0.45\nstep_phases = {\n\"pv_walk\": Vector2(0.557, 0.984),\n\"run\": Vector2(0.291, 0.791)\n}\nattack_impact = {\n\"pv_attack_claw\": 0.5294,\n\"pv_attack_grab\": 0.5294\n}\nhit_speed = 1.0\nrun_idle_blend = 0.25\ndie_fall_from = 1.85\ndie_drop_from = 1.3\ndie_lie_reach = 1.46\nclip_cut = {\n\"hit\": Vector4(0, 0.27, 0.3, 0.1),\n\"idle\": Vector4(0, 1.3, 0, 0.45)\n}\nattack_fit = true\nattack_prefix = \"pv_attack\"\nclip_files = {\n\"pv_attack_claw\": \"res://assets/models/plague_villager/pv_attack_claw.res\",\n\"pv_attack_grab\": \"res://assets/models/plague_villager/pv_attack_grab.res\",\n\"pv_die\": \"res://assets/models/plague_villager/pv_die.res\",\n\"pv_walk\": \"res://assets/models/plague_villager/pv_walk.res\"\n}\nanim_idle = \"idle\"\nanim_walk = \"pv_walk\"\nanim_run = \"run\"\nanim_attack = \"pv_attack_claw\"\nanim_hit = \"hit\"\nanim_die = \"pv_die\"",
         "tint": "Color(0.86, 0.8, 0.7, 1)",
         "usage_evidence": [
           "data/fields/deulnyeok.tres",
@@ -8223,8 +8268,8 @@
             "repository": "game",
             "path": "assets/models/plague_villager/pv_attack_claw.res",
             "exists": true,
-            "sha256": "14678163d9f73e246e4107f747f1cddb637800f036bcc8771273b8dd8faab03b",
-            "bytes": 11434
+            "sha256": "3efc097dbc1524b04a62db1e06896e74521df5247a5ffb9b4e236ab640f7688d",
+            "bytes": 12190
           },
           {
             "repository": "game",
@@ -8232,6 +8277,13 @@
             "exists": true,
             "sha256": "5654faa08e001ddd3e767a3d869f69a5d252cb558ef093d4511c2d57f7c5778a",
             "bytes": 11454
+          },
+          {
+            "repository": "game",
+            "path": "assets/models/plague_villager/pv_die.res",
+            "exists": true,
+            "sha256": "72f17f66cba7b27ff7fb2f029f81f9cf9c4eff3b7ffade46b9ead6ffcaea6ae2",
+            "bytes": 41962
           },
           {
             "repository": "game",
@@ -8272,8 +8324,8 @@
             "repository": "game",
             "path": "data/models/plague_villager.tres",
             "exists": true,
-            "sha256": "a15758b5849f342f1fcfcc80e85d94d53e74257298de7be8b1023afa80df7c2b",
-            "bytes": 2225
+            "sha256": "fe23deb1dfc8d0a73e2c62d245e9ab5aa54d3d053ea82ef70d95ce0cc65559dc",
+            "bytes": 2493
           },
           {
             "repository": "game",
@@ -8290,7 +8342,7 @@
             "bytes": 24417
           }
         ],
-        "fingerprint": "314c465c8cd0bddcfb684e3ec6a8d2565c92fb60cff6105bdd5ce44001014534",
+        "fingerprint": "82c5d8857f76c5ec175feacf8a5673478e199162cf0c918074050aa90c124ebe",
         "dependency_complete": true
       },
       {
@@ -8596,7 +8648,7 @@
         "portrait_id": null,
         "portrait_resource": null,
         "definition_config": "script = ExtResource(\"1\")\nid = \"t01_haein\"\ndisplay_name = \"역병 든 하인\"\nbehavior = 0\nmax_hp = 25.0\ndefense = 0.0\nevasion = 5.0\nxp = 7\ndmg_min = 4.0\ndmg_max = 6.0\naccuracy = 60.0\nattack_range = 1.3\nattack_cooldown = 1.4\nwindup = 0.45\nknockback = 0.22\nresist_fire = -25.0\nresist_sal = 75.0\nattack_element = &\"sal\"\nelement_share = 0.4\nmove_speed = 2.1\naggro_range = 8.0\ncolor = Color(0.42, 0.4, 0.36, 1)\nheight = 1.5\nradius = 0.35\nmodel = ExtResource(\"2\")\nmodel_tint = Color(0.78, 0.76, 0.7, 1)\nfamily = &\"plague_folk\"\nplague = true\nregion_tier = 1\ntint_stage = 1\nwake_line = \"…밥…\"\ndeath_line = \"…따뜻…한…\"",
-        "model_config": "script = ExtResource(\"1\")\nid = \"plague_villager\"\nscene_path = \"res://assets/models/plague_villager/plague_villager.glb\"\nscale = 1.0\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.7\npixel_filter = false\nwalk_speed = 2.1\nrun_speed = 4.507\nrun_threshold = 99.0\nloco_scale_min = 0.45\nstep_phases = {\n\"pv_walk\": Vector2(0.557, 0.984),\n\"run\": Vector2(0.291, 0.791)\n}\nattack_impact = {\n\"pv_attack_claw\": 0.5294,\n\"pv_attack_grab\": 0.5294\n}\nhit_speed = 1.0\nrun_idle_blend = 0.25\ndie_fall_from = 1.85\ndie_drop_from = 1.3\ndie_lie_reach = 1.46\nclip_cut = {\n\"hit\": Vector4(0, 0.27, 0.3, 0.1),\n\"idle\": Vector4(0, 1.3, 0, 0.45)\n}\nattack_fit = true\nattack_prefix = \"pv_attack\"\nclip_files = {\n\"pv_attack_claw\": \"res://assets/models/plague_villager/pv_attack_claw.res\",\n\"pv_attack_grab\": \"res://assets/models/plague_villager/pv_attack_grab.res\",\n\"pv_walk\": \"res://assets/models/plague_villager/pv_walk.res\"\n}\nanim_idle = \"idle\"\nanim_walk = \"pv_walk\"\nanim_run = \"run\"\nanim_attack = \"pv_attack_claw\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+        "model_config": "script = ExtResource(\"1\")\nid = \"plague_villager\"\nscene_path = \"res://assets/models/plague_villager/plague_villager.glb\"\nscale = 1.0\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.7\npixel_filter = false\nwalk_speed = 2.1\nrun_speed = 4.507\nrun_threshold = 99.0\nloco_scale_min = 0.45\nstep_phases = {\n\"pv_walk\": Vector2(0.557, 0.984),\n\"run\": Vector2(0.291, 0.791)\n}\nattack_impact = {\n\"pv_attack_claw\": 0.5294,\n\"pv_attack_grab\": 0.5294\n}\nhit_speed = 1.0\nrun_idle_blend = 0.25\ndie_fall_from = 1.85\ndie_drop_from = 1.3\ndie_lie_reach = 1.46\nclip_cut = {\n\"hit\": Vector4(0, 0.27, 0.3, 0.1),\n\"idle\": Vector4(0, 1.3, 0, 0.45)\n}\nattack_fit = true\nattack_prefix = \"pv_attack\"\nclip_files = {\n\"pv_attack_claw\": \"res://assets/models/plague_villager/pv_attack_claw.res\",\n\"pv_attack_grab\": \"res://assets/models/plague_villager/pv_attack_grab.res\",\n\"pv_die\": \"res://assets/models/plague_villager/pv_die.res\",\n\"pv_walk\": \"res://assets/models/plague_villager/pv_walk.res\"\n}\nanim_idle = \"idle\"\nanim_walk = \"pv_walk\"\nanim_run = \"run\"\nanim_attack = \"pv_attack_claw\"\nanim_hit = \"hit\"\nanim_die = \"pv_die\"",
         "tint": "Color(0.78, 0.76, 0.7, 1)",
         "usage_evidence": [
           "data/enemies/t01_satto.tres"
@@ -8637,8 +8689,8 @@
             "repository": "game",
             "path": "assets/models/plague_villager/pv_attack_claw.res",
             "exists": true,
-            "sha256": "14678163d9f73e246e4107f747f1cddb637800f036bcc8771273b8dd8faab03b",
-            "bytes": 11434
+            "sha256": "3efc097dbc1524b04a62db1e06896e74521df5247a5ffb9b4e236ab640f7688d",
+            "bytes": 12190
           },
           {
             "repository": "game",
@@ -8646,6 +8698,13 @@
             "exists": true,
             "sha256": "5654faa08e001ddd3e767a3d869f69a5d252cb558ef093d4511c2d57f7c5778a",
             "bytes": 11454
+          },
+          {
+            "repository": "game",
+            "path": "assets/models/plague_villager/pv_die.res",
+            "exists": true,
+            "sha256": "72f17f66cba7b27ff7fb2f029f81f9cf9c4eff3b7ffade46b9ead6ffcaea6ae2",
+            "bytes": 41962
           },
           {
             "repository": "game",
@@ -8665,15 +8724,15 @@
             "repository": "game",
             "path": "data/enemies/t01_satto.tres",
             "exists": true,
-            "sha256": "22daa43c3860d37517024d420602faced6c16e8ac7d494f52a6679aeb8144e44",
-            "bytes": 1510
+            "sha256": "69f4a489c0f0b48fe20cb9c98be574ee8411d07b01461f870319dad7c28bb18a",
+            "bytes": 1507
           },
           {
             "repository": "game",
             "path": "data/models/plague_villager.tres",
             "exists": true,
-            "sha256": "a15758b5849f342f1fcfcc80e85d94d53e74257298de7be8b1023afa80df7c2b",
-            "bytes": 2225
+            "sha256": "fe23deb1dfc8d0a73e2c62d245e9ab5aa54d3d053ea82ef70d95ce0cc65559dc",
+            "bytes": 2493
           },
           {
             "repository": "game",
@@ -8683,34 +8742,28 @@
             "bytes": 24417
           }
         ],
-        "fingerprint": "1854b211139731bafc8878745dda035f1bef5721f68953699385ca5cc33b84ce",
+        "fingerprint": "f1dbb03cc26c7ba090ec38eaa965ee8e157df22a9aa77b26cd1cda0854edd638",
         "dependency_complete": true
       },
       {
         "runtime_id": "t01_satto",
         "resource_path": "data/enemies/t01_satto.tres",
-        "model_id": "plague_miner",
-        "model_resource": "data/models/plague_miner.tres",
+        "model_id": "t01_satto",
+        "model_resource": "data/models/t01_satto.tres",
         "model_resources": [
-          "data/models/plague_miner.tres"
+          "data/models/t01_satto.tres"
         ],
         "model_variants": null,
-        "attachments": {
-          "weapon_scene": "\"res://assets/models/weapons/miner_pickaxe.glb\"",
-          "weapon_placeholder": "false",
-          "weapon_bone": "\"RightHand\"",
-          "weapon_offset_pos": "Vector3(0.0184, 0.1074, 0.0015)",
-          "weapon_offset_rot_deg": "Vector3(-15, 5, 50)"
-        },
+        "attachments": {},
         "loadout": {
           "status": "not_checked",
           "reason": "Player equipment is mutable runtime state; static resources do not establish capture loadout."
         },
-        "scene_path": "assets/models/plague_miner/plague_miner.glb",
+        "scene_path": "assets/models/plague_villager/plague_villager.glb",
         "portrait_id": null,
         "portrait_resource": null,
         "definition_config": "script = ExtResource(\"1\")\nid = \"t01_satto\"\ndisplay_name = \"사또 어른\"\nbehavior = 0\nmax_hp = 126.0\ndefense = 0.0\nevasion = 5.0\nxp = 60\ndmg_min = 5.0\ndmg_max = 8.0\naccuracy = 65.0\nattack_range = 1.3\nattack_cooldown = 1.4\nwindup = 0.45\nknockback = 0.22\nresist_fire = -25.0\nresist_sal = 75.0\nattack_element = &\"sal\"\nelement_share = 0.4\nmove_speed = 2.1\naggro_range = 8.0\ncolor = Color(0.3, 0.26, 0.3, 1)\nheight = 1.5\nradius = 0.35\nmodel = ExtResource(\"2\")\nmodel_tint = Color(0.62, 0.56, 0.62, 1)\nfamily = &\"plague_folk\"\nplague = true\nregion_tier = 1\ntint_stage = 4\nsize_mult = 1.35\ndrop_class = 1\nnamed_minions = Array[ExtResource(\"1\")]([ExtResource(\"3\"), ExtResource(\"3\")])\nomen_line = \"그 우렁 각시를 내놓아라. 밥이 식기 전에.\"\ndeath_line = \"…내…밥…\"\nelite_ok = false\ncan_freeze = false",
-        "model_config": "script = ExtResource(\"1\")\nid = \"plague_miner\"\nscene_path = \"res://assets/models/plague_miner/plague_miner.glb\"\nscale = 1.0\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.7\npixel_filter = false\nweapon_scene = \"res://assets/models/weapons/miner_pickaxe.glb\"\nweapon_placeholder = false\nweapon_bone = \"RightHand\"\nweapon_offset_pos = Vector3(0.0184, 0.1074, 0.0015)\nweapon_offset_rot_deg = Vector3(-15, 5, 50)\nwalk_speed = 1.286\nrun_speed = 4.507\nrun_threshold = 0.0\nstep_phases = {\n\"run\": Vector2(0.291, 0.791),\n\"walk\": Vector2(0.242, 0.742)\n}\nattack_impact = {\n\"attack\": 0.525\n}\nswing_knots = {\n\"attack\": PackedVector2Array(0, 0, 0.1525, 0.1279, 0.1713, 0.4767, 0.26, 0.6221, 0.5625, 0.8663, 0.6875, 1, 1, 1)\n}\nhit_speed = 1.0\nrun_idle_blend = 0.25\ndie_fall_from = 1.85\ndie_drop_from = 1.3\ndie_lie_reach = 1.46\nstance_lock = PackedStringArray(\"walk\", \"run\")\nclip_cut = {\n\"attack\": Vector4(0.28, 2, 0.8, 0.25),\n\"hit\": Vector4(0, 0.27, 0.3, 0.1),\n\"idle\": Vector4(0, 1.3, 0, 0.45),\n\"run\": Vector4(0.0333, 0.6667, 0, 0),\n\"walk\": Vector4(0.0333, 1.0667, 0, 0)\n}\nroot_align = PackedStringArray(\"attack\")\nattack_fit = true\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_run = \"run\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+        "model_config": "script = ExtResource(\"1\")\nid = \"t01_satto\"\nscene_path = \"res://assets/models/plague_villager/plague_villager.glb\"\nscale = 1.0\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.7\npixel_filter = false\nwalk_speed = 1.5\nrun_speed = 4.507\nrun_threshold = 99.0\nloco_scale_min = 0.45\nstep_phases = {\n\"st_walk\": Vector2(0.5, 0.985),\n\"run\": Vector2(0.291, 0.791)\n}\nattack_impact = {\n\"st_attack\": 0.5294\n}\nhit_speed = 1.0\nrun_idle_blend = 0.25\ndie_fall_from = 1.85\ndie_drop_from = 1.3\ndie_lie_reach = 1.46\nclip_cut = {\n\"hit\": Vector4(0, 0.27, 0.3, 0.1),\n\"idle\": Vector4(0, 1.3, 0, 0.45)\n}\nattack_fit = true\nattack_prefix = \"st_attack\"\nclip_files = {\n\"pv_die\": \"res://assets/models/plague_villager/pv_die.res\",\n\"st_attack\": \"res://assets/models/plague_villager/st_attack.res\",\n\"st_walk\": \"res://assets/models/plague_villager/st_walk.res\"\n}\nanim_idle = \"idle\"\nanim_walk = \"st_walk\"\nanim_run = \"run\"\nanim_attack = \"st_attack\"\nanim_hit = \"hit\"\nanim_die = \"pv_die\"",
         "tint": "Color(0.62, 0.56, 0.62, 1)",
         "usage_evidence": [
           "data/quests/t01_ureong.tres"
@@ -8742,13 +8795,6 @@
           },
           {
             "repository": "game",
-            "path": "assets/models/plague_miner/plague_miner.glb",
-            "exists": true,
-            "sha256": "a84049aec415beba37e065f82c2956fb74a226262eee8b5f804595efe2cdfd7a",
-            "bytes": 3119472
-          },
-          {
-            "repository": "game",
             "path": "assets/models/plague_villager/plague_villager.glb",
             "exists": true,
             "sha256": "db9b6374cd584e60d3fe55a774e232640d5a5c11d5337737b015e5d9db08e7c1",
@@ -8758,8 +8804,8 @@
             "repository": "game",
             "path": "assets/models/plague_villager/pv_attack_claw.res",
             "exists": true,
-            "sha256": "14678163d9f73e246e4107f747f1cddb637800f036bcc8771273b8dd8faab03b",
-            "bytes": 11434
+            "sha256": "3efc097dbc1524b04a62db1e06896e74521df5247a5ffb9b4e236ab640f7688d",
+            "bytes": 12190
           },
           {
             "repository": "game",
@@ -8770,6 +8816,13 @@
           },
           {
             "repository": "game",
+            "path": "assets/models/plague_villager/pv_die.res",
+            "exists": true,
+            "sha256": "72f17f66cba7b27ff7fb2f029f81f9cf9c4eff3b7ffade46b9ead6ffcaea6ae2",
+            "bytes": 41962
+          },
+          {
+            "repository": "game",
             "path": "assets/models/plague_villager/pv_walk.res",
             "exists": true,
             "sha256": "e32095f74ee1a200e2f907a0f9bd3cd940058fb955e8e1e7ff4e872d1a481a2c",
@@ -8777,10 +8830,17 @@
           },
           {
             "repository": "game",
-            "path": "assets/models/weapons/miner_pickaxe.glb",
+            "path": "assets/models/plague_villager/st_attack.res",
             "exists": true,
-            "sha256": "88d2948571d71321e19b2fa01be895ef9a474ce8abc0a0a4819270d4fe118809",
-            "bytes": 45324
+            "sha256": "78e9f63be37bcde8728b0819cf7d646719d34bbe8cd55f1781e27675f998c74d",
+            "bytes": 11993
+          },
+          {
+            "repository": "game",
+            "path": "assets/models/plague_villager/st_walk.res",
+            "exists": true,
+            "sha256": "96b46bfc928ca32088c00efa72bc21f61e2d35c967fcfcf6ae34824f546c328b",
+            "bytes": 11676
           },
           {
             "repository": "game",
@@ -8793,22 +8853,22 @@
             "repository": "game",
             "path": "data/enemies/t01_satto.tres",
             "exists": true,
-            "sha256": "22daa43c3860d37517024d420602faced6c16e8ac7d494f52a6679aeb8144e44",
-            "bytes": 1510
-          },
-          {
-            "repository": "game",
-            "path": "data/models/plague_miner.tres",
-            "exists": true,
-            "sha256": "d05d72c58f12da38701c6db03a5ce403621f0bca760865620694e75245c1e4df",
-            "bytes": 3099
+            "sha256": "69f4a489c0f0b48fe20cb9c98be574ee8411d07b01461f870319dad7c28bb18a",
+            "bytes": 1507
           },
           {
             "repository": "game",
             "path": "data/models/plague_villager.tres",
             "exists": true,
-            "sha256": "a15758b5849f342f1fcfcc80e85d94d53e74257298de7be8b1023afa80df7c2b",
-            "bytes": 2225
+            "sha256": "fe23deb1dfc8d0a73e2c62d245e9ab5aa54d3d053ea82ef70d95ce0cc65559dc",
+            "bytes": 2493
+          },
+          {
+            "repository": "game",
+            "path": "data/models/t01_satto.tres",
+            "exists": true,
+            "sha256": "1b7590093f5ce412c8d059c2060f59a07140ef280d302a0680a1bb1506bc2c93",
+            "bytes": 1883
           },
           {
             "repository": "game",
@@ -8825,34 +8885,28 @@
             "bytes": 24417
           }
         ],
-        "fingerprint": "66d1ed00106b18b03228ed2926cf12f8bc071d8f9e04c01156cd42bedae9d7d1",
+        "fingerprint": "01b3593ba430103c0f9c6d70f1b36899f73a1cd960cd9d48dfae42e057377195",
         "dependency_complete": true
       },
       {
         "runtime_id": "t05_heossi",
         "resource_path": "data/enemies/t05_heossi.tres",
-        "model_id": "plague_miner",
-        "model_resource": "data/models/plague_miner.tres",
+        "model_id": "t05_heossi",
+        "model_resource": "data/models/t05_heossi.tres",
         "model_resources": [
-          "data/models/plague_miner.tres"
+          "data/models/t05_heossi.tres"
         ],
         "model_variants": null,
-        "attachments": {
-          "weapon_scene": "\"res://assets/models/weapons/miner_pickaxe.glb\"",
-          "weapon_placeholder": "false",
-          "weapon_bone": "\"RightHand\"",
-          "weapon_offset_pos": "Vector3(0.0184, 0.1074, 0.0015)",
-          "weapon_offset_rot_deg": "Vector3(-15, 5, 50)"
-        },
+        "attachments": {},
         "loadout": {
           "status": "not_checked",
           "reason": "Player equipment is mutable runtime state; static resources do not establish capture loadout."
         },
-        "scene_path": "assets/models/plague_miner/plague_miner.glb",
+        "scene_path": "assets/models/plague_villager/plague_villager.glb",
         "portrait_id": null,
         "portrait_resource": null,
         "definition_config": "script = ExtResource(\"1\")\nid = \"t05_heossi\"\ndisplay_name = \"허 씨\"\nbehavior = 0\nmax_hp = 164.0\ndefense = 0.0\nevasion = 5.0\nxp = 60\ndmg_min = 7.0\ndmg_max = 9.0\naccuracy = 68.0\nattack_range = 1.4\nattack_cooldown = 1.4\nwindup = 0.45\nknockback = 0.3\nresist_fire = -25.0\nresist_sal = 75.0\nattack_element = &\"sal\"\nelement_share = 0.5\nmove_speed = 2.1\naggro_range = 9.0\ncolor = Color(0.3, 0.27, 0.24, 1)\nheight = 1.5\nradius = 0.35\nmodel = ExtResource(\"2\")\nmodel_tint = Color(0.5, 0.45, 0.4, 1)\nfamily = &\"plague_folk\"\nplague = true\nregion_tier = 2\ntint_stage = 4\nsize_mult = 1.3\ndrop_class = 1\nnamed_minions = Array[ExtResource(\"1\")]([ExtResource(\"3\"), ExtResource(\"3\")])\nomen_line = \"…한 숟갈만 더……\"\ndeath_line = \"…숟가락이…… 무겁…구나……\"\nelite_ok = false\ncan_freeze = false",
-        "model_config": "script = ExtResource(\"1\")\nid = \"plague_miner\"\nscene_path = \"res://assets/models/plague_miner/plague_miner.glb\"\nscale = 1.0\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.7\npixel_filter = false\nweapon_scene = \"res://assets/models/weapons/miner_pickaxe.glb\"\nweapon_placeholder = false\nweapon_bone = \"RightHand\"\nweapon_offset_pos = Vector3(0.0184, 0.1074, 0.0015)\nweapon_offset_rot_deg = Vector3(-15, 5, 50)\nwalk_speed = 1.286\nrun_speed = 4.507\nrun_threshold = 0.0\nstep_phases = {\n\"run\": Vector2(0.291, 0.791),\n\"walk\": Vector2(0.242, 0.742)\n}\nattack_impact = {\n\"attack\": 0.525\n}\nswing_knots = {\n\"attack\": PackedVector2Array(0, 0, 0.1525, 0.1279, 0.1713, 0.4767, 0.26, 0.6221, 0.5625, 0.8663, 0.6875, 1, 1, 1)\n}\nhit_speed = 1.0\nrun_idle_blend = 0.25\ndie_fall_from = 1.85\ndie_drop_from = 1.3\ndie_lie_reach = 1.46\nstance_lock = PackedStringArray(\"walk\", \"run\")\nclip_cut = {\n\"attack\": Vector4(0.28, 2, 0.8, 0.25),\n\"hit\": Vector4(0, 0.27, 0.3, 0.1),\n\"idle\": Vector4(0, 1.3, 0, 0.45),\n\"run\": Vector4(0.0333, 0.6667, 0, 0),\n\"walk\": Vector4(0.0333, 1.0667, 0, 0)\n}\nroot_align = PackedStringArray(\"attack\")\nattack_fit = true\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_run = \"run\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+        "model_config": "script = ExtResource(\"1\")\nid = \"t05_heossi\"\nscene_path = \"res://assets/models/plague_villager/plague_villager.glb\"\nscale = 1.0\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.7\npixel_filter = false\nwalk_speed = 1.5\nrun_speed = 4.507\nrun_threshold = 99.0\nloco_scale_min = 0.45\nstep_phases = {\n\"hu_walk\": Vector2(0.5, 0.985),\n\"run\": Vector2(0.291, 0.791)\n}\nattack_impact = {\n\"hu_attack\": 0.5294\n}\nhit_speed = 1.0\nrun_idle_blend = 0.25\ndie_fall_from = 1.85\ndie_drop_from = 1.3\ndie_lie_reach = 1.46\nclip_cut = {\n\"hit\": Vector4(0, 0.27, 0.3, 0.1),\n\"idle\": Vector4(0, 1.3, 0, 0.45)\n}\nattack_fit = true\nattack_prefix = \"hu_attack\"\nclip_files = {\n\"hu_attack\": \"res://assets/models/plague_villager/hu_attack.res\",\n\"hu_walk\": \"res://assets/models/plague_villager/hu_walk.res\",\n\"pv_die\": \"res://assets/models/plague_villager/pv_die.res\"\n}\nanim_idle = \"idle\"\nanim_walk = \"hu_walk\"\nanim_run = \"run\"\nanim_attack = \"hu_attack\"\nanim_hit = \"hit\"\nanim_die = \"pv_die\"",
         "tint": "Color(0.5, 0.45, 0.4, 1)",
         "usage_evidence": [
           "data/quests/t05_dok.tres"
@@ -8884,10 +8938,31 @@
           },
           {
             "repository": "game",
-            "path": "assets/models/plague_miner/plague_miner.glb",
+            "path": "assets/models/plague_villager/hu_attack.res",
             "exists": true,
-            "sha256": "a84049aec415beba37e065f82c2956fb74a226262eee8b5f804595efe2cdfd7a",
+            "sha256": "f7228ac0d2fca13b8ce3174893258a493f701c8b8262ca6fdda0f37458f17308",
+            "bytes": 12086
+          },
+          {
+            "repository": "game",
+            "path": "assets/models/plague_villager/hu_walk.res",
+            "exists": true,
+            "sha256": "de4bb26962b8d5f627add7577fbb04252f89a1de34a687d8cc58c9777ad874e9",
+            "bytes": 11720
+          },
+          {
+            "repository": "game",
+            "path": "assets/models/plague_villager/plague_villager.glb",
+            "exists": true,
+            "sha256": "db9b6374cd584e60d3fe55a774e232640d5a5c11d5337737b015e5d9db08e7c1",
             "bytes": 3119472
+          },
+          {
+            "repository": "game",
+            "path": "assets/models/plague_villager/pv_die.res",
+            "exists": true,
+            "sha256": "72f17f66cba7b27ff7fb2f029f81f9cf9c4eff3b7ffade46b9ead6ffcaea6ae2",
+            "bytes": 41962
           },
           {
             "repository": "game",
@@ -8898,17 +8973,10 @@
           },
           {
             "repository": "game",
-            "path": "assets/models/weapons/miner_pickaxe.glb",
-            "exists": true,
-            "sha256": "88d2948571d71321e19b2fa01be895ef9a474ce8abc0a0a4819270d4fe118809",
-            "bytes": 45324
-          },
-          {
-            "repository": "game",
             "path": "data/enemies/t05_heossi.tres",
             "exists": true,
-            "sha256": "e27c8e3cfc53441c013b74b3e44a97e99c774a5937ba04989cb52db5ebe8066f",
-            "bytes": 1597
+            "sha256": "3902b6f8a7725dd3f5c3035ba9ff3b3d44a8aad35eb763608ebfbd3c01403b3e",
+            "bytes": 1595
           },
           {
             "repository": "game",
@@ -8919,17 +8987,17 @@
           },
           {
             "repository": "game",
-            "path": "data/models/plague_miner.tres",
-            "exists": true,
-            "sha256": "d05d72c58f12da38701c6db03a5ce403621f0bca760865620694e75245c1e4df",
-            "bytes": 3099
-          },
-          {
-            "repository": "game",
             "path": "data/models/sobok_gwisin.tres",
             "exists": true,
             "sha256": "de55c8f4be0c36a09aa02f4f068ae3adcf320167e26b90950e365fb2e8fb8b64",
             "bytes": 765
+          },
+          {
+            "repository": "game",
+            "path": "data/models/t05_heossi.tres",
+            "exists": true,
+            "sha256": "0e626e1215e9d60656bc1a7b5e08cafafb79cf54dc6425148948432bc30884d6",
+            "bytes": 1885
           },
           {
             "repository": "game",
@@ -8946,7 +9014,7 @@
             "bytes": 24417
           }
         ],
-        "fingerprint": "f5e2ab60ef1918f7c379dafe4b37495a5ddf33afe98044c1cc449d038ba7cf48",
+        "fingerprint": "fc04b430102a4a7dc1185ca1e2b908fd23a2aeea202203ceb48fdb2990889cdd",
         "dependency_complete": true
       },
       {
@@ -9008,8 +9076,8 @@
             "repository": "game",
             "path": "data/enemies/t05_heossi.tres",
             "exists": true,
-            "sha256": "e27c8e3cfc53441c013b74b3e44a97e99c774a5937ba04989cb52db5ebe8066f",
-            "bytes": 1597
+            "sha256": "3902b6f8a7725dd3f5c3035ba9ff3b3d44a8aad35eb763608ebfbd3c01403b3e",
+            "bytes": 1595
           },
           {
             "repository": "game",
@@ -9033,7 +9101,7 @@
             "bytes": 24417
           }
         ],
-        "fingerprint": "f7c59e5dcfe178f0565b053a9897d60b7371a54f6098875e26cf8b412148cba8",
+        "fingerprint": "5e301c395add9fa2b0ae6a73d0eecdd3fb462ea90530bd7a9a5bb88f67af1b23",
         "dependency_complete": true
       },
       {
@@ -9283,8 +9351,8 @@
             "repository": "game",
             "path": "data/enemies/t13_seonju.tres",
             "exists": true,
-            "sha256": "ba55f39f272a7e95eba6fe346cd1717252cc7d1a3d2bec774881a01290ac7cb7",
-            "bytes": 1498
+            "sha256": "0d92b2fa6c957b985c8190cec3a6f754d2ea63fb35b5e29afdd0d2995417f49e",
+            "bytes": 1496
           },
           {
             "repository": "game",
@@ -9301,34 +9369,28 @@
             "bytes": 24417
           }
         ],
-        "fingerprint": "55584c25d753f86290184c45e3061dbe92006d32608978530d8677aed9df31ae",
+        "fingerprint": "2590c274e9b878a91c839d87f153fa5d5f7073cc2ff582e98f6533a1fc446975",
         "dependency_complete": true
       },
       {
         "runtime_id": "t13_seonju",
         "resource_path": "data/enemies/t13_seonju.tres",
-        "model_id": "plague_miner",
-        "model_resource": "data/models/plague_miner.tres",
+        "model_id": "t13_seonju",
+        "model_resource": "data/models/t13_seonju.tres",
         "model_resources": [
-          "data/models/plague_miner.tres"
+          "data/models/t13_seonju.tres"
         ],
         "model_variants": null,
-        "attachments": {
-          "weapon_scene": "\"res://assets/models/weapons/miner_pickaxe.glb\"",
-          "weapon_placeholder": "false",
-          "weapon_bone": "\"RightHand\"",
-          "weapon_offset_pos": "Vector3(0.0184, 0.1074, 0.0015)",
-          "weapon_offset_rot_deg": "Vector3(-15, 5, 50)"
-        },
+        "attachments": {},
         "loadout": {
           "status": "not_checked",
           "reason": "Player equipment is mutable runtime state; static resources do not establish capture loadout."
         },
-        "scene_path": "assets/models/plague_miner/plague_miner.glb",
+        "scene_path": "assets/models/plague_villager/plague_villager.glb",
         "portrait_id": null,
         "portrait_resource": null,
         "definition_config": "script = ExtResource(\"1\")\nid = \"t13_seonju\"\ndisplay_name = \"선주의 망령\"\nbehavior = 0\nmax_hp = 126.0\ndefense = 0.0\nevasion = 5.0\nxp = 60\ndmg_min = 5.0\ndmg_max = 8.0\naccuracy = 65.0\nattack_range = 1.3\nattack_cooldown = 1.4\nwindup = 0.45\nknockback = 0.22\nresist_fire = -25.0\nresist_sal = 75.0\nattack_element = &\"sal\"\nelement_share = 0.4\nmove_speed = 2.1\naggro_range = 8.0\ncolor = Color(0.26, 0.3, 0.32, 1)\nheight = 1.5\nradius = 0.35\nmodel = ExtResource(\"2\")\nmodel_tint = Color(0.56, 0.62, 0.64, 1)\nfamily = &\"plague_folk\"\nplague = true\nregion_tier = 1\ntint_stage = 4\nsize_mult = 1.35\ndrop_class = 1\nnamed_minions = Array[ExtResource(\"1\")]([ExtResource(\"3\"), ExtResource(\"3\")])\nomen_line = \"…한 사람만 더…\"\ndeath_line = \"…값은…다…치렀…\"\nelite_ok = false\ncan_freeze = false",
-        "model_config": "script = ExtResource(\"1\")\nid = \"plague_miner\"\nscene_path = \"res://assets/models/plague_miner/plague_miner.glb\"\nscale = 1.0\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.7\npixel_filter = false\nweapon_scene = \"res://assets/models/weapons/miner_pickaxe.glb\"\nweapon_placeholder = false\nweapon_bone = \"RightHand\"\nweapon_offset_pos = Vector3(0.0184, 0.1074, 0.0015)\nweapon_offset_rot_deg = Vector3(-15, 5, 50)\nwalk_speed = 1.286\nrun_speed = 4.507\nrun_threshold = 0.0\nstep_phases = {\n\"run\": Vector2(0.291, 0.791),\n\"walk\": Vector2(0.242, 0.742)\n}\nattack_impact = {\n\"attack\": 0.525\n}\nswing_knots = {\n\"attack\": PackedVector2Array(0, 0, 0.1525, 0.1279, 0.1713, 0.4767, 0.26, 0.6221, 0.5625, 0.8663, 0.6875, 1, 1, 1)\n}\nhit_speed = 1.0\nrun_idle_blend = 0.25\ndie_fall_from = 1.85\ndie_drop_from = 1.3\ndie_lie_reach = 1.46\nstance_lock = PackedStringArray(\"walk\", \"run\")\nclip_cut = {\n\"attack\": Vector4(0.28, 2, 0.8, 0.25),\n\"hit\": Vector4(0, 0.27, 0.3, 0.1),\n\"idle\": Vector4(0, 1.3, 0, 0.45),\n\"run\": Vector4(0.0333, 0.6667, 0, 0),\n\"walk\": Vector4(0.0333, 1.0667, 0, 0)\n}\nroot_align = PackedStringArray(\"attack\")\nattack_fit = true\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_run = \"run\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+        "model_config": "script = ExtResource(\"1\")\nid = \"t13_seonju\"\nscene_path = \"res://assets/models/plague_villager/plague_villager.glb\"\nscale = 1.0\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.7\npixel_filter = false\nwalk_speed = 1.5\nrun_speed = 4.507\nrun_threshold = 99.0\nloco_scale_min = 0.45\nstep_phases = {\n\"sj_walk\": Vector2(0.5, 0.985),\n\"run\": Vector2(0.291, 0.791)\n}\nattack_impact = {\n\"sj_attack\": 0.5294\n}\nhit_speed = 1.0\nrun_idle_blend = 0.25\ndie_fall_from = 1.85\ndie_drop_from = 1.3\ndie_lie_reach = 1.46\nclip_cut = {\n\"hit\": Vector4(0, 0.27, 0.3, 0.1),\n\"idle\": Vector4(0, 1.3, 0, 0.45)\n}\nattack_fit = true\nattack_prefix = \"sj_attack\"\nclip_files = {\n\"pv_die\": \"res://assets/models/plague_villager/pv_die.res\",\n\"sj_attack\": \"res://assets/models/plague_villager/sj_attack.res\",\n\"sj_walk\": \"res://assets/models/plague_villager/sj_walk.res\"\n}\nanim_idle = \"idle\"\nanim_walk = \"sj_walk\"\nanim_run = \"run\"\nanim_attack = \"sj_attack\"\nanim_hit = \"hit\"\nanim_die = \"pv_die\"",
         "tint": "Color(0.56, 0.62, 0.64, 1)",
         "usage_evidence": [
           "data/quests/t13_yeonkkot.tres"
@@ -9360,10 +9422,31 @@
           },
           {
             "repository": "game",
-            "path": "assets/models/plague_miner/plague_miner.glb",
+            "path": "assets/models/plague_villager/plague_villager.glb",
             "exists": true,
-            "sha256": "a84049aec415beba37e065f82c2956fb74a226262eee8b5f804595efe2cdfd7a",
+            "sha256": "db9b6374cd584e60d3fe55a774e232640d5a5c11d5337737b015e5d9db08e7c1",
             "bytes": 3119472
+          },
+          {
+            "repository": "game",
+            "path": "assets/models/plague_villager/pv_die.res",
+            "exists": true,
+            "sha256": "72f17f66cba7b27ff7fb2f029f81f9cf9c4eff3b7ffade46b9ead6ffcaea6ae2",
+            "bytes": 41962
+          },
+          {
+            "repository": "game",
+            "path": "assets/models/plague_villager/sj_attack.res",
+            "exists": true,
+            "sha256": "342c5e68b9932d4d42b7518ca8889acfc456ce305e35e0d85960bcd3ad3629ac",
+            "bytes": 12177
+          },
+          {
+            "repository": "game",
+            "path": "assets/models/plague_villager/sj_walk.res",
+            "exists": true,
+            "sha256": "9132fd0c53d0be3670fea80becfbb76c7c45596a23a91e5ec4c88bce8390af0b",
+            "bytes": 11869
           },
           {
             "repository": "game",
@@ -9371,13 +9454,6 @@
             "exists": true,
             "sha256": "70984849a6ed85df7275d22944bd867bd2c22ad8878e98f4040a9ad72aa2802c",
             "bytes": 1332716
-          },
-          {
-            "repository": "game",
-            "path": "assets/models/weapons/miner_pickaxe.glb",
-            "exists": true,
-            "sha256": "88d2948571d71321e19b2fa01be895ef9a474ce8abc0a0a4819270d4fe118809",
-            "bytes": 45324
           },
           {
             "repository": "game",
@@ -9390,15 +9466,8 @@
             "repository": "game",
             "path": "data/enemies/t13_seonju.tres",
             "exists": true,
-            "sha256": "ba55f39f272a7e95eba6fe346cd1717252cc7d1a3d2bec774881a01290ac7cb7",
-            "bytes": 1498
-          },
-          {
-            "repository": "game",
-            "path": "data/models/plague_miner.tres",
-            "exists": true,
-            "sha256": "d05d72c58f12da38701c6db03a5ce403621f0bca760865620694e75245c1e4df",
-            "bytes": 3099
+            "sha256": "0d92b2fa6c957b985c8190cec3a6f754d2ea63fb35b5e29afdd0d2995417f49e",
+            "bytes": 1496
           },
           {
             "repository": "game",
@@ -9406,6 +9475,13 @@
             "exists": true,
             "sha256": "de55c8f4be0c36a09aa02f4f068ae3adcf320167e26b90950e365fb2e8fb8b64",
             "bytes": 765
+          },
+          {
+            "repository": "game",
+            "path": "data/models/t13_seonju.tres",
+            "exists": true,
+            "sha256": "1423428c938e5e21f2f2786f24caea46abc27616ac825bc04011a19e476de27e",
+            "bytes": 1895
           },
           {
             "repository": "game",
@@ -9422,7 +9498,7 @@
             "bytes": 24417
           }
         ],
-        "fingerprint": "e718bf71806fef82961d5c6d56a1b9d69468d1817de4b7dde64b2647c05301ad",
+        "fingerprint": "321a45651e040b3f368e13d78fe168959f3f4fbce93fad532d7992e0b27a3913",
         "dependency_complete": true
       },
       {
@@ -10042,28 +10118,22 @@
       {
         "runtime_id": "yeoksin",
         "resource_path": "data/enemies/yeoksin.tres",
-        "model_id": "plague_miner",
-        "model_resource": "data/models/plague_miner.tres",
+        "model_id": "yeoksin",
+        "model_resource": "data/models/yeoksin.tres",
         "model_resources": [
-          "data/models/plague_miner.tres"
+          "data/models/yeoksin.tres"
         ],
         "model_variants": null,
-        "attachments": {
-          "weapon_scene": "\"res://assets/models/weapons/miner_pickaxe.glb\"",
-          "weapon_placeholder": "false",
-          "weapon_bone": "\"RightHand\"",
-          "weapon_offset_pos": "Vector3(0.0184, 0.1074, 0.0015)",
-          "weapon_offset_rot_deg": "Vector3(-15, 5, 50)"
-        },
+        "attachments": {},
         "loadout": {
           "status": "not_checked",
           "reason": "Player equipment is mutable runtime state; static resources do not establish capture loadout."
         },
-        "scene_path": "assets/models/plague_miner/plague_miner.glb",
+        "scene_path": "assets/models/plague_villager/plague_villager.glb",
         "portrait_id": null,
         "portrait_resource": null,
         "definition_config": "script = ExtResource(\"1\")\nid = \"yeoksin\"\ndisplay_name = \"역신\"\nbehavior = 0\nmax_hp = 164.0\ndefense = 0.0\nevasion = 5.0\nxp = 60\ndmg_min = 7.0\ndmg_max = 9.0\naccuracy = 68.0\nattack_range = 1.4\nattack_cooldown = 1.4\nwindup = 0.45\nknockback = 0.3\nresist_fire = -25.0\nresist_sal = 75.0\nattack_element = &\"sal\"\nelement_share = 0.5\nmove_speed = 2.1\naggro_range = 9.0\ncolor = Color(0.3, 0.32, 0.3, 1)\nheight = 1.5\nradius = 0.35\nmodel = ExtResource(\"2\")\nmodel_tint = Color(0.52, 0.56, 0.5, 1)\nfamily = &\"plague_folk\"\nplague = true\nregion_tier = 2\ntint_stage = 4\nsize_mult = 1.4\ndrop_class = 1\nnamed_minions = Array[ExtResource(\"1\")]([ExtResource(\"3\"), ExtResource(\"3\"), ExtResource(\"3\"), ExtResource(\"3\")])\nelite_ok = false\ncan_freeze = false",
-        "model_config": "script = ExtResource(\"1\")\nid = \"plague_miner\"\nscene_path = \"res://assets/models/plague_miner/plague_miner.glb\"\nscale = 1.0\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.7\npixel_filter = false\nweapon_scene = \"res://assets/models/weapons/miner_pickaxe.glb\"\nweapon_placeholder = false\nweapon_bone = \"RightHand\"\nweapon_offset_pos = Vector3(0.0184, 0.1074, 0.0015)\nweapon_offset_rot_deg = Vector3(-15, 5, 50)\nwalk_speed = 1.286\nrun_speed = 4.507\nrun_threshold = 0.0\nstep_phases = {\n\"run\": Vector2(0.291, 0.791),\n\"walk\": Vector2(0.242, 0.742)\n}\nattack_impact = {\n\"attack\": 0.525\n}\nswing_knots = {\n\"attack\": PackedVector2Array(0, 0, 0.1525, 0.1279, 0.1713, 0.4767, 0.26, 0.6221, 0.5625, 0.8663, 0.6875, 1, 1, 1)\n}\nhit_speed = 1.0\nrun_idle_blend = 0.25\ndie_fall_from = 1.85\ndie_drop_from = 1.3\ndie_lie_reach = 1.46\nstance_lock = PackedStringArray(\"walk\", \"run\")\nclip_cut = {\n\"attack\": Vector4(0.28, 2, 0.8, 0.25),\n\"hit\": Vector4(0, 0.27, 0.3, 0.1),\n\"idle\": Vector4(0, 1.3, 0, 0.45),\n\"run\": Vector4(0.0333, 0.6667, 0, 0),\n\"walk\": Vector4(0.0333, 1.0667, 0, 0)\n}\nroot_align = PackedStringArray(\"attack\")\nattack_fit = true\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_run = \"run\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+        "model_config": "script = ExtResource(\"1\")\nid = \"yeoksin\"\nscene_path = \"res://assets/models/plague_villager/plague_villager.glb\"\nscale = 1.0\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.7\npixel_filter = false\nwalk_speed = 1.5\nrun_speed = 4.507\nrun_threshold = 99.0\nloco_scale_min = 0.45\nstep_phases = {\n\"ys_walk\": Vector2(0.5, 0.985),\n\"run\": Vector2(0.291, 0.791)\n}\nattack_impact = {\n\"ys_attack\": 0.5294\n}\nhit_speed = 1.0\nrun_idle_blend = 0.25\ndie_fall_from = 1.85\ndie_drop_from = 1.3\ndie_lie_reach = 1.46\nclip_cut = {\n\"hit\": Vector4(0, 0.27, 0.3, 0.1),\n\"idle\": Vector4(0, 1.3, 0, 0.45)\n}\nattack_fit = true\nattack_prefix = \"ys_attack\"\nclip_files = {\n\"pv_die\": \"res://assets/models/plague_villager/pv_die.res\",\n\"ys_attack\": \"res://assets/models/plague_villager/ys_attack.res\",\n\"ys_walk\": \"res://assets/models/plague_villager/ys_walk.res\"\n}\nanim_idle = \"idle\"\nanim_walk = \"ys_walk\"\nanim_run = \"run\"\nanim_attack = \"ys_attack\"\nanim_hit = \"hit\"\nanim_die = \"pv_die\"",
         "tint": "Color(0.52, 0.56, 0.5, 1)",
         "usage_evidence": [
           "data/fields/jeongnyeongjae.tres"
@@ -10095,31 +10165,66 @@
           },
           {
             "repository": "game",
-            "path": "assets/models/plague_miner/plague_miner.glb",
+            "path": "assets/models/plague_villager/pg_walk.res",
             "exists": true,
-            "sha256": "a84049aec415beba37e065f82c2956fb74a226262eee8b5f804595efe2cdfd7a",
+            "sha256": "a9f580599b5a6358a2037c493fe5431e7cbc327d508ebe35ee3cdc2821e09613",
+            "bytes": 7916
+          },
+          {
+            "repository": "game",
+            "path": "assets/models/plague_villager/plague_villager.glb",
+            "exists": true,
+            "sha256": "db9b6374cd584e60d3fe55a774e232640d5a5c11d5337737b015e5d9db08e7c1",
             "bytes": 3119472
           },
           {
             "repository": "game",
-            "path": "assets/models/weapons/miner_pickaxe.glb",
+            "path": "assets/models/plague_villager/pv_attack_claw.res",
             "exists": true,
-            "sha256": "88d2948571d71321e19b2fa01be895ef9a474ce8abc0a0a4819270d4fe118809",
-            "bytes": 45324
+            "sha256": "3efc097dbc1524b04a62db1e06896e74521df5247a5ffb9b4e236ab640f7688d",
+            "bytes": 12190
+          },
+          {
+            "repository": "game",
+            "path": "assets/models/plague_villager/pv_attack_grab.res",
+            "exists": true,
+            "sha256": "5654faa08e001ddd3e767a3d869f69a5d252cb558ef093d4511c2d57f7c5778a",
+            "bytes": 11454
+          },
+          {
+            "repository": "game",
+            "path": "assets/models/plague_villager/pv_die.res",
+            "exists": true,
+            "sha256": "72f17f66cba7b27ff7fb2f029f81f9cf9c4eff3b7ffade46b9ead6ffcaea6ae2",
+            "bytes": 41962
+          },
+          {
+            "repository": "game",
+            "path": "assets/models/plague_villager/ys_attack.res",
+            "exists": true,
+            "sha256": "6817304deb4ed863dd06eb506626d7e7a3df5f8781d9af49aab6f1b5da41cba6",
+            "bytes": 12153
+          },
+          {
+            "repository": "game",
+            "path": "assets/models/plague_villager/ys_walk.res",
+            "exists": true,
+            "sha256": "c6e6bfc81bb734af76b5924079899854f5e35846fa9b1e40f722d749b546a6f9",
+            "bytes": 12435
           },
           {
             "repository": "game",
             "path": "data/enemies/plague_ghoul.tres",
             "exists": true,
-            "sha256": "d8a8da0e6432f0bcd5d3dd4b949e162f086423c5a850b34bfcf23e907959d345",
+            "sha256": "4a555ab0f60707a6639e16187bf1cb218294c0b9cf122fe04b37e67309284a3e",
             "bytes": 828
           },
           {
             "repository": "game",
             "path": "data/enemies/yeoksin.tres",
             "exists": true,
-            "sha256": "f46a2831d054054b8ab951ddab85429b52eb3c8cbc1a0c51ce7694bbb44abce3",
-            "bytes": 1056
+            "sha256": "f49ddd7cc0d463a8febf1739c212dde6cd84517bbd329e9c4de5866e424fe4b7",
+            "bytes": 1051
           },
           {
             "repository": "game",
@@ -10130,10 +10235,17 @@
           },
           {
             "repository": "game",
-            "path": "data/models/plague_miner.tres",
+            "path": "data/models/plague_ghoul.tres",
             "exists": true,
-            "sha256": "d05d72c58f12da38701c6db03a5ce403621f0bca760865620694e75245c1e4df",
-            "bytes": 3099
+            "sha256": "fcf75dd6c90f70b0dd8c4ed437c8fed714400fc84d5e6a31dc07b9ea9aa9487e",
+            "bytes": 2048
+          },
+          {
+            "repository": "game",
+            "path": "data/models/yeoksin.tres",
+            "exists": true,
+            "sha256": "a861dbb3c54b28f01ebff9b577dfcc962806ba6c5f862ebcd96ab22eeee8523c",
+            "bytes": 1900
           },
           {
             "repository": "game",
@@ -10143,7 +10255,7 @@
             "bytes": 24417
           }
         ],
-        "fingerprint": "608631aa94c431ac31f83501d324782585ceb8935e35176ddf3dabda36bb9c05",
+        "fingerprint": "5d863ce6af62b9f796973d32d70e38d245a1fd8e7f651b5e2ef1b09599370cf0",
         "dependency_complete": true
       },
       {
