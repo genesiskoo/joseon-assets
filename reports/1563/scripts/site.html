@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>조선헌터스 · 동작 점검 #1563</title>
+<style>
+:root{color-scheme:dark;--paper:#171a1d;--line:#393d41;--fog:#b2b8bc;--cream:#e5d0a8;--amber:#f2b17d;--mint:#98d9bf;--text:#f6f2eb}
+*{box-sizing:border-box}body{margin:0;background:#101214;color:var(--text);font:15px/1.58 "Pretendard","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1480px;margin:0 auto;padding:24px 3.5% 40px}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,37px);letter-spacing:-1.5px;padding:18px 0 3px}h2{font-size:22px;letter-spacing:-.6px}h3{font-size:16px}a{color:var(--mint);text-underline-offset:4px}button,input,select{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:5px;min-height:38px;padding:6px 12px}button{cursor:pointer}button:hover{background:#2a3033}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cream);outline-offset:2px}small,.dim{color:var(--fog);font-size:13px}.brand,.line,.tabs,.tools,.links{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.brand,.line{justify-content:space-between}.brand{color:var(--cream);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:15px;letter-spacing:.08em}.summary{color:#cbcfd1;margin-bottom:20px}.summary strong{color:var(--text)}.tabs{gap:4px;border-bottom:1px solid var(--line);margin:12px 0 20px}.tabs button{background:none;padding:10px 14px;border-radius:0;border:none;border-bottom:2px solid transparent;color:var(--fog)}.tabs [aria-pressed=true]{border-bottom-color:var(--cream);color:var(--cream);font-weight:700}.tabs button:hover{color:var(--text)}
+.workspace{display:grid;grid-template-columns:minmax(260px,315px) minmax(0,1fr);gap:24px}aside{min-width:0;display:flex;flex-direction:column;gap:9px}
+.tools>*{flex:1;min-width:0}#search{width:100%}#list{overflow:auto;height:clamp(388px,60vh,760px);scrollbar-width:thin;scrollbar-color:#555 #1a1c1e}#list button{display:block;text-align:left;width:100%;padding:11px 12px;background:none;border:none;border-bottom:1px solid var(--line);border-radius:0;overflow-wrap:anywhere}
+#list button:hover{background:#22262a}#list button[aria-current=true]{background:#2d3032;box-shadow:inset 3px 0 var(--cream)}
+#list button:focus-visible{outline-offset:-3px}#list span{display:block;color:var(--fog);font-size:12px;margin-top:3px}#list b{font-size:14px}#list em{font-style:normal;font-size:12px;color:var(--amber);margin-right:.5rem}.topic{font-size:13px;color:var(--cream);margin-bottom:5px}#detail{min-width:0}#detail h2{display:inline;overflow-wrap:anywhere}.meta{color:var(--fog);font-size:13px;margin:5px 0 15px;overflow-wrap:anywhere}
+.nudge{background:#242729;border-radius:6px;padding:14px 18px;margin:14px 0}.nudge h3{color:var(--amber);margin-bottom:5px}.nudge p,article p{line-height:1.7;color:#e1e1de}.nudge.ok h3{color:var(--mint)}
+#photos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:16px 0 6px}
+#photos button{padding:0;background:transparent;border:0;display:block;color:var(--fog);font-size:13px;min-width:0}
+.pic{display:block;aspect-ratio:1;background-size:500% 100%;background-repeat:no-repeat;border-radius:4px;margin-bottom:5px}
+#photos [aria-pressed=true] .pic{box-shadow:inset 0 0 0 3px var(--mint)}
+#photos [aria-pressed=true]{color:var(--mint)}
+.analysis{display:grid;grid-template-columns:minmax(175px,288px) minmax(0,1fr);gap:18px;margin-top:17px;align-items:start}
+#zoom{margin-bottom:0}.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 15px}
+.datum{padding-top:8px;border-top:1px solid var(--line);min-width:0}
+.datum strong{display:block;font-size:clamp(14px,1.5vw,21px);font-weight:550}
+.datum small,.datum span{display:block;font-size:12px;overflow-wrap:anywhere}.datum span{color:var(--fog)}
+.notes{margin-top:16px;color:var(--fog);font-size:13px}.links{gap:15px;margin:18px 0 4px;font-size:13px}
+article{max-width:990px}article p{margin:.5rem 0 1rem}article h3{margin-top:22px;color:var(--cream)}
+.tablewrap{overflow:auto;margin:19px 0}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:12px 11px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--fog);background:var(--paper);white-space:nowrap}td{max-width:430px;overflow-wrap:anywhere}tr.flag td:first-child{color:var(--amber);font-weight:bold}tr.flag{background:#27231f}tbody tr:hover{background:#262a2d}mark{color:var(--amber);background:none}footer{border-top:1px solid var(--line);color:var(--fog);margin-top:30px;padding-top:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px}
+[hidden]{display:none!important}
+@media(max-width:850px){main{padding:17px 4%}.workspace{grid-template-columns:1fr;gap:15px}#list{height:150px}.tabs button{font-size:14px;padding:7px 9px}.analysis{grid-template-columns:1fr 1.35fr}.brand{font-size:12px}.nudge{padding:12px}.tools button{font-size:14px}.meta{margin-bottom:10px}}
+@media(max-width:560px){.analysis{grid-template-columns:1fr}#zoom{max-width:320px;margin:auto}.tabs{gap:0}#photos button{font-size:11px}.brand span{letter-spacing:0}th,td{white-space:nowrap}button{min-height:42px}.nudge p{font-size:14px}h2{font-size:19px}.tools{gap:6px}.tools select{font-size:13px}}
+</style>
+</head><body>
+<main>
+<header class="brand"><strong>조선헌터스　 /　 동작 검수</strong><span>#1563　·　2026.12.28</span></header>
+<h1>야차 보정 후 전수 점검</h1>
+<p class="summary"><strong>모델 61개</strong>　·　클립 455건　·　코드로 움직이는 모델 7개　·　게임 시나리오 16건 통과</p>
+<nav class="tabs" aria-label="점검 범위"></nav>
+<section class="workspace" id="inspect">
+<aside>
+<div class="tools"><select aria-label="장면 분류" id="kind"><option value="notes">검토 장면</option><option value="all">전체 클립</option><option value="loop">반복</option><option value="hit">타격 시점</option><option value="sp">옷·머리 물리</option><option value="held">보관·연결 미확인</option></select>
+<select aria-label="정렬" id="sort"><option value="rank">추천순</option><option value="model">이름순</option><option value="bottom">낮은 위치순</option><option value="jump">경계 각도순</option><option value="strain">늘어남순</option></select></div>
+<input id="search" type="search" aria-label="전체 동작 검색" placeholder="전체에서 검색 · 이름, 모델, 동작">
+<div class="line"><small aria-live="polite" id="count"></small><button id="clear" type="button">전체 보기</button></div>
+<div id="list" aria-label="동작 목록"></div>
+</aside>
+<section id="detail" aria-live="polite"></section>
+</section>
+<section id="other" hidden></section>
+<footer><span>기준 커밋 f92503027　·　최종 게임 검사 ad7a49d05　·　Godot 4.7.2 / Blender 5.3</span><span><a href="clips.csv">클립 전체 CSV</a>　 <a href="data/source_inventory.csv">원본 대조표</a></span></footer>
+</main>
+<script>
+const db=/*INSERT*/;
+const $=s=>document.querySelector(s), root=$('#detail'), tabs=$('.tabs'), list=$('#list'), other=$('#other');
+const esc=v=>String(v??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const num=(n,d=2)=>n==null?'—':Number(n).toFixed(d);
+const t=(n)=>num(n,3)+'초';
+const label=(name,value,unit='')=>'<div class="datum"><small>'+esc(name)+'</small><strong>'+esc(value)+'</strong><span>'+esc(unit)+'</span></div>';
+let current,slot=2,shown=[];
+function pickFrame(i){
+ if(!current)return;
+ slot=i;
+ document.querySelectorAll('#photos button').forEach((a,j)=>a.setAttribute('aria-pressed',i===j));
+ $('#zoom').style.backgroundPosition=(i*25)+'% 0'; $('#zoom').setAttribute('aria-label',current.m+' '+current.n+' '+t(current.times[i]));
+ $('#instant').textContent=t(current.times[i]);
+}
+function select(r){
+ current=r;
+ list.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',shown[i]===r));
+ if(!r){root.innerHTML='<h2>검색 결과가 없습니다.</h2><p class="notes">이름이나 동작 ID를 바꿔 보세요.</p>';return}
+ const marker=r.impact!=null?r.times.findIndex(x=>Math.abs(x-r.impact)<.0002):-1;
+ const range=r.loop?'끝 두 장 → 시작 두 장 → 중간':marker>=0?'피해·효과 기준은 '+(marker+1)+'번째 장면':'동작 중 다섯 시점';
+ const ch=r.contact, hit=ch.left!=null||ch.right!=null;
+ const cells=r.times.map((v,j)=>'<button type="button" aria-label="'+(j+1)+'번 장면 '+t(v)+'" aria-pressed="false"><span class="pic" style="background-image:url('+r.pic+');background-position:'+(25*j)+'% 0"></span>'+t(v)+'</button>').join('');
+ root.innerHTML='<div class="topic">'+esc(r.group)+'　·　'+esc(r.role||'개별 클립')+'</div><div class="line"><h2>'+esc(r.m)+'　'+esc(r.n)+'</h2><a href="'+r.pic+'" target="_blank" rel="noopener">원본 사진</a></div>'+
+ '<p class="meta">'+esc(r.k+' / '+r.c)+'　·　'+(r.src==='res'?'교체·추가 파일':'GLB 내장')+'　·　'+t(r.dur)+'　·　'+r.count+'표본</p>'+
+ (r.msg?'<div class="nudge '+(r.k==='yacha'?'ok':'')+'"><h3>'+esc(r.title||'해석')+'</h3><p>'+esc(r.msg)+'</p></div>':'')+
+ '<div id="photos">'+cells+'</div><div class="line"><small>'+range+'</small><small>장면을 누르면 확대됩니다.</small></div>'+
+ '<div class="analysis"><div><div role="img" class="pic" id="zoom" style="background-image:url('+r.pic+')"></div><div class="line"><small id="instant"></small><small>단독 재생</small></div></div><div class="nums">'+
+ (r.loop?label('경계의 최대 관절 변화',num(r.angle,1)+'°',r.bone)+label('경계 최대 이동',num(r.jump,1)+' cm','뼈 원점 중 최댓값'):r.impact!==null?label('지정 타격·효과 시점',t(r.impact),'단독 재생 기준')+label(hit?'타격 때 왼손 / 오른손':'타격 때 몸 최저점',hit?num(ch.left,2)+' / '+num(ch.right,2):num(ch.body),'cm · 지면 아래는 음수'):'')+
+ label('몸 전체 최저점',num(r.min,1)+' cm','발·옷·손·장식 포함')+label('발 표면 최저점',r.footmin==null?'측정 제외':num(r.footmin,1)+' cm','발 뼈 영향이 가장 큰 정점')+
+ label('가장 늘어난 변',num(r.st,1)+' px',r.edge)+label('변형이 가장 큰 시각',t(r.stTime),r.cloth!=null?'물리 재생 최대 '+num(r.cloth,1)+'px':'720p 직교 카메라 환산')+
+ label('프레임 간 최대 회전',num(r.joints,1)+'°',r.joint)+label('트랙 / 키',r.tracks+' / '+r.keys,'실제 모델에 연결한 클립')+'</div></div>'+
+ '<p class="notes">모델별 평지에서 측정했습니다. 사진은 게임 모델의 고정 시각 자세입니다. 공격 배율, 이동 중 섞기, 지형과 겹쳐 보이는 정도는 실전에서 달라질 수 있습니다. 가장 늘어난 변의 길이만으로 찢어짐을 판정하지 않습니다.</p>'+
+ '<div class="links"><a href="data/'+r.k+'.sample.json">세부 수치</a><a href="data/'+r.k+'.model.json">트랙과 뼈</a><a href="data/live.json">실제 경계 재생</a></div>';
+ root.querySelectorAll('#photos button').forEach((b,i)=>b.onclick=()=>pickFrame(i));
+ pickFrame(marker>=0?marker:2);
+}
+function update(){
+ let mode=$('#kind').value, word=$('#search').value.trim().toLowerCase(),sort=$('#sort').value;
+ shown=db.clips.filter(r=>({notes:r.title!=='',all:true,loop:r.loop,hit:r.impact!=null,sp:r.cloth!=null,held:['보관','연결 미확인'].includes(r.group)})[mode]&&(!word||[r.m,r.k,r.n,r.c,r.role,r.msg,r.group,r.title].join(' ').toLowerCase().includes(word)));
+ if(sort!=='rank')shown.sort((a,b)=>sort==='model'?(a.m+a.c).localeCompare(b.m+b.c,'ko'):sort==='bottom'?a.min-b.min:sort==='jump'?(b.angle??-1)-(a.angle??-1):b.st-a.st);
+ $('#count').textContent=shown.length+' / '+db.clips.length+'건';
+ list.innerHTML=shown.map((r,i)=>'<button type="button">'+(r.grade<999?'<em>'+String(r.grade).padStart(2,'0')+'</em>':'')+'<b>'+esc(r.m+' · '+r.n)+'</b><span>'+esc(r.title||r.k+' / '+r.c)+'</span></button>').join('');
+ list.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>select(shown[i]));list.scrollTop=0;select(shown[0]);
+}
+$('#search').oninput=()=>{if($('#search').value)$('#kind').value='all';update()};
+$('#kind').onchange=$('#sort').onchange=update;
+$('#clear').onclick=()=>{$('#search').value='';$('#kind').value='all';$('#sort').value='rank';update()};
+const nav=['동작 사진','발 미끄럼','무기 전환','시전·스킬','코드 동작','2D 시트','검사 기록'];
+function table(head,rows,flag=()=>false){
+ return '<div class="tablewrap"><table><thead><tr>'+head.map(x=>'<th scope="col">'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(a=>'<tr class="'+(flag(a)?'flag':'')+'">'+a.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+function page(i){
+ tabs.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ $('#inspect').hidden=i!==0;other.hidden=i===0;if(!i)return;
+ const display=(title,desc,links,body)=>{other.innerHTML='<article><h2>'+title+'</h2><p>'+desc+'</p><div class="links">'+links.map(a=>'<a href="'+a[0]+'">'+a[1]+'</a>').join('')+'</div></article>'+body};
+ if(i===1)display('평지 정속에서 걷기 4건, 추격 6건이 목표 초과','적 42종의 몸 44조합을 두 속도로 6초씩 재생했다. 디딤 구간 가운데 60%에서 발이 움직이는 수평 속력을 쟀다. 첫 0.25초를 제외한 값은 기존 갤러리 기준이다. 첫 1초를 제외하면 88건 모두 측정할 수 있다. 판정은 두 번째 값에 적용했으며 초과 목록은 같다. AI 회전, 충돌, 경사는 제외했다. 무기나 상체 전환과 별개다.',[['data/gait_steady.csv','정속 CSV'],['data/gait_bones.csv','뼈별 기록'],['data/gait_notes.md','측정법']],table(['적','ID','모델','상황','동작','기준점','이동 u/s','0.25초 제외 cm/s','1초 제외 cm/s','목표 cm/s'],db.gait,x=>x[8]>x[9]));
+ if(i===2)display('실무기 장착 9개 모델의 전환 52건','여러 시점에서 전환하고 0.10초 동안 무기 방향이 가장 빠르게 바뀌는 구간을 쟀다. 비교선은 400°/s와 각 동작 자체 속도의 102% 중 큰 값이다. 도호의 이동 중 손 무기와 광부의 달리기는 실제 노출과 구분했다. 산적과 부적사의 기존 결정은 유지했다. 강제 재생에서 초과하더라도 실전 빈도를 따로 확인해야 한다.',[['transitions.csv','전환 CSV'],['data/doho_seam.json','도호 평타 순환'],['data/gwisae_seam.json','귀새 평타 순환']],table(['이름','모델','전환','최대 °/s','비교선 °/s','값','해석'],db.gear,x=>x[6]==='기준 초과'));
+ if(i===3)display('도호·귀새 액티브 34종과 공용 경로','현재 액티브 32종은 동작 파일을 찾았다. 축지법과 그림 속 숨기는 코드 연출이다. 귀새의 공용 귀환부와 가방 벽력부는 기본 cast 클립이 없어 몸동작을 생략할 수 있다. 효과 실패를 뜻하지는 않는다. 이 표는 코드 연결을 따졌고, 실제 플레이 검사는 마지막 탭에 따로 정리했다.',[['data/spell_routes.csv','근거와 연결표'],['doho_v5.md','도호 전투 검사'],['windup.csv','적 기본 선딜 계산표']],table(['몸','이름','ID','동작','판정','참고'],db.skills,x=>x[4]==='클립 없음'));
+ if(i===4)display('파일 없이 움직이는 7개 모델','부유 다섯 모델은 대기 1초와 이동 2초 동안 모델 뿌리의 높이 범위를 쟀다. 이무기와 먹지네는 게임 시나리오에서 몸통 마디와 꼬리 추종을 확인했다.',[['data/live.json','실측 원본'],['raw/scenarios_final.log','게임 검사']],table(['이름','모델','구동 방식','높이 변화 / 검사'],db.code));
+ if(i===5)display('39장, 1,641프레임','실제 해상도와 선언된 격자가 모두 일치한다. 구미호 이름과 보 글자 이펙트는 0번 칸이 투명하다. 두 이름 연출에는 같은 프레임을 유지하는 구간이 있다. 시작 지연이나 글자 유지일 수 있어 결함으로 집계하지 않았다. 화풍과 움직임의 자연스러움은 이 검사에서 제외했다.',[['data/sprites.json','전체 프레임 검사']],table(['구분','시트','프레임','서로 다른 칸','투명한 칸 번호','직전 칸과 동일'],db.sprites,x=>x[4]!=='—'||x[5]>0));
+ if(i===6)display('게임 시나리오 16개 통과','점검 도중 다른 변경이 합쳐져 각시귀신 시험에서 조명 함수 호출이 일시 실패했다. 현재 본진에서 재실행한 묶음은 전체 통과했다. 아래 결과는 기능 검사다. 접지나 동작의 완성도는 별개의 판정이다.',[['raw/scenarios_final.log','최종 로그'],['raw/e2e_named_gaksi.log','최초 오류'],['data/source_inventory.json','대조 근거'],['data/blender_summary.json','원본 GLB'],['raw/scan.log','실제 재생 목록'],['enemy.md','적 기본 동작'],['README.md','범위와 재현법']],'<article><h3>범위</h3><p>원본 GLB 40개 안의 동작 304개를 Blender로 검사했다. 몸을 공유하는 정의를 나눠 세면 406건이다. 동명 덮어쓰기 20건과 추가 49건을 반영한 최종 455건이 Godot 목록과 일치한다. 모델 4개의 직접 참조는 확인하지 못했고, 보관 동작 4건도 검사에 포함했다.</p><h3>검사 방법</h3><p>실제 뼈와 스킨을 60Hz로 읽고 타격 시점과 특정 접지 구간을 더해 76,779표본을 검사했다. 154개 반복은 실제 경계를 넘어 재생했다. 옷·머리카락 물리가 있는 도호와 귀새의 54개 동작은 물리를 켜고 끈 두 판을 따로 돌렸다. 모든 클립에서 5장면을 찍고 이상 후보는 눈으로 추가 확인했다.</p><h3>판정 한계</h3><p>스킨 정점의 주 영향 뼈를 기준으로 부위를 나눴다. 카메라 밖에서 가려지는 부분, 동작 사이의 모든 조합, 절차적 셰이더의 매 프레임은 보증하지 않는다. 자료관에는 이번 변경과 무관한 경로·해시 불일치 111건이 기존과 동일하게 남는다.</p></article>'+table(['시나리오','결과','검사 수'],db.tests));
+}
+tabs.innerHTML=nav.map(n=>'<button type="button">'+n+'</button>').join('');
+tabs.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>page(i));update();page(0);
+</script></body></html>

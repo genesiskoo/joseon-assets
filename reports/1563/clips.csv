@@ -1,0 +1,456 @@
+﻿모델,동작,표시명,구분,기본 매핑,출처,길이 초,표본,타격 기준 초,타격 왼손 cm,타격 오른손 cm,몸 최저 cm,몸 최저점의 최대 cm,발 최저 cm,발 최저점의 최대 cm,반복 경계 최대 각도,해당 뼈,경계 위치 변화 최대 cm,단독 변 늘어남 px,실제 옷 물리 px,변의 양 끝 뼈,최대 시각 초,관찰 내용,설명,사진
+dueoksini,slam,두억시니,적,,glb,2.4,170,1.2,25.4421,-18.8284,-39.8372,-4.1737,-11.6693,-4.1737,,,,38.8595,,Spine / Spine,0.9667,오른주먹이 바닥에 잠김,"피해 순간인 1.20초에 오른주먹 표면이 18.83cm, 1.25초에 39.84cm 잠긴다. 손목 쪽까지 잘려 보인다. 야차처럼 타격 시각을 유지하고 주먹 표면과 팔꿈치 궤적을 먼저 맞출 대상이다.",shots/dueoksini__slam.jpg
+gaksi_gwisin,idle,각시귀신,적,대기,glb,3.9583,238,,,,-0.8591,-0.6295,-0.8591,-0.6295,77.48,mixamorig_RightForeArm,37.11,6.629,,mixamorig_RightForeArm / mixamorig_RightUpLeg,1.1667,대기 반복에서 오른팔이 튐,두 번째 사진에서 세 번째로 넘어갈 때 손이 허벅지 옆에서 허리 앞으로 간다. 실제 재생 경계의 오른쪽 아래팔 변화는 77.48°다. 마지막 자세와 처음 자세 사이에 동작을 이어 줄 필요가 있다.,shots/gaksi_gwisin__idle.jpg
+boss_bulgasari,nose,불가살이,적,,glb,1.15,71,0.7,,,-60.8906,0.0391,-16.6277,0.0391,,,,18.5197,,FR_Low / FR_Low,0.8833,공격 직후 머리와 가슴이 바닥에 잘림,타격은 0.70초다. 0.87초에 가슴 뼈의 영향을 가장 크게 받는 정점이 바닥 아래 60.89cm까지 내려간다. 마지막 두 장에서 머리가 가려진다. 내려치는 힘을 유지하면서 타격 뒤 숙임과 앞발 지지를 점검할 대상이다.,shots/boss_bulgasari__nose.jpg
+hollin_mudang,run,홀린 무녀,적,달리기,glb,1.25,75,,,,-0.8361,9.9228,-0.8361,9.9228,25.89,mixamorig_RightArm,29.16,20.5909,,mixamorig_RightUpLeg / mixamorig_RightUpLeg,0.7833,추격 중 미끄럼과 반복 경계,평지 정속 추격에서 발목 수평 속력은 83.61cm/s다. 마지막 자세에서 첫 자세로 넘어갈 때 팔과 다리가 함께 튄다. 의녀귀·각시귀신의 달리기에도 비슷한 경계가 있다.,shots/hollin_mudang__run.jpg
+gumiho_y2,run,구미호 · 전투형,보스 교체,달리기,glb,1.167,71,,,,-1.5613,12.6704,-1.5613,12.6704,8.24,mixamorig_LeftHand,17.56,8.5395,,mixamorig_Spine2 / mixamorig_Spine1,0.3333,전투형의 발 디딤,실제 전투형에서 추격 중 75.28cm/s다. 옆 방향 성분도 크므로 보폭만 조정하면 남을 수 있다. 교체 전 사람 탈은 전투 추격에서 제외했다.,shots/gumiho_y2__run.jpg
+gaksi_gwisin,walk,각시귀신,적,걷기,glb,2.3333,140,,,,-0.3882,2.4464,-0.3882,2.4464,1.81,mixamorig_LeftArm,4.09,6.0596,,mixamorig_RightForeArm / mixamorig_RightUpLeg,1.45,추격 때 걷기 배율이 상한에 닿음,기본 추격 2.80u/s가 달리기 전환점 2.87u/s보다 낮다. 걷기 1.8배로 움직여 발목이 73.83cm/s 밀린다. 배율로만 추정한 47.8cm/s보다 크다.,shots/gaksi_gwisin__walk.jpg
+uinyeogwi,idle,의녀귀,적,대기,glb,3.9583,238,,,,-1.5469,-1.4941,-1.5469,-1.4941,33.92,mixamorig_RightForeArm,28.23,1.7605,,mixamorig_RightShoulder / mixamorig_RightArm,2.7167,대기 반복에서 손 위치가 바뀜,오른쪽 아래팔이 한 틱에 33.92° 돌아 손이 허벅지 옆에서 배 앞으로 튄다. 반복 전후를 우선 비교한다.,shots/uinyeogwi__idle.jpg
+uinyeogwi,run,의녀귀,적,달리기,glb,1.25,75,,,,-1.4975,9.7231,-1.4975,9.7231,25.89,mixamorig_RightArm,28.97,6.3914,,mixamorig_RightUpLeg / mixamorig_LeftUpLeg,0.1667,달리기 경계와 발 미끄럼,추격 중 발목 수평 속력 56.52cm/s. 마지막과 첫 자세 사이에서 상체와 발 위치가 변한다.,shots/uinyeogwi__run.jpg
+spider,die,묵은거미,적,죽기,glb,1.2,73,,,,-30.517,6.2354,-1.3957,6.2354,,,,57.6896,,Leg5_Low / Head,1.2,머리와 다리 사이의 검은 삼각형,뒤 세 장에서 머리와 다리 사이가 막처럼 이어져 보인다. 가장 늘어난 변의 양 끝은 머리와 다리 뼈에 걸쳐 있다. 메시 연결과 가중치를 함께 살펴야 한다.,shots/spider__die.jpg
+spider,attack,묵은거미,적,기본 공격,glb,0.5,32,0.225,,,0.0196,3.9779,0.0196,3.9779,,,,33.7387,,Leg5_Low / Head,0.3,공격 중에도 다리 사이가 이어짐,화면 오른쪽 다리의 검은 면을 확인한다. 사망 동작과 같은 원인인지 추가 확인이 필요하다.,shots/spider__attack.jpg
+dueoksini,attack,두억시니,적,기본 공격,glb,1.0,86,0.6,-4.7506,73.4885,-10.0855,13.4108,4.5107,13.4108,,,,33.424,,LeftArm / Hips,0.2,일반 내려찍기의 왼주먹,"피해 순간 4.75cm, 직후 0.10초 동안 최대 7.69cm 잠긴다. 강타보다 작고 반대팔에 가린다. 훅은 땅을 찍는 공격에서 제외했다.",shots/dueoksini__attack.jpg
+gaksi_gwisin,run,각시귀신,적,달리기,glb,1.25,75,,,,-1.3513,9.2607,-1.3513,9.2607,25.89,mixamorig_RightArm,28.03,15.5488,,mixamorig_RightForeArm / mixamorig_RightUpLeg,0.75,달리기 경계의 팔과 발,같은 계열의 다른 둘과 같은 경계 변화가 있다. 일반 추격에는 걷기를 쓰므로 걷기 미끄럼과 분리해서 본다.,shots/gaksi_gwisin__run.jpg
+hollin_mudang,idle,홀린 무녀,적,대기,glb,3.9583,238,,,,-1.1387,-0.5686,-1.1387,-0.5686,10.75,mixamorig_LeftUpLeg,4.68,13.9246,,mixamorig_RightLeg / mixamorig_RightLeg,2.0833,대기 반복의 허벅지 각도,왼쪽 허벅지가 반복 경계에서 10.75° 변한다. 치마에 가려 화면 영향은 작다.,shots/hollin_mudang__idle.jpg
+dokkaebi,walk,도깨비,연결 미확인,걷기,glb,4.9583,298,,,,-14.8452,-1.839,-14.8452,-1.839,17.24,mixamorig_RightUpLeg,52.6,5.2552,,mixamorig_RightArm / mixamorig_Hips,4.0333,걷기 반복에서 팔과 발 위치가 바뀜,현재 직접 연결을 찾지 못한 모델이다. 실제 투입 전에 확인한다.,shots/dokkaebi__walk.jpg
+paper_soldier,run,종이병사,소환·분신,달리기,glb,0.5833,35,,,,-2.5149,7.7087,-2.5149,7.7087,12.82,mixamorig_LeftArm,9.65,6.3725,,mixamorig_Spine1 / mixamorig_RightArm,0.0667,따라오다 멈출 때 무기 방향 전환,"달리기에서 대기로 바뀌는 0.10초 쓸기 1,234°/s로 비교선 1,134°/s를 넘는다. 사진은 단독 달리기이며 전환은 별도 탐침 수치다.",shots/paper_soldier__run.jpg
+hollin_yeogung_spear,run,홀린 여창,적,달리기,glb,0.6334,39,,,,-4.0447,9.2612,-4.0447,9.2612,16.87,RightFoot,9.42,22.8761,,Hips / Hips,0.5833,여창의 걷기에서 달리기 전환,"창 방향 쓸기 최대 1,317°/s, 비교선 798°/s. 추격 중 디딤 15.18cm/s도 기존 허용 15cm/s 부근이다. 강제 전환값과 플레이 빈도를 분리한다.",shots/hollin_yeogung_spear__run.jpg
+yacha,attack,야차,적,기본 공격,res,0.95,83,0.5,-0.013,0.1291,-9.1391,0.3386,-9.1391,0.3386,,,,24.641,,RightUpLeg / RightUpLeg,0.5333,야차 보정판 대조,"피해 순간 왼손 −0.013cm, 오른손 +0.129cm. 타격부터 0.10초 동안 240Hz 25표본에서 최대 절대 오차 0.217cm로 허용 1.5cm 안에 있다. 검은 야차도 같은 모델을 쓴다.",shots/yacha__attack.jpg
+gaksi_gwisin,attack,각시귀신,적,기본 공격,glb,0.7,44,0.35,111.5805,93.6763,-2.8378,-0.5243,-2.8378,-0.5243,,,,13.378,,mixamorig_RightForeArm / mixamorig_RightUpLeg,0.4167,,,shots/gaksi_gwisin__attack.jpg
+gaksi_gwisin,cast,각시귀신,적,,glb,2.9583,179,,,,-0.9196,-0.0584,-0.9196,-0.0584,,,,10.9644,,mixamorig_RightForeArm / mixamorig_RightUpLeg,0.8667,,,shots/gaksi_gwisin__cast.jpg
+gaksi_gwisin,die,각시귀신,적,,glb,2.9583,179,,,,-33.9819,-19.9303,-0.9734,6.0038,,,,14.3014,,mixamorig_RightForeArm / mixamorig_RightUpLeg,2.9667,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/gaksi_gwisin__die.jpg
+gaksi_gwisin,fall,각시귀신,적,죽기,glb,3.0,181,,,,-24.9417,3.9794,-1.036,37.1964,,,,17.5619,,mixamorig_RightForeArm / mixamorig_RightUpLeg,1.4667,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/gaksi_gwisin__fall.jpg
+gaksi_gwisin,hit_ai2,각시귀신,적,,glb,1.9583,119,,,,-1.6311,-0.5389,-1.6311,-0.5389,,,,12.924,,mixamorig_RightForeArm / mixamorig_RightUpLeg,1.3333,,,shots/gaksi_gwisin__hit_ai2.jpg
+gaksi_gwisin,hit_to_body_01,각시귀신,적,,glb,1.2917,79,,,,0.9885,1.744,0.9885,1.744,,,,8.2619,,mixamorig_RightForeArm / mixamorig_RightUpLeg,1.3,,,shots/gaksi_gwisin__hit_to_body_01.jpg
+gaksi_gwisin,hit_to_body_02,각시귀신,적,피격,glb,1.7083,104,,,,0.8326,4.4567,0.8326,4.4567,,,,8.5458,,mixamorig_RightForeArm / mixamorig_RightUpLeg,0.3333,,,shots/gaksi_gwisin__hit_to_body_02.jpg
+gaksi_gwisin,hit_to_head,각시귀신,적,,glb,1.8333,111,,,,1.8738,3.9601,1.8738,3.9601,,,,8.2619,,mixamorig_RightForeArm / mixamorig_RightUpLeg,0.0,,,shots/gaksi_gwisin__hit_to_head.jpg
+gaksi_gwisin,hit_to_side,각시귀신,적,,glb,1.25,76,,,,1.0865,2.2199,1.0865,2.2199,,,,8.2619,,mixamorig_RightForeArm / mixamorig_RightUpLeg,1.25,,,shots/gaksi_gwisin__hit_to_side.jpg
+gaksi_gwisin,hit_v1,각시귀신,적,,glb,0.9583,59,,,,-1.4987,-0.4139,-1.4987,-0.4139,,,,2.7151,,mixamorig_RightForeArm / mixamorig_RightUpLeg,0.4667,,,shots/gaksi_gwisin__hit_v1.jpg
+gaksi_gwisin,idle_preset,각시귀신,적,,glb,15.3333,921,,,,0.0002,0.253,0.0002,0.253,,,,3.4544,,mixamorig_RightForeArm / mixamorig_RightUpLeg,5.0,,,shots/gaksi_gwisin__idle_preset.jpg
+gaksi_gwisin,slash,각시귀신,적,,glb,6.5833,396,,,,-0.7199,0.275,-0.7199,0.275,,,,25.8568,,mixamorig_RightForeArm / mixamorig_RightUpLeg,1.8833,,,shots/gaksi_gwisin__slash.jpg
+gapdol,idle,갑돌,NPC,대기,glb,15.3333,920,,,,0.019,0.3687,0.019,0.3687,0.18,mixamorig_LeftLeg,0.15,2.2181,,mixamorig_LeftLeg / mixamorig_LeftUpLeg,9.2833,,,shots/gapdol__idle.jpg
+gapdol,walk,갑돌,NPC,걷기,glb,2.3333,140,,,,-0.2353,2.685,-0.2353,2.685,1.81,mixamorig_LeftArm,4.27,3.3907,,mixamorig_LeftLeg / mixamorig_LeftUpLeg,1.6667,,,shots/gapdol__walk.jpg
+geomi_sinbu,attack,거미 신부,적,기본 공격,glb,0.75,47,0.3375,,,-0.0009,1.1715,-0.0009,1.1715,,,,14.4546,,ArmLow / Root,0.3667,,,shots/geomi_sinbu__attack.jpg
+geomi_sinbu,die,거미 신부,적,죽기,glb,1.2,73,,,,-16.5907,3.8719,-16.5907,3.8719,,,,20.2069,,Abdomen / Leg7_Up,1.2,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/geomi_sinbu__die.jpg
+geomi_sinbu,hit,거미 신부,적,피격,glb,0.3,19,,,,-0.0623,0.0006,-0.0623,0.0006,,,,8.9526,,Pelvis / Leg4_Low,0.0667,,,shots/geomi_sinbu__hit.jpg
+geomi_sinbu,idle,거미 신부,적,대기,glb,2.4,144,,,,-0.1028,0.6857,-0.1028,0.6857,0.69,Hand,0.33,3.8852,,Leg4_Low / Pelvis,1.7667,,,shots/geomi_sinbu__idle.jpg
+geomi_sinbu,run,거미 신부,적,달리기,glb,0.3,18,,,,-0.1961,4.9129,-0.1961,4.9129,21.36,Leg3_Up,8.2,13.421,,Leg4_Low / Pelvis,0.2,,,shots/geomi_sinbu__run.jpg
+geomi_sinbu,walk,거미 신부,적,걷기,glb,0.5,30,,,,-0.0951,0.678,-0.0951,0.678,18.79,Leg4_Low,5.77,8.6697,,Leg2_Low / Pelvis,0.4,,,shots/geomi_sinbu__walk.jpg
+gumiho_h2,demon_idle,구미호 · H2,연결 미확인,,glb,4.9583,299,,,,-0.8422,-0.6924,-0.8422,-0.6924,,,,1.3443,,mixamorig_RightUpLeg / mixamorig_RightLeg,0.8667,,현재 정적 연결에서 따로 분류한 자료다. 플레이 결함으로 집계하지 않았다.,shots/gumiho_h2__demon_idle.jpg
+gumiho_h2,die,구미호 · H2,연결 미확인,죽기,glb,3.0,181,,,,-11.5362,4.9371,2.9088,14.5906,,,,36.2947,,mixamorig_RightLeg / mixamorig_LeftLeg,0.0667,,현재 정적 연결에서 따로 분류한 자료다. 플레이 결함으로 집계하지 않았다.,shots/gumiho_h2__die.jpg
+gumiho_h2,hit,구미호 · H2,연결 미확인,피격,glb,0.3,19,,,,1.959,2.8616,1.959,2.8616,,,,12.6456,,mixamorig_RightLeg / mixamorig_LeftLeg,0.1,,현재 정적 연결에서 따로 분류한 자료다. 플레이 결함으로 집계하지 않았다.,shots/gumiho_h2__hit.jpg
+gumiho_h2,idle,구미호 · H2,연결 미확인,대기,glb,15.3333,920,,,,-0.0238,0.2331,-0.0238,0.2331,0.18,mixamorig_LeftLeg,0.14,2.0133,,mixamorig_LeftUpLeg / mixamorig_LeftUpLeg,11.6,,현재 정적 연결에서 따로 분류한 자료다. 플레이 결함으로 집계하지 않았다.,shots/gumiho_h2__idle.jpg
+gumiho_h2,offer,구미호 · H2,연결 미확인,,glb,4.9583,299,,,,-1.2844,-1.0017,-1.2844,-1.0017,,,,3.4809,,mixamorig_Spine1 / mixamorig_RightArm,4.6,,현재 정적 연결에서 따로 분류한 자료다. 플레이 결함으로 집계하지 않았다.,shots/gumiho_h2__offer.jpg
+gumiho_h2,pour,구미호 · H2,연결 미확인,,glb,4.9583,299,,,,-0.7962,-0.3204,-0.7962,-0.3204,,,,4.5544,,mixamorig_RightLeg / mixamorig_LeftLeg,2.3667,,현재 정적 연결에서 따로 분류한 자료다. 플레이 결함으로 집계하지 않았다.,shots/gumiho_h2__pour.jpg
+gumiho_h2,talk,구미호 · H2,연결 미확인,,glb,4.9583,299,,,,-1.335,-0.4563,-1.335,-0.4563,,,,2.1203,,mixamorig_LeftArm / mixamorig_LeftForeArm,4.2,,현재 정적 연결에서 따로 분류한 자료다. 플레이 결함으로 집계하지 않았다.,shots/gumiho_h2__talk.jpg
+gumiho_h2,walk,구미호 · H2,연결 미확인,걷기,glb,2.3333,140,,,,-0.3192,1.1331,-0.3192,1.1331,1.81,mixamorig_LeftArm,4.24,21.6948,,mixamorig_RightLeg / mixamorig_LeftLeg,1.4667,,현재 정적 연결에서 따로 분류한 자료다. 플레이 결함으로 집계하지 않았다.,shots/gumiho_h2__walk.jpg
+gumiho_y1,attack,구미호 · Y1,연결 미확인,기본 공격,glb,0.5,32,0.3,,,-1.9377,-0.0075,-1.9377,-0.0075,,,,12.7532,,FR_Low / FR_Low,0.3,,현재 정적 연결에서 따로 분류한 자료다. 플레이 결함으로 집계하지 않았다.,shots/gumiho_y1__attack.jpg
+gumiho_y1,die,구미호 · Y1,연결 미확인,죽기,glb,1.2,73,,,,-26.6359,-0.0136,-26.6359,-0.0136,,,,19.288,,BR_Low / FR_Low,0.8,,현재 정적 연결에서 따로 분류한 자료다. 플레이 결함으로 집계하지 않았다.,shots/gumiho_y1__die.jpg
+gumiho_y1,hit,구미호 · Y1,연결 미확인,피격,glb,0.3,19,,,,-0.6033,0.0778,-0.6033,0.0778,,,,7.5855,,FL_Up / Hips,0.0667,,현재 정적 연결에서 따로 분류한 자료다. 플레이 결함으로 집계하지 않았다.,shots/gumiho_y1__hit.jpg
+gumiho_y1,idle,구미호 · Y1,연결 미확인,대기,glb,2.2,132,,,,-0.1308,0.0576,-0.1308,0.0576,0.78,Tail1,0.21,3.5483,,FR_Low / Tail2,1.9,,현재 정적 연결에서 따로 분류한 자료다. 플레이 결함으로 집계하지 않았다.,shots/gumiho_y1__idle.jpg
+gumiho_y1,pounce,구미호 · Y1,연결 미확인,,glb,0.6,37,,,,-0.5181,51.3926,-0.5181,51.3926,,,,24.9359,,BR_Low / FR_Low,0.5667,,현재 정적 연결에서 따로 분류한 자료다. 플레이 결함으로 집계하지 않았다.,shots/gumiho_y1__pounce.jpg
+gumiho_y1,pounce_air,구미호 · Y1,연결 미확인,,glb,0.4,24,,,,49.9641,52.8789,49.9641,52.8789,2.21,FL_Up,1.86,25.3258,,BR_Low / FR_Low,0.2667,,현재 정적 연결에서 따로 분류한 자료다. 플레이 결함으로 집계하지 않았다.,shots/gumiho_y1__pounce_air.jpg
+gumiho_y1,pounce_land,구미호 · Y1,연결 미확인,,glb,0.25,16,,,,-0.5169,51.3901,-0.5169,51.3901,,,,29.6574,,BR_Low / FR_Low,0.0333,,현재 정적 연결에서 따로 분류한 자료다. 플레이 결함으로 집계하지 않았다.,shots/gumiho_y1__pounce_land.jpg
+gumiho_y1,run,구미호 · Y1,연결 미확인,달리기,glb,0.55,33,,,,-1.4676,22.4706,-1.4676,22.4706,19.03,BL_Low,21.66,38.8105,,BL_Low / BL_Low,0.1667,,현재 정적 연결에서 따로 분류한 자료다. 플레이 결함으로 집계하지 않았다.,shots/gumiho_y1__run.jpg
+gumiho_y1,walk,구미호 · Y1,연결 미확인,걷기,glb,0.85,51,,,,-0.1595,0.212,-0.1595,0.212,6.83,BL_Low,10.14,34.2162,,FL_Low / FR_Low,0.6,,현재 정적 연결에서 따로 분류한 자료다. 플레이 결함으로 집계하지 않았다.,shots/gumiho_y1__walk.jpg
+boss_gumiho,demon_idle,구미호 · 사람 탈,적,,glb,4.9583,299,,,,-0.8422,-0.6924,-0.8422,-0.6924,,,,1.3443,,mixamorig_RightUpLeg / mixamorig_RightLeg,0.8667,,,shots/boss_gumiho__demon_idle.jpg
+boss_gumiho,die,구미호 · 사람 탈,적,죽기,glb,3.0,181,,,,-11.5362,4.9371,2.9088,14.5906,,,,36.2947,,mixamorig_RightLeg / mixamorig_LeftLeg,0.0667,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/boss_gumiho__die.jpg
+boss_gumiho,hit,구미호 · 사람 탈,적,피격,glb,0.3,19,,,,1.959,2.8616,1.959,2.8616,,,,12.6456,,mixamorig_RightLeg / mixamorig_LeftLeg,0.1,,,shots/boss_gumiho__hit.jpg
+boss_gumiho,idle,구미호 · 사람 탈,적,대기,glb,15.3333,920,,,,-0.0238,0.2331,-0.0238,0.2331,0.18,mixamorig_LeftLeg,0.14,2.0133,,mixamorig_LeftUpLeg / mixamorig_LeftUpLeg,11.6,,,shots/boss_gumiho__idle.jpg
+boss_gumiho,offer,구미호 · 사람 탈,적,,glb,4.9583,299,,,,-1.2844,-1.0017,-1.2844,-1.0017,,,,3.4809,,mixamorig_Spine1 / mixamorig_RightArm,4.6,,,shots/boss_gumiho__offer.jpg
+boss_gumiho,pour,구미호 · 사람 탈,적,,glb,4.9583,299,,,,-0.7962,-0.3204,-0.7962,-0.3204,,,,4.5544,,mixamorig_RightLeg / mixamorig_LeftLeg,2.3667,,,shots/boss_gumiho__pour.jpg
+boss_gumiho,talk,구미호 · 사람 탈,적,,glb,4.9583,299,,,,-1.335,-0.4563,-1.335,-0.4563,,,,2.1203,,mixamorig_LeftArm / mixamorig_LeftForeArm,4.2,,,shots/boss_gumiho__talk.jpg
+boss_gumiho,walk,구미호 · 사람 탈,적,걷기,glb,2.3333,140,,,,-0.3192,1.1331,-0.3192,1.1331,1.81,mixamorig_LeftArm,4.24,21.6948,,mixamorig_RightLeg / mixamorig_LeftLeg,1.4667,,전투 전에 교체되는 몸이다. 전투 중 쫓는 속도는 Y2로 검증했다.,shots/boss_gumiho__walk.jpg
+gumiho_y2,attack,구미호 · 전투형,보스 교체,기본 공격,res,2.6667,162,1.2,309.1208,259.4965,-7.6982,-1.0971,-7.6982,-1.0971,,,,17.3044,,mixamorig_LeftUpLeg / mixamorig_LeftUpLeg,1.2333,,,shots/gumiho_y2__attack.jpg
+gumiho_y2,die,구미호 · 전투형,보스 교체,죽기,res,4.6,277,,,,-25.1824,29.3321,-10.4268,99.5962,,,,14.424,,mixamorig_LeftUpLeg / mixamorig_LeftUpLeg,2.3,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/gumiho_y2__die.jpg
+gumiho_y2,hit,구미호 · 전투형,보스 교체,피격,glb,1.6,97,,,,-1.3387,1.3381,-1.3387,1.3381,,,,12.7967,,mixamorig_Spine1 / mixamorig_LeftArm,0.3333,,,shots/gumiho_y2__hit.jpg
+gumiho_y2,idle,구미호 · 전투형,보스 교체,대기,glb,2.866,172,,,,-1.1947,-1.0811,-1.1947,-1.0811,0.04,mixamorig_LeftUpLeg,0.06,5.1789,,mixamorig_LeftUpLeg / mixamorig_LeftUpLeg,1.8667,,,shots/gumiho_y2__idle.jpg
+gumiho_y2,leap,구미호 · 전투형,보스 교체,,res,3.7,223,,,,-14.7288,380.3678,-14.7288,490.1642,,,,19.8607,,mixamorig_LeftUpLeg / mixamorig_LeftUpLeg,1.5667,,,shots/gumiho_y2__leap.jpg
+gumiho_y2,roar,구미호 · 전투형,보스 교체,,res,4.6667,281,,,,-7.6614,-3.6641,-7.6614,-3.6641,,,,12.5288,,mixamorig_Spine1 / mixamorig_LeftArm,2.8,,,shots/gumiho_y2__roar.jpg
+gumiho_y2,walk,구미호 · 전투형,보스 교체,걷기,glb,2.3333,140,,,,-1.071,5.9403,-1.071,5.9403,1.81,mixamorig_LeftArm,8.64,6.985,,mixamorig_LeftUpLeg / mixamorig_LeftUpLeg,2.0333,,,shots/gumiho_y2__walk.jpg
+agwi,attack,굶주린 아귀,적,기본 공격,glb,0.673,43,0.3998,34.1382,46.3727,-3.163,2.914,-3.163,2.914,,,,13.1717,,RightUpLeg / RightUpLeg,0.3833,,,shots/agwi__attack.jpg
+agwi,die,굶주린 아귀,적,죽기,glb,3.0,181,,,,-7.0298,3.8971,-2.0886,8.0088,,,,12.6927,,RightUpLeg / RightUpLeg,0.1,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/agwi__die.jpg
+agwi,eat,굶주린 아귀,적,,glb,2.7,163,,,,-2.3494,2.4705,1.3473,2.4705,,,,14.5328,,RightUpLeg / RightUpLeg,0.9333,,,shots/agwi__eat.jpg
+agwi,hit,굶주린 아귀,적,피격,glb,0.3,19,,,,1.2172,1.6913,1.2172,1.6913,,,,12.4692,,RightUpLeg / RightUpLeg,0.0167,,,shots/agwi__hit.jpg
+agwi,idle,굶주린 아귀,적,대기,glb,1.3,78,,,,-1.1262,-0.1455,-1.1262,-0.1455,0.21,Hips,0.12,12.4775,,RightUpLeg / RightUpLeg,0.9833,,,shots/agwi__idle.jpg
+agwi,run,굶주린 아귀,적,달리기,glb,0.6334,39,,,,-4.3039,8.067,-4.3039,8.067,16.66,RightFoot,10.28,12.9618,,RightUpLeg / RightUpLeg,0.2833,,,shots/agwi__run.jpg
+agwi,walk,굶주린 아귀,적,걷기,glb,1.0334,63,,,,-2.7302,0.8493,-2.7302,0.8493,7.15,LeftLeg,5.29,12.4831,,RightUpLeg / RightUpLeg,0.3,,,shots/agwi__walk.jpg
+gwisae,attack,귀새,주인공,기본 공격,res,0.55,35,0.1072,97.9633,114.1442,-0.743,0.2559,-0.743,0.2559,,,,12.2302,12.15,mixamorig_RightUpLeg / mixamorig_RightUpLeg,0.0833,,,shots/gwisae__attack.jpg
+gwisae,attack2,귀새,주인공,,res,0.55,35,0.0891,103.5038,94.8285,-0.5884,-0.0535,-0.5884,-0.0535,,,,10.4035,8.93,Pony1 / mixamorig_Neck,0.05,,,shots/gwisae__attack2.jpg
+gwisae,die,귀새,주인공,죽기,glb,1.35,82,,,,-4.3738,8.7569,-0.5499,37.001,,,,17.2186,17.22,mixamorig_LeftUpLeg / mixamorig_LeftUpLeg,0.8167,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/gwisae__die.jpg
+gwisae,hit,귀새,주인공,피격,glb,0.3,19,,,,-0.2671,0.3636,-0.2671,0.3636,,,,10.2718,7.48,mixamorig_LeftUpLeg / mixamorig_LeftUpLeg,0.0,,,shots/gwisae__hit.jpg
+gwisae,idle,귀새,주인공,대기,glb,7.6667,460,,,,-0.4118,0.3151,-0.4118,0.3151,0.06,mixamorig_RightHandPinky1,0.04,2.7159,2.89,mixamorig_Neck / Pony2,2.75,,,shots/gwisae__idle.jpg
+gwisae,mask_swap,귀새,주인공,,glb,0.6,38,0.2167,136.7943,83.754,-1.3128,-0.8767,-1.3128,-0.8767,,,,12.3525,12.35,mixamorig_LeftUpLeg / mixamorig_LeftUpLeg,0.2833,,,shots/gwisae__mask_swap.jpg
+gwisae,run,귀새,주인공,달리기,glb,0.6333,38,,,,-1.2862,7.328,-1.2862,7.328,0.4,mixamorig_LeftArm,0.26,9.8039,9.65,mixamorig_LeftUpLeg / mixamorig_LeftUpLeg,0.05,,,shots/gwisae__run.jpg
+gwisae,skill_finisher,귀새,주인공,,res,0.9,56,0.2833,77.5996,75.1958,-0.4629,0.84,-0.4629,0.84,,,,13.3568,13.36,mixamorig_RightUpLeg / mixamorig_RightUpLeg,0.1833,,,shots/gwisae__skill_finisher.jpg
+gwisae,skill_heavy,귀새,주인공,,res,0.75,47,0.2513,87.7399,86.1789,-0.4243,0.1418,-0.4243,0.1418,,,,11.8928,11.89,mixamorig_LeftUpLeg / mixamorig_LeftUpLeg,0.2167,,,shots/gwisae__skill_heavy.jpg
+gwisae,skill_kkekki,귀새,주인공,,glb,0.6,38,0.0972,86.1139,96.4369,-1.58,-0.3561,-1.58,-0.3561,,,,12.7928,12.79,mixamorig_RightUpLeg / mixamorig_LeftUpLeg,0.15,,,shots/gwisae__skill_kkekki.jpg
+gwisae,skill_leap_strike,귀새,주인공,,glb,0.6,38,0.3334,175.1787,121.5994,-1.0995,84.2257,-1.0995,84.2257,,,,13.6072,13.61,mixamorig_LeftUpLeg / mixamorig_LeftUpLeg,0.3667,,,shots/gwisae__skill_leap_strike.jpg
+gwisae,skill_lunge,귀새,보관,,res,0.9,56,0.225,116.7255,109.6003,-0.7689,2.2815,-0.7689,2.2815,,,,13.2353,13.31,mixamorig_Neck / Pony2,0.9,,현재 정적 연결에서 따로 분류한 자료다. 플레이 결함으로 집계하지 않았다.,shots/gwisae__skill_lunge.jpg
+gwisae,skill_net,귀새,주인공,,res,0.55,35,0.2166,145.3338,122.4421,-0.9265,0.3419,-0.9265,0.3419,,,,13.5765,13.58,mixamorig_LeftUpLeg / mixamorig_LeftUpLeg,0.2333,,,shots/gwisae__skill_net.jpg
+gwisae,skill_roll,귀새,주인공,,res,0.6,37,,,,-20.6657,45.9212,-2.8398,104.4986,,,,20.9007,20.9,mixamorig_LeftUpLeg / mixamorig_LeftUpLeg,0.3,,낮은 정점의 주 영향 뼈는 머리카락이다. 실제 옷 물리와 구르기 자세를 함께 본다.,shots/gwisae__skill_roll.jpg
+gwisae,skill_throw,귀새,주인공,,glb,0.5,32,0.125,103.4475,89.8662,-1.0489,0.0113,-1.0489,0.0113,,,,14.9189,14.92,mixamorig_LeftUpLeg / mixamorig_LeftUpLeg,0.25,,,shots/gwisae__skill_throw.jpg
+gwisae,skill_toss,귀새,주인공,,glb,0.45,29,0.0967,108.5686,99.3551,-0.9329,-0.7256,-0.9329,-0.7256,,,,6.9399,6.94,mixamorig_LeftUpLeg / mixamorig_LeftUpLeg,0.15,,,shots/gwisae__skill_toss.jpg
+gwisae,walk,귀새,주인공,걷기,glb,1.1667,70,,,,-0.4105,0.6898,-0.4105,0.6898,0.07,mixamorig_Head,0.12,3.6475,3.65,mixamorig_RightUpLeg / mixamorig_LeftUpLeg,1.1333,,,shots/gwisae__walk.jpg
+town_woodman,dig,나무꾼,연결 미확인,,glb,16.375,984,,,,-0.6136,0.3936,-0.6136,0.3936,,,,10.3265,,mixamorig_RightUpLeg / mixamorig_LeftUpLeg,1.9333,,현재 정적 연결에서 따로 분류한 자료다. 플레이 결함으로 집계하지 않았다.,shots/town_woodman__dig.jpg
+town_woodman,idle,나무꾼,연결 미확인,대기,glb,15.3333,920,,,,-0.4401,0.2111,-0.4401,0.2111,0.18,mixamorig_LeftLeg,0.15,1.2772,,mixamorig_RightUpLeg / mixamorig_LeftUpLeg,12.5333,,현재 정적 연결에서 따로 분류한 자료다. 플레이 결함으로 집계하지 않았다.,shots/town_woodman__idle.jpg
+town_woodman,sit,나무꾼,연결 미확인,,glb,7.1667,431,,,,-1.5167,-1.2426,-1.5167,-1.2426,,,,5.5008,,mixamorig_RightArm / mixamorig_Spine1,2.7667,,현재 정적 연결에서 따로 분류한 자료다. 플레이 결함으로 집계하지 않았다.,shots/town_woodman__sit.jpg
+town_woodman,standing_relax,나무꾼,연결 미확인,,glb,17.5833,1056,,,,-0.4676,0.1505,-0.4676,0.1505,,,,1.5403,,mixamorig_RightUpLeg / mixamorig_Spine1,0.4333,,현재 정적 연결에서 따로 분류한 자료다. 플레이 결함으로 집계하지 않았다.,shots/town_woodman__standing_relax.jpg
+town_woodman,walk,나무꾼,연결 미확인,걷기,glb,2.3333,140,,,,-0.4948,0.7929,-0.4948,0.7929,1.81,mixamorig_LeftArm,4.09,2.8992,,mixamorig_RightUpLeg / mixamorig_LeftUpLeg,1.4333,,현재 정적 연결에서 따로 분류한 자료다. 플레이 결함으로 집계하지 않았다.,shots/town_woodman__walk.jpg
+town_resident_m,dig,남자 주민,NPC · 배경 주민,,glb,16.375,984,,,,0.0133,0.6454,0.0133,0.6454,,,,8.038,,mixamorig_LeftUpLeg / mixamorig_RightUpLeg,1.95,,,shots/town_resident_m__dig.jpg
+town_resident_m,idle,남자 주민,NPC · 배경 주민,대기,glb,15.3333,920,,,,0.082,0.5724,0.082,0.5724,0.18,mixamorig_LeftLeg,0.14,1.4794,,mixamorig_LeftUpLeg / mixamorig_LeftUpLeg,9.2833,,,shots/town_resident_m__idle.jpg
+town_resident_m,sit,남자 주민,NPC · 배경 주민,,glb,7.1667,431,,,,-1.3761,-0.9368,-1.3761,-0.9368,,,,3.7508,,mixamorig_Spine1 / mixamorig_Spine1,6.1667,,,shots/town_resident_m__sit.jpg
+town_resident_m,standing_relax,남자 주민,NPC · 배경 주민,,glb,17.5833,1056,,,,-0.676,0.371,-0.676,0.371,,,,1.3572,,mixamorig_Spine1 / mixamorig_Spine1,14.8,,,shots/town_resident_m__standing_relax.jpg
+town_resident_m,walk,남자 주민,NPC · 배경 주민,걷기,glb,2.3333,140,,,,-0.1841,0.6685,-0.1841,0.6685,1.81,mixamorig_LeftArm,4.35,3.0727,,mixamorig_RightUpLeg / mixamorig_RightUpLeg,0.8667,,,shots/town_resident_m__walk.jpg
+dallae,idle,달래,NPC,대기,glb,15.3333,920,,,,0.144,0.3876,0.144,0.3876,0.18,mixamorig_LeftLeg,0.1,2.8583,,mixamorig_RightLeg / mixamorig_LeftLeg,12.7,,,shots/dallae__idle.jpg
+dallae,walk,달래,NPC,걷기,glb,2.3333,140,,,,0.0214,1.1559,0.0214,1.1559,1.81,mixamorig_LeftArm,3.33,11.2856,,mixamorig_RightLeg / mixamorig_LeftLeg,0.8833,,,shots/dallae__walk.jpg
+dallae_infected,cling,달래 · 감염,적,기본 공격,glb,1.8,110,0.756,88.5735,91.0466,-0.6827,1.1692,-0.6827,1.1692,,,,11.1221,,mixamorig_LeftUpLeg / mixamorig_LeftLeg,0.8167,,,shots/dallae_infected__cling.jpg
+dallae_infected,defeat_02,달래 · 감염,적,,glb,8.4583,509,,,,0.4643,0.6988,0.4643,0.6988,,,,7.6924,,mixamorig_RightLeg / mixamorig_LeftLeg,2.0333,,,shots/dallae_infected__defeat_02.jpg
+dallae_infected,defeat_03,달래 · 감염,적,,glb,5.5417,334,,,,-10.4642,4.6169,2.8655,8.2723,,,,18.6189,,mixamorig_RightLeg / mixamorig_LeftLeg,3.8333,,,shots/dallae_infected__defeat_03.jpg
+dallae_infected,depressed,달래 · 감염,적,대기,glb,4.5833,275,,,,-0.5881,1.453,-0.5881,1.453,7.56,mixamorig_LeftForeArm,1.97,9.1979,,mixamorig_LeftUpLeg / mixamorig_LeftLeg,4.4333,,,shots/dallae_infected__depressed.jpg
+dallae_infected,hit_to_body_01,달래 · 감염,적,피격,glb,0.3,19,,,,0.3557,1.0347,0.3557,1.0347,,,,11.0048,,mixamorig_RightLeg / mixamorig_LeftLeg,0.15,,,shots/dallae_infected__hit_to_body_01.jpg
+dallae_infected,hug,달래 · 감염,적,,glb,5.5833,336,,,,-0.1352,1.4375,-0.1352,1.4375,,,,12.1016,,mixamorig_LeftUpLeg / mixamorig_LeftLeg,1.8,,,shots/dallae_infected__hug.jpg
+dallae_infected,idle,달래 · 감염,적,,glb,15.3333,921,,,,0.144,0.3876,0.144,0.3876,,,,2.8583,,mixamorig_RightLeg / mixamorig_LeftLeg,12.7,,,shots/dallae_infected__idle.jpg
+dallae_infected,jump,달래 · 감염,적,,glb,2.2083,134,,,,0.1222,23.8856,0.1222,23.8856,,,,6.4717,,mixamorig_LeftUpLeg / mixamorig_LeftLeg,2.0833,,,shots/dallae_infected__jump.jpg
+dallae_infected,kneel,달래 · 감염,적,죽기,glb,2.9583,179,,,,-16.4926,1.8398,-3.0242,1.8398,,,,16.1246,,mixamorig_RightLeg / mixamorig_LeftLeg,1.1667,,,shots/dallae_infected__kneel.jpg
+dallae_infected,run,달래 · 감염,적,달리기,glb,1.25,75,,,,-0.7327,7.0322,-0.7327,7.0322,6.61,mixamorig_RightArm,5.02,17.1034,,mixamorig_RightLeg / mixamorig_LeftLeg,0.5,,,shots/dallae_infected__run.jpg
+dallae_infected,sob,달래 · 감염,적,,glb,5.5833,336,,,,-0.4353,-0.205,-0.4353,-0.205,,,,7.7682,,mixamorig_LeftUpLeg / mixamorig_LeftLeg,1.1667,,,shots/dallae_infected__sob.jpg
+dallae_infected,walk,달래 · 감염,적,걷기,glb,2.3333,140,,,,0.0214,1.1559,0.0214,1.1559,1.81,mixamorig_LeftArm,3.29,11.2856,,mixamorig_RightLeg / mixamorig_LeftLeg,0.8833,,,shots/dallae_infected__walk.jpg
+dallae_abi,attack,달래 아비,적,,glb,3.0333,183,,,,-2.6045,0.9693,-0.5908,0.9693,,,,23.9871,,Hips / RightUpLeg,1.1333,,,shots/dallae_abi__attack.jpg
+dallae_abi,da_attack,달래 아비,적,기본 공격,res,0.85,53,0.45,94.2056,100.0943,-0.8322,0.7,-0.8322,0.7,,,,24.3238,,Hips / RightUpLeg,0.5333,,,shots/dallae_abi__da_attack.jpg
+dallae_abi,da_walk,달래 아비,적,걷기,res,0.9333,56,,,,-2.6836,0.1074,-2.6836,0.1074,5.23,RightLeg,2.5,24.8611,,Hips / LeftUpLeg,0.8,,,shots/dallae_abi__da_walk.jpg
+dallae_abi,die,달래 아비,적,,glb,3.0,181,,,,-9.401,1.3379,-9.401,1.7497,,,,24.8695,,Hips / LeftUpLeg,1.4,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/dallae_abi__die.jpg
+dallae_abi,hit,달래 아비,적,피격,glb,0.3,19,,,,0.786,1.2736,0.786,1.2736,,,,24.5319,,Hips / LeftUpLeg,0.0,,,shots/dallae_abi__hit.jpg
+dallae_abi,idle,달래 아비,적,대기,glb,1.3,78,,,,-1.8945,-0.7211,-1.8945,-0.7211,0.22,Hips,0.17,24.0002,,Hips / LeftUpLeg,1.0167,,,shots/dallae_abi__idle.jpg
+dallae_abi,pv_die,달래 아비,적,죽기,res,3.0,181,,,,-9.401,1.3378,-9.401,1.7498,,,,24.8695,,Hips / LeftUpLeg,1.4,,,shots/dallae_abi__pv_die.jpg
+dallae_abi,run,달래 아비,적,달리기,glb,0.6667,40,,,,-3.5582,8.5679,-3.5582,8.5679,0.0,,0.0,26.0259,,Hips / LeftUpLeg,0.5333,,,shots/dallae_abi__run.jpg
+dallae_abi,walk,달래 아비,적,,glb,1.0667,65,,,,-3.055,-1.4643,-3.055,-1.4643,,,,25.2963,,Hips / LeftUpLeg,0.7667,,,shots/dallae_abi__walk.jpg
+dokkaebi,idle,도깨비,연결 미확인,대기,glb,15.3333,920,,,,-4.7936,-1.6651,-4.7936,-1.5736,0.18,mixamorig_LeftLeg,0.26,2.5115,,mixamorig_LeftHandRing1 / mixamorig_LeftHandMiddle2,9.6667,,현재 정적 연결에서 따로 분류한 자료다. 플레이 결함으로 집계하지 않았다.,shots/dokkaebi__idle.jpg
+dokkaebi,laugh,도깨비,연결 미확인,기본 공격,glb,4.9583,300,2.2313,137.5117,111.6065,-3.3812,-1.8705,-3.3812,-1.8705,,,,5.2737,,mixamorig_RightArm / mixamorig_RightArm,3.2333,,현재 정적 연결에서 따로 분류한 자료다. 플레이 결함으로 집계하지 않았다.,shots/dokkaebi__laugh.jpg
+doho,attack,도호,주인공 · 소환·분신,기본 공격,res,1.5333,94,0.2783,102.3906,95.8186,-2.6571,-0.2627,-2.6571,-0.2627,,,,10.4972,15.2,Spine02 / Waist,0.5833,,,shots/doho__attack.jpg
+doho,attack2,도호,주인공 · 소환·분신,,res,1.4,86,0.2541,83.3052,96.4887,-0.7165,2.1878,-0.7165,2.1878,,,,10.1462,17.12,Spine02 / Waist,0.1667,,,shots/doho__attack2.jpg
+doho,attack3,도호,주인공 · 소환·분신,,res,1.2833,79,0.2329,94.2939,85.1842,-1.1052,1.1878,-1.1052,1.1878,,,,15.0887,16.17,Spine02 / Waist,0.4167,,,shots/doho__attack3.jpg
+doho,attack4,도호,주인공 · 소환·분신,,glb,1.9,116,0.969,97.1422,113.48,-2.1914,1.1016,-2.1914,1.1016,,,,7.5466,18.36,R_Calf / Hem_R,0.2,,,shots/doho__attack4.jpg
+doho,cast,도호,주인공 · 소환·분신,,res,0.86,54,0.288,117.3888,139.9817,-0.3986,0.6712,-0.3986,0.6712,,,,9.5397,15.19,R_Upperarm / Spine01,0.7333,,,shots/doho__cast.jpg
+doho,cast_chant,도호,주인공 · 소환·분신,,res,0.9,56,0.385,125.7233,95.9859,-0.1546,0.0001,-0.1546,0.0001,,,,6.5942,7.91,R_Upperarm / Spine01,0.9,,,shots/doho__cast_chant.jpg
+doho,cast_ground,도호,주인공 · 소환·분신,,res,0.82,52,0.288,58.7776,103.5697,-0.812,0.1424,-0.812,0.1424,,,,9.5836,17.43,R_Calf / Hem_R,0.4,,,shots/doho__cast_ground.jpg
+doho,cast_sky,도호,주인공 · 소환·분신,,res,0.76,48,0.27,176.3426,111.6549,-0.5663,0.0001,-0.5663,0.0001,,,,6.5933,9.23,Spine02 / Waist,0.1667,,,shots/doho__cast_sky.jpg
+doho,die,도호,주인공 · 소환·분신,죽기,glb,3.7,223,,,,-18.0698,8.456,-3.3031,59.0837,,,,6.4402,14.1,R_Calf / Hem_R,1.1333,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/doho__die.jpg
+doho,guard,도호,주인공 · 소환·분신,,res,1.9,115,,,,-1.488,-1.1439,-1.488,-1.1439,,,,8.2172,15.59,Spine02 / Waist,0.0,,,shots/doho__guard.jpg
+doho,hit,도호,주인공 · 소환·분신,피격,glb,1.6167,98,,,,-2.9692,-1.8996,-2.9692,-1.8996,,,,9.0211,15.44,Spine02 / Waist,0.6,,,shots/doho__hit.jpg
+doho,idle,도호,주인공 · 소환·분신,대기,res,7.4333,446,,,,-0.0007,0.0001,-0.0007,0.0001,0.07,R_Thumb2,0.01,6.7028,6.7,R_Upperarm / Spine01,3.6333,,,shots/doho__idle.jpg
+doho,idle_out,도호,주인공 · 소환·분신,,glb,7.4333,447,,,,-0.5657,-0.4471,-0.5657,-0.4471,,,,6.5831,6.58,Spine02 / Waist,7.3333,,,shots/doho__idle_out.jpg
+doho,kick_spin,도호,주인공 · 소환·분신,,glb,0.5,32,0.16,50.9197,134.0371,-0.8464,3.4346,-0.8464,3.4346,,,,11.0334,16.22,L_Thigh / Hem_L,0.15,,,shots/doho__kick_spin.jpg
+doho,run,도호,주인공 · 소환·분신,달리기,glb,0.5833,35,,,,-1.3843,8.5565,-1.3843,8.5565,12.82,L_Upperarm,8.64,8.2816,10.19,L_Thigh / Hem_L,0.1167,,,shots/doho__run.jpg
+doho,run_stop0,도호,주인공 · 소환·분신,,res,0.5,31,,,,1.433,8.0355,1.433,8.0355,,,,5.8764,6.06,Spine02 / Waist,0.2333,,,shots/doho__run_stop0.jpg
+doho,run_stop1,도호,주인공 · 소환·분신,,res,0.5,31,,,,1.0532,5.9462,1.0532,5.9462,,,,5.8764,6.06,Spine02 / Waist,0.2333,,,shots/doho__run_stop1.jpg
+doho,run_stop10,도호,주인공 · 소환·분신,,res,0.5,31,,,,-1.7674,9.4329,-1.7674,9.4329,,,,7.5788,6.06,L_Thigh / Hem_L,0.0,,,shots/doho__run_stop10.jpg
+doho,run_stop11,도호,주인공 · 소환·분신,,res,0.5,31,,,,-2.6089,10.2679,-2.6089,10.2679,,,,7.3001,6.06,L_Thigh / Hem_L,0.0,,,shots/doho__run_stop11.jpg
+doho,run_stop12,도호,주인공 · 소환·분신,,res,0.5,31,,,,-1.5606,6.6258,-1.5606,6.6258,,,,5.8764,6.06,Spine02 / Waist,0.2333,,,shots/doho__run_stop12.jpg
+doho,run_stop13,도호,주인공 · 소환·분신,,res,0.5,31,,,,-0.3131,5.6651,-0.3131,5.6651,,,,5.8764,6.06,Spine02 / Waist,0.2333,,,shots/doho__run_stop13.jpg
+doho,run_stop2,도호,주인공 · 소환·분신,,res,0.5,31,,,,-1.3926,5.2119,-1.3926,5.2119,,,,7.462,6.06,L_Thigh / Hem_L,0.0,,,shots/doho__run_stop2.jpg
+doho,run_stop3,도호,주인공 · 소환·분신,,res,0.5,31,,,,-2.8073,8.6143,-2.8073,8.6143,,,,8.1482,6.06,L_Thigh / Hem_L,0.0,,,shots/doho__run_stop3.jpg
+doho,run_stop4,도호,주인공 · 소환·분신,,res,0.5,31,,,,-2.7024,11.3577,-2.7024,11.3577,,,,7.2071,6.06,L_Thigh / Hem_L,0.0,,,shots/doho__run_stop4.jpg
+doho,run_stop5,도호,주인공 · 소환·분신,,res,0.5,31,,,,-1.4768,8.4203,-1.4768,8.4203,,,,5.8764,6.06,Spine02 / Waist,0.2333,,,shots/doho__run_stop5.jpg
+doho,run_stop6,도호,주인공 · 소환·분신,,res,0.5,31,,,,-0.21,7.8885,-0.21,7.8885,,,,5.8764,6.06,Spine02 / Waist,0.2333,,,shots/doho__run_stop6.jpg
+doho,run_stop7,도호,주인공 · 소환·분신,,res,0.5,31,,,,0.8816,7.8457,0.8816,7.8457,,,,5.8764,6.47,Spine02 / Waist,0.2333,,,shots/doho__run_stop7.jpg
+doho,run_stop8,도호,주인공 · 소환·분신,,res,0.5,31,,,,1.6034,6.8884,1.6034,6.8884,,,,5.8764,7.26,Spine02 / Waist,0.2333,,,shots/doho__run_stop8.jpg
+doho,run_stop9,도호,주인공 · 소환·분신,,res,0.5,31,,,,0.0965,6.391,0.0965,6.391,,,,5.8798,7.04,L_Thigh / Hem_L,0.0,,,shots/doho__run_stop9.jpg
+doho,skill_leap,도호,주인공 · 소환·분신,,res,0.805,50,,,,-14.5114,81.2546,-7.9067,81.2546,,,,11.983,19.81,Spine02 / Waist,0.5,,돌진과 도약의 0.36초 착지는 기존 목표에 맞는다. 의도된 공중 구간은 발 뜸으로 집계하지 않았다.,shots/doho__skill_leap.jpg
+doho,skill_strike,도호,주인공 · 소환·분신,,res,1.3333,81,,,,-3.2733,-0.2231,-3.2733,-0.2231,,,,13.0595,16.73,Spine02 / Waist,0.4333,,,shots/doho__skill_strike.jpg
+doho,skill_thrust,도호,주인공 · 소환·분신,,glb,1.5,91,,,,10.3621,17.0048,10.3621,17.0048,,,,8.6933,18.26,R_Upperarm / Spine01,1.0,,원본에서 최저점이 10cm 이상 뜬다. 현재 v5 액티브에서 직접 사용하는 동작인지 구분해야 한다.,shots/doho__skill_thrust.jpg
+doho,skill_whirl,도호,주인공 · 소환·분신,,res,2.5333,153,,,,-2.6957,-0.5973,-2.6957,-0.5973,,,,8.2467,18.68,Hem_L / Pelvis,0.9833,,,shots/doho__skill_whirl.jpg
+doho,slash_cleave,도호,보관,,res,1.2833,79,0.2329,86.2253,92.8211,-0.8935,10.6653,-0.8935,10.6653,,,,10.4552,15.23,R_Calf / Hem_R,0.3167,,현재 정적 연결에서 따로 분류한 자료다. 플레이 결함으로 집계하지 않았다.,shots/doho__slash_cleave.jpg
+doho,slash_rise,도호,보관,,res,1.4,86,0.2541,108.4072,105.758,-0.3619,0.0884,-0.3619,0.0884,,,,10.8775,17.0,L_Thigh / Hem_L,0.8667,,현재 정적 연결에서 따로 분류한 자료다. 플레이 결함으로 집계하지 않았다.,shots/doho__slash_rise.jpg
+doho,slash_sweep,도호,보관,,res,1.5333,94,0.2783,88.923,81.1832,-0.5763,0.0001,-0.5763,0.0001,,,,9.7145,16.02,R_Calf / Hem_R,0.2167,,현재 정적 연결에서 따로 분류한 자료다. 플레이 결함으로 집계하지 않았다.,shots/doho__slash_sweep.jpg
+doho,walk,도호,주인공 · 소환·분신,걷기,glb,1.1167,67,,,,-0.9891,2.0106,-0.9891,2.0106,2.91,R_Foot,2.51,5.0313,6.06,R_Upperarm / Spine01,0.1667,,,shots/doho__walk.jpg
+dueoksini,attack_punch,두억시니,적,,glb,1.0,62,0.6,36.9089,88.834,-17.262,0.6099,-17.262,0.6099,,,,36.1671,,Spine / Spine,0.5167,,,shots/dueoksini__attack_punch.jpg
+dueoksini,die,두억시니,적,죽기,glb,3.0,181,,,,-18.8073,4.8725,-4.3937,12.0072,,,,36.2515,,Spine / Spine,0.0,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/dueoksini__die.jpg
+dueoksini,hit,두억시니,적,피격,glb,0.3,19,,,,4.7508,13.4465,4.7508,13.4465,,,,27.6507,,LeftShoulder / Spine,0.1167,,,shots/dueoksini__hit.jpg
+dueoksini,idle,두억시니,적,대기,glb,1.2,72,,,,0.0294,1.134,0.0294,1.134,0.0,,0.13,24.4137,,Head / Head,0.9,,,shots/dueoksini__idle.jpg
+dueoksini,run,두억시니,적,달리기,glb,0.6334,39,,,,-8.7584,12.0111,-8.7584,12.0111,16.37,RightFoot,18.19,27.4372,,Spine / Spine,0.3667,,,shots/dueoksini__run.jpg
+dueoksini,walk,두억시니,적,걷기,glb,1.0334,63,,,,-3.8488,-0.4839,-3.8488,-0.4839,6.92,LeftLeg,9.99,26.704,,Head / Head,0.6,,,shots/dueoksini__walk.jpg
+fox,attack,둔갑 여우,적,기본 공격,glb,0.5,32,0.3,,,-0.5341,0.0046,-0.5341,0.0046,,,,1.493,,Chest / Chest,0.3,,,shots/fox__attack.jpg
+fox,die,둔갑 여우,적,죽기,glb,1.2,73,,,,-11.2406,0.0301,-11.2406,0.0301,,,,2.7767,,FL_Up / Spine,0.3333,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/fox__die.jpg
+fox,hit,둔갑 여우,적,피격,glb,0.3,19,,,,-0.1927,0.021,-0.1927,0.021,,,,1.0552,,Neck / Neck,0.0667,,,shots/fox__hit.jpg
+fox,idle,둔갑 여우,적,대기,glb,2.2,132,,,,-0.0233,0.0294,-0.0233,0.0294,1.01,FR_Low,0.19,0.6697,,Tail2 / BR_Up,1.3,,,shots/fox__idle.jpg
+fox,pounce,둔갑 여우,적,,glb,0.6,37,,,,-4.6405,17.9949,-0.0266,17.9949,,,,1.8472,,FL_Up / Spine,0.4333,,덮치기는 의도된 체공과 착지 시차가 있다. 높이는 관찰값이다.,shots/fox__pounce.jpg
+fox,pounce_air,둔갑 여우,적,,glb,0.4,24,,,,17.4902,18.5162,17.4902,18.5162,2.67,FR_Up,0.9,1.6059,,Spine / Spine,0.1333,,덮치기는 의도된 체공과 착지 시차가 있다. 높이는 관찰값이다.,shots/fox__pounce_air.jpg
+fox,pounce_land,둔갑 여우,적,,glb,0.25,16,,,,-0.1344,17.9949,-0.1344,17.9949,,,,1.938,,FL_Up / Spine,0.0333,,덮치기는 의도된 체공과 착지 시차가 있다. 높이는 관찰값이다.,shots/fox__pounce_land.jpg
+fox,run,둔갑 여우,적,달리기,glb,0.6435,39,,,,-0.4936,7.7435,-0.4936,7.7435,6.68,FR_Up,3.93,3.2606,,BL_Up / BL_Up,0.6,,,shots/fox__run.jpg
+fox,walk,둔갑 여우,적,걷기,glb,0.9392,57,,,,-0.037,0.041,-0.037,0.041,4.59,FL_Up,3.05,3.028,,FL_Up / FR_Up,0.3,,,shots/fox__walk.jpg
+shaman_v2,greet,무당,NPC,,glb,3.5,211,,,,-0.1937,1.1565,-0.1937,1.1565,,,,8.4811,,mixamorig_LeftLeg / mixamorig_RightLeg,1.0,,,shots/shaman_v2__greet.jpg
+shaman_v2,idle,무당,NPC,대기,glb,3.5,210,,,,-0.3514,-0.1432,-0.3514,-0.1432,0.61,mixamorig_Head,0.27,2.9382,,mixamorig_RightLeg / mixamorig_RightLeg,3.0,,,shots/shaman_v2__idle.jpg
+shaman_v2,idle_arms,무당,NPC,,glb,4.5333,273,,,,0.1176,0.247,0.1176,0.247,,,,2.7124,,mixamorig_RightShoulder / mixamorig_LeftShoulder,2.7,,,shots/shaman_v2__idle_arms.jpg
+shaman_v2,idle_look,무당,NPC,,glb,6.0,361,,,,-0.131,0.7271,-0.131,0.7271,,,,3.3945,,mixamorig_LeftLeg / mixamorig_LeftLeg,0.7,,,shots/shaman_v2__idle_look.jpg
+shaman_v2,idle_wait,무당,NPC,,glb,4.0,241,,,,0.0025,0.0659,0.0025,0.0659,,,,4.7907,,mixamorig_LeftLeg / mixamorig_RightLeg,1.0,,,shots/shaman_v2__idle_wait.jpg
+shaman_v2,laugh,무당,NPC,,glb,5.6,337,,,,-0.3193,0.5248,-0.3193,0.5248,,,,9.8266,,mixamorig_LeftLeg / mixamorig_RightLeg,1.5,,,shots/shaman_v2__laugh.jpg
+shaman_v2,walk,무당,NPC,걷기,glb,1.1667,70,,,,-0.1017,0.479,-0.1017,0.479,0.15,mixamorig_RightFoot,0.13,8.8406,,mixamorig_LeftLeg / mixamorig_RightLeg,0.6,,,shots/shaman_v2__walk.jpg
+spider,hit,묵은거미,적,피격,glb,0.3,19,,,,0.0006,0.0279,0.0006,0.0279,,,,15.3456,,Leg5_Low / Head,0.0667,,,shots/spider__hit.jpg
+spider,idle,묵은거미,적,대기,glb,2.4,144,,,,-0.0471,0.5909,-0.0471,0.5909,0.3,Leg0_Up,0.09,4.4911,,Leg5_Low / Head,1.7667,,,shots/spider__idle.jpg
+spider,run,묵은거미,적,달리기,glb,0.33,20,,,,-0.404,3.1376,-0.404,3.1376,16.05,Leg8_Up,6.93,17.5554,,Leg5_Low / Head,0.0333,,,shots/spider__run.jpg
+spider,walk,묵은거미,적,걷기,glb,0.5,30,,,,-0.0513,0.564,-0.0513,0.564,10.29,Leg8_Up,4.43,9.1423,,Leg0_Up / Abdomen,0.4667,,,shots/spider__walk.jpg
+bat,attack,박쥐,적,기본 공격,glb,0.5,32,0.225,,,54.1372,62.9238,,,,,,9.3982,,Legs / WingR1,0.2333,,,shots/bat__attack.jpg
+bat,die,박쥐,적,죽기,glb,1.2,73,,,,-12.3621,67.3986,,,,,,11.4424,,Legs / WingR1,0.1333,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/bat__die.jpg
+bat,hit,박쥐,적,피격,glb,0.3,19,,,,61.0841,66.0503,,,,,,5.2963,,Legs / WingR1,0.0667,,,shots/bat__hit.jpg
+bat,idle,박쥐,적,대기,glb,0.6,36,,,,56.2479,63.175,,,6.01,WingL1,2.27,6.8321,,Legs / WingR1,0.0,,,shots/bat__idle.jpg
+bat,run,박쥐,적,달리기,glb,0.22,14,,,,56.4407,62.174,,,9.78,WingL1,3.84,9.0289,,Legs / WingR1,0.0,,,shots/bat__run.jpg
+bat,walk,박쥐,적,걷기,glb,0.28,17,,,,56.6562,62.4381,,,9.26,WingL2,1.17,7.9075,,Legs / WingR1,0.0,,,shots/bat__walk.jpg
+plague_dog,attack,버려진 들개,적,기본 공격,glb,0.5,32,0.3,,,-0.6513,0.0812,-0.6513,0.0812,,,,1.1174,,BR_Up / BR_Up,0.3,,,shots/plague_dog__attack.jpg
+plague_dog,die,버려진 들개,적,죽기,glb,1.2,73,,,,-18.0646,0.024,-18.0646,0.024,,,,3.8543,,FL_Up / Spine,0.3333,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/plague_dog__die.jpg
+plague_dog,hit,버려진 들개,적,피격,glb,0.3,19,,,,-0.2071,0.0391,-0.2071,0.0391,,,,0.6207,,FR_Low / FR_Up,0.0667,,,shots/plague_dog__hit.jpg
+plague_dog,idle,버려진 들개,적,대기,glb,2.2,132,,,,-0.0326,0.0382,-0.0326,0.0382,1.4,FR_Low,0.23,0.499,,FR_Up / FR_Low,0.3,,,shots/plague_dog__idle.jpg
+plague_dog,pounce,버려진 들개,적,,glb,0.6,37,,,,-0.0286,16.4767,-0.0286,16.4767,,,,2.5049,,FL_Up / Spine,0.4333,,덮치기는 의도된 체공과 착지 시차가 있다. 높이는 관찰값이다.,shots/plague_dog__pounce.jpg
+plague_dog,pounce_air,버려진 들개,적,,glb,0.4,24,,,,15.9668,17.0002,15.9668,17.0002,4.33,FL_Low,1.22,1.8083,,BR_Up / BR_Up,0.2667,,덮치기는 의도된 체공과 착지 시차가 있다. 높이는 관찰값이다.,shots/plague_dog__pounce_air.jpg
+plague_dog,pounce_land,버려진 들개,적,,glb,0.25,16,,,,-0.1324,16.4767,-0.1324,16.4767,,,,2.4833,,FL_Up / Spine,0.0333,,덮치기는 의도된 체공과 착지 시차가 있다. 높이는 관찰값이다.,shots/plague_dog__pounce_land.jpg
+plague_dog,run,버려진 들개,적,달리기,glb,0.55,33,,,,-0.7372,7.1711,-0.7372,7.1711,19.62,BL_Low,7.26,3.5051,,FR_Low / FR_Up,0.0333,,,shots/plague_dog__run.jpg
+plague_dog,walk,버려진 들개,적,걷기,glb,0.85,51,,,,-0.0479,0.0706,-0.0479,0.0706,6.09,BL_Low,3.38,2.3548,,FL_Up / Spine,0.1667,,,shots/plague_dog__walk.jpg
+town_madam,dig,부인,NPC,,glb,16.375,984,,,,-0.1198,1.2583,0.5826,1.2583,,,,14.3202,,mixamorig_LeftLeg / mixamorig_RightLeg,7.5,,,shots/town_madam__dig.jpg
+town_madam,idle,부인,NPC,대기,glb,15.3333,920,,,,-0.2707,0.0908,-0.2707,0.0908,0.18,mixamorig_LeftLeg,0.15,3.6912,,mixamorig_LeftUpLeg / mixamorig_LeftLeg,9.3,,,shots/town_madam__idle.jpg
+town_madam,sit,부인,NPC,,glb,7.1667,431,,,,-0.1173,0.0823,-0.1173,0.0823,,,,6.0959,,mixamorig_RightLeg / mixamorig_RightUpLeg,6.5167,,,shots/town_madam__sit.jpg
+town_madam,standing_relax,부인,NPC,,glb,17.5833,1056,,,,-0.7267,0.4413,-0.7267,0.4413,,,,2.2817,,mixamorig_LeftUpLeg / mixamorig_LeftLeg,4.5,,,shots/town_madam__standing_relax.jpg
+town_madam,walk,부인,NPC,걷기,glb,2.3333,140,,,,-0.4459,1.2399,-0.4459,1.2399,1.81,mixamorig_LeftArm,4.2,10.2713,,mixamorig_RightLeg / mixamorig_LeftLeg,0.9,,,shots/town_madam__walk.jpg
+talisman_master_v2,attack,부적사 계열,적,기본 공격,glb,1.0,62,0.25,134.8981,82.9777,-2.1558,-1.3106,-2.1558,-1.3106,,,,2.7361,,mixamorig_Spine1 / mixamorig_RightShoulder,0.15,,,shots/talisman_master_v2__attack.jpg
+talisman_master_v2,die,부적사 계열,적,죽기,glb,3.0,181,,,,-38.0291,2.4073,-5.9526,10.9215,,,,7.9617,,mixamorig_LeftUpLeg / mixamorig_RightUpLeg,2.9,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/talisman_master_v2__die.jpg
+talisman_master_v2,hit,부적사 계열,적,피격,glb,0.3,19,,,,-1.2848,-0.4421,-1.2848,-0.4421,,,,2.9993,,mixamorig_RightUpLeg / mixamorig_RightUpLeg,0.3,,,shots/talisman_master_v2__hit.jpg
+talisman_master_v2,idle,부적사 계열,적,대기,glb,7.6667,460,,,,-1.1333,-0.53,-1.1333,-0.53,0.06,mixamorig_RightHand,0.0,2.0974,,mixamorig_RightHandIndex3 / mixamorig_RightHandRing2,4.3833,,,shots/talisman_master_v2__idle.jpg
+talisman_master_v2,run,부적사 계열,적,달리기,glb,0.5833,35,,,,-2.7153,8.2143,-2.7153,8.2143,12.82,mixamorig_LeftArm,8.78,5.7615,,mixamorig_LeftUpLeg / mixamorig_RightUpLeg,0.1167,,,shots/talisman_master_v2__run.jpg
+talisman_master_v2,slash,부적사 계열,적,,glb,0.45,29,0.25,81.0642,69.1359,-1.6151,-0.6709,-1.6151,-0.6709,,,,3.4649,,mixamorig_Spine1 / mixamorig_Spine1,0.2,,,shots/talisman_master_v2__slash.jpg
+talisman_master_v2,walk,부적사 계열,적,걷기,glb,1.1167,67,,,,-1.3126,0.0648,-1.3126,0.0648,2.93,mixamorig_RightFoot,2.53,2.6473,,mixamorig_LeftUpLeg / mixamorig_RightUpLeg,0.0333,,,shots/talisman_master_v2__walk.jpg
+boss_bulgasari,attack,불가살이,적,기본 공격,glb,0.8333,52,0.5,,,-1.6554,0.0244,-0.8747,0.0667,,,,2.6267,,BR_Up / Hips,0.5,,,shots/boss_bulgasari__attack.jpg
+boss_bulgasari,die,불가살이,적,죽기,glb,1.2,73,,,,-47.3967,0.0493,-47.3967,0.0493,,,,3.1086,,FR_Low / FR_Low,0.3333,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/boss_bulgasari__die.jpg
+boss_bulgasari,hit,불가살이,적,피격,glb,0.3,19,,,,-6.4905,0.0444,-0.52,0.0758,,,,2.7317,,Chest / Neck,0.0667,,,shots/boss_bulgasari__hit.jpg
+boss_bulgasari,idle,불가살이,적,대기,glb,2.2,132,,,,-0.4414,0.1455,-0.4414,0.1582,0.78,Tail1,0.25,1.9677,,Tail2 / Hips,1.3333,,,shots/boss_bulgasari__idle.jpg
+boss_bulgasari,pounce,불가살이,적,,glb,0.65,40,,,,-8.1034,20.3307,-1.7555,20.3307,,,,4.5483,,BL_Low / BL_Up,0.6,,덮치기는 의도된 체공과 착지 시차가 있다. 높이는 관찰값이다.,shots/boss_bulgasari__pounce.jpg
+boss_bulgasari,pounce_air,불가살이,적,,glb,0.4,24,,,,20.3074,20.3694,20.3074,20.3694,3.99,FR_Low,3.03,5.1194,,BL_Low / BL_Up,0.2667,,덮치기는 의도된 체공과 착지 시차가 있다. 높이는 관찰값이다.,shots/boss_bulgasari__pounce_air.jpg
+boss_bulgasari,pounce_land,불가살이,적,,glb,0.25,16,,,,-3.3917,20.3309,-1.2196,20.3309,,,,4.5479,,BL_Low / BL_Up,0.0,,덮치기는 의도된 체공과 착지 시차가 있다. 높이는 관찰값이다.,shots/boss_bulgasari__pounce_land.jpg
+boss_bulgasari,roar,불가살이,적,,glb,1.6,98,1.0,,,-2.3701,1.0924,-1.4579,1.0924,,,,9.3932,,FR_Low / FR_Low,0.7,,,shots/boss_bulgasari__roar.jpg
+boss_bulgasari,run,불가살이,적,달리기,glb,0.5984,36,,,,-3.8034,4.4793,-1.2903,7.0213,7.1,FL_Foot,5.18,4.6297,,Spine / Spine,0.4667,,,shots/boss_bulgasari__run.jpg
+boss_bulgasari,swallow,불가살이,적,,glb,2.0,121,,,,-23.966,0.0842,-7.9445,0.0842,,,,6.7987,,FR_Low / FR_Low,0.8667,,,shots/boss_bulgasari__swallow.jpg
+boss_bulgasari,walk,불가살이,적,걷기,glb,0.935,57,,,,-5.0952,0.2037,-1.5679,0.2462,4.96,FL_Up,6.19,4.8791,,Hips / BL_Up,0.5333,,,shots/boss_bulgasari__walk.jpg
+t01_satto,attack,사또 어른,적,,glb,3.0333,183,,,,-2.6045,0.9693,-0.5908,0.9693,,,,23.9871,,Hips / RightUpLeg,1.1333,,,shots/t01_satto__attack.jpg
+t01_satto,die,사또 어른,적,,glb,3.0,181,,,,-9.401,1.3379,-9.401,1.7497,,,,24.8695,,Hips / LeftUpLeg,1.4,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/t01_satto__die.jpg
+t01_satto,hit,사또 어른,적,피격,glb,0.3,19,,,,0.786,1.2736,0.786,1.2736,,,,24.5319,,Hips / LeftUpLeg,0.0,,,shots/t01_satto__hit.jpg
+t01_satto,idle,사또 어른,적,대기,glb,1.3,78,,,,-1.8945,-0.7211,-1.8945,-0.7211,0.22,Hips,0.17,24.0002,,Hips / LeftUpLeg,1.0167,,,shots/t01_satto__idle.jpg
+t01_satto,pv_die,사또 어른,적,죽기,res,3.0,181,,,,-9.401,1.3378,-9.401,1.7498,,,,24.8695,,Hips / LeftUpLeg,1.4,,,shots/t01_satto__pv_die.jpg
+t01_satto,run,사또 어른,적,달리기,glb,0.6667,40,,,,-3.5582,8.5679,-3.5582,8.5679,0.0,,0.0,26.0259,,Hips / LeftUpLeg,0.5333,,,shots/t01_satto__run.jpg
+t01_satto,st_attack,사또 어른,적,기본 공격,res,0.85,53,0.45,81.2737,128.1333,-0.6041,1.1008,-0.6041,1.1008,,,,24.7643,,Hips / RightUpLeg,0.4,,,shots/t01_satto__st_attack.jpg
+t01_satto,st_walk,사또 어른,적,걷기,res,0.9333,56,,,,-2.6239,0.1075,-2.6239,0.1075,5.78,LeftFoot,2.5,25.4677,,Hips / LeftUpLeg,0.7667,,,shots/t01_satto__st_walk.jpg
+t01_satto,walk,사또 어른,적,,glb,1.0667,65,,,,-3.055,-1.4643,-3.055,-1.4643,,,,25.2963,,Hips / LeftUpLeg,0.7667,,,shots/t01_satto__walk.jpg
+bandit_v2_dagger,attack,산적 · 단검,적,,glb,0.55,34,,,,-2.0637,0.056,-2.0637,0.056,,,,4.8753,,mixamorig_LeftForeArm / mixamorig_LeftHandRing3,0.05,,,shots/bandit_v2_dagger__attack.jpg
+bandit_v2_dagger,attack2,산적 · 단검,적,,glb,0.55,34,,,,-1.5425,-1.0993,-1.5425,-1.0993,,,,6.3034,,mixamorig_Spine1 / mixamorig_LeftShoulder,0.25,,,shots/bandit_v2_dagger__attack2.jpg
+bandit_v2_dagger,dagger_a,산적 · 단검,적,기본 공격,glb,0.55,35,0.3,86.4623,85.1259,-2.1263,-1.3056,-2.1263,-1.3056,,,,7.3981,,mixamorig_RightUpLeg / mixamorig_LeftUpLeg,0.2,,,shots/bandit_v2_dagger__dagger_a.jpg
+bandit_v2_dagger,dagger_b,산적 · 단검,적,,glb,0.55,35,0.3,91.6453,85.0564,-2.2824,-1.4032,-2.2824,-1.4032,,,,3.5595,,mixamorig_RightUpLeg / mixamorig_LeftUpLeg,0.3667,,,shots/bandit_v2_dagger__dagger_b.jpg
+bandit_v2_dagger,dagger_c,산적 · 단검,적,,glb,0.55,35,0.3,99.4091,96.7542,-2.8052,-1.1252,-2.8052,-1.1252,,,,8.4998,,mixamorig_RightUpLeg / mixamorig_LeftUpLeg,0.55,,,shots/bandit_v2_dagger__dagger_c.jpg
+bandit_v2_dagger,die,산적 · 단검,적,죽기,glb,3.0,181,,,,-12.2047,1.4703,-4.3624,7.214,,,,7.3824,,mixamorig_RightUpLeg / mixamorig_LeftUpLeg,0.0333,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/bandit_v2_dagger__die.jpg
+bandit_v2_dagger,hit,산적 · 단검,적,피격,glb,0.3,19,,,,-2.0932,-1.6316,-2.0932,-1.6316,,,,4.9124,,mixamorig_LeftForeArm / mixamorig_LeftHandRing3,0.0,,,shots/bandit_v2_dagger__hit.jpg
+bandit_v2_dagger,idle,산적 · 단검,적,대기,glb,7.6667,460,,,,-1.9613,-1.0427,-1.9613,-1.0427,0.06,mixamorig_RightHandThumb2,0.0,3.9545,,mixamorig_LeftHand / mixamorig_LeftHandIndex3,4.8333,,,shots/bandit_v2_dagger__idle.jpg
+bandit_v2_dagger,run,산적 · 단검,적,달리기,glb,0.5833,35,,,,-2.3453,4.4097,-2.3453,4.4097,12.82,mixamorig_LeftArm,10.43,4.812,,mixamorig_LeftUpLeg / mixamorig_LeftUpLeg,0.4167,,,shots/bandit_v2_dagger__run.jpg
+bandit_v2_dagger,walk,산적 · 단검,적,걷기,glb,1.1167,67,,,,-1.9553,-1.2933,-1.9553,-1.2933,2.84,mixamorig_RightFoot,2.02,3.9052,,mixamorig_LeftHand / mixamorig_LeftHandIndex3,0.25,,,shots/bandit_v2_dagger__walk.jpg
+bandit_v2,attack,산적 · 몽둥이,적,기본 공격,glb,0.55,35,0.3,88.7907,91.0914,-2.0637,-0.0732,-2.0637,-0.0732,,,,4.8734,,mixamorig_LeftForeArm / mixamorig_LeftHandRing3,0.0667,,,shots/bandit_v2__attack.jpg
+bandit_v2,attack2,산적 · 몽둥이,적,,glb,0.55,35,0.3,64.5674,51.618,-1.5425,-1.0993,-1.5425,-1.0993,,,,6.3034,,mixamorig_Spine1 / mixamorig_LeftShoulder,0.25,,,shots/bandit_v2__attack2.jpg
+bandit_v2,dagger_a,산적 · 몽둥이,적,,glb,0.55,34,,,,-2.1263,-1.3056,-2.1263,-1.3056,,,,7.3981,,mixamorig_RightUpLeg / mixamorig_LeftUpLeg,0.2,,,shots/bandit_v2__dagger_a.jpg
+bandit_v2,dagger_b,산적 · 몽둥이,적,,glb,0.55,34,,,,-2.2824,-1.4032,-2.2824,-1.4032,,,,3.5595,,mixamorig_RightUpLeg / mixamorig_LeftUpLeg,0.3667,,,shots/bandit_v2__dagger_b.jpg
+bandit_v2,dagger_c,산적 · 몽둥이,적,,glb,0.55,34,,,,-2.8052,-1.1252,-2.8052,-1.1252,,,,8.4998,,mixamorig_RightUpLeg / mixamorig_LeftUpLeg,0.55,,,shots/bandit_v2__dagger_c.jpg
+bandit_v2,die,산적 · 몽둥이,적,죽기,glb,3.0,181,,,,-12.2047,1.4703,-4.3624,7.214,,,,7.3824,,mixamorig_RightUpLeg / mixamorig_LeftUpLeg,0.0333,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/bandit_v2__die.jpg
+bandit_v2,hit,산적 · 몽둥이,적,피격,glb,0.3,19,,,,-2.0932,-1.6316,-2.0932,-1.6316,,,,4.9124,,mixamorig_LeftForeArm / mixamorig_LeftHandRing3,0.0,,,shots/bandit_v2__hit.jpg
+bandit_v2,idle,산적 · 몽둥이,적,대기,glb,7.6667,460,,,,-1.9613,-1.0427,-1.9613,-1.0427,0.06,mixamorig_RightHandThumb2,0.0,3.9545,,mixamorig_LeftHand / mixamorig_LeftHandIndex3,4.8333,,,shots/bandit_v2__idle.jpg
+bandit_v2,run,산적 · 몽둥이,적,달리기,glb,0.5833,35,,,,-2.3453,4.4097,-2.3453,4.4097,12.82,mixamorig_LeftArm,10.43,4.812,,mixamorig_LeftUpLeg / mixamorig_LeftUpLeg,0.4167,,,shots/bandit_v2__run.jpg
+bandit_v2,walk,산적 · 몽둥이,적,걷기,glb,1.1167,67,,,,-1.9553,-1.2933,-1.9553,-1.2933,2.84,mixamorig_RightFoot,2.02,3.9052,,mixamorig_LeftHand / mixamorig_LeftHandIndex3,0.25,,,shots/bandit_v2__walk.jpg
+merchant_v2,greet,상인,NPC,,glb,3.5,211,,,,0.0957,1.0004,0.0957,1.0004,,,,7.9631,,mixamorig_LeftLeg / mixamorig_RightLeg,0.3667,,,shots/merchant_v2__greet.jpg
+merchant_v2,idle,상인,NPC,대기,glb,4.0,240,,,,-0.4043,0.0157,-0.4043,0.0157,0.3,mixamorig_LeftUpLeg,0.06,3.4217,,mixamorig_LeftLeg / mixamorig_RightLeg,1.0,,,shots/merchant_v2__idle.jpg
+merchant_v2,idle_arms,상인,NPC,,glb,4.5333,273,,,,0.1046,0.281,0.1046,0.281,,,,3.4577,,mixamorig_Spine2 / mixamorig_RightShoulder,1.9,,,shots/merchant_v2__idle_arms.jpg
+merchant_v2,idle_look,상인,NPC,,glb,6.0,361,,,,0.019,0.7135,0.019,0.7135,,,,2.9484,,mixamorig_LeftUpLeg / mixamorig_RightUpLeg,0.8,,,shots/merchant_v2__idle_look.jpg
+merchant_v2,idle_wait,상인,NPC,,glb,4.0,241,,,,-0.4043,0.0157,-0.4043,0.0157,,,,3.4217,,mixamorig_LeftLeg / mixamorig_RightLeg,1.0,,,shots/merchant_v2__idle_wait.jpg
+merchant_v2,laugh,상인,NPC,,glb,5.6,337,,,,-0.2451,0.8565,-0.2451,0.8565,,,,6.187,,mixamorig_RightUpLeg / mixamorig_Spine,1.3,,,shots/merchant_v2__laugh.jpg
+merchant_v2,walk,상인,NPC,걷기,glb,1.1667,70,,,,-0.3047,0.4358,-0.3047,0.4358,0.15,mixamorig_RightFoot,0.11,7.8461,,mixamorig_LeftLeg / mixamorig_RightLeg,0.0333,,,shots/merchant_v2__walk.jpg
+villager_prelude,dig,서막 주민,NPC,,glb,16.375,984,,,,0.0133,0.6454,0.0133,0.6454,,,,8.038,,mixamorig_LeftUpLeg / mixamorig_RightUpLeg,1.95,,,shots/villager_prelude__dig.jpg
+villager_prelude,idle,서막 주민,NPC,대기,glb,15.3333,920,,,,0.082,0.5724,0.082,0.5724,0.18,mixamorig_LeftLeg,0.14,1.4794,,mixamorig_LeftUpLeg / mixamorig_LeftUpLeg,9.2833,,,shots/villager_prelude__idle.jpg
+villager_prelude,sit,서막 주민,NPC,,glb,7.1667,431,,,,-1.3761,-0.9368,-1.3761,-0.9368,,,,3.7508,,mixamorig_Spine1 / mixamorig_Spine1,6.1667,,,shots/villager_prelude__sit.jpg
+villager_prelude,standing_relax,서막 주민,NPC,,glb,17.5833,1056,,,,-0.676,0.371,-0.676,0.371,,,,1.3572,,mixamorig_Spine1 / mixamorig_Spine1,14.8,,,shots/villager_prelude__standing_relax.jpg
+villager_prelude,walk,서막 주민,NPC,걷기,glb,2.3333,140,,,,-0.1841,0.6685,-0.1841,0.6685,1.81,mixamorig_LeftArm,4.35,3.0727,,mixamorig_RightUpLeg / mixamorig_RightUpLeg,0.8667,,,shots/villager_prelude__walk.jpg
+town_scholar,dig,선비,NPC,,glb,16.375,984,,,,-1.1544,1.2701,0.6918,1.4024,,,,14.0598,,mixamorig_RightLeg / mixamorig_LeftLeg,1.9,,,shots/town_scholar__dig.jpg
+town_scholar,idle,선비,NPC,대기,glb,15.3333,920,,,,0.1249,0.6508,0.1249,0.6508,0.17,mixamorig_LeftLeg,0.16,1.9088,,mixamorig_LeftUpLeg / mixamorig_LeftUpLeg,11.7333,,,shots/town_scholar__idle.jpg
+town_scholar,sit,선비,NPC,,glb,7.1667,431,,,,-0.6398,-0.1765,-0.6398,-0.1765,,,,5.7433,,mixamorig_Spine / mixamorig_Spine1,2.9667,,,shots/town_scholar__sit.jpg
+town_scholar,standing_relax,선비,NPC,,glb,17.5833,1056,,,,-0.1964,0.4341,-0.1964,0.4341,,,,1.5651,,mixamorig_LeftLeg / mixamorig_RightLeg,4.4,,,shots/town_scholar__standing_relax.jpg
+town_scholar,walk,선비,NPC,걷기,glb,2.3333,140,,,,-0.0726,1.2628,-0.0726,1.2628,1.81,mixamorig_LeftArm,4.27,5.844,,mixamorig_RightLeg / mixamorig_LeftLeg,0.8667,,,shots/town_scholar__walk.jpg
+t13_seonju,attack,선주의 망령,적,,glb,3.0333,183,,,,-2.6045,0.9693,-0.5908,0.9693,,,,23.9871,,Hips / RightUpLeg,1.1333,,,shots/t13_seonju__attack.jpg
+t13_seonju,die,선주의 망령,적,,glb,3.0,181,,,,-9.401,1.3379,-9.401,1.7497,,,,24.8695,,Hips / LeftUpLeg,1.4,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/t13_seonju__die.jpg
+t13_seonju,hit,선주의 망령,적,피격,glb,0.3,19,,,,0.786,1.2736,0.786,1.2736,,,,24.5319,,Hips / LeftUpLeg,0.0,,,shots/t13_seonju__hit.jpg
+t13_seonju,idle,선주의 망령,적,대기,glb,1.3,78,,,,-1.8945,-0.7211,-1.8945,-0.7211,0.22,Hips,0.17,24.0002,,Hips / LeftUpLeg,1.0167,,,shots/t13_seonju__idle.jpg
+t13_seonju,pv_die,선주의 망령,적,죽기,res,3.0,181,,,,-9.401,1.3378,-9.401,1.7498,,,,24.8695,,Hips / LeftUpLeg,1.4,,,shots/t13_seonju__pv_die.jpg
+t13_seonju,run,선주의 망령,적,달리기,glb,0.6667,40,,,,-3.5582,8.5679,-3.5582,8.5679,0.0,,0.0,26.0259,,Hips / LeftUpLeg,0.5333,,,shots/t13_seonju__run.jpg
+t13_seonju,sj_attack,선주의 망령,적,기본 공격,res,0.85,53,0.45,72.3405,78.7563,-0.6066,0.1236,-0.6066,0.1236,,,,24.6539,,Hips / RightUpLeg,0.7,,,shots/t13_seonju__sj_attack.jpg
+t13_seonju,sj_walk,선주의 망령,적,걷기,res,0.9333,56,,,,-2.5819,0.1074,-2.5819,0.1074,5.39,LeftFoot,2.52,24.5655,,Hips / LeftUpLeg,0.8,,,shots/t13_seonju__sj_walk.jpg
+t13_seonju,walk,선주의 망령,적,,glb,1.0667,65,,,,-3.055,-1.4643,-3.055,-1.4643,,,,25.2963,,Hips / LeftUpLeg,0.7667,,,shots/t13_seonju__walk.jpg
+soemeogi,attack,쇠먹이,적,기본 공격,glb,0.8333,52,0.5,,,-0.7467,0.011,-0.3945,0.0301,,,,1.1848,,BR_Up / Hips,0.5,,,shots/soemeogi__attack.jpg
+soemeogi,die,쇠먹이,적,죽기,glb,1.2,73,,,,-21.3782,0.0222,-21.3782,0.0222,,,,1.4021,,FR_Low / FR_Low,0.3333,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/soemeogi__die.jpg
+soemeogi,hit,쇠먹이,적,피격,glb,0.3,19,,,,-2.9275,0.02,-0.2346,0.0342,,,,1.2321,,Chest / Neck,0.0667,,,shots/soemeogi__hit.jpg
+soemeogi,idle,쇠먹이,적,대기,glb,2.2,132,,,,-0.1991,0.0656,-0.1991,0.0714,0.78,Tail1,0.11,0.8875,,Tail2 / Hips,1.3333,,,shots/soemeogi__idle.jpg
+soemeogi,nose,쇠먹이,적,,glb,1.15,70,,,,-27.4646,0.0177,-7.4999,0.0177,,,,8.3533,,FR_Low / FR_Low,0.8833,,,shots/soemeogi__nose.jpg
+soemeogi,pounce,쇠먹이,적,,glb,0.65,40,,,,-3.655,9.1701,-0.7918,9.1701,,,,2.0515,,BL_Low / BL_Up,0.6167,,덮치기는 의도된 체공과 착지 시차가 있다. 높이는 관찰값이다.,shots/soemeogi__pounce.jpg
+soemeogi,pounce_air,쇠먹이,적,,glb,0.4,24,,,,9.1596,9.1876,9.1596,9.1876,3.99,FR_Low,1.37,2.3091,,BL_Low / BL_Up,0.3333,,덮치기는 의도된 체공과 착지 시차가 있다. 높이는 관찰값이다.,shots/soemeogi__pounce_air.jpg
+soemeogi,pounce_land,쇠먹이,적,,glb,0.25,16,,,,-1.5298,9.1702,-0.5501,9.1702,,,,2.0514,,BL_Low / BL_Up,0.0,,덮치기는 의도된 체공과 착지 시차가 있다. 높이는 관찰값이다.,shots/soemeogi__pounce_land.jpg
+soemeogi,roar,쇠먹이,적,,glb,1.6,97,,,,-1.069,0.4927,-0.6576,0.4927,,,,4.2368,,FR_Low / FR_Low,0.7,,,shots/soemeogi__roar.jpg
+soemeogi,run,쇠먹이,적,달리기,glb,0.5984,36,,,,-1.7155,2.0204,-0.582,3.167,7.1,FL_Foot,2.34,2.0882,,Spine / Spine,0.4667,,,shots/soemeogi__run.jpg
+soemeogi,swallow,쇠먹이,적,,glb,2.0,121,,,,-10.8098,0.038,-3.5833,0.038,,,,3.0665,,FR_Low / FR_Low,0.8667,,,shots/soemeogi__swallow.jpg
+soemeogi,walk,쇠먹이,적,걷기,glb,0.935,57,,,,-2.2982,0.0919,-0.7072,0.1111,4.96,FL_Up,2.79,2.2007,,Hips / BL_Up,0.5333,,,shots/soemeogi__walk.jpg
+yacha,die,야차,적,죽기,glb,3.5333,213,,,,-28.5028,13.2622,-5.1594,35.5655,,,,26.3189,,RightUpLeg / LeftUpLeg,2.7,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/yacha__die.jpg
+yacha,hit,야차,적,피격,glb,0.3,19,,,,2.0471,2.7028,2.0471,2.7028,,,,21.458,,RightUpLeg / LeftUpLeg,0.1833,,,shots/yacha__hit.jpg
+yacha,idle,야차,적,대기,glb,1.3,78,,,,-2.3534,-0.1429,-2.3534,-0.1429,0.21,Hips,0.24,22.4796,,RightUpLeg / LeftUpLeg,0.0,,,shots/yacha__idle.jpg
+yacha,run,야차,적,달리기,glb,0.6334,39,,,,-7.417,12.9035,-7.417,12.9035,16.97,RightFoot,18.36,26.9601,,RightUpLeg / LeftUpLeg,0.0333,,,shots/yacha__run.jpg
+yacha,walk,야차,적,걷기,glb,1.0334,63,,,,-4.37,-0.8327,-4.37,-0.8327,6.65,LeftLeg,9.09,23.6709,,RightUpLeg / LeftUpLeg,0.2,,,shots/yacha__walk.jpg
+eorin_jangsanbeom,attack,어린 장산범,적,기본 공격,glb,0.6667,42,0.4,,,-8.5259,0.0181,-0.3657,0.0367,,,,2.7494,,Chest / Chest,0.4,,,shots/eorin_jangsanbeom__attack.jpg
+eorin_jangsanbeom,die,어린 장산범,적,죽기,glb,1.2,73,,,,-11.2298,0.0172,-11.2298,0.0172,,,,3.7523,,FL_Up / FL_Up,0.3333,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/eorin_jangsanbeom__die.jpg
+eorin_jangsanbeom,hit,어린 장산범,적,피격,glb,0.3,19,,,,-5.9221,0.0015,-0.5497,0.0015,,,,1.5387,,FL_Low / FL_Low,0.0667,,,shots/eorin_jangsanbeom__hit.jpg
+eorin_jangsanbeom,idle,어린 장산범,적,대기,glb,2.2,132,,,,-0.0433,0.0297,-0.0433,0.0297,1.12,FR_Low,0.32,0.9942,,Tail2 / Tail2,1.3,,,shots/eorin_jangsanbeom__idle.jpg
+eorin_jangsanbeom,pounce,어린 장산범,적,,glb,0.65,40,,,,-10.8047,16.2129,-0.3245,16.2129,,,,2.7912,,FL_Up / FL_Up,0.5,,덮치기는 의도된 체공과 착지 시차가 있다. 높이는 관찰값이다.,shots/eorin_jangsanbeom__pounce.jpg
+eorin_jangsanbeom,pounce_air,어린 장산범,적,,glb,0.4,24,,,,15.7099,16.7414,15.7099,16.7414,2.43,FL_Up,0.92,2.2661,,FR_Low / FR_Low,0.1333,,덮치기는 의도된 체공과 착지 시차가 있다. 높이는 관찰값이다.,shots/eorin_jangsanbeom__pounce_air.jpg
+eorin_jangsanbeom,pounce_land,어린 장산범,적,,glb,0.25,16,,,,-0.1454,16.2129,-0.1454,16.2129,,,,2.923,,FL_Up / FL_Up,0.0333,,덮치기는 의도된 체공과 착지 시차가 있다. 높이는 관찰값이다.,shots/eorin_jangsanbeom__pounce_land.jpg
+eorin_jangsanbeom,run,어린 장산범,적,달리기,glb,0.77,47,,,,-0.964,7.4327,-0.964,7.4327,11.92,BL_Low,4.95,5.7543,,Spine / FL_Low,0.3333,,,shots/eorin_jangsanbeom__run.jpg
+eorin_jangsanbeom,walk,어린 장산범,적,걷기,glb,1.02,62,,,,-0.4672,0.2853,-0.2105,0.2853,4.39,FL_Up,3.02,4.0543,,FR_Low / FR_Low,0.7333,,,shots/eorin_jangsanbeom__walk.jpg
+eorin_heukrang,attack,어린 흑랑,적,기본 공격,glb,0.9524,60,0.4,,,-0.7839,2.5236,-0.7839,2.5236,,,,4.8965,,FR_Low / Spine,0.3,,,shots/eorin_heukrang__attack.jpg
+eorin_heukrang,die,어린 흑랑,적,죽기,glb,1.2,73,,,,-19.3531,0.1051,-19.3531,0.1051,,,,5.3169,,FR_Low / Spine,0.3333,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/eorin_heukrang__die.jpg
+eorin_heukrang,hit,어린 흑랑,적,피격,glb,0.3,19,,,,-3.0448,-0.0822,-0.3052,-0.0045,,,,1.1683,,Spine / FR_Low,0.0667,,,shots/eorin_heukrang__hit.jpg
+eorin_heukrang,idle,어린 흑랑,적,대기,glb,2.2,132,,,,-0.1314,-0.0276,-0.1314,-0.0276,1.44,FR_Low,0.24,0.883,,Tail2 / BR_Up,0.2667,,,shots/eorin_heukrang__idle.jpg
+eorin_heukrang,pounce,어린 흑랑,적,,glb,0.65,40,,,,-10.4596,7.9163,-0.9633,7.9163,,,,4.872,,BR_Low / BR_Low,0.6,,덮치기는 의도된 체공과 착지 시차가 있다. 높이는 관찰값이다.,shots/eorin_heukrang__pounce.jpg
+eorin_heukrang,pounce_air,어린 흑랑,적,,glb,0.4,24,,,,7.4277,8.4186,7.4277,8.4186,5.36,FL_Low,1.02,5.3362,,BR_Low / BR_Low,0.2667,,덮치기는 의도된 체공과 착지 시차가 있다. 높이는 관찰값이다.,shots/eorin_heukrang__pounce_air.jpg
+eorin_heukrang,pounce_land,어린 흑랑,적,,glb,0.25,16,,,,-0.1991,7.9163,-0.1991,7.9163,,,,4.872,,BR_Low / BR_Low,0.0,,덮치기는 의도된 체공과 착지 시차가 있다. 높이는 관찰값이다.,shots/eorin_heukrang__pounce_land.jpg
+eorin_heukrang,run,어린 흑랑,적,달리기,glb,0.77,47,,,,-1.6852,6.6952,-1.6852,6.6952,10.47,BL_Low,4.18,6.4117,,FR_Low / Spine,0.0667,,,shots/eorin_heukrang__run.jpg
+eorin_heukrang,walk,어린 흑랑,적,걷기,glb,1.02,62,,,,-3.4005,0.008,-3.4005,0.008,4.37,FL_Up,2.75,4.5487,,BR_Low / BR_Low,0.0667,,,shots/eorin_heukrang__walk.jpg
+eoksoe,idle,억쇠,NPC,대기,glb,15.3333,920,,,,-0.3081,0.1325,-0.3081,0.1325,0.18,mixamorig_LeftLeg,0.15,3.1097,,mixamorig_Spine / mixamorig_Spine,11.3333,,,shots/eoksoe__idle.jpg
+eoksoe,walk,억쇠,NPC,걷기,glb,2.3333,140,,,,-0.589,0.0559,-0.589,0.0559,1.82,mixamorig_LeftArm,3.74,3.507,,mixamorig_Spine / mixamorig_Spine,2.0333,,,shots/eoksoe__walk.jpg
+town_resident_f,dig,여자 주민,NPC · 배경 주민,,glb,16.375,984,,,,0.3168,0.945,0.3168,0.945,,,,22.8902,,mixamorig_RightLeg / mixamorig_LeftLeg,7.5,,,shots/town_resident_f__dig.jpg
+town_resident_f,idle,여자 주민,NPC · 배경 주민,대기,glb,15.3333,920,,,,0.1875,0.5229,0.1875,0.5229,0.18,mixamorig_LeftLeg,0.14,2.9214,,mixamorig_LeftLeg / mixamorig_LeftUpLeg,11.75,,,shots/town_resident_f__idle.jpg
+town_resident_f,sit,여자 주민,NPC · 배경 주민,,glb,7.1667,431,,,,-0.727,-0.5316,-0.727,-0.5316,,,,5.4058,,mixamorig_LeftUpLeg / mixamorig_LeftLeg,1.5833,,,shots/town_resident_f__sit.jpg
+town_resident_f,standing_relax,여자 주민,NPC · 배경 주민,,glb,17.5833,1056,,,,-0.0662,0.6874,-0.0662,0.6874,,,,2.7402,,mixamorig_RightLeg / mixamorig_LeftLeg,5.9167,,,shots/town_resident_f__standing_relax.jpg
+town_resident_f,walk,여자 주민,NPC · 배경 주민,걷기,glb,2.3333,140,,,,0.027,2.4583,0.027,2.4583,1.81,mixamorig_LeftArm,4.06,18.4638,,mixamorig_RightLeg / mixamorig_LeftLeg,1.45,,,shots/town_resident_f__walk.jpg
+plague_miner,attack,역병 든 광부,적,기본 공격,glb,0.8,50,0.42,107.6195,54.1757,-2.2216,0.969,-2.2216,0.969,,,,23.9833,,Hips / RightUpLeg,0.15,,,shots/plague_miner__attack.jpg
+plague_miner,die,역병 든 광부,적,,glb,3.0,181,,,,-9.401,1.3379,-9.401,1.7497,,,,24.8695,,Hips / LeftUpLeg,1.4,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/plague_miner__die.jpg
+plague_miner,hit,역병 든 광부,적,피격,glb,0.3,19,,,,0.786,1.2736,0.786,1.2736,,,,24.5319,,Hips / LeftUpLeg,0.0,,,shots/plague_miner__hit.jpg
+plague_miner,idle,역병 든 광부,적,대기,glb,1.3,78,,,,-1.8945,-0.7211,-1.8945,-0.7211,0.22,Hips,0.17,24.0002,,Hips / LeftUpLeg,1.0167,,,shots/plague_miner__idle.jpg
+plague_miner,pm_walk,역병 든 광부,적,걷기,res,0.7667,46,,,,-1.9258,0.0675,-1.9258,0.0675,4.05,LeftToeBase,3.18,24.8603,,Hips / LeftUpLeg,0.0667,,,shots/plague_miner__pm_walk.jpg
+plague_miner,pv_die,역병 든 광부,적,죽기,res,3.0,181,,,,-9.401,1.3378,-9.401,1.7498,,,,24.8695,,Hips / LeftUpLeg,1.4,,,shots/plague_miner__pv_die.jpg
+plague_miner,run,역병 든 광부,적,달리기,glb,0.6334,39,,,,-3.5572,8.5734,-3.5572,8.5734,16.79,RightFoot,11.63,26.0256,,Hips / LeftUpLeg,0.5,,,shots/plague_miner__run.jpg
+plague_miner,walk,역병 든 광부,적,,glb,1.0667,65,,,,-3.055,-1.4643,-3.055,-1.4643,,,,25.2963,,Hips / LeftUpLeg,0.7667,,,shots/plague_miner__walk.jpg
+plague_villager,attack,역병 든 마을 사람,적,,glb,3.0333,183,,,,-2.6045,0.9693,-0.5908,0.9693,,,,23.9871,,Hips / RightUpLeg,1.1333,,,shots/plague_villager__attack.jpg
+plague_villager,die,역병 든 마을 사람,적,,glb,3.0,181,,,,-9.401,1.3379,-9.401,1.7497,,,,24.8695,,Hips / LeftUpLeg,1.4,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/plague_villager__die.jpg
+plague_villager,hit,역병 든 마을 사람,적,피격,glb,0.3,19,,,,0.786,1.2736,0.786,1.2736,,,,24.5319,,Hips / LeftUpLeg,0.0,,,shots/plague_villager__hit.jpg
+plague_villager,idle,역병 든 마을 사람,적,대기,glb,1.3,78,,,,-1.8945,-0.7211,-1.8945,-0.7211,0.22,Hips,0.17,24.0002,,Hips / LeftUpLeg,1.0167,,,shots/plague_villager__idle.jpg
+plague_villager,pv_attack_claw,역병 든 마을 사람,적,기본 공격,res,0.85,53,0.45,69.85,74.1481,-0.9483,0.7078,-0.9483,0.7078,,,,24.758,,Hips / RightUpLeg,0.5333,,,shots/plague_villager__pv_attack_claw.jpg
+plague_villager,pv_attack_grab,역병 든 마을 사람,적,,res,0.85,53,0.45,63.3964,88.321,-0.6485,0.089,-0.6485,0.089,,,,24.173,,Hips / RightUpLeg,0.0,,,shots/plague_villager__pv_attack_grab.jpg
+plague_villager,pv_die,역병 든 마을 사람,적,죽기,res,3.0,181,,,,-9.401,1.3378,-9.401,1.7498,,,,24.8695,,Hips / LeftUpLeg,1.4,,,shots/plague_villager__pv_die.jpg
+plague_villager,pv_walk,역병 든 마을 사람,적,걷기,res,0.7167,43,,,,-2.7147,0.3979,-2.7147,0.3979,7.53,RightLeg,4.26,24.932,,Hips / LeftUpLeg,0.7,,,shots/plague_villager__pv_walk.jpg
+plague_villager,run,역병 든 마을 사람,적,달리기,glb,0.6667,40,,,,-3.5582,8.5679,-3.5582,8.5679,0.0,,0.0,26.0259,,Hips / LeftUpLeg,0.5333,,,shots/plague_villager__run.jpg
+plague_villager,walk,역병 든 마을 사람,적,,glb,1.0667,65,,,,-3.055,-1.4643,-3.055,-1.4643,,,,25.2963,,Hips / LeftUpLeg,0.7667,,,shots/plague_villager__walk.jpg
+plague_ghoul,attack,역병귀,적,,glb,3.0333,183,,,,-2.6045,0.9693,-0.5908,0.9693,,,,23.9871,,Hips / RightUpLeg,1.1333,,,shots/plague_ghoul__attack.jpg
+plague_ghoul,die,역병귀,적,,glb,3.0,181,,,,-9.401,1.3379,-9.401,1.7497,,,,24.8695,,Hips / LeftUpLeg,1.4,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/plague_ghoul__die.jpg
+plague_ghoul,hit,역병귀,적,피격,glb,0.3,19,,,,0.786,1.2736,0.786,1.2736,,,,24.5319,,Hips / LeftUpLeg,0.0,,,shots/plague_ghoul__hit.jpg
+plague_ghoul,idle,역병귀,적,대기,glb,1.3,78,,,,-1.8945,-0.7211,-1.8945,-0.7211,0.22,Hips,0.17,24.0002,,Hips / LeftUpLeg,1.0167,,,shots/plague_ghoul__idle.jpg
+plague_ghoul,pg_walk,역병귀,적,걷기,res,0.5333,32,,,,-0.6258,0.1264,-0.6258,0.1264,5.87,LeftUpLeg,3.81,22.3094,,Hips / LeftUpLeg,0.5,,,shots/plague_ghoul__pg_walk.jpg
+plague_ghoul,pv_attack_claw,역병귀,적,기본 공격,res,0.85,53,0.45,69.85,74.1481,-0.9483,0.7078,-0.9483,0.7078,,,,24.758,,Hips / RightUpLeg,0.5333,,,shots/plague_ghoul__pv_attack_claw.jpg
+plague_ghoul,pv_attack_grab,역병귀,적,,res,0.85,53,0.45,63.3964,88.321,-0.6485,0.089,-0.6485,0.089,,,,24.173,,Hips / RightUpLeg,0.0,,,shots/plague_ghoul__pv_attack_grab.jpg
+plague_ghoul,pv_die,역병귀,적,죽기,res,3.0,181,,,,-9.401,1.3378,-9.401,1.7498,,,,24.8695,,Hips / LeftUpLeg,1.4,,,shots/plague_ghoul__pv_die.jpg
+plague_ghoul,run,역병귀,적,달리기,glb,0.6667,40,,,,-3.5582,8.5679,-3.5582,8.5679,0.0,,0.0,26.0259,,Hips / LeftUpLeg,0.5333,,,shots/plague_ghoul__run.jpg
+plague_ghoul,walk,역병귀,적,,glb,1.0667,65,,,,-3.055,-1.4643,-3.055,-1.4643,,,,25.2963,,Hips / LeftUpLeg,0.7667,,,shots/plague_ghoul__walk.jpg
+yeoksin,attack,역신,적,,glb,3.0333,183,,,,-2.6045,0.9693,-0.5908,0.9693,,,,23.9871,,Hips / RightUpLeg,1.1333,,,shots/yeoksin__attack.jpg
+yeoksin,die,역신,적,,glb,3.0,181,,,,-9.401,1.3379,-9.401,1.7497,,,,24.8695,,Hips / LeftUpLeg,1.4,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/yeoksin__die.jpg
+yeoksin,hit,역신,적,피격,glb,0.3,19,,,,0.786,1.2736,0.786,1.2736,,,,24.5319,,Hips / LeftUpLeg,0.0,,,shots/yeoksin__hit.jpg
+yeoksin,idle,역신,적,대기,glb,1.3,78,,,,-1.8945,-0.7211,-1.8945,-0.7211,0.22,Hips,0.17,24.0002,,Hips / LeftUpLeg,1.0167,,,shots/yeoksin__idle.jpg
+yeoksin,pv_die,역신,적,죽기,res,3.0,181,,,,-9.401,1.3378,-9.401,1.7498,,,,24.8695,,Hips / LeftUpLeg,1.4,,,shots/yeoksin__pv_die.jpg
+yeoksin,run,역신,적,달리기,glb,0.6667,40,,,,-3.5582,8.5679,-3.5582,8.5679,0.0,,0.0,26.0259,,Hips / LeftUpLeg,0.5333,,,shots/yeoksin__run.jpg
+yeoksin,walk,역신,적,,glb,1.0667,65,,,,-3.055,-1.4643,-3.055,-1.4643,,,,25.2963,,Hips / LeftUpLeg,0.7667,,,shots/yeoksin__walk.jpg
+yeoksin,ys_attack,역신,적,기본 공격,res,0.85,53,0.45,94.7973,95.2304,-0.4478,0.0348,-0.4478,0.0348,,,,24.4812,,Hips / RightUpLeg,0.2667,,,shots/yeoksin__ys_attack.jpg
+yeoksin,ys_walk,역신,적,걷기,res,0.9333,56,,,,-2.6216,0.1074,-2.6216,0.1074,5.11,RightLeg,2.5,24.9046,,Hips / LeftUpLeg,0.8,,,shots/yeoksin__ys_walk.jpg
+uinyeogwi,attack,의녀귀,적,기본 공격,glb,0.7,44,0.371,98.4708,96.0379,-1.3687,1.4765,-1.3687,1.4765,,,,10.4311,,mixamorig_RightUpLeg / mixamorig_LeftUpLeg,0.2833,,,shots/uinyeogwi__attack.jpg
+uinyeogwi,cast,의녀귀,적,,glb,2.9583,179,,,,-1.7141,-1.526,-1.7141,-1.526,,,,2.9399,,mixamorig_Spine1 / mixamorig_Spine1,0.5833,,,shots/uinyeogwi__cast.jpg
+uinyeogwi,die,의녀귀,적,죽기,glb,2.9583,179,,,,-18.1894,1.3736,-1.9348,2.8134,,,,7.2646,,mixamorig_RightUpLeg / mixamorig_LeftUpLeg,1.1667,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/uinyeogwi__die.jpg
+uinyeogwi,hit_ai2,의녀귀,적,,glb,1.9583,119,,,,-1.8038,1.4481,-1.8038,1.4481,,,,4.7749,,mixamorig_RightUpLeg / mixamorig_LeftUpLeg,1.6167,,,shots/uinyeogwi__hit_ai2.jpg
+uinyeogwi,hit_to_body_02,의녀귀,적,,glb,1.7083,104,,,,2.1107,6.2027,2.1107,6.2027,,,,3.9222,,mixamorig_RightUpLeg / mixamorig_LeftUpLeg,0.0,,,shots/uinyeogwi__hit_to_body_02.jpg
+uinyeogwi,hit_to_head,의녀귀,적,피격,glb,1.8333,111,,,,2.7918,5.1141,2.7918,5.1141,,,,5.16,,mixamorig_Spine1 / mixamorig_Spine1,0.2833,,,shots/uinyeogwi__hit_to_head.jpg
+uinyeogwi,hit_to_side,의녀귀,적,,glb,1.25,76,,,,1.9641,3.1212,1.9641,3.1212,,,,3.9247,,mixamorig_RightUpLeg / mixamorig_LeftUpLeg,0.0333,,,shots/uinyeogwi__hit_to_side.jpg
+uinyeogwi,hit_to_stomach,의녀귀,적,,glb,1.5417,94,,,,1.9665,2.6553,1.9665,2.6553,,,,3.9222,,mixamorig_RightUpLeg / mixamorig_LeftUpLeg,1.55,,,shots/uinyeogwi__hit_to_stomach.jpg
+uinyeogwi,hit_v1,의녀귀,적,,glb,0.9583,59,,,,-1.4444,-1.3565,-1.4444,-1.3565,,,,1.3911,,mixamorig_RightUpLeg / mixamorig_LeftUpLeg,0.9667,,,shots/uinyeogwi__hit_v1.jpg
+uinyeogwi,idle_preset,의녀귀,적,,glb,15.3333,921,,,,-1.0607,0.5297,-1.0607,0.5297,,,,0.9666,,mixamorig_RightUpLeg / mixamorig_RightUpLeg,13.9167,,,shots/uinyeogwi__idle_preset.jpg
+uinyeogwi,slash,의녀귀,적,,glb,6.5833,396,,,,-1.5126,0.7957,-1.5126,0.7957,,,,5.9748,,mixamorig_LeftArm / mixamorig_Spine1,1.9667,,,shots/uinyeogwi__slash.jpg
+uinyeogwi,walk,의녀귀,적,걷기,glb,2.3333,140,,,,-1.3756,3.1047,-1.3756,3.1047,1.81,mixamorig_LeftArm,4.15,3.6739,,mixamorig_RightUpLeg / mixamorig_LeftUpLeg,0.8667,,,shots/uinyeogwi__walk.jpg
+boss_jangsanbeom,attack,장산범,적,기본 공격,glb,0.6667,42,0.4,,,-17.0517,0.0363,-0.7314,0.0735,,,,5.4989,,Chest / Chest,0.4,,,shots/boss_jangsanbeom__attack.jpg
+boss_jangsanbeom,die,장산범,적,죽기,glb,1.2,73,,,,-22.4595,0.0344,-22.4595,0.0344,,,,7.5047,,FL_Up / FL_Up,0.3333,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/boss_jangsanbeom__die.jpg
+boss_jangsanbeom,hit,장산범,적,피격,glb,0.3,19,,,,-11.8443,0.003,-1.0995,0.003,,,,3.0774,,FL_Low / FL_Low,0.0667,,,shots/boss_jangsanbeom__hit.jpg
+boss_jangsanbeom,idle,장산범,적,대기,glb,2.2,132,,,,-0.0867,0.0593,-0.0867,0.0593,1.12,FR_Low,0.64,1.9883,,Tail2 / Tail2,1.3,,,shots/boss_jangsanbeom__idle.jpg
+boss_jangsanbeom,pounce,장산범,적,,glb,0.65,40,,,,-21.6095,32.4257,-0.649,32.4257,,,,5.5824,,FL_Up / FL_Up,0.5,,덮치기는 의도된 체공과 착지 시차가 있다. 높이는 관찰값이다.,shots/boss_jangsanbeom__pounce.jpg
+boss_jangsanbeom,pounce_air,장산범,적,,glb,0.4,24,,,,31.4198,33.4828,31.4198,33.4828,2.43,FL_Up,1.83,4.5321,,FR_Low / FR_Low,0.1333,,덮치기는 의도된 체공과 착지 시차가 있다. 높이는 관찰값이다.,shots/boss_jangsanbeom__pounce_air.jpg
+boss_jangsanbeom,pounce_land,장산범,적,,glb,0.25,16,,,,-0.2907,32.4257,-0.2907,32.4257,,,,5.846,,FL_Up / FL_Up,0.0333,,덮치기는 의도된 체공과 착지 시차가 있다. 높이는 관찰값이다.,shots/boss_jangsanbeom__pounce_land.jpg
+boss_jangsanbeom,run,장산범,적,달리기,glb,0.77,47,,,,-1.928,14.8653,-1.928,14.8653,11.92,BL_Low,9.9,11.5087,,Spine / FL_Low,0.3333,,,shots/boss_jangsanbeom__run.jpg
+boss_jangsanbeom,walk,장산범,적,걷기,glb,1.02,62,,,,-0.9345,0.5706,-0.421,0.5706,4.39,FL_Up,6.03,8.1087,,FR_Low / FR_Low,0.7333,,,shots/boss_jangsanbeom__walk.jpg
+paper_soldier,attack,종이병사,소환·분신,기본 공격,glb,1.5333,94,0.2783,74.3866,81.0277,-7.3077,-1.3236,-7.3077,-1.3236,,,,7.8704,,mixamorig_RightArm / mixamorig_Spine1,0.15,,,shots/paper_soldier__attack.jpg
+paper_soldier,attack2,종이병사,소환·분신,,glb,1.4,86,0.2541,69.2425,86.9139,-2.2887,-0.5405,-2.2887,-0.5405,,,,6.99,,mixamorig_RightArm / mixamorig_Spine1,0.1667,,,shots/paper_soldier__attack2.jpg
+paper_soldier,attack3,종이병사,소환·분신,,glb,1.2833,79,0.2329,74.3428,77.4634,-2.7797,-0.6674,-2.7797,-0.6674,,,,5.9452,,mixamorig_Spine1 / mixamorig_Spine2,0.4167,,,shots/paper_soldier__attack3.jpg
+paper_soldier,die,종이병사,소환·분신,죽기,glb,3.0,181,,,,-5.1448,4.6413,0.9185,11.224,,,,8.3106,,mixamorig_RightArm / mixamorig_Spine1,3.0,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/paper_soldier__die.jpg
+paper_soldier,hit,종이병사,소환·분신,피격,glb,0.3,19,,,,-0.7188,0.0842,-0.7188,0.0842,,,,4.4247,,mixamorig_Spine1 / mixamorig_LeftArm,0.2333,,,shots/paper_soldier__hit.jpg
+paper_soldier,idle,종이병사,소환·분신,대기,glb,7.6667,460,,,,-2.3712,-1.649,-2.3712,-1.649,0.06,mixamorig_LeftHandIndex1,0.05,2.0514,,mixamorig_LeftUpLeg / mixamorig_LeftLeg,5.8,,,shots/paper_soldier__idle.jpg
+paper_soldier,walk,종이병사,소환·분신,걷기,glb,1.1167,67,,,,-2.5543,-1.0854,-2.5543,-1.0854,2.84,mixamorig_RightFoot,2.23,3.0585,,mixamorig_RightUpLeg / mixamorig_RightLeg,0.8333,,,shots/paper_soldier__walk.jpg
+jumo,idle,주모,NPC,,glb,4.0333,243,,,,9.0043,9.5551,9.0043,9.5551,,,,13.5897,,L_CalfTwist02 / R_CalfTwist02,2.0667,,대기는 talk로 대체된다. 옛 앉은 자세는 기본 대기 결함 수에서 제외했다.,shots/jumo__idle.jpg
+jumo,talk,주모,NPC,대기,glb,5.2,312,,,,-1.9225,-1.5,-1.9225,-1.5,0.35,R_Forearm,0.14,3.3776,,L_CalfTwist02 / R_CalfTwist02,1.2333,,,shots/jumo__talk.jpg
+jumo,walk,주모,NPC,걷기,glb,1.0,60,,,,8.9524,16.359,8.9524,16.359,5.8,L_Forearm,4.01,19.4115,,L_CalfTwist02 / R_CalfTwist02,0.3,,발이 뜨지만 이 NPC가 실제로 걷는 구간을 확인해야 한다.,shots/jumo__walk.jpg
+elder_v2,greet,촌장,NPC,,glb,3.5,211,,,,-0.4083,1.461,-0.4083,1.461,,,,7.488,,mixamorig_RightUpLeg / mixamorig_LeftUpLeg,1.5667,,,shots/elder_v2__greet.jpg
+elder_v2,idle,촌장,NPC,대기,glb,4.5333,272,,,,0.0285,0.2791,0.0285,0.2791,0.19,mixamorig_LeftHandMiddle1,0.17,2.9913,,mixamorig_RightForeArm / mixamorig_RightArm,2.6,,,shots/elder_v2__idle.jpg
+elder_v2,idle_arms,촌장,NPC,,glb,4.5333,273,,,,0.0285,0.2791,0.0285,0.2791,,,,2.9913,,mixamorig_RightForeArm / mixamorig_RightArm,2.6,,,shots/elder_v2__idle_arms.jpg
+elder_v2,idle_look,촌장,NPC,,glb,6.0,361,,,,-0.2243,0.949,-0.2243,0.949,,,,3.2948,,mixamorig_RightUpLeg / mixamorig_LeftUpLeg,0.6667,,,shots/elder_v2__idle_look.jpg
+elder_v2,idle_wait,촌장,NPC,,glb,4.0,241,,,,0.5256,0.6843,0.5256,0.6843,,,,3.1394,,mixamorig_RightUpLeg / mixamorig_LeftUpLeg,1.0,,,shots/elder_v2__idle_wait.jpg
+elder_v2,laugh,촌장,NPC,,glb,5.6,337,,,,-0.1719,0.7314,-0.1719,0.7314,,,,8.0438,,mixamorig_RightUpLeg / mixamorig_LeftUpLeg,1.4667,,,shots/elder_v2__laugh.jpg
+elder_v2,walk,촌장,NPC,걷기,glb,1.1667,70,,,,-0.3084,0.8205,-0.3084,0.8205,0.14,mixamorig_RightFoot,0.12,7.8904,,mixamorig_RightUpLeg / mixamorig_LeftUpLeg,0.0333,,,shots/elder_v2__walk.jpg
+town_old_f,dig,할머니,NPC · 배경 주민,,glb,16.375,984,,,,0.4809,1.0311,0.4809,1.0311,,,,9.4945,,mixamorig_LeftLeg / mixamorig_RightLeg,1.7,,,shots/town_old_f__dig.jpg
+town_old_f,idle,할머니,NPC · 배경 주민,대기,glb,15.3333,920,,,,0.1991,0.6652,0.1991,0.6652,0.18,mixamorig_LeftLeg,0.14,2.5149,,mixamorig_RightLeg / mixamorig_RightUpLeg,15.0,,,shots/town_old_f__idle.jpg
+town_old_f,sit,할머니,NPC · 배경 주민,,glb,7.1667,431,,,,-0.6641,-0.3455,-0.6641,-0.3455,,,,5.085,,mixamorig_LeftUpLeg / mixamorig_LeftUpLeg,0.5333,,,shots/town_old_f__sit.jpg
+town_old_f,standing_relax,할머니,NPC · 배경 주민,,glb,17.5833,1056,,,,-0.0858,0.6295,-0.0858,0.6295,,,,1.875,,mixamorig_LeftLeg / mixamorig_RightLeg,5.9,,,shots/town_old_f__standing_relax.jpg
+town_old_f,walk,할머니,NPC · 배경 주민,걷기,glb,2.3333,140,,,,-0.0448,1.9568,-0.0448,1.9568,1.81,mixamorig_LeftArm,3.74,9.5203,,mixamorig_RightLeg / mixamorig_LeftLeg,1.4667,,,shots/town_old_f__walk.jpg
+t05_heossi,attack,허 씨,적,,glb,3.0333,183,,,,-2.6045,0.9693,-0.5908,0.9693,,,,23.9871,,Hips / RightUpLeg,1.1333,,,shots/t05_heossi__attack.jpg
+t05_heossi,die,허 씨,적,,glb,3.0,181,,,,-9.401,1.3379,-9.401,1.7497,,,,24.8695,,Hips / LeftUpLeg,1.4,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/t05_heossi__die.jpg
+t05_heossi,hit,허 씨,적,피격,glb,0.3,19,,,,0.786,1.2736,0.786,1.2736,,,,24.5319,,Hips / LeftUpLeg,0.0,,,shots/t05_heossi__hit.jpg
+t05_heossi,hu_attack,허 씨,적,기본 공격,res,0.85,53,0.45,67.9323,64.1638,-0.8117,0.6977,-0.8117,0.6977,,,,24.5843,,Hips / RightUpLeg,0.5333,,,shots/t05_heossi__hu_attack.jpg
+t05_heossi,hu_walk,허 씨,적,걷기,res,0.9333,56,,,,-2.6645,0.1074,-2.6645,0.1074,5.54,RightLeg,2.5,24.3068,,Hips / LeftUpLeg,0.1,,,shots/t05_heossi__hu_walk.jpg
+t05_heossi,idle,허 씨,적,대기,glb,1.3,78,,,,-1.8945,-0.7211,-1.8945,-0.7211,0.22,Hips,0.17,24.0002,,Hips / LeftUpLeg,1.0167,,,shots/t05_heossi__idle.jpg
+t05_heossi,pv_die,허 씨,적,죽기,res,3.0,181,,,,-9.401,1.3378,-9.401,1.7498,,,,24.8695,,Hips / LeftUpLeg,1.4,,,shots/t05_heossi__pv_die.jpg
+t05_heossi,run,허 씨,적,달리기,glb,0.6667,40,,,,-3.5582,8.5679,-3.5582,8.5679,0.0,,0.0,26.0259,,Hips / LeftUpLeg,0.5333,,,shots/t05_heossi__run.jpg
+t05_heossi,walk,허 씨,적,,glb,1.0667,65,,,,-3.055,-1.4643,-3.055,-1.4643,,,,25.2963,,Hips / LeftUpLeg,0.7667,,,shots/t05_heossi__walk.jpg
+hollin_mudang,attack,홀린 무녀,적,기본 공격,glb,0.7,44,0.35,99.856,106.2765,-1.0734,-0.7822,-1.0734,-0.7822,,,,19.556,,mixamorig_RightUpLeg / mixamorig_RightUpLeg,0.2333,,,shots/hollin_mudang__attack.jpg
+hollin_mudang,cast,홀린 무녀,적,,glb,2.9583,179,,,,-0.9815,-0.5154,-0.9815,-0.5154,,,,12.8286,,mixamorig_LeftLeg / mixamorig_LeftLeg,0.75,,,shots/hollin_mudang__cast.jpg
+hollin_mudang,die,홀린 무녀,적,죽기,glb,2.9583,179,,,,-18.8179,-1.2909,-7.095,5.6544,,,,12.7223,,mixamorig_RightUpLeg / mixamorig_RightUpLeg,0.75,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/hollin_mudang__die.jpg
+hollin_mudang,fall,홀린 무녀,적,,glb,3.0,181,,,,-0.5752,12.4122,-0.5752,40.1547,,,,23.4785,,mixamorig_RightUpLeg / mixamorig_RightUpLeg,1.5333,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/hollin_mudang__fall.jpg
+hollin_mudang,hit,홀린 무녀,적,피격,glb,0.9583,59,,,,-0.9358,-0.266,-0.9358,-0.266,,,,17.9709,,mixamorig_RightUpLeg / mixamorig_RightUpLeg,0.4667,,,shots/hollin_mudang__hit.jpg
+hollin_mudang,hit_to_body_01,홀린 무녀,적,,glb,1.2917,79,,,,1.0078,1.7872,1.0078,1.7872,,,,18.9419,,mixamorig_RightUpLeg / mixamorig_RightUpLeg,1.3,,,shots/hollin_mudang__hit_to_body_01.jpg
+hollin_mudang,idle_preset,홀린 무녀,적,,glb,15.3333,921,,,,-0.1371,0.2602,-0.1371,0.2602,,,,11.4029,,mixamorig_RightLeg / mixamorig_RightLeg,7.4667,,,shots/hollin_mudang__idle_preset.jpg
+hollin_mudang,slash,홀린 무녀,적,,glb,6.5833,396,,,,-0.6209,0.2117,-0.6209,0.2117,,,,17.5415,,mixamorig_RightUpLeg / mixamorig_RightUpLeg,1.8667,,,shots/hollin_mudang__slash.jpg
+hollin_mudang,walk,홀린 무녀,적,걷기,glb,2.3333,140,,,,-0.4559,2.664,-0.4559,2.664,1.81,mixamorig_LeftArm,3.95,11.7807,,mixamorig_RightUpLeg / mixamorig_RightUpLeg,1.4167,,,shots/hollin_mudang__walk.jpg
+hollin_yeogung,attack_bow,홀린 사냥꾼,적,기본 공격,glb,0.75,47,0.45,124.0284,131.5231,-0.1367,1.0984,-0.1367,1.0984,,,,23.5346,,Hips / Hips,0.5,,,shots/hollin_yeogung__attack_bow.jpg
+hollin_yeogung,attack_spear,홀린 사냥꾼,적,,glb,0.75,47,0.4,119.6984,81.7894,-0.9718,1.6321,-0.9718,1.6321,,,,22.8837,,Hips / Hips,0.0833,,,shots/hollin_yeogung__attack_spear.jpg
+hollin_yeogung,die,홀린 사냥꾼,적,죽기,glb,3.0,181,,,,-8.3499,2.5144,-6.5891,3.0747,,,,23.3806,,Hips / Hips,1.9,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/hollin_yeogung__die.jpg
+hollin_yeogung,hit,홀린 사냥꾼,적,피격,glb,0.3,19,,,,-0.4253,-0.0452,-0.4253,-0.0452,,,,23.2455,,Hips / Hips,0.0,,,shots/hollin_yeogung__hit.jpg
+hollin_yeogung,idle,홀린 사냥꾼,적,대기,glb,1.3,78,,,,-2.6505,-1.0621,-2.6505,-1.0621,0.22,Hips,0.13,22.853,,Hips / Hips,0.0,,,shots/hollin_yeogung__idle.jpg
+hollin_yeogung,run,홀린 사냥꾼,적,달리기,glb,0.6334,39,,,,-4.0447,9.2612,-4.0447,9.2612,16.87,RightFoot,9.42,22.8761,,Hips / Hips,0.5833,,,shots/hollin_yeogung__run.jpg
+hollin_yeogung,walk,홀린 사냥꾼,적,걷기,glb,1.0334,63,,,,-3.3706,0.5864,-3.3706,0.5864,6.09,LeftLeg,5.3,23.0109,,Hips / Hips,0.9833,,,shots/hollin_yeogung__walk.jpg
+hollin_saram,attack,홀린 사람,적,,glb,3.0333,183,,,,-2.6045,0.9693,-0.5908,0.9693,,,,23.9871,,Hips / RightUpLeg,1.1333,,,shots/hollin_saram__attack.jpg
+hollin_saram,die,홀린 사람,적,,glb,3.0,181,,,,-9.401,1.3379,-9.401,1.7497,,,,24.8695,,Hips / LeftUpLeg,1.4,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/hollin_saram__die.jpg
+hollin_saram,hit,홀린 사람,적,피격,glb,0.3,19,,,,0.786,1.2736,0.786,1.2736,,,,24.5319,,Hips / LeftUpLeg,0.0,,,shots/hollin_saram__hit.jpg
+hollin_saram,hs_attack,홀린 사람,적,기본 공격,res,0.85,53,0.45,105.4946,106.7318,-1.0371,1.2002,-1.0371,1.2002,,,,24.6158,,Hips / RightUpLeg,0.6667,,,shots/hollin_saram__hs_attack.jpg
+hollin_saram,hs_walk,홀린 사람,적,걷기,res,0.6333,38,,,,-2.2004,-0.2026,-2.2004,-0.2026,4.55,LeftLeg,3.17,25.2727,,Hips / LeftUpLeg,0.5833,,,shots/hollin_saram__hs_walk.jpg
+hollin_saram,idle,홀린 사람,적,대기,glb,1.3,78,,,,-1.8945,-0.7211,-1.8945,-0.7211,0.22,Hips,0.17,24.0002,,Hips / LeftUpLeg,1.0167,,,shots/hollin_saram__idle.jpg
+hollin_saram,pv_die,홀린 사람,적,죽기,res,3.0,181,,,,-9.401,1.3378,-9.401,1.7498,,,,24.8695,,Hips / LeftUpLeg,1.4,,,shots/hollin_saram__pv_die.jpg
+hollin_saram,run,홀린 사람,적,달리기,glb,0.6667,40,,,,-3.5582,8.5679,-3.5582,8.5679,0.0,,0.0,26.0259,,Hips / LeftUpLeg,0.5333,,,shots/hollin_saram__run.jpg
+hollin_saram,walk,홀린 사람,적,,glb,1.0667,65,,,,-3.055,-1.4643,-3.055,-1.4643,,,,25.2963,,Hips / LeftUpLeg,0.7667,,,shots/hollin_saram__walk.jpg
+hollin_yeogung_spear,attack_bow,홀린 여창,적,,glb,0.75,47,0.45,124.0284,131.5231,-0.1367,1.0984,-0.1367,1.0984,,,,23.5346,,Hips / Hips,0.5,,,shots/hollin_yeogung_spear__attack_bow.jpg
+hollin_yeogung_spear,attack_spear,홀린 여창,적,기본 공격,glb,0.75,47,0.4,119.6984,81.7894,-0.9718,1.6321,-0.9718,1.6321,,,,22.8837,,Hips / Hips,0.0833,,,shots/hollin_yeogung_spear__attack_spear.jpg
+hollin_yeogung_spear,die,홀린 여창,적,죽기,glb,3.0,181,,,,-8.3499,2.5144,-6.5891,3.0747,,,,23.3806,,Hips / Hips,1.9,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/hollin_yeogung_spear__die.jpg
+hollin_yeogung_spear,hit,홀린 여창,적,피격,glb,0.3,19,,,,-0.4253,-0.0452,-0.4253,-0.0452,,,,23.2455,,Hips / Hips,0.0,,,shots/hollin_yeogung_spear__hit.jpg
+hollin_yeogung_spear,idle,홀린 여창,적,대기,glb,1.3,78,,,,-2.6505,-1.0621,-2.6505,-1.0621,0.22,Hips,0.13,22.853,,Hips / Hips,0.0,,,shots/hollin_yeogung_spear__idle.jpg
+hollin_yeogung_spear,walk,홀린 여창,적,걷기,glb,1.0334,63,,,,-3.3706,0.5864,-3.3706,0.5864,6.09,LeftLeg,5.3,23.0109,,Hips / Hips,0.9833,,,shots/hollin_yeogung_spear__walk.jpg
+boss_heukrang,attack,흑랑,적,기본 공격,glb,0.9524,60,0.4,,,-1.4253,4.5884,-1.4253,4.5884,,,,8.9027,,FR_Low / Spine,0.3,,,shots/boss_heukrang__attack.jpg
+boss_heukrang,die,흑랑,적,죽기,glb,1.2,73,,,,-35.1875,0.1911,-35.1875,0.1911,,,,9.6671,,FR_Low / Spine,0.3333,,사망·쓰러짐 동작의 지면 통과량이다. 실제 처치 연출에서 사용하는 구간을 구분해야 한다.,shots/boss_heukrang__die.jpg
+boss_heukrang,hit,흑랑,적,피격,glb,0.3,19,,,,-5.5361,-0.1494,-0.5549,-0.0083,,,,2.1243,,Spine / FR_Low,0.0667,,,shots/boss_heukrang__hit.jpg
+boss_heukrang,idle,흑랑,적,대기,glb,2.2,132,,,,-0.2389,-0.0501,-0.2389,-0.0501,1.44,FR_Low,0.43,1.6055,,Tail2 / BR_Up,0.2667,,,shots/boss_heukrang__idle.jpg
+boss_heukrang,pounce,흑랑,적,,glb,0.65,40,,,,-19.0174,14.3932,-1.7514,14.3932,,,,8.8582,,BR_Low / BR_Low,0.6,,덮치기는 의도된 체공과 착지 시차가 있다. 높이는 관찰값이다.,shots/boss_heukrang__pounce.jpg
+boss_heukrang,pounce_air,흑랑,적,,glb,0.4,24,,,,13.5049,15.3065,13.5049,15.3065,5.36,FL_Low,1.85,9.7021,,BR_Low / BR_Low,0.2667,,덮치기는 의도된 체공과 착지 시차가 있다. 높이는 관찰값이다.,shots/boss_heukrang__pounce_air.jpg
+boss_heukrang,pounce_land,흑랑,적,,glb,0.25,16,,,,-0.362,14.3932,-0.362,14.3932,,,,8.8582,,BR_Low / BR_Low,0.0,,덮치기는 의도된 체공과 착지 시차가 있다. 높이는 관찰값이다.,shots/boss_heukrang__pounce_land.jpg
+boss_heukrang,run,흑랑,적,달리기,glb,0.77,47,,,,-3.0639,12.1731,-3.0639,12.1731,10.47,BL_Low,7.61,11.6576,,FR_Low / Spine,0.0667,,,shots/boss_heukrang__run.jpg
+boss_heukrang,walk,흑랑,적,걷기,glb,1.02,62,,,,-6.1827,0.0146,-6.1827,0.0146,4.37,FL_Up,5.0,8.2704,,BR_Low / BR_Low,0.0667,,,shots/boss_heukrang__walk.jpg
