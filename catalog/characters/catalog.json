@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-28",
   "characters": [
     {
       "character_id": "doho",
@@ -5752,7 +5752,7 @@
         "portrait_id": null,
         "portrait_resource": null,
         "definition_config": "script = ExtResource(\"1\")\nid = \"geomeun_yacha\"\ndisplay_name = \"검은 야차\"\nbehavior = 0\nmax_hp = 86.0\ndefense = 5.0\nevasion = 10.0\nxp = 15\ndmg_min = 12.0\ndmg_max = 17.0\naccuracy = 75.0\nattack_range = 1.8\nattack_cooldown = 1.8\nwindup = 0.5\nstagger_sec = 0.2\nknockback = 0.12\nresist_lightning = -25.0\nresist_sal = 50.0\nmove_speed = 3.0\naggro_range = 9.0\ncolor = Color(0.14, 0.1, 0.12, 1)\nheight = 2.3\nradius = 0.55\nmodel = ExtResource(\"2\")\nmodel_tint = Color(1.1, 1.2, 1.45, 1)\nlaunch_mult = 0.4\nfamily = &\"yacha\"\nkind = 2\nside = 1\nregion_tier = 4\ntint_stage = 2\nsize_mult = 1.05\npack_min = 1\npack_max = 2\npack_weight = 2\ngimmick = &\"slam\"",
-        "model_config": "script = ExtResource(\"1\")\nid = \"yacha\"\nscene_path = \"res://assets/models/yacha/yacha.glb\"\nscale = 1.0\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 2.4\npixel_filter = false\nwalk_speed = 1.831\nrun_speed = 6.624\nrun_threshold = 0.0\nloco_scale_min = 0.6\nstep_phases = {\n\"run\": Vector2(0.297, 0.797),\n\"walk\": Vector2(0.257, 0.757)\n}\nattack_impact = {\n\"attack\": 0.5263\n}\nswing_knots = {\n\"attack\": PackedVector2Array(0, 0, 0.105, 0.231, 0.274, 0.5, 0.421, 0.592, 0.474, 0.7, 0.5263, 0.846, 0.58, 0.882, 1, 1)\n}\nhit_speed = 1.0\ndie_fall_from = 1.85\ndie_drop_from = 0.5\ndie_lie_reach = 2.3\nstance_lock = PackedStringArray(\"walk\", \"run\")\nclip_cut = {\n\"attack\": Vector4(0.45, 1.75, 0.95, 0.25),\n\"hit\": Vector4(0, 0.27, 0.3, 0.1),\n\"idle\": Vector4(0, 1.3, 0, 0.45),\n\"run\": Vector4(0.0333, 0.6667, 0, 0),\n\"walk\": Vector4(0.0333, 1.0667, 0, 0)\n}\nroot_align = PackedStringArray(\"attack\")\nclip_files = {\n\"attack\": \"res://assets/models/yacha/yacha_attack_slam.res\"\n}\nattack_fit = true\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_run = \"run\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+        "model_config": "script = ExtResource(\"1\")\nid = \"yacha\"\nscene_path = \"res://assets/models/yacha/yacha.glb\"\nscale = 1.0\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 2.4\npixel_filter = false\nwalk_speed = 1.831\nrun_speed = 6.624\nrun_threshold = 0.0\nloco_scale_min = 0.6\nstep_phases = {\n\"run\": Vector2(0.297, 0.797),\n\"walk\": Vector2(0.257, 0.757)\n}\nattack_impact = {\n\"attack\": 0.5263\n}\nswing_knots = {\n\"attack\": PackedVector2Array(0, 0, 0.105, 0.231, 0.274, 0.5, 0.421, 0.592, 0.474, 0.7, 0.5263, 0.87, 0.58, 0.899, 1, 1)\n}\nhit_speed = 1.0\ndie_fall_from = 1.85\ndie_drop_from = 0.5\ndie_lie_reach = 2.3\nstance_lock = PackedStringArray(\"walk\", \"run\")\nclip_cut = {\n\"attack\": Vector4(0.45, 1.75, 0.95, 0.25),\n\"hit\": Vector4(0, 0.27, 0.3, 0.1),\n\"idle\": Vector4(0, 1.3, 0, 0.45),\n\"run\": Vector4(0.0333, 0.6667, 0, 0),\n\"walk\": Vector4(0.0333, 1.0667, 0, 0)\n}\nroot_align = PackedStringArray(\"attack\")\nclip_files = {\n\"attack\": \"res://assets/models/yacha/yacha_attack_slam.res\"\n}\nattack_fit = true\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_run = \"run\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
         "tint": "Color(1.1, 1.2, 1.45, 1)",
         "usage_evidence": [
           "data/dungeons/bongmil_gul.tres",
@@ -5796,8 +5796,8 @@
             "repository": "game",
             "path": "assets/models/yacha/yacha_attack_slam.res",
             "exists": true,
-            "sha256": "3331a6e371e893620d063574a29d2fd1cb2eb013f24a7ada1b3155a79f633664",
-            "bytes": 26171
+            "sha256": "d925c574a027aaf0f317d4598058a4d686df5700fba31d53f57b445273488204",
+            "bytes": 26141
           },
           {
             "repository": "game",
@@ -5831,8 +5831,8 @@
             "repository": "game",
             "path": "data/models/yacha.tres",
             "exists": true,
-            "sha256": "51b37e168d11db8221666069a6449bfe74249f00e41b0beaf1e1bdd1a4a1eabc",
-            "bytes": 2898
+            "sha256": "0a5d52afed0200014ed25dbd0d126263bba9f43962e63564a7b2ed479e47c312",
+            "bytes": 3071
           },
           {
             "repository": "game",
@@ -5849,7 +5849,7 @@
             "bytes": 24417
           }
         ],
-        "fingerprint": "33863ee6d970be710758eee9d4c252cd61bb270cd2821711ad2b8bdd34f9c980",
+        "fingerprint": "ccf5d03d579e1f85b9235301a667ea8f5400f3b24362403d688a13186d78940e",
         "dependency_complete": true
       },
       {
@@ -10023,7 +10023,7 @@
         "portrait_id": null,
         "portrait_resource": null,
         "definition_config": "script = ExtResource(\"1\")\nid = \"yacha\"\ndisplay_name = \"야차\"\nbehavior = 0\nmax_hp = 72.0\ndefense = 5.0\nevasion = 10.0\nxp = 15\ndmg_min = 10.0\ndmg_max = 16.0\naccuracy = 70.0\nattack_range = 1.8\nattack_cooldown = 1.8\nwindup = 0.5\nstagger_sec = 0.2\nknockback = 0.12\nresist_lightning = -25.0\nresist_sal = 50.0\nmove_speed = 3.0\naggro_range = 9.0\ncolor = Color(0.35, 0.12, 0.1, 1)\nheight = 2.3\nradius = 0.55\nmodel = ExtResource(\"2\")\nlaunch_mult = 0.4\nfamily = &\"yacha\"\nkind = 2\nside = 1\nregion_tier = 3\npack_min = 1\npack_max = 2\npack_weight = 2\ngimmick = &\"slam\"",
-        "model_config": "script = ExtResource(\"1\")\nid = \"yacha\"\nscene_path = \"res://assets/models/yacha/yacha.glb\"\nscale = 1.0\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 2.4\npixel_filter = false\nwalk_speed = 1.831\nrun_speed = 6.624\nrun_threshold = 0.0\nloco_scale_min = 0.6\nstep_phases = {\n\"run\": Vector2(0.297, 0.797),\n\"walk\": Vector2(0.257, 0.757)\n}\nattack_impact = {\n\"attack\": 0.5263\n}\nswing_knots = {\n\"attack\": PackedVector2Array(0, 0, 0.105, 0.231, 0.274, 0.5, 0.421, 0.592, 0.474, 0.7, 0.5263, 0.846, 0.58, 0.882, 1, 1)\n}\nhit_speed = 1.0\ndie_fall_from = 1.85\ndie_drop_from = 0.5\ndie_lie_reach = 2.3\nstance_lock = PackedStringArray(\"walk\", \"run\")\nclip_cut = {\n\"attack\": Vector4(0.45, 1.75, 0.95, 0.25),\n\"hit\": Vector4(0, 0.27, 0.3, 0.1),\n\"idle\": Vector4(0, 1.3, 0, 0.45),\n\"run\": Vector4(0.0333, 0.6667, 0, 0),\n\"walk\": Vector4(0.0333, 1.0667, 0, 0)\n}\nroot_align = PackedStringArray(\"attack\")\nclip_files = {\n\"attack\": \"res://assets/models/yacha/yacha_attack_slam.res\"\n}\nattack_fit = true\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_run = \"run\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+        "model_config": "script = ExtResource(\"1\")\nid = \"yacha\"\nscene_path = \"res://assets/models/yacha/yacha.glb\"\nscale = 1.0\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 2.4\npixel_filter = false\nwalk_speed = 1.831\nrun_speed = 6.624\nrun_threshold = 0.0\nloco_scale_min = 0.6\nstep_phases = {\n\"run\": Vector2(0.297, 0.797),\n\"walk\": Vector2(0.257, 0.757)\n}\nattack_impact = {\n\"attack\": 0.5263\n}\nswing_knots = {\n\"attack\": PackedVector2Array(0, 0, 0.105, 0.231, 0.274, 0.5, 0.421, 0.592, 0.474, 0.7, 0.5263, 0.87, 0.58, 0.899, 1, 1)\n}\nhit_speed = 1.0\ndie_fall_from = 1.85\ndie_drop_from = 0.5\ndie_lie_reach = 2.3\nstance_lock = PackedStringArray(\"walk\", \"run\")\nclip_cut = {\n\"attack\": Vector4(0.45, 1.75, 0.95, 0.25),\n\"hit\": Vector4(0, 0.27, 0.3, 0.1),\n\"idle\": Vector4(0, 1.3, 0, 0.45),\n\"run\": Vector4(0.0333, 0.6667, 0, 0),\n\"walk\": Vector4(0.0333, 1.0667, 0, 0)\n}\nroot_align = PackedStringArray(\"attack\")\nclip_files = {\n\"attack\": \"res://assets/models/yacha/yacha_attack_slam.res\"\n}\nattack_fit = true\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_run = \"run\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
         "tint": null,
         "usage_evidence": [
           "data/dungeons/hyeongung.tres",
@@ -10066,8 +10066,8 @@
             "repository": "game",
             "path": "assets/models/yacha/yacha_attack_slam.res",
             "exists": true,
-            "sha256": "3331a6e371e893620d063574a29d2fd1cb2eb013f24a7ada1b3155a79f633664",
-            "bytes": 26171
+            "sha256": "d925c574a027aaf0f317d4598058a4d686df5700fba31d53f57b445273488204",
+            "bytes": 26141
           },
           {
             "repository": "game",
@@ -10101,8 +10101,8 @@
             "repository": "game",
             "path": "data/models/yacha.tres",
             "exists": true,
-            "sha256": "51b37e168d11db8221666069a6449bfe74249f00e41b0beaf1e1bdd1a4a1eabc",
-            "bytes": 2898
+            "sha256": "0a5d52afed0200014ed25dbd0d126263bba9f43962e63564a7b2ed479e47c312",
+            "bytes": 3071
           },
           {
             "repository": "game",
@@ -10112,7 +10112,7 @@
             "bytes": 24417
           }
         ],
-        "fingerprint": "4d5b401d0e36fe7ca9b037f7fc21aa2612813f26d90237d27b411ee07b2a589d",
+        "fingerprint": "7a50622328111012ca3a60daa9ace157d35d4adb92e4a0d12a093ad45b16f5bd",
         "dependency_complete": true
       },
       {
