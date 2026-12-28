@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-29",
   "characters": [
     {
       "character_id": "doho",
@@ -49214,6 +49214,170 @@
       "notes": [
         "derived_from = card1329-eoksoe-b",
         "e2e _npc_portrait_capture 로 대화 띠 표시 확인(docs/art/1329_eoksoe_bca)"
+      ]
+    },
+    {
+      "asset_id": "card1571-doho-astra-model",
+      "version_id": "card1571-doho-astra-model",
+      "character_id": "doho",
+      "form_id": "human",
+      "display_name": "도호 3D · GPT-6.3 Astra 코드 시안 (#1571)",
+      "role": "player",
+      "runtime_aliases": [
+        "doho"
+      ],
+      "media_type": "model_render",
+      "file": {
+        "repository": "assets",
+        "path": "catalog/characters/media/1a808b757d5933e82b9b28a5e420305e80eef87355b51dae05739ded2a632808/doho_astra.glb",
+        "sha256": "1a808b757d5933e82b9b28a5e420305e80eef87355b51dae05739ded2a632808",
+        "bytes": 2602392,
+        "width": null,
+        "height": null
+      },
+      "derived_from": [
+        {
+          "repository": "game",
+          "path": "assets/models/doho/doho.glb",
+          "sha256": "f94c5e5763b3421c773ddb8b7d79ef70f4e9d97751bedcce472ff3324fb37f55",
+          "bytes": 2553256,
+          "width": null,
+          "height": null,
+          "source_commit": "958a94b628b99c246dddb1b1fc63ddf4aa838333"
+        }
+      ],
+      "preview": {
+        "repository": "assets",
+        "path": "catalog/characters/media/09e3baf975e7135398478173c3142354d7ae1818fce628884d22916d527febb7/astra.jpg",
+        "sha256": "09e3baf975e7135398478173c3142354d7ae1818fce628884d22916d527febb7",
+        "bytes": 70910,
+        "width": 640,
+        "height": 896,
+        "derived_from": {
+          "repository": "assets",
+          "path": "catalog/characters/media/1a808b757d5933e82b9b28a5e420305e80eef87355b51dae05739ded2a632808/doho_astra.glb",
+          "sha256": "1a808b757d5933e82b9b28a5e420305e80eef87355b51dae05739ded2a632808",
+          "bytes": 2602392,
+          "width": null,
+          "height": null
+        },
+        "crop_rect": [
+          0,
+          0,
+          640,
+          896
+        ],
+        "transform": "도호 Astra 시험작 단독 렌더 전 프레임"
+      },
+      "decision": {
+        "status": "unreviewed",
+        "scope": [],
+        "date": null,
+        "card": 1571,
+        "evidence": [],
+        "quote": null,
+        "supersedes": []
+      },
+      "provenance": {
+        "source_card": 1571,
+        "source_commit": null,
+        "tool": "Codex · Python 절차적 GLB 제작",
+        "backend": "gpt-6.3-astra",
+        "inclusion_reason": "Tripo 도호와 코드로 재현한 도호의 외형·성능 비교",
+        "prompt": {
+          "repository": "assets",
+          "path": "catalog/characters/media/667d96fd591e04b686bbe8eb05a8896382b5568cf336163a0be6833b0e206880/doho_astra.prompt.txt",
+          "sha256": "667d96fd591e04b686bbe8eb05a8896382b5568cf336163a0be6833b0e206880",
+          "bytes": 101,
+          "width": null,
+          "height": null
+        },
+        "references": [
+          {
+            "repository": "assets",
+            "path": "sheets/approved-2026-09-17-h1/K2_H_doho_hero_options.png",
+            "sha256": "bf0138017f8ff1feac4c79e0b25b01faf44624fc3eb67369de3c0b99c10f2b75",
+            "bytes": 1983620,
+            "width": 1536,
+            "height": 1024,
+            "source_commit": "908f0e67297e4db7ab402b5099c69835cad92a1d",
+            "role": "D-071 도호 H1 승인 보드 왼쪽 칸",
+            "order": 1
+          },
+          {
+            "repository": "assets",
+            "path": "workbench/production/h1-style-expansion-2026-09-17/3d_tripo/doho_684a9cfb/rerig/doho_684a9cfb_12k_rigged_originaltex_170cm_front_side_back.png",
+            "sha256": "55b42695d9d8ccd1fe1b3243abbd10a3157f268d2ca19b4fc76d9e7b74e2aeef",
+            "bytes": 1347148,
+            "width": 1800,
+            "height": 900,
+            "role": "Tripo 684a9cfb 12K T자 정면·옆면·뒷면",
+            "order": 2
+          },
+          {
+            "repository": "assets",
+            "path": "catalog/characters/media/4e631f101e92139df5d103e2f623277ce685b67890cd556260d2efdd7921209d/doho_tripo_front.jpg",
+            "sha256": "4e631f101e92139df5d103e2f623277ce685b67890cd556260d2efdd7921209d",
+            "bytes": 76681,
+            "width": 640,
+            "height": 896,
+            "role": "도호 기존 게임 GLB 촬영 · 정면",
+            "order": 3
+          },
+          {
+            "repository": "assets",
+            "path": "catalog/characters/media/8592d020c226a1c6b84bbb80ff05f4efe3da6efb0b6d11ab8adcc58a74824963/doho_tripo_side.jpg",
+            "sha256": "8592d020c226a1c6b84bbb80ff05f4efe3da6efb0b6d11ab8adcc58a74824963",
+            "bytes": 48872,
+            "width": 640,
+            "height": 896,
+            "role": "도호 기존 게임 GLB 촬영 · 옆면",
+            "order": 4
+          },
+          {
+            "repository": "assets",
+            "path": "catalog/characters/media/c340a39a07b3478932f339c7e8953def574bfe12fa35219943121044c360bb4d/doho_tripo_back.jpg",
+            "sha256": "c340a39a07b3478932f339c7e8953def574bfe12fa35219943121044c360bb4d",
+            "bytes": 61857,
+            "width": 640,
+            "height": 896,
+            "role": "도호 기존 게임 GLB 촬영 · 뒷면",
+            "order": 5
+          },
+          {
+            "repository": "assets",
+            "path": "catalog/characters/media/7d9c98b6188aedbcbd33e60ae927b0a8123c23815beec27ca47ff292661702a4/doho_tripo_face.jpg",
+            "sha256": "7d9c98b6188aedbcbd33e60ae927b0a8123c23815beec27ca47ff292661702a4",
+            "bytes": 94233,
+            "width": 640,
+            "height": 896,
+            "role": "도호 기존 게임 GLB 촬영 · 얼굴",
+            "order": 6
+          },
+          {
+            "repository": "game",
+            "path": "assets/models/doho/doho.glb",
+            "sha256": "f94c5e5763b3421c773ddb8b7d79ef70f4e9d97751bedcce472ff3324fb37f55",
+            "bytes": 2553256,
+            "width": null,
+            "height": null,
+            "source_commit": "958a94b628b99c246dddb1b1fc63ddf4aa838333",
+            "role": "게임 도호의 뼈대·동작 공유",
+            "order": 7
+          }
+        ]
+      },
+      "runtime": {
+        "connection": "not_connected",
+        "load": "not_checked",
+        "world_display": "not_checked",
+        "freshness": "indeterminate",
+        "bindings": [],
+        "evidence": []
+      },
+      "notes": [
+        "Tripo 684a9cfb 외형의 게임판을 참고해 메시·재질·UV·스킨 가중치를 새로 제작했다.",
+        "기존 게임 GLB에서 뼈대와 동작을 공유했다. 시안의 외형·게임 반입 판정은 미확정이다."
       ]
     }
   ],
