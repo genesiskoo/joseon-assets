@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>조선헌터스 · 동작 보정 검수</title>
+<style>
+:root{color-scheme:dark;--gold:#e8c58c;--fg:#efece4;--sub:#b6b7b2;--rule:#373c3a;--mint:#a7e1c9}
+*{box-sizing:border-box}
+body{margin:0;background:#111514;color:var(--fg);font:15px/1.55 "Pretendard","Malgun Gothic",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;word-break:keep-all}
+button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--rule);background:#202523;border-radius:7px;padding:7px 12px}button:hover,select:hover{background:#343934}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}a{color:var(--gold);text-underline-offset:4px}h1,h2,p,figure{margin:0}header{display:flex;align-items:center;gap:16px;padding:19px max(22px,calc((100% - 1390px)/2));border-bottom:1px solid var(--rule);background:#171b19}header b{font:700 20px "Batang",serif;color:var(--gold)}header span{border-left:1px solid #60645f;padding-left:17px;color:var(--sub)}nav{margin-left:auto;display:flex;gap:22px;font-size:14px}
+main{max-width:1434px;margin:22px auto;display:grid;grid-template-columns:266px minmax(0,1fr);padding:0 22px;gap:30px}
+aside{border-right:1px solid var(--rule);padding-right:14px;max-height:calc(100vh - 116px);overflow:auto;scrollbar-color:#484f4a transparent}
+h2{color:#a9aca5;font-size:13px;margin:18px 0 6px 10px;letter-spacing:0}
+h2:first-child{margin-top:0}
+aside button{background:none;border:0;width:100%;font-size:14px;display:flex;align-items:center;text-align:left;gap:7px;padding:9px 10px}aside button span{margin-left:auto;font-size:12px;color:#c4c8c4;white-space:nowrap}aside button[aria-current=true]{color:#f4d39e;background:#353127}aside button[aria-current=true] span{color:#f4d39e}
+section{min-width:0;max-width:1060px}
+.title{display:flex;gap:12px;align-items:center;margin-bottom:14px}h1{font:700 clamp(22px,2.3vw,33px) "Batang",serif;letter-spacing:-.04em}small{font:14px/1.4 "Malgun Gothic",sans-serif;color:var(--sub)}#index{margin-left:auto;font:14px monospace;color:var(--sub)}
+#select{display:none}
+#scene{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#202322;border-radius:11px;overflow:hidden;max-width:min(100%,116vh);margin:auto}
+figure{position:relative;background:#aaa6a4;min-width:0}canvas{display:block;width:100%;aspect-ratio:1/1}
+figcaption{position:absolute;top:13px;left:13px;padding:4px 12px;background:#232726e8;border-radius:4px;font-weight:600;font-size:14px}
+figure:last-child figcaption{background:#153c33;color:#c7f2dc}
+.timing{margin:13px 0 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.timing button{font-size:14px;min-width:41px;min-height:39px}.timing #toggle{background:var(--fg);color:#141716;font-weight:700;width:81px}.timing select{min-height:39px}.timing output{margin-left:auto;color:var(--sub);font-size:14px}
+.track{position:relative;margin:12px 7px;display:flex;align-items:center;height:22px}#mark{top:0;bottom:0;width:2px;background:var(--gold);position:absolute;pointer-events:none}input[type=range]{position:absolute;left:-7px;width:calc(100% + 14px);margin:0;accent-color:#b4e6ca;cursor:pointer}
+#details{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:16px 0;display:grid;grid-template-columns:1fr auto;gap:4px 28px;align-items:center}#label{font-size:16px;font-weight:700}#note{color:var(--sub);font-size:14px}#metric{grid-column:2;grid-row:1/3;font:600 clamp(19px,2vw,28px) Arial,"Malgun Gothic",sans-serif;white-space:nowrap}#metric b{color:var(--mint)}#metric i{font:400 22px sans-serif;color:#858e87;margin:0 12px}#metric em{font:16px sans-serif;color:var(--mint);margin-left:5px}
+footer{display:flex;color:#9caaa2;font-size:13px;padding:12px 0;gap:14px;flex-wrap:wrap}footer a:first-of-type{margin-left:auto}
+@media(max-width:940px){aside{display:none}main{display:block;margin-top:14px;padding:0 14px}#select{display:block;width:100%;margin-bottom:15px;font-size:14px}header{padding:13px 14px;gap:10px}header b{font-size:18px}header span{display:none}nav{gap:11px;font-size:12px}#details{display:flex;align-items:start;flex-direction:column;gap:9px}#metric{order:0;font-size:24px}#note{order:1}.title{gap:7px}#index{font-size:12px}.title button{padding:5px 10px}figcaption{font-size:12px;top:6px;left:6px;padding:2px 6px}footer a:first-of-type{margin-left:0}}
+@media(max-width:500px){.timing{gap:5px}.timing button,.timing select{font-size:13px;padding:6px 8px;min-width:36px}.timing #toggle{width:60px}.timing output{display:block;width:100%;text-align:right;font-size:12px}h1{font-size:20px}.title small{display:none}#scene{border-radius:6px}.track{margin-top:5px}.title button{min-width:32px}header b{font-size:16px}nav{gap:8px}}
+</style></head><body>
+<header><b>조선헌터스</b><span>동작 보정 검수 · #1565</span><nav><a href="compare.csv">전 동작 455</a><a href="gait.csv">보행 88</a><a href="weapon/all52.csv">무기 52</a></nav></header>
+<main>
+<aside id="list" aria-label="동작 목록"></aside>
+<section>
+<select id="select" aria-label="비교할 동작"></select>
+<div class="title"><h1 id="title"></h1><small id="kind"></small><span id="index"></span><button id="prev" aria-label="이전 동작">‹</button><button id="next" aria-label="다음 동작">›</button></div>
+<div id="scene">
+<figure><canvas id="a" aria-label="기존 자세"></canvas><figcaption>기존</figcaption></figure>
+<figure><canvas id="b" aria-label="보정 자세"></canvas><figcaption>보정</figcaption></figure>
+</div>
+<div class="timing">
+<button id="toggle">재생</button><button id="back" aria-label="이전 프레임">−1</button><button id="forward" aria-label="다음 프레임">+1</button>
+<select id="speed" aria-label="재생 속도"><option value=".125">⅛ 배속</option><option value=".25" selected>¼ 배속</option><option value=".5">½ 배속</option><option value="1">1 배속</option></select>
+<button id="focus">비교 지점</button><output id="clock"></output>
+</div>
+<div class="track"><span id="mark"></span><input id="range" type="range" min="0" step="1" value="0" aria-label="재생 위치"></div>
+<div id="details"><div id="label"></div><p id="note"></p><div id="metric"></div></div>
+<footer><span id="help">스페이스로 재생 · 방향키로 한 칸씩 이동</span><a href="README.md">검사 범위</a><a href="regression.log">게임 검사</a><a href="unit_all.log">단위 검사</a></footer>
+</section></main>
+<script>
+const db=/*DATA*/,el=id=>document.getElementById(id),pads=n=>String(n).padStart(2,'0')
+const groups=['공격·변형','반복','걷기·추격','공용 부적','무기 전환'],data=groups.flatMap(g=>db.filter(v=>v.group===g))
+let ix=-1,cur,frame=0,playing=false,images=[],last=0,t0=0,ready=false
+const buttons=[]
+for(const [i,o] of data.entries()){
+ if(i===0||o.group!==data[i-1].group){
+  const t=document.createElement('h2');t.textContent=o.group;el('list').append(t)
+ }
+ const btn=document.createElement('button'),s=document.createElement('span')
+ btn.textContent=o.m;s.textContent=o.c;btn.append(s);btn.onclick=()=>choose(i);buttons.push(btn);el('list').append(btn)
+ const opt=new Option(o.m+'  ·  '+o.c,i);el('select').add(opt)
+}
+const num=n=>typeof n==='string'?n:n.toLocaleString('ko-KR',{maximumFractionDigits:Math.abs(n)<1?3:2})
+function pause(){playing=false;el('toggle').textContent='재생'}
+function choose(i){
+ i=(i+data.length)%data.length
+ pause();ready=false
+ if(ix>=0)buttons[ix].removeAttribute('aria-current')
+ cur=data[i];ix=i;frame=cur.frame
+ buttons[i].setAttribute('aria-current','true')
+ const panel=el('list'),top=buttons[i].offsetTop-panel.offsetTop
+ if(top<panel.scrollTop||top+42>panel.scrollTop+panel.clientHeight)panel.scrollTop=top-70
+ el('select').value=i;el('title').textContent=cur.m+' · '+cur.c;el('kind').textContent=cur.group
+ el('index').textContent=pads(i+1)+' / '+data.length
+ el('range').max=cur.times.length-1
+ el('mark').style.left=100*cur.frame/(cur.times.length-1)+'%'
+ el('label').textContent=cur.desc;el('note').textContent=cur.note
+ el('metric').innerHTML=num(cur.vals[0])+'<i>→</i><b>'+num(cur.vals[1])+'</b><em>'+cur.unit+'</em>'
+ el('help').textContent=cur.gear?'시점별로 뽑은 5장 · 방향키로 한 칸씩 이동':'60fps 녹화 · 스페이스로 재생 · 방향키로 한 칸씩 이동'
+ el('focus').textContent=cur.group==='반복'?'반복 경계':cur.group==='공격·변형'&&cur.m==='두억시니'?'타격 순간':'비교 지점'
+ el('speed').disabled=cur.gear
+ el('clock').textContent='불러오는 중'
+ for(const id of ['a','b']){el(id).width=cur.gear?256:384;el(id).height=el(id).width}
+ const next=cur.src.map(path=>{const img=new Image();img.src=path;return img})
+ images=next
+ Promise.all(next.map(v=>v.decode())).then(()=>{if(images===next){ready=true;draw(frame)}}).catch(()=>{if(images===next)el('clock').textContent='촬영본 경로 확인 필요'})
+}
+function draw(i){
+ frame=(i+cur.times.length)%cur.times.length
+ el('range').value=frame
+ if(!ready)return
+ for(const [j,id] of ['a','b'].entries()){
+  const canvas=el(id),s=canvas.width
+  canvas.getContext('2d').drawImage(images[cur.gear?0:j],frame*s,cur.gear?j*s:0,s,s,0,0,s,s)
+ }
+ el('clock').textContent=cur.times[frame].toFixed(3)+'초   ·   '+(frame+1)+' / '+cur.times.length+'장'
+}
+function toggle(){
+ if(!ready)return
+ if(playing){pause();return}
+ playing=true;el('toggle').textContent='정지';t0=performance.now();last=frame;requestAnimationFrame(update)
+}
+function update(t){
+ if(!playing)return
+ const n=last+Math.floor((t-t0)*(cur.gear?3:60*Number(el('speed').value))/1000)
+ if(n%cur.times.length!==frame)draw(n)
+ requestAnimationFrame(update)
+}
+function jump(k){pause();draw(k)}
+el('range').oninput=e=>jump(+e.target.value);el('toggle').onclick=toggle
+el('focus').onclick=()=>jump(cur.frame);el('back').onclick=()=>jump(frame-1);el('forward').onclick=()=>jump(frame+1)
+el('prev').onclick=()=>choose(ix-1);el('next').onclick=()=>choose(ix+1);el('select').onchange=e=>choose(+e.target.value)
+el('speed').onchange=()=>{t0=performance.now();last=frame}
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('select,input')||e.altKey||e.metaKey||e.ctrlKey)return
+ if(e.code==='Space'){e.preventDefault();toggle()}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();jump(frame+(e.key==='ArrowLeft'?-1:1))}
+})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+choose(0)
+</script></body></html>

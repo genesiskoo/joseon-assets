@@ -1,0 +1,17 @@
+# #1565 대량 촬영과 작업 중간값은 로컬 전용. 검증표·생성기와 원본 위치는 보관한다.
+/*
+!/.gitignore
+!/README.md
+!/compare.csv
+!/gait.csv
+!/evidence.csv
+!/summary.json
+!/report.py
+!/template.html
+!/weapon/
+/weapon/*
+!/weapon/all52.csv
+!/landing/
+/landing/*
+!/landing/results.csv
+!/landing/catalogue-delta.json

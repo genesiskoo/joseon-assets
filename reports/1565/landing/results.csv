@@ -1,0 +1,48 @@
+﻿구분,대상,판정,기록
+단위,test_animation_clock,PASS,ANIMATION_CLOCK_TEST checks=28 fails=0 PASS
+단위,test_animation_sample,PASS,ANIMATION_SAMPLE_TEST checks=38 fails=0 PASS
+단위,test_animation_tick_sample,PASS,ANIMATION_TICK_SAMPLE_TEST checks=11 fails=0 PASS
+단위,test_attack_chain,PASS,ATTACK_CHAIN_TEST checks=82 fails=0 PASS
+단위,test_attack_seam,PASS,ATTACK_SEAM_TEST checks=52 fails=0 PASS
+단위,test_bulgasari,PASS,BULGASARI_TEST checks=90 fails=0 PASS
+단위,test_clip_body_size,PASS,CLIP_BODY_SIZE_TEST bodies=54 checks=55 worst=1.1% fails=0 PASS
+단위,test_enemy_anim_audit,PASS,ENEMY_ANIM_AUDIT_TEST checks=19 fails=0 PASS
+단위,test_float_motion,PASS,FLOAT_MOTION_TEST checks=70 fails=0 PASS
+단위,test_gwisae_items,PASS,GWISAE_ITEMS_TEST checks=93 fails=0 PASS
+단위,test_gwisae_script,PASS,GWISAE_SCRIPT_TEST checks=726 fails=0 PASS
+단위,test_gwisae_skills,PASS,GWISAE_SKILLS_TEST checks=247 fails=0 PASS
+단위,test_models,PASS,MODELS_TEST skips=0 fails=0 PASS
+단위,test_motion_viewer_tour,PASS,MOTION_VIEWER_TOUR_TEST checks=16 fails=0 PASS
+단위,test_plague_family_motion,PASS,PLAGUE_FAMILY_MOTION_TEST checks=102 fails=0 PASS
+단위,test_shader_bake,PASS,SHADER_BAKE_TEST checks=279 fails=0 PASS
+단위,test_shader_fingerprint,PASS,SHADER_FINGERPRINT_TEST shaders=84 431ms fails=0 PASS
+단위,test_talisman_skills,PASS,TALISMAN_SKILLS_TEST checks=25 fails=0 PASS
+단위,test_vfx_status,PASS,VFX_STATUS_TEST checks=274 fails=0 PASS
+단위,test_villager_motion,PASS,VILLAGER_MOTION_TEST checks=17 fails=0 PASS
+동작,dueoksini_contact,PASS,DUEOK slam hit=1.200 hand=-0.000 hold=0.030 min=-0.030 sole=0.482 cm / DUEOK attack hit=0.600 hand=-0.000 hold=0.052 min=-0.431 sole=0.595 cm
+동작,monster_skin,PASS,MONSTER_SKIN nose 변 늘어남 6.78px · 최저 -1.192cm / MONSTER_SKIN attack 변 늘어남 3.96px · 최저 0.020cm / MONSTER_SKIN die 변 늘어남 4.74px · 최저 -1.396cm
+동작,spear_walk,PASS,SPEAR_WALK walk 시작점 63개 · 창 최저 4.82cm / SPEAR_WALK walk>idle 시작점 63개 · 창 최저 4.82cm / SPEAR_WALK idle>walk 시작점 78개 · 창 최저 30.24cm / SPEAR_WALK walk>run 시작점 63개 · 창 최저 4.82cm / SPEAR_WALK run>walk 시작점 39개 · 창 최저 12.04cm
+게임,footsteps,PASS,13개 검사
+게임,monster_motion_gallery,PASS,71개 검사
+게임,anim_commit,PASS,59개 검사
+게임,weapon_visibility,PASS,25개 검사
+게임,named_gaksi,PASS,20개 검사
+게임,gwisae_skills,PASS,49개 검사
+게임,heukrang_pounce,PASS,16개 검사
+게임,yeogung_attacks,PASS,11개 검사
+게임,female_float,PASS,5개 검사
+게임,nachalnyeo_attacks,PASS,16개 검사
+게임,run_upright,PASS,16개 검사
+게임,skill_then_attack,PASS,64개 검사
+게임,attack_chain,PASS,22개 검사
+게임,long_body,PASS,13개 검사
+게임,serpent_models,PASS,18개 검사
+게임,talisman_throw,PASS,31개 검사
+게임,dueoksini_fight,PASS,21개 검사
+게임,boss_bulgasari,PASS,52개 검사
+게임,combat_timeline,PASS,96개 검사
+게임,portal_roundtrip,PASS,44개 검사
+게임,talisman_targeting,PASS,25개 검사
+게임,path_smooth,PASS,56개 검사
+게임,walk_audit,PASS,437개 검사
+게임,body_arts,PASS,46개 검사
