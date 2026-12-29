@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>조선헌터스 · 숲과 그림자 비교</title>
+<style>
+:root{color-scheme:dark;--ink:#f2ebdd;--paper:#121719;--line:#374245;--accent:#e2b276;--cut:50%}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Malgun Gothic",sans-serif;word-break:keep-all}main{max-width:1328px;margin:auto;padding:20px 24px 36px}header,nav,footer,.tools,.tabs,.meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid var(--line);padding-bottom:12px;justify-content:space-between}strong{font-size:17px}header strong{font:700 21px Georgia,"Batang",serif;letter-spacing:.04em}a{color:#ecd2ae;text-underline-offset:4px}small,.meta,footer,nav{color:#b3c1c0;font-size:14px}h1{font:700 clamp(22px,3vw,32px)/1.35 "Batang",serif;margin:0}button,select{border:1px solid #4d5d60;border-radius:6px;background:#20292b;color:var(--ink);font:inherit;font-size:15px;padding:9px 13px;cursor:pointer}select{max-width:100%}button:hover,select:hover{border-color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button[aria-pressed=true]{background:#ecd1a8;border-color:#ecd1a8;color:#201c16}.tools{justify-content:space-between;padding:17px 0 14px}.meta{padding-top:5px;font-variant-numeric:tabular-nums}.tabs{gap:6px}.view{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none}.view img{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}.view #a{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}.divider{background:#f6e4c8;position:absolute;left:var(--cut);height:100%;width:2px;transform:translateX(-1px);box-shadow:0 0 3px #191b19}.divider span{position:absolute;top:48%;left:50%;transform:translateX(-50%);width:36px;height:36px;display:grid;place-items:center;background:#f9e5c0;color:#35241e;border-radius:50%;font-size:19px;box-shadow:0 2px 12px #0005}.badge{position:absolute;bottom:14px;left:14px;border:1px solid #ffffff50;background:#091011c9;color:white;font-size:14px;padding:4px 13px;border-radius:5px}#right{left:auto;right:14px}.off{display:none}#range{width:100%;margin:10px 0 0;accent-color:var(--accent);cursor:ew-resize}.info{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.info b{font:700 21px/1.3 "Malgun Gothic",sans-serif;color:#efc88b;font-variant-numeric:tabular-nums}footer{justify-content:space-between;padding-top:12px}#help{font-size:14px;color:#bdcac8;margin:12px 0 0}#pos{color:var(--accent);font-weight:700} @media(max-width:680px){main{padding:12px}header strong{font-size:18px}button,select{font-size:13px;padding:8px}nav,.tools{gap:6px}.badge{bottom:7px;font-size:12px;left:7px}#right{right:7px}.meta{font-size:12px;gap:7px}.divider span{top:43%}}
+</style>
+<main><header><strong>조선헌터스 <small>　1막　/　수목과 그림자</small></strong><nav><button id="prev" aria-label="이전 사진">←</button><select id="list" aria-label="비교 지점"></select><button id="next" aria-label="다음 사진">→</button><span id="pos"></span></nav></header>
+<div class="tools"><section><h1 id="title"></h1><div class="meta" id="location"></div></section><div class="tabs"><button data-val="100">개선 전</button><button data-val="50">겹쳐 보기</button><button data-val="0">개선 후</button></div></div>
+<div class="view" id="stage"><img id="b" alt="개선 후"><img id="a" alt="개선 전"><span class="divider" id="line"><span>↔</span></span><span class="badge" id="left">개선 전</span><span class="badge" id="right">개선 후</span></div>
+<input type="range" id="range" min=0 max=100 value=50 aria-label="개선 전 사진이 차지하는 비율">
+<section class="info" aria-live="polite"><strong id="metric"></strong><b id="change"></b></section>
+<p id="help"></p><footer><span>사진 위에서 좌우로 드래그하거나 버튼으로 전환하세요.　← → 이전·다음 사진　/　스페이스 전후 전환</span><nav><a href="가림.csv">가림 측정표</a><a href="그림자.csv">그림자 측정표</a></nav></footer></main>
+<script>
+const rows=[
+ {
+  "id": "v126",
+  "title": "울대숲 · 화적과 객귀",
+  "cls": "도호",
+  "seed": "1",
+  "pos": [
+   18.5,
+   14.5
+  ],
+  "values": [
+   31.6,
+   99.9
+  ]
+ },
+ {
+  "id": "v254",
+  "title": "울대숲 · 숲길 양옆",
+  "cls": "도호",
+  "seed": "23",
+  "pos": [
+   94.5,
+   44.5
+  ],
+  "values": [
+   51.9,
+   99.8
+  ]
+ },
+ {
+  "id": "v095",
+  "title": "정령재 · 소나무",
+  "cls": "도호",
+  "seed": "1",
+  "pos": [
+   116.5,
+   71.5
+  ],
+  "values": [
+   52.9,
+   99.2
+  ]
+ },
+ {
+  "id": "v261",
+  "title": "글방골 · 고목",
+  "cls": "도호",
+  "seed": "23",
+  "pos": [
+   24.5,
+   76.5
+  ],
+  "values": [
+   88.7,
+   100.0
+  ]
+ },
+ {
+  "id": "v189",
+  "title": "구름바위 봉 · 여우 무리",
+  "cls": "도호",
+  "seed": "1",
+  "pos": [
+   52.5,
+   55.5
+  ],
+  "values": [
+   89.6,
+   100.0
+  ]
+ },
+ {
+  "id": "p022",
+  "title": "못골 들녘 · 길가 대숲",
+  "cls": "도호",
+  "seed": "1",
+  "pos": [
+   121.5,
+   71.5
+  ],
+  "values": [
+   47.2,
+   99.6
+  ]
+ },
+ {
+  "id": "p128",
+  "title": "울대숲 · 객귀 무리",
+  "cls": "도호",
+  "seed": "1",
+  "pos": [
+   35.5,
+   14.5
+  ],
+  "values": [
+   79.7,
+   99.8
+  ]
+ },
+ {
+  "id": "v126g",
+  "title": "울대숲 · 화적과 객귀",
+  "cls": "귀새",
+  "seed": "1",
+  "pos": [
+   18.5,
+   14.5
+  ],
+  "values": [
+   28.4,
+   99.9
+  ]
+ },
+ {
+  "id": "v261g",
+  "title": "글방골 · 고목",
+  "cls": "귀새",
+  "seed": "23",
+  "pos": [
+   24.5,
+   76.5
+  ],
+  "values": [
+   89.9,
+   100.0
+  ]
+ },
+ {
+  "id": "s006",
+  "title": "못골 · 흙마당",
+  "cls": "도호",
+  "seed": "1",
+  "pos": [
+   4.5,
+   -6.5
+  ],
+  "lum": [
+   54.8,
+   13.3,
+   35.3
+  ],
+  "values": [
+   25.8,
+   0.0
+  ],
+  "sample": 1186
+ },
+ {
+  "id": "s188",
+  "title": "구름바위 봉 · 황톳길",
+  "cls": "도호",
+  "seed": "1",
+  "pos": [
+   7.5,
+   64.5
+  ],
+  "lum": [
+   70.0,
+   10.6,
+   37.9
+  ],
+  "values": [
+   28.8,
+   0.0
+  ],
+  "sample": 758
+ },
+ {
+  "id": "s177",
+  "title": "곳집 굴 · 1층",
+  "cls": "도호",
+  "seed": "1",
+  "pos": [
+   37.5,
+   34.5
+  ],
+  "lum": [
+   41.7,
+   10.0,
+   21.0
+  ],
+  "values": [
+   30.6,
+   0.0
+  ],
+  "sample": 1102
+ },
+ {
+  "id": "s003",
+  "title": "못골 · 주막",
+  "cls": "도호",
+  "seed": "1",
+  "pos": [
+   10.5,
+   -7.5
+  ],
+  "lum": [
+   56.8,
+   17.3,
+   37.7
+  ],
+  "values": [
+   22.4,
+   1.1
+  ],
+  "sample": 874
+ },
+ {
+  "id": "s037",
+  "title": "흑랑 굴 · 1층",
+  "cls": "도호",
+  "seed": "1",
+  "pos": [
+   32.5,
+   47.5
+  ],
+  "lum": [
+   40.1,
+   9.9,
+   18.1
+  ],
+  "values": [
+   20.8,
+   0.9
+  ],
+  "sample": 683
+ },
+ {
+  "id": "s167",
+  "title": "글방골 · 노을",
+  "cls": "도호",
+  "seed": "1",
+  "pos": [
+   7.5,
+   72.5
+  ],
+  "lum": [
+   74.8,
+   25.0,
+   40.4
+  ],
+  "values": [
+   17.3,
+   0.0
+  ],
+  "sample": 1233
+ },
+ {
+  "id": "s001",
+  "title": "못골 · 마을 어귀",
+  "cls": "도호",
+  "seed": "1",
+  "pos": [
+   0.5,
+   1.5
+  ],
+  "lum": [
+   86.1,
+   42.4,
+   65.9
+  ],
+  "values": [
+   0.0,
+   0.0
+  ],
+  "sample": 1209
+ },
+ {
+  "id": "s077",
+  "title": "꽃무덤 들",
+  "cls": "도호",
+  "seed": "1",
+  "pos": [
+   50.5,
+   49.5
+  ],
+  "lum": [
+   48.6,
+   31.1,
+   31.1
+  ],
+  "values": [
+   0.0,
+   0.0
+  ],
+  "sample": 784
+ },
+ {
+  "id": "s194",
+  "title": "빈 관아 옥 1층",
+  "cls": "도호",
+  "seed": "1",
+  "pos": [
+   15.5,
+   39.5
+  ],
+  "lum": [
+   44.6,
+   23.3,
+   23.3
+  ],
+  "values": [
+   0.0,
+   0.0
+  ],
+  "sample": 1010
+ },
+ {
+  "id": "s015",
+  "title": "못골 들녘",
+  "cls": "도호",
+  "seed": "1",
+  "pos": [
+   22.5,
+   83.5
+  ],
+  "lum": [
+   38.2,
+   20.9,
+   20.9
+  ],
+  "values": [
+   0.0,
+   0.0
+  ],
+  "sample": 920
+ },
+ {
+  "id": "s033",
+  "title": "못골 들녘",
+  "cls": "도호",
+  "seed": "1",
+  "pos": [
+   78.5,
+   81.5
+  ],
+  "lum": [
+   84.8,
+   62.4,
+   62.4
+  ],
+  "values": [
+   0.0,
+   0.0
+  ],
+  "sample": 1065
+ },
+ {
+  "id": "s047",
+  "title": "가을걷이 들",
+  "cls": "도호",
+  "seed": "1",
+  "pos": [
+   17.5,
+   81.5
+  ],
+  "lum": [
+   42.7,
+   26.4,
+   26.4
+  ],
+  "values": [
+   0.0,
+   0.0
+  ],
+  "sample": 634
+ },
+ {
+  "id": "s059",
+  "title": "갈밭나루",
+  "cls": "도호",
+  "seed": "1",
+  "pos": [
+   120.5,
+   64.5
+  ],
+  "lum": [
+   70.1,
+   35.6,
+   35.6
+  ],
+  "values": [
+   0.0,
+   0.0
+  ],
+  "sample": 1174
+ },
+ {
+  "id": "s084",
+  "title": "정령재",
+  "cls": "도호",
+  "seed": "1",
+  "pos": [
+   7.5,
+   204.5
+  ],
+  "lum": [
+   60.4,
+   34.7,
+   34.7
+  ],
+  "values": [
+   0.0,
+   0.0
+  ],
+  "sample": 996
+ },
+ {
+  "id": "s117",
+  "title": "범굴 2층",
+  "cls": "도호",
+  "seed": "1",
+  "pos": [
+   9.5,
+   7.5
+  ],
+  "lum": [
+   44.7,
+   17.3,
+   17.3
+  ],
+  "values": [
+   1.5,
+   1.5
+  ],
+  "sample": 585
+ },
+ {
+  "id": "s127",
+  "title": "울대숲",
+  "cls": "도호",
+  "seed": "1",
+  "pos": [
+   94.5,
+   31.5
+  ],
+  "lum": [
+   49.0,
+   33.1,
+   33.1
+  ],
+  "values": [
+   0.0,
+   0.0
+  ],
+  "sample": 318
+ },
+ {
+  "id": "s131",
+  "title": "쇠부리 폐광 1층",
+  "cls": "도호",
+  "seed": "1",
+  "pos": [
+   24.5,
+   17.5
+  ],
+  "lum": [
+   35.6,
+   24.4,
+   24.4
+  ],
+  "values": [
+   0.0,
+   0.0
+  ],
+  "sample": 107
+ },
+ {
+  "id": "s149",
+  "title": "다섯 능골",
+  "cls": "도호",
+  "seed": "1",
+  "pos": [
+   77.5,
+   76.5
+  ],
+  "lum": [
+   36.5,
+   14.5,
+   14.6
+  ],
+  "values": [
+   0.0,
+   0.0
+  ],
+  "sample": 963
+ },
+ {
+  "id": "s162",
+  "title": "현궁 1층",
+  "cls": "도호",
+  "seed": "1",
+  "pos": [
+   19.5,
+   28.5
+  ],
+  "lum": [
+   26.8,
+   12.0,
+   12.0
+  ],
+  "values": [
+   5.9,
+   5.9
+  ],
+  "sample": 803
+ },
+ {
+  "id": "s207",
+  "title": "솔바람 암자 터 1단",
+  "cls": "도호",
+  "seed": "1",
+  "pos": [
+   47.5,
+   57.5
+  ],
+  "lum": [
+   92.9,
+   78.1,
+   78.1
+  ],
+  "values": [
+   0.0,
+   0.0
+  ],
+  "sample": 852
+ },
+ {
+  "id": "s224",
+  "title": "봉밀굴 중굴",
+  "cls": "도호",
+  "seed": "1",
+  "pos": [
+   66.5,
+   46.5
+  ],
+  "lum": [
+   38.8,
+   22.1,
+   22.1
+  ],
+  "values": [
+   0.0,
+   0.0
+  ],
+  "sample": 221
+ }
+], $=id=>document.getElementById(id)
+let index=0,drag=false
+for(let [i,row] of rows.entries()){let opt=new Option([row.lum?'그림자':'수목',row.title,row.cls==='귀새'?'귀새':''].filter(Boolean).join('　'),i);$('list').add(opt)}
+function pick(i){index=(rows.length+i)%rows.length;let r=rows[index];$('list').value=index;$('pos').textContent=(index+1)+' / '+rows.length
+$('title').textContent=r.title;$('location').textContent=r.cls+'　·　시드 '+r.seed+'　·　X '+r.pos[0]+'　Z '+r.pos[1]+'　·　'+r.id+'　·　1280 × 720'
+$('a').src='before/'+r.id+'.jpg';$('b').src='after/'+r.id+'.jpg'
+$('metric').textContent=r.lum?'그림자에서 밝기 5 이하인 픽셀 비율':'수목 사이로 보이는 인물 윤곽'
+$('change').textContent=r.values.map(x=>x.toFixed(1)+'%').join('　→　')
+$('help').textContent=r.lum?'기존 그림자로 어두워진 바닥 '+r.sample.toLocaleString('ko-KR')+'픽셀을 같은 자리에서 대조했습니다. 밝기 중앙값은 '+r.lum[1]+'에서 '+r.lum[2]+'로 측정됐습니다. 인물 그림자를 끈 값은 '+r.lum[0]+'입니다.':'대나무와 소나무, 고목 등을 숨긴 상태를 100%로 두고, 원래 화면에 남는 주인공과 주변 적의 몸·무기 면적을 함께 쟀습니다.'
+}
+function cut(n){n=Math.max(0,Math.min(n,100));$('range').value=n;document.documentElement.style.setProperty('--cut',n+'%')
+$('line').classList.toggle('off',n===0||n===100);$('left').classList.toggle('off',n<12);$('right').classList.toggle('off',n>88)
+for(let b of document.querySelectorAll('button[data-val]')){let active=Number(b.dataset.val)===(n===0||n===100?n:50);b.setAttribute('aria-pressed',active)}}
+for(let b of document.querySelectorAll('button[data-val]'))b.onclick=()=>cut(+b.dataset.val)
+$('list').onchange=e=>pick(+e.target.value);$('prev').onclick=()=>pick(index-1);$('next').onclick=()=>pick(index+1)
+$('range').oninput=e=>cut(+e.target.value)
+function dragTo(e){let r=$('stage').getBoundingClientRect();cut(Math.round((e.clientX-r.left)*100/r.width))}
+$('stage').onpointerdown=e=>{drag=true;e.currentTarget.setPointerCapture(e.pointerId);dragTo(e)}
+$('stage').onpointermove=e=>{if(drag)dragTo(e)};$('stage').onlostpointercapture=()=>drag=false
+addEventListener('keydown',e=>{if(['INPUT','SELECT'].includes(e.target.tagName))return
+if(e.key==='ArrowLeft')pick(index-1);if(e.key==='ArrowRight')pick(index+1)
+if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();cut(+$('range').value===0?100:0)}})
+pick(0);cut(50)
+</script></html>
