@@ -1,0 +1,125 @@
+{
+  "hero": {
+    "file": "hero.glb",
+    "errors": [],
+    "warnings": [],
+    "file_bytes": 6878132,
+    "sha256": "25ca729a4b2399780ef9ebe29ff8b808b80a6eb326b230c923de8b1fdbde7031",
+    "nonfinite": 0,
+    "nonfinite_accessors": {},
+    "meshes": 33,
+    "materials": 3,
+    "skins": 0,
+    "images": [
+      {
+        "size": [
+          2048,
+          2048
+        ],
+        "format": "PNG",
+        "bytes": 3940743
+      }
+    ],
+    "clips": [],
+    "vertices": 70487,
+    "triangles": 106896,
+    "primitives": 55,
+    "min_xyz": [
+      -0.6242980360984802,
+      0.0,
+      -0.37832561135292053
+    ],
+    "max_xyz": [
+      0.5690699815750122,
+      1.7006385326385498,
+      0.3235412836074829
+    ],
+    "size_m": [
+      1.1933680176734924,
+      1.7006385326385498,
+      0.7018668949604034
+    ],
+    "zero_faces": 0,
+    "zero_uv_faces": 0,
+    "uv_min": [
+      0.00341796875,
+      0.00341796875
+    ],
+    "uv_max": [
+      0.99658203125,
+      0.99658203125
+    ],
+    "uv_outside": 0
+  },
+  "game": {
+    "file": "doho_h1.glb",
+    "errors": [],
+    "warnings": [],
+    "file_bytes": 1888788,
+    "sha256": "7bf09f103ef996b6bb31aca97b4b2a65de76029d91b110f0948a02e1f714cb3a",
+    "nonfinite": 0,
+    "nonfinite_accessors": {},
+    "meshes": 1,
+    "materials": 1,
+    "skins": 1,
+    "images": [
+      {
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG",
+        "bytes": 1229806
+      }
+    ],
+    "clips": [
+      {
+        "name": "Idle",
+        "duration_s": 3.200000047683716,
+        "channels": 75,
+        "moving_bones": 16
+      },
+      {
+        "name": "Walk",
+        "duration_s": 1.2000000476837158,
+        "channels": 75,
+        "moving_bones": 22
+      }
+    ],
+    "bones": 25,
+    "inverse_binds": 25,
+    "vertices": 9544,
+    "triangles": 14084,
+    "primitives": 1,
+    "min_xyz": [
+      -0.6206982092759415,
+      -2.2165850765335836e-07,
+      -0.31544054453557885
+    ],
+    "max_xyz": [
+      0.6206982092759415,
+      1.6994250281399264,
+      0.2710921769281834
+    ],
+    "size_m": [
+      1.241396418551883,
+      1.699425249798434,
+      0.5865327214637622
+    ],
+    "zero_faces": 0,
+    "zero_uv_faces": 0,
+    "uv_min": [
+      0.00341796875,
+      0.00341796875
+    ],
+    "uv_max": [
+      0.99658203125,
+      0.99658203125
+    ],
+    "uv_outside": 0,
+    "weighted_bones": 25,
+    "max_influences": 3,
+    "max_weight_sum_error": 8.940696716308594e-08
+  },
+  "ok": true
+}

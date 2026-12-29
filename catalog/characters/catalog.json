@@ -49580,6 +49580,149 @@
         "도포 뒷자락과 허리끈의 관절 가중치 및 길이를 조정해 도약할 때 옷자락이 벌어지는 현상을 줄였다.",
         "기존 게임 GLB에서 뼈대와 동작을 공유했다. 시안의 외형·게임 반입 판정은 미확정이다."
       ]
+    },
+    {
+      "asset_id": "card1573-doho-h1-blender",
+      "version_id": "card1573-doho-h1-blender",
+      "character_id": "doho",
+      "form_id": "human",
+      "display_name": "도호 H1 · 원화 기반 Blender 독립 조형 (#1573)",
+      "role": "player",
+      "runtime_aliases": [
+        "doho"
+      ],
+      "media_type": "model_render",
+      "file": {
+        "repository": "assets",
+        "path": "catalog/characters/media/7bf09f103ef996b6bb31aca97b4b2a65de76029d91b110f0948a02e1f714cb3a/doho_h1.glb",
+        "sha256": "7bf09f103ef996b6bb31aca97b4b2a65de76029d91b110f0948a02e1f714cb3a",
+        "bytes": 1888788,
+        "width": null,
+        "height": null
+      },
+      "derived_from": [],
+      "preview": {
+        "repository": "assets",
+        "path": "catalog/characters/media/4dee35e0c64d33b556297cbacfe82f7ebb7c79956e342c0ac5da18da0b93d6de/doho.jpg",
+        "sha256": "4dee35e0c64d33b556297cbacfe82f7ebb7c79956e342c0ac5da18da0b93d6de",
+        "bytes": 80385,
+        "width": 840,
+        "height": 1140,
+        "derived_from": {
+          "repository": "assets",
+          "path": "catalog/characters/media/7bf09f103ef996b6bb31aca97b4b2a65de76029d91b110f0948a02e1f714cb3a/doho_h1.glb",
+          "sha256": "7bf09f103ef996b6bb31aca97b4b2a65de76029d91b110f0948a02e1f714cb3a",
+          "bytes": 1888788,
+          "width": null,
+          "height": null
+        },
+        "crop_rect": [
+          0,
+          0,
+          840,
+          1140
+        ],
+        "transform": "도호 본체 단독 렌더 전체"
+      },
+      "decision": {
+        "status": "unreviewed",
+        "scope": [],
+        "date": null,
+        "card": 1573,
+        "evidence": [],
+        "quote": null,
+        "supersedes": []
+      },
+      "provenance": {
+        "source_card": 1573,
+        "source_commit": null,
+        "tool": "GPT-6.3 Astra + Blender 5.3 MCP",
+        "backend": "gpt-6.3-astra",
+        "inclusion_reason": "도호 H1 원화를 바탕으로 새로 조형한 인물 시안",
+        "prompt": {
+          "repository": "assets",
+          "path": "catalog/characters/media/c176e064edd2a5c1534d22d7acbe5c1fcc1c8439ef5d7c0499d28281a7c3530f/doho_h1.prompt.txt",
+          "sha256": "c176e064edd2a5c1534d22d7acbe5c1fcc1c8439ef5d7c0499d28281a7c3530f",
+          "bytes": 213,
+          "width": null,
+          "height": null
+        },
+        "references": [
+          {
+            "repository": "assets",
+            "path": "sheets/approved-2026-09-17-h1/K2_H_doho_hero_options.png",
+            "sha256": "bf0138017f8ff1feac4c79e0b25b01faf44624fc3eb67369de3c0b99c10f2b75",
+            "bytes": 1983620,
+            "width": 1536,
+            "height": 1024,
+            "source_commit": "908f0e67297e4db7ab402b5099c69835cad92a1d",
+            "role": "D-071 외형 정본 · 왼쪽 H1만",
+            "order": 1
+          },
+          {
+            "repository": "assets",
+            "path": "workbench/production/997_portraits/collected/doho/comfy__2026-09-17_doho_h1_gpt25_full.png",
+            "sha256": "ed130ead219eb068381d29fff1e214578e73f391a78c3d1a70bad5509a1d38fa",
+            "bytes": 4315749,
+            "width": 1520,
+            "height": 2688,
+            "role": "승인 전신 원화 · 얼굴과 복식",
+            "order": 2
+          },
+          {
+            "repository": "assets",
+            "path": "workbench/production/1278_tone_t1/r3/doho_G.png",
+            "sha256": "9e55aa977eb6f2091e69c6157c329a359cbaa892b1cfedf391056fd0ae6db496",
+            "bytes": 2425802,
+            "width": 1024,
+            "height": 1536,
+            "role": "G 키아트 · 표현과 색조",
+            "order": 3
+          },
+          {
+            "repository": "assets",
+            "path": "workbench/production/h1-style-expansion-2026-09-17/modeling_tpose/doho/01_front.png",
+            "sha256": "cf4afd24933b4bdd578fba410b539c7cc89f73afbf631bc5d82ed2afd44e1d1a",
+            "bytes": 1561101,
+            "width": 1024,
+            "height": 1536,
+            "role": "T자 정면 원화 · 구조 참고",
+            "order": 4
+          },
+          {
+            "repository": "assets",
+            "path": "workbench/production/h1-style-expansion-2026-09-17/modeling_tpose/doho/03_back.png",
+            "sha256": "ccd6f65b9f922944dc9e8fc3d83444853d94094c076e1ee82d37507b954355e9",
+            "bytes": 1713909,
+            "width": 1024,
+            "height": 1536,
+            "role": "T자 후면 원화 · 구조 참고",
+            "order": 5
+          },
+          {
+            "repository": "assets",
+            "path": "workbench/production/h1-style-expansion-2026-09-17/modeling_tpose/doho/02_left.png",
+            "sha256": "d1979385edfc00f3c83430956a6a931020b05b860c177bef125ff133c681e1e0",
+            "bytes": 1631281,
+            "width": 1024,
+            "height": 1536,
+            "role": "T자 왼쪽 원화 · 구조 참고",
+            "order": 6
+          }
+        ]
+      },
+      "runtime": {
+        "connection": "not_connected",
+        "load": "not_checked",
+        "world_display": "not_checked",
+        "freshness": "indeterminate",
+        "bindings": [],
+        "evidence": []
+      },
+      "notes": [
+        "H1 승인 외형을 기준으로 Blender에서 독립 조형했다. 기존 3D 모델에서 파생하지 않았다.",
+        "G는 키아트와 대화 초상용 승인본이다. T자 원화는 구조를 참고했다. 외형과 게임 반입 판정은 미확정이다."
+      ]
     }
   ],
   "schema_version": "1.0.0"
