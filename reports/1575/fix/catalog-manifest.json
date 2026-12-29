@@ -1,0 +1,66 @@
+{
+  "base_sha256": "2945702a94c979acb478703937d8176766b19737a92aea7129be3466b91113ee",
+  "candidate_sha256": "a75765369236569f3a5ca84caa1de2a74f9abd45a6b419248c9f3a004bf36dbb",
+  "date": "2026-12-29T17:58:57.494047",
+  "runtime_ids": [
+    "dallae",
+    "eoksoe",
+    "gapdol",
+    "t01_ureong_giver",
+    "t05_dok_giver",
+    "t09_haedal_giver",
+    "tale_climb_giver",
+    "tale_riddle_giver",
+    "tale_riddle_suspect",
+    "tale_search_giver",
+    "tale_test_giver",
+    "tale_vigil_giver",
+    "villager"
+  ],
+  "touched_bindings": [
+    [
+      "card744-render-eoksoe",
+      "eoksoe"
+    ],
+    [
+      "card744-world-eoksoe",
+      "eoksoe"
+    ],
+    [
+      "card1475-town_old_f-model-tripo",
+      "tale_search_giver"
+    ],
+    [
+      "card1475-town_scholar-model-tripo",
+      "tale_riddle_suspect"
+    ],
+    [
+      "card1475-town_madam-model-tripo",
+      "tale_riddle_giver"
+    ],
+    [
+      "card1311-town_resident_f-model-tripo",
+      "tale_test_giver"
+    ],
+    [
+      "card1311-town_resident_f-model-tripo",
+      "tale_vigil_giver"
+    ],
+    [
+      "card1311-town_resident_m-model-tripo",
+      "tale_climb_giver"
+    ]
+  ],
+  "clips": {
+    "assets/models/dallae/dallae_town_idle.res": "191e047cb8a2c93a7730bf9e60a8eefee6564e73dcc949a3c5ab0ab23c1648f3",
+    "assets/models/eoksoe/eoksoe_town_idle.res": "939c56132cf10dacb2719aaf0201bd9f0399040d8708ff516fa35dd7d6fe7f8f",
+    "assets/models/gapdol/gapdol_town_idle.res": "c858d3d6594fd96a1e2dfa534886a239e7b9d0eddac63ee41faa40c016f2b1b4",
+    "assets/models/town_resident_f/town_resident_f_town_idle.res": "9d8f2321c8fd7e689e4be807bf6eb88a11510c5c2fa065cd4fadd299361e12f8",
+    "assets/models/town_old_f/town_old_f_town_idle.res": "83c4baef3fc51fc91f9cd5630bd4cb175011fc336823f09e33abe0a7a8d114b5",
+    "assets/models/town_resident_m/town_resident_m_town_idle.res": "9b474b76033f4127540503d2fcb2da4987889fce2f36f3c29558c43662240e5b",
+    "assets/models/town_madam/town_madam_town_idle.res": "012add8dddf4e112c21a537488e26ced11a25f8be29365f2c4ba261344888c91",
+    "assets/models/town_scholar/town_scholar_town_idle.res": "fe93091adb7d30cbadc22dde5ef24faf0984eaeaf1a5a50799ad96f0e956cccb"
+  },
+  "existing_error_count": 92,
+  "same_as_before": true
+}

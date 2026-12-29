@@ -1638,7 +1638,7 @@
         "portrait_id": "dallae",
         "portrait_resource": "data/portraits/dallae.tres",
         "definition_config": "script = ExtResource(\"1\")\nid = \"dallae\"\ndialogue = \"res://data/dialogue/npc/dallae.dialogue\"\ndisplay_name = \"달래\"\nportrait = ExtResource(\"3\")\ncolor = Color(0.62, 0.36, 0.32, 1)\nheight = 1.3\nmodel = ExtResource(\"2\")\ngone_story_flag = \"jumo_left\"\nwander_radius = 0.7",
-        "model_config": "script = ExtResource(\"1\")\nid = \"dallae\"\nscene_path = \"res://assets/models/dallae/dallae.glb\"\nscale = 1.329\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.3\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+        "model_config": "script = ExtResource(\"1\")\nid = \"dallae\"\nscene_path = \"res://assets/models/dallae/dallae.glb\"\nscale = 1.329\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.3\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nlocal_clip_files = true\nclip_files = {\"idle\": \"res://assets/models/dallae/dallae_town_idle.res\"}\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
         "tint": null,
         "usage_evidence": [
           "world/town.tscn"
@@ -1674,6 +1674,13 @@
             "exists": true,
             "sha256": "1b9ab9162124711725a74ff82d634de14298b6493cf540ee679c5ebbe205c984",
             "bytes": 1208084
+          },
+          {
+            "repository": "game",
+            "path": "assets/models/dallae/dallae_town_idle.res",
+            "exists": true,
+            "sha256": "191e047cb8a2c93a7730bf9e60a8eefee6564e73dcc949a3c5ab0ab23c1648f3",
+            "bytes": 388917
           },
           {
             "repository": "game",
@@ -1735,8 +1742,8 @@
             "repository": "game",
             "path": "data/models/dallae.tres",
             "exists": true,
-            "sha256": "ec3c6911ac4be67e0a44d4fd4b98734b93d54e418efaf3eb41b72783921ef48c",
-            "bytes": 453
+            "sha256": "24ff61a91c9af1a17db3e1b2aaeb971183a8faae89c4de6c33826ba40a107f3e",
+            "bytes": 550
           },
           {
             "repository": "game",
@@ -1767,7 +1774,7 @@
             "bytes": 8468
           }
         ],
-        "fingerprint": "93913b176e485c050752274cefe221dccd4a7ef13d2bdc56eec949b1a403573b",
+        "fingerprint": "e5c75bcb56c94e14f63f5b4ea893990bdbd0e8c3a6446dda73e3ea2af05e1c59",
         "dependency_complete": true
       },
       {
@@ -1922,7 +1929,7 @@
         "portrait_id": "eoksoe",
         "portrait_resource": "data/portraits/eoksoe.tres",
         "definition_config": "script = ExtResource(\"1\")\nid = \"eoksoe\"\ndisplay_name = \"억쇠\"\ndialogue = \"res://data/dialogue/npc/eoksoe.dialogue\"\nportrait = ExtResource(\"3\")\ncolor = Color(0.45, 0.35, 0.23, 1)\nheight = 1.65\nmodel = ExtResource(\"2\")\nappears_after_den = &\"heukrang_gul\"",
-        "model_config": "script = ExtResource(\"1\")\nid = \"eoksoe\"\nscene_path = \"res://assets/models/eoksoe/eoksoe.glb\"\nscale = 1.765\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.65\npixel_filter = false\nhit_speed = 1.0\nsheath_scene = \"res://assets/models/eoksoe/botjim.glb\"\nsheath_bone = \"mixamorig_Spine2\"\nsheath_offset_pos = Vector3(-0.02, -0.05, 0)\nsheath_offset_rot_deg = Vector3(0, 180, 0)\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+        "model_config": "script = ExtResource(\"1\")\nid = \"eoksoe\"\nscene_path = \"res://assets/models/eoksoe/eoksoe.glb\"\nscale = 1.765\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.65\npixel_filter = false\nhit_speed = 1.0\nsheath_scene = \"res://assets/models/eoksoe/botjim.glb\"\nsheath_bone = \"mixamorig_Spine2\"\nsheath_offset_pos = Vector3(-0.02, -0.05, 0)\nsheath_offset_rot_deg = Vector3(0, 180, 0)\nanim_idle = \"idle\"\nlocal_clip_files = true\nclip_files = {\"idle\": \"res://assets/models/eoksoe/eoksoe_town_idle.res\"}\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
         "tint": null,
         "usage_evidence": [
           "world/town.tscn"
@@ -1965,6 +1972,13 @@
             "exists": true,
             "sha256": "f535ae348215177b33f7686641cb655fb7f5cd65b7f8bab38bdc181906eaae54",
             "bytes": 1200764
+          },
+          {
+            "repository": "game",
+            "path": "assets/models/eoksoe/eoksoe_town_idle.res",
+            "exists": true,
+            "sha256": "939c56132cf10dacb2719aaf0201bd9f0399040d8708ff516fa35dd7d6fe7f8f",
+            "bytes": 389219
           },
           {
             "repository": "game",
@@ -2026,8 +2040,8 @@
             "repository": "game",
             "path": "data/models/eoksoe.tres",
             "exists": true,
-            "sha256": "03c46d7f1ca7f49f73c725dd1836d106d02bae4eef3497bd2377743f89e333c5",
-            "bytes": 630
+            "sha256": "ed3003040af889d6875de6a32dae2201bf13a74ae322bfce8fbce4a8cb0adc0f",
+            "bytes": 727
           },
           {
             "repository": "game",
@@ -2058,7 +2072,7 @@
             "bytes": 8468
           }
         ],
-        "fingerprint": "92f08198a8bd9e00f79da30afbc618a89bc626fe976571c1498581b5bd37298d",
+        "fingerprint": "8aa5e57ee21f51572758dfa8e9a740dac7d5afea9319132cb22e8a684e5273b5",
         "dependency_complete": true
       },
       {
@@ -2079,7 +2093,7 @@
         "portrait_id": "gapdol",
         "portrait_resource": "data/portraits/gapdol.tres",
         "definition_config": "script = ExtResource(\"1\")\nid = \"gapdol\"\ndialogue = \"res://data/dialogue/npc/gapdol.dialogue\"\ndisplay_name = \"갑돌\"\nportrait = ExtResource(\"3\")\ncolor = Color(0.42, 0.40, 0.30, 1)\nheight = 1.75\nmodel = ExtResource(\"2\")\nwander_radius = 0.7",
-        "model_config": "script = ExtResource(\"1\")\nid = \"gapdol\"\nscene_path = \"res://assets/models/gapdol/gapdol.glb\"\nscale = 1.785\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.75\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+        "model_config": "script = ExtResource(\"1\")\nid = \"gapdol\"\nscene_path = \"res://assets/models/gapdol/gapdol.glb\"\nscale = 1.785\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.75\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nlocal_clip_files = true\nclip_files = {\"idle\": \"res://assets/models/gapdol/gapdol_town_idle.res\"}\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
         "tint": null,
         "usage_evidence": [
           "world/town.tscn"
@@ -2115,6 +2129,13 @@
             "exists": true,
             "sha256": "e2cffa9f0074eef391715701ebd35d0f104e7b3cc3df0fb70cfb3be7399781a8",
             "bytes": 1166684
+          },
+          {
+            "repository": "game",
+            "path": "assets/models/gapdol/gapdol_town_idle.res",
+            "exists": true,
+            "sha256": "c858d3d6594fd96a1e2dfa534886a239e7b9d0eddac63ee41faa40c016f2b1b4",
+            "bytes": 388781
           },
           {
             "repository": "game",
@@ -2176,8 +2197,8 @@
             "repository": "game",
             "path": "data/models/gapdol.tres",
             "exists": true,
-            "sha256": "5474a869a5f5328e3ce5f5ad0a7d1e03d71f1a750aa8a82a542a2cdd941d1b69",
-            "bytes": 454
+            "sha256": "a6bdd89f7a7355346df58ae7be8e3cd77bd631d8e6810adc816cb4065e0f03bc",
+            "bytes": 551
           },
           {
             "repository": "game",
@@ -2208,7 +2229,7 @@
             "bytes": 8468
           }
         ],
-        "fingerprint": "421492c34901737daf611a2a06f295315517d81e2b32d3c6bc2c84438c1823f9",
+        "fingerprint": "ba49b65e0af52890c8dd20a28c91879fc5069a7e45e4a033804127e1dae5da26",
         "dependency_complete": true
       },
       {
@@ -2637,7 +2658,7 @@
         "portrait_id": null,
         "portrait_resource": null,
         "definition_config": "script = ExtResource(\"1\")\nid = \"t01_ureong_giver\"\ndisplay_name = \"논배미 아낙\"\ndialogue = \"res://data/dialogue/tale/t01_ureong.dialogue\"\ncolor = Color(0.5, 0.44, 0.3, 1)\nheight = 1.6\nmodel = ExtResource(\"2\")\nmodel_tint = Color(1, 0.9, 0.62, 1)",
-        "model_config": "script = ExtResource(\"1\")\nid = \"town_resident_f\"\nscene_path = \"res://assets/models/town_resident_f/town_resident_f.glb\"\nscale = 1.614\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.58\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+        "model_config": "script = ExtResource(\"1\")\nid = \"town_resident_f\"\nscene_path = \"res://assets/models/town_resident_f/town_resident_f.glb\"\nscale = 1.614\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.58\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nlocal_clip_files = true\nclip_files = {\"idle\": \"res://assets/models/town_resident_f/town_resident_f_town_idle.res\"}\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
         "tint": "Color(1, 0.9, 0.62, 1)",
         "usage_evidence": [],
         "connection": "definition_only",
@@ -2674,6 +2695,13 @@
           },
           {
             "repository": "game",
+            "path": "assets/models/town_resident_f/town_resident_f_town_idle.res",
+            "exists": true,
+            "sha256": "9d8f2321c8fd7e689e4be807bf6eb88a11510c5c2fa065cd4fadd299361e12f8",
+            "bytes": 388642
+          },
+          {
+            "repository": "game",
             "path": "data/dialogue/tale/t01_ureong.dialogue",
             "exists": true,
             "sha256": "3b43ce5c4f5eb0d458fb5752d60ca66ccc090689ebb323a9d471da2a3bc0cc40",
@@ -2683,8 +2711,8 @@
             "repository": "game",
             "path": "data/models/town_resident_f.tres",
             "exists": true,
-            "sha256": "9dfc0f47b1bd67055df1ad5993b92d753629603742604d5e3e578ae45404cf0d",
-            "bytes": 481
+            "sha256": "4f42c13d62087cf3bec41eaa0d939cea65a7e36cc5c86178850f1f3d97ed4d4a",
+            "bytes": 596
           },
           {
             "repository": "game",
@@ -2701,7 +2729,7 @@
             "bytes": 24417
           }
         ],
-        "fingerprint": "bbbb6f20a79df2156e5715ef12ef7c47c817b69f5772afd5a25d16674c4bf133",
+        "fingerprint": "7b0e5fa8aa62c8e8cabbf871adac22b3f813781ce7e8cf52e81962b681d64045",
         "dependency_complete": true
       },
       {
@@ -2722,7 +2750,7 @@
         "portrait_id": null,
         "portrait_resource": null,
         "definition_config": "script = ExtResource(\"1\")\nid = \"t05_dok_giver\"\ndisplay_name = \"꽃무덤 노파\"\ndialogue = \"res://data/dialogue/tale/t05_dok.dialogue\"\ncolor = Color(0.48, 0.42, 0.3, 1)\nheight = 1.48\nmodel = ExtResource(\"2\")\nmodel_tint = Color(1.0, 0.92, 0.72, 1)",
-        "model_config": "script = ExtResource(\"1\")\nid = \"town_old_f\"\nscene_path = \"res://assets/models/town_old_f/town_old_f.glb\"\nscale = 1.509\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.48\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+        "model_config": "script = ExtResource(\"1\")\nid = \"town_old_f\"\nscene_path = \"res://assets/models/town_old_f/town_old_f.glb\"\nscale = 1.509\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.48\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nlocal_clip_files = true\nclip_files = {\"idle\": \"res://assets/models/town_old_f/town_old_f_town_idle.res\"}\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
         "tint": "Color(1.0, 0.92, 0.72, 1)",
         "usage_evidence": [],
         "connection": "definition_only",
@@ -2759,6 +2787,13 @@
           },
           {
             "repository": "game",
+            "path": "assets/models/town_old_f/town_old_f_town_idle.res",
+            "exists": true,
+            "sha256": "83c4baef3fc51fc91f9cd5630bd4cb175011fc336823f09e33abe0a7a8d114b5",
+            "bytes": 392237
+          },
+          {
+            "repository": "game",
             "path": "data/dialogue/tale/t05_dok.dialogue",
             "exists": true,
             "sha256": "e6540da959839fc46c820e85c2290e52e1714dbcfe7f857ce2abb5ab3bc0116d",
@@ -2768,8 +2803,8 @@
             "repository": "game",
             "path": "data/models/town_old_f.tres",
             "exists": true,
-            "sha256": "9fb26ff537d9877248502ffe1d82241c70234edec9097cf8fda6a6c5ecd9e953",
-            "bytes": 466
+            "sha256": "47b47836c3a35ad503251f8dc049b47f116de67936cfc0efdbf278cea6f6b8ed",
+            "bytes": 571
           },
           {
             "repository": "game",
@@ -2786,7 +2821,7 @@
             "bytes": 24417
           }
         ],
-        "fingerprint": "9b4b59e39f29eaa7235a4bbfe82ce04e049865843add79411c7ce036954bff88",
+        "fingerprint": "6987f31127416a395b9ae03eecb9a6bd2fe19bac1661a583d7877184a6b8faba",
         "dependency_complete": true
       },
       {
@@ -2807,7 +2842,7 @@
         "portrait_id": null,
         "portrait_resource": null,
         "definition_config": "script = ExtResource(\"1\")\nid = \"t09_haedal_giver\"\ndisplay_name = \"동구 할멈\"\ndialogue = \"res://data/dialogue/tale/t09_haedal.dialogue\"\ncolor = Color(0.32, 0.36, 0.42, 1)\nheight = 1.48\nmodel = ExtResource(\"2\")\nmodel_tint = Color(0.78, 0.84, 0.94, 1)",
-        "model_config": "script = ExtResource(\"1\")\nid = \"town_old_f\"\nscene_path = \"res://assets/models/town_old_f/town_old_f.glb\"\nscale = 1.509\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.48\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+        "model_config": "script = ExtResource(\"1\")\nid = \"town_old_f\"\nscene_path = \"res://assets/models/town_old_f/town_old_f.glb\"\nscale = 1.509\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.48\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nlocal_clip_files = true\nclip_files = {\"idle\": \"res://assets/models/town_old_f/town_old_f_town_idle.res\"}\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
         "tint": "Color(0.78, 0.84, 0.94, 1)",
         "usage_evidence": [],
         "connection": "definition_only",
@@ -2844,6 +2879,13 @@
           },
           {
             "repository": "game",
+            "path": "assets/models/town_old_f/town_old_f_town_idle.res",
+            "exists": true,
+            "sha256": "83c4baef3fc51fc91f9cd5630bd4cb175011fc336823f09e33abe0a7a8d114b5",
+            "bytes": 392237
+          },
+          {
+            "repository": "game",
             "path": "data/dialogue/tale/t09_haedal.dialogue",
             "exists": true,
             "sha256": "5eecd46ac40b3482eac2cb6db0c5dc728f460030ce919297c849eaba81ea0d46",
@@ -2853,8 +2895,8 @@
             "repository": "game",
             "path": "data/models/town_old_f.tres",
             "exists": true,
-            "sha256": "9fb26ff537d9877248502ffe1d82241c70234edec9097cf8fda6a6c5ecd9e953",
-            "bytes": 466
+            "sha256": "47b47836c3a35ad503251f8dc049b47f116de67936cfc0efdbf278cea6f6b8ed",
+            "bytes": 571
           },
           {
             "repository": "game",
@@ -2871,7 +2913,7 @@
             "bytes": 24417
           }
         ],
-        "fingerprint": "27eb8e40467b20e3a3defb0ae113bfc7ca14d41a1c2b503ef601f0b4e9561bbc",
+        "fingerprint": "6ac782744de2ed5ffb4e40a5c683ff8201f21705e5e002ffab032e499ba6f840",
         "dependency_complete": true
       },
       {
@@ -2977,7 +3019,7 @@
         "portrait_id": null,
         "portrait_resource": null,
         "definition_config": "script = ExtResource(\"1\")\nid = \"tale_climb_giver\"\ndisplay_name = \"능선 나무꾼 (시험)\"\ndialogue = \"res://data/dialogue/tale/tale_climb.dialogue\"\ncolor = Color(0.4, 0.36, 0.3, 1)\nheight = 1.68\nmodel = ExtResource(\"2\")\nmodel_tint = Color(0.86, 0.88, 0.70, 1)",
-        "model_config": "script = ExtResource(\"1\")\nid = \"town_resident_m\"\nscene_path = \"res://assets/models/town_resident_m/town_resident_m.glb\"\nscale = 1.758\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.72\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+        "model_config": "script = ExtResource(\"1\")\nid = \"town_resident_m\"\nscene_path = \"res://assets/models/town_resident_m/town_resident_m.glb\"\nscale = 1.758\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.72\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nlocal_clip_files = true\nclip_files = {\"idle\": \"res://assets/models/town_resident_m/town_resident_m_town_idle.res\"}\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
         "tint": "Color(0.86, 0.88, 0.70, 1)",
         "usage_evidence": [],
         "connection": "definition_only",
@@ -3014,6 +3056,13 @@
           },
           {
             "repository": "game",
+            "path": "assets/models/town_resident_m/town_resident_m_town_idle.res",
+            "exists": true,
+            "sha256": "9b474b76033f4127540503d2fcb2da4987889fce2f36f3c29558c43662240e5b",
+            "bytes": 389264
+          },
+          {
+            "repository": "game",
             "path": "data/dialogue/tale/tale_climb.dialogue",
             "exists": true,
             "sha256": "3260c050275e14eb56fa97379cf06547c7e70a979e72e8ea62a3de5f9d457c82",
@@ -3023,8 +3072,8 @@
             "repository": "game",
             "path": "data/models/town_resident_m.tres",
             "exists": true,
-            "sha256": "ce75464166ac466aab9c393bab80d8c451752c603981c487bbf734b90e564c36",
-            "bytes": 481
+            "sha256": "5fc3fdf60f35d991041525e38fcdb40e03a5608a85e125b0cc0852a57099bc86",
+            "bytes": 596
           },
           {
             "repository": "game",
@@ -3041,7 +3090,7 @@
             "bytes": 24417
           }
         ],
-        "fingerprint": "496360b83869ee54752949c2473bbb44faecc965fa9dfe97c40b40d7e98653f3",
+        "fingerprint": "fb6b196bbcb4c17a10ea463e02414b79e930c664139e3f875f6f6d96f430b646",
         "dependency_complete": true
       },
       {
@@ -3062,7 +3111,7 @@
         "portrait_id": null,
         "portrait_resource": null,
         "definition_config": "script = ExtResource(\"1\")\nid = \"tale_riddle_giver\"\ndisplay_name = \"사랑채 안주인 (시험)\"\ndialogue = \"res://data/dialogue/tale/tale_riddle.dialogue\"\ncolor = Color(0.4, 0.36, 0.3, 1)\nheight = 1.6\nmodel = ExtResource(\"2\")\nmodel_tint = Color(1, 1, 1, 1)",
-        "model_config": "script = ExtResource(\"1\")\nid = \"town_madam\"\nscene_path = \"res://assets/models/town_madam/town_madam.glb\"\nscale = 1.631\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.6\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+        "model_config": "script = ExtResource(\"1\")\nid = \"town_madam\"\nscene_path = \"res://assets/models/town_madam/town_madam.glb\"\nscale = 1.631\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.6\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nlocal_clip_files = true\nclip_files = {\"idle\": \"res://assets/models/town_madam/town_madam_town_idle.res\"}\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
         "tint": "Color(1, 1, 1, 1)",
         "usage_evidence": [],
         "connection": "definition_only",
@@ -3099,6 +3148,13 @@
           },
           {
             "repository": "game",
+            "path": "assets/models/town_madam/town_madam_town_idle.res",
+            "exists": true,
+            "sha256": "012add8dddf4e112c21a537488e26ced11a25f8be29365f2c4ba261344888c91",
+            "bytes": 392114
+          },
+          {
+            "repository": "game",
             "path": "data/dialogue/tale/tale_riddle.dialogue",
             "exists": true,
             "sha256": "9df72f52fe2df47a49e16c05efd3f92d6d35880d20be35d0a66dd3fc80c29b83",
@@ -3108,8 +3164,8 @@
             "repository": "game",
             "path": "data/models/town_madam.tres",
             "exists": true,
-            "sha256": "09b0acedd2237ef6f3836d849fc4519ab5b06f563800bbd21e120542a718ae65",
-            "bytes": 465
+            "sha256": "003d2ba9b019e0f22b1f47fa46806be237614f272de185844647f06e04c34a54",
+            "bytes": 570
           },
           {
             "repository": "game",
@@ -3126,7 +3182,7 @@
             "bytes": 24417
           }
         ],
-        "fingerprint": "60fe047fceac1bbff7797e493ba673bb69d8df3c84a95ffc8b60a042a187122a",
+        "fingerprint": "15dcb95fc8cf387aa4971d6fe1e418115d2c1f40eb94e3b664073d5e5c8f6aed",
         "dependency_complete": true
       },
       {
@@ -3147,7 +3203,7 @@
         "portrait_id": null,
         "portrait_resource": null,
         "definition_config": "script = ExtResource(\"1\")\nid = \"tale_riddle_suspect\"\ndisplay_name = \"사랑채 선비 (시험)\"\ndialogue = \"res://data/dialogue/tale/tale_riddle_suspect.dialogue\"\ncolor = Color(0.36, 0.36, 0.4, 1)\nheight = 1.72\nmodel = ExtResource(\"2\")\nmodel_tint = Color(1, 1, 1, 1)",
-        "model_config": "script = ExtResource(\"1\")\nid = \"town_scholar\"\nscene_path = \"res://assets/models/town_scholar/town_scholar.glb\"\nscale = 1.757\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.72\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+        "model_config": "script = ExtResource(\"1\")\nid = \"town_scholar\"\nscene_path = \"res://assets/models/town_scholar/town_scholar.glb\"\nscale = 1.757\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.72\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nlocal_clip_files = true\nclip_files = {\"idle\": \"res://assets/models/town_scholar/town_scholar_town_idle.res\"}\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
         "tint": "Color(1, 1, 1, 1)",
         "usage_evidence": [],
         "connection": "definition_only",
@@ -3184,6 +3240,13 @@
           },
           {
             "repository": "game",
+            "path": "assets/models/town_scholar/town_scholar_town_idle.res",
+            "exists": true,
+            "sha256": "fe93091adb7d30cbadc22dde5ef24faf0984eaeaf1a5a50799ad96f0e956cccb",
+            "bytes": 391988
+          },
+          {
+            "repository": "game",
             "path": "data/dialogue/tale/tale_riddle_suspect.dialogue",
             "exists": true,
             "sha256": "255f679f1f4c9a16fee879695e27e5d2213e2a3328527722f0032d87f796d4b5",
@@ -3193,8 +3256,8 @@
             "repository": "game",
             "path": "data/models/town_scholar.tres",
             "exists": true,
-            "sha256": "ad5d4ad02f7022c813440677473cd88cc6dc5e562aa0e766839d7d263845fe42",
-            "bytes": 472
+            "sha256": "7ba6e021b12d17c104abe162dccb318f749c3ef8135a631a72f501518d1a7466",
+            "bytes": 581
           },
           {
             "repository": "game",
@@ -3211,7 +3274,7 @@
             "bytes": 24417
           }
         ],
-        "fingerprint": "561e174bf298e79edc8ff0b409b01e547c817db0b8a7b20cb957c9be61db7ba3",
+        "fingerprint": "5b09ad6bfa15f877fe554a3e4459021d6972dbd57c4e3a3aacd1a9f1c86db72c",
         "dependency_complete": true
       },
       {
@@ -3232,7 +3295,7 @@
         "portrait_id": null,
         "portrait_resource": null,
         "definition_config": "script = ExtResource(\"1\")\nid = \"tale_search_giver\"\ndisplay_name = \"꽃무덤 노파 (시험)\"\ndialogue = \"res://data/dialogue/tale/tale_search.dialogue\"\ncolor = Color(0.4, 0.36, 0.3, 1)\nheight = 1.48\nmodel = ExtResource(\"2\")\nmodel_tint = Color(0.94, 0.9, 0.84, 1)",
-        "model_config": "script = ExtResource(\"1\")\nid = \"town_old_f\"\nscene_path = \"res://assets/models/town_old_f/town_old_f.glb\"\nscale = 1.509\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.48\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+        "model_config": "script = ExtResource(\"1\")\nid = \"town_old_f\"\nscene_path = \"res://assets/models/town_old_f/town_old_f.glb\"\nscale = 1.509\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.48\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nlocal_clip_files = true\nclip_files = {\"idle\": \"res://assets/models/town_old_f/town_old_f_town_idle.res\"}\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
         "tint": "Color(0.94, 0.9, 0.84, 1)",
         "usage_evidence": [],
         "connection": "definition_only",
@@ -3269,6 +3332,13 @@
           },
           {
             "repository": "game",
+            "path": "assets/models/town_old_f/town_old_f_town_idle.res",
+            "exists": true,
+            "sha256": "83c4baef3fc51fc91f9cd5630bd4cb175011fc336823f09e33abe0a7a8d114b5",
+            "bytes": 392237
+          },
+          {
+            "repository": "game",
             "path": "data/dialogue/tale/tale_search.dialogue",
             "exists": true,
             "sha256": "10f732ad88594af1724b528aae55dd1853d7ffb422aa9bd6104d5368a0fda127",
@@ -3278,8 +3348,8 @@
             "repository": "game",
             "path": "data/models/town_old_f.tres",
             "exists": true,
-            "sha256": "9fb26ff537d9877248502ffe1d82241c70234edec9097cf8fda6a6c5ecd9e953",
-            "bytes": 466
+            "sha256": "47b47836c3a35ad503251f8dc049b47f116de67936cfc0efdbf278cea6f6b8ed",
+            "bytes": 571
           },
           {
             "repository": "game",
@@ -3296,7 +3366,7 @@
             "bytes": 24417
           }
         ],
-        "fingerprint": "a6c6272b1f7252e5ec84ffdf966a80b3c10fad41890a82a04d46f711fc4cc48c",
+        "fingerprint": "f817a45529cbae3e67b47acb68085bf966031ff1d19bd06f21d5bb1a7973ced7",
         "dependency_complete": true
       },
       {
@@ -3317,7 +3387,7 @@
         "portrait_id": null,
         "portrait_resource": null,
         "definition_config": "script = ExtResource(\"1\")\nid = \"tale_test_giver\"\ndisplay_name = \"나루 아낙 (시험)\"\ndialogue = \"res://data/dialogue/tale/tale_test.dialogue\"\ncolor = Color(0.4, 0.36, 0.3, 1)\nheight = 1.6\nmodel = ExtResource(\"2\")\nmodel_tint = Color(0.78, 0.84, 0.92, 1)",
-        "model_config": "script = ExtResource(\"1\")\nid = \"town_resident_f\"\nscene_path = \"res://assets/models/town_resident_f/town_resident_f.glb\"\nscale = 1.614\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.58\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+        "model_config": "script = ExtResource(\"1\")\nid = \"town_resident_f\"\nscene_path = \"res://assets/models/town_resident_f/town_resident_f.glb\"\nscale = 1.614\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.58\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nlocal_clip_files = true\nclip_files = {\"idle\": \"res://assets/models/town_resident_f/town_resident_f_town_idle.res\"}\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
         "tint": "Color(0.78, 0.84, 0.92, 1)",
         "usage_evidence": [],
         "connection": "definition_only",
@@ -3354,6 +3424,13 @@
           },
           {
             "repository": "game",
+            "path": "assets/models/town_resident_f/town_resident_f_town_idle.res",
+            "exists": true,
+            "sha256": "9d8f2321c8fd7e689e4be807bf6eb88a11510c5c2fa065cd4fadd299361e12f8",
+            "bytes": 388642
+          },
+          {
+            "repository": "game",
             "path": "data/dialogue/tale/tale_test.dialogue",
             "exists": true,
             "sha256": "e0abdb67919e840682d62ae29a1e6ee9fe970c6fd2b9633929aaf17966e525e8",
@@ -3363,8 +3440,8 @@
             "repository": "game",
             "path": "data/models/town_resident_f.tres",
             "exists": true,
-            "sha256": "9dfc0f47b1bd67055df1ad5993b92d753629603742604d5e3e578ae45404cf0d",
-            "bytes": 481
+            "sha256": "4f42c13d62087cf3bec41eaa0d939cea65a7e36cc5c86178850f1f3d97ed4d4a",
+            "bytes": 596
           },
           {
             "repository": "game",
@@ -3381,7 +3458,7 @@
             "bytes": 24417
           }
         ],
-        "fingerprint": "631fcb7ce220e00c1aaa2bdc02cfcc7329e09646a09d3e4c3a9b1ab29c8d955f",
+        "fingerprint": "bfbc6687b5cd4e1fbc9709ea5da4ce70453fb40cdfbac0d77c4dc13d90bd0685",
         "dependency_complete": true
       },
       {
@@ -3402,7 +3479,7 @@
         "portrait_id": null,
         "portrait_resource": null,
         "definition_config": "script = ExtResource(\"1\")\nid = \"tale_vigil_giver\"\ndisplay_name = \"논배미 아낙 (시험)\"\ndialogue = \"res://data/dialogue/tale/tale_vigil.dialogue\"\ncolor = Color(0.4, 0.36, 0.3, 1)\nheight = 1.6\nmodel = ExtResource(\"2\")\nmodel_tint = Color(0.92, 0.86, 0.76, 1)",
-        "model_config": "script = ExtResource(\"1\")\nid = \"town_resident_f\"\nscene_path = \"res://assets/models/town_resident_f/town_resident_f.glb\"\nscale = 1.614\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.58\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+        "model_config": "script = ExtResource(\"1\")\nid = \"town_resident_f\"\nscene_path = \"res://assets/models/town_resident_f/town_resident_f.glb\"\nscale = 1.614\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.58\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nlocal_clip_files = true\nclip_files = {\"idle\": \"res://assets/models/town_resident_f/town_resident_f_town_idle.res\"}\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
         "tint": "Color(0.92, 0.86, 0.76, 1)",
         "usage_evidence": [],
         "connection": "definition_only",
@@ -3439,6 +3516,13 @@
           },
           {
             "repository": "game",
+            "path": "assets/models/town_resident_f/town_resident_f_town_idle.res",
+            "exists": true,
+            "sha256": "9d8f2321c8fd7e689e4be807bf6eb88a11510c5c2fa065cd4fadd299361e12f8",
+            "bytes": 388642
+          },
+          {
+            "repository": "game",
             "path": "data/dialogue/tale/tale_vigil.dialogue",
             "exists": true,
             "sha256": "42567aeb99d1e529aa20198bb7b7c234dd96e84c029c3203fc9931d13b96dc03",
@@ -3448,8 +3532,8 @@
             "repository": "game",
             "path": "data/models/town_resident_f.tres",
             "exists": true,
-            "sha256": "9dfc0f47b1bd67055df1ad5993b92d753629603742604d5e3e578ae45404cf0d",
-            "bytes": 481
+            "sha256": "4f42c13d62087cf3bec41eaa0d939cea65a7e36cc5c86178850f1f3d97ed4d4a",
+            "bytes": 596
           },
           {
             "repository": "game",
@@ -3466,7 +3550,7 @@
             "bytes": 24417
           }
         ],
-        "fingerprint": "ff47fb0d75e57ee183b3b29aa11b1e10efa4532017fb302c1f11797e416a1f74",
+        "fingerprint": "dcf6fb887b5b012b385d67d0c0d3736ef647a7c709c3cd982d94132df97ddb09",
         "dependency_complete": true
       },
       {
@@ -3492,7 +3576,7 @@
         "portrait_id": null,
         "portrait_resource": null,
         "definition_config": "script = ExtResource(\"1\")\nid = \"villager\"\ndisplay_name = \"마을 사람\"\ndialogue = \"\"\ncolor = Color(0.4, 0.36, 0.3, 1)\nheight = 1.72\nmodel = ExtResource(\"2\")\nmodel_tint = Color(0.90, 0.86, 0.78, 1)",
-        "model_config": "script = ExtResource(\"1\")\nid = \"villager_prelude\"\nscene_path = \"res://assets/models/town_resident_m/town_resident_m.glb\"\nscale = 1.758\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.72\npixel_filter = false\nsheath_scene = \"res://assets/models/eoksoe/botjim.glb\"\nsheath_bone = \"mixamorig_Spine2\"\nsheath_offset_pos = Vector3(-0.02, -0.05, 0)\nsheath_offset_rot_deg = Vector3(0, 180, 0)\nwalk_speed = 1.05\nstep_phases = {\n\"walk\": Vector2(0.271, 0.771)\n}\nhit_speed = 1.0\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+        "model_config": "script = ExtResource(\"1\")\nid = \"villager_prelude\"\nscene_path = \"res://assets/models/town_resident_m/town_resident_m.glb\"\nscale = 1.758\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.72\npixel_filter = false\nsheath_scene = \"res://assets/models/eoksoe/botjim.glb\"\nsheath_bone = \"mixamorig_Spine2\"\nsheath_offset_pos = Vector3(-0.02, -0.05, 0)\nsheath_offset_rot_deg = Vector3(0, 180, 0)\nwalk_speed = 1.05\nstep_phases = {\n\"walk\": Vector2(0.271, 0.771)\n}\nhit_speed = 1.0\nanim_idle = \"idle\"\nlocal_clip_files = true\nclip_files = {\"idle\": \"res://assets/models/town_resident_m/town_resident_m_town_idle.res\"}\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
         "tint": "Color(0.90, 0.86, 0.78, 1)",
         "usage_evidence": [],
         "connection": "definition_only",
@@ -3536,10 +3620,17 @@
           },
           {
             "repository": "game",
+            "path": "assets/models/town_resident_m/town_resident_m_town_idle.res",
+            "exists": true,
+            "sha256": "9b474b76033f4127540503d2fcb2da4987889fce2f36f3c29558c43662240e5b",
+            "bytes": 389264
+          },
+          {
+            "repository": "game",
             "path": "data/models/villager_prelude.tres",
             "exists": true,
-            "sha256": "6f90d5d679be8c2f0f94a4fe779a84cc4de7112efa476bf2ec9e657d6f68882b",
-            "bytes": 724
+            "sha256": "e279d5a2348ebdad728a1cd49e21b036940e2d70f81a6e7818b17b4140a00910",
+            "bytes": 839
           },
           {
             "repository": "game",
@@ -3556,7 +3647,7 @@
             "bytes": 24417
           }
         ],
-        "fingerprint": "bb45b677fa3ec93584525bb46c551aa169f3150244c3785ff4cf72158b193553",
+        "fingerprint": "4b927537d911df020a131553ad9c74f75b6d5ba4d0237575907c6b9516fb9810",
         "dependency_complete": true
       },
       {
@@ -19274,7 +19365,7 @@
             "portrait_id": "eoksoe",
             "portrait_resource": "data/portraits/eoksoe.tres",
             "definition_config": "script = ExtResource(\"1\")\nid = \"eoksoe\"\ndisplay_name = \"억쇠\"\ndialogue = \"res://data/dialogue/npc/eoksoe.dialogue\"\nportrait = ExtResource(\"3\")\ncolor = Color(0.45, 0.35, 0.23, 1)\nheight = 1.65\nmodel = ExtResource(\"2\")\nappears_after_den = &\"heukrang_gul\"",
-            "model_config": "script = ExtResource(\"1\")\nid = \"eoksoe\"\nscene_path = \"res://assets/models/eoksoe/eoksoe.glb\"\nscale = 1.765\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.65\npixel_filter = false\nhit_speed = 1.0\nsheath_scene = \"res://assets/models/eoksoe/botjim.glb\"\nsheath_bone = \"mixamorig_Spine2\"\nsheath_offset_pos = Vector3(-0.02, -0.05, 0)\nsheath_offset_rot_deg = Vector3(0, 180, 0)\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+            "model_config": "script = ExtResource(\"1\")\nid = \"eoksoe\"\nscene_path = \"res://assets/models/eoksoe/eoksoe.glb\"\nscale = 1.765\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.65\npixel_filter = false\nhit_speed = 1.0\nsheath_scene = \"res://assets/models/eoksoe/botjim.glb\"\nsheath_bone = \"mixamorig_Spine2\"\nsheath_offset_pos = Vector3(-0.02, -0.05, 0)\nsheath_offset_rot_deg = Vector3(0, 180, 0)\nanim_idle = \"idle\"\nlocal_clip_files = true\nclip_files = {\"idle\": \"res://assets/models/eoksoe/eoksoe_town_idle.res\"}\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
             "tint": null,
             "usage_evidence": [
               "world/town.tscn"
@@ -19317,6 +19408,13 @@
                 "exists": true,
                 "sha256": "f535ae348215177b33f7686641cb655fb7f5cd65b7f8bab38bdc181906eaae54",
                 "bytes": 1200764
+              },
+              {
+                "repository": "game",
+                "path": "assets/models/eoksoe/eoksoe_town_idle.res",
+                "exists": true,
+                "sha256": "939c56132cf10dacb2719aaf0201bd9f0399040d8708ff516fa35dd7d6fe7f8f",
+                "bytes": 389219
               },
               {
                 "repository": "game",
@@ -19378,8 +19476,8 @@
                 "repository": "game",
                 "path": "data/models/eoksoe.tres",
                 "exists": true,
-                "sha256": "03c46d7f1ca7f49f73c725dd1836d106d02bae4eef3497bd2377743f89e333c5",
-                "bytes": 630
+                "sha256": "ed3003040af889d6875de6a32dae2201bf13a74ae322bfce8fbce4a8cb0adc0f",
+                "bytes": 727
               },
               {
                 "repository": "game",
@@ -19410,7 +19508,7 @@
                 "bytes": 8468
               }
             ],
-            "fingerprint": "ce67cd397bfb62aa12624e06b98b18b9cbfcdf7a943751fc46267cf58f14a786",
+            "fingerprint": "7680bea002821e207aad62e75925943585f58fc800d70f1e5b2b10f4e04329e5",
             "dependency_complete": true
           }
         ],
@@ -22395,7 +22493,7 @@
             "portrait_id": "eoksoe",
             "portrait_resource": "data/portraits/eoksoe.tres",
             "definition_config": "script = ExtResource(\"1\")\nid = \"eoksoe\"\ndisplay_name = \"억쇠\"\ndialogue = \"res://data/dialogue/npc/eoksoe.dialogue\"\nportrait = ExtResource(\"3\")\ncolor = Color(0.45, 0.35, 0.23, 1)\nheight = 1.65\nmodel = ExtResource(\"2\")\nappears_after_den = &\"heukrang_gul\"",
-            "model_config": "script = ExtResource(\"1\")\nid = \"eoksoe\"\nscene_path = \"res://assets/models/eoksoe/eoksoe.glb\"\nscale = 1.765\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.65\npixel_filter = false\nhit_speed = 1.0\nsheath_scene = \"res://assets/models/eoksoe/botjim.glb\"\nsheath_bone = \"mixamorig_Spine2\"\nsheath_offset_pos = Vector3(-0.02, -0.05, 0)\nsheath_offset_rot_deg = Vector3(0, 180, 0)\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+            "model_config": "script = ExtResource(\"1\")\nid = \"eoksoe\"\nscene_path = \"res://assets/models/eoksoe/eoksoe.glb\"\nscale = 1.765\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.65\npixel_filter = false\nhit_speed = 1.0\nsheath_scene = \"res://assets/models/eoksoe/botjim.glb\"\nsheath_bone = \"mixamorig_Spine2\"\nsheath_offset_pos = Vector3(-0.02, -0.05, 0)\nsheath_offset_rot_deg = Vector3(0, 180, 0)\nanim_idle = \"idle\"\nlocal_clip_files = true\nclip_files = {\"idle\": \"res://assets/models/eoksoe/eoksoe_town_idle.res\"}\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
             "tint": null,
             "usage_evidence": [
               "world/town.tscn"
@@ -22438,6 +22536,13 @@
                 "exists": true,
                 "sha256": "f535ae348215177b33f7686641cb655fb7f5cd65b7f8bab38bdc181906eaae54",
                 "bytes": 1200764
+              },
+              {
+                "repository": "game",
+                "path": "assets/models/eoksoe/eoksoe_town_idle.res",
+                "exists": true,
+                "sha256": "939c56132cf10dacb2719aaf0201bd9f0399040d8708ff516fa35dd7d6fe7f8f",
+                "bytes": 389219
               },
               {
                 "repository": "game",
@@ -22499,8 +22604,8 @@
                 "repository": "game",
                 "path": "data/models/eoksoe.tres",
                 "exists": true,
-                "sha256": "03c46d7f1ca7f49f73c725dd1836d106d02bae4eef3497bd2377743f89e333c5",
-                "bytes": 630
+                "sha256": "ed3003040af889d6875de6a32dae2201bf13a74ae322bfce8fbce4a8cb0adc0f",
+                "bytes": 727
               },
               {
                 "repository": "game",
@@ -22531,7 +22636,7 @@
                 "bytes": 8468
               }
             ],
-            "fingerprint": "ce67cd397bfb62aa12624e06b98b18b9cbfcdf7a943751fc46267cf58f14a786",
+            "fingerprint": "7680bea002821e207aad62e75925943585f58fc800d70f1e5b2b10f4e04329e5",
             "dependency_complete": true
           }
         ],
@@ -46428,7 +46533,7 @@
             "portrait_id": null,
             "portrait_resource": null,
             "definition_config": "script = ExtResource(\"1\")\nid = \"tale_search_giver\"\ndisplay_name = \"꽃무덤 노파 (시험)\"\ndialogue = \"res://data/dialogue/tale/tale_search.dialogue\"\ncolor = Color(0.4, 0.36, 0.3, 1)\nheight = 1.48\nmodel = ExtResource(\"2\")\nmodel_tint = Color(0.94, 0.9, 0.84, 1)",
-            "model_config": "script = ExtResource(\"1\")\nid = \"town_old_f\"\nscene_path = \"res://assets/models/town_old_f/town_old_f.glb\"\nscale = 1.509\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.48\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+            "model_config": "script = ExtResource(\"1\")\nid = \"town_old_f\"\nscene_path = \"res://assets/models/town_old_f/town_old_f.glb\"\nscale = 1.509\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.48\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nlocal_clip_files = true\nclip_files = {\"idle\": \"res://assets/models/town_old_f/town_old_f_town_idle.res\"}\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
             "tint": "Color(0.94, 0.9, 0.84, 1)",
             "usage_evidence": [],
             "connection": "definition_only",
@@ -46465,6 +46570,13 @@
               },
               {
                 "repository": "game",
+                "path": "assets/models/town_old_f/town_old_f_town_idle.res",
+                "exists": true,
+                "sha256": "83c4baef3fc51fc91f9cd5630bd4cb175011fc336823f09e33abe0a7a8d114b5",
+                "bytes": 392237
+              },
+              {
+                "repository": "game",
                 "path": "data/dialogue/tale/tale_search.dialogue",
                 "exists": true,
                 "sha256": "10f732ad88594af1724b528aae55dd1853d7ffb422aa9bd6104d5368a0fda127",
@@ -46474,8 +46586,8 @@
                 "repository": "game",
                 "path": "data/models/town_old_f.tres",
                 "exists": true,
-                "sha256": "9fb26ff537d9877248502ffe1d82241c70234edec9097cf8fda6a6c5ecd9e953",
-                "bytes": 466
+                "sha256": "47b47836c3a35ad503251f8dc049b47f116de67936cfc0efdbf278cea6f6b8ed",
+                "bytes": 571
               },
               {
                 "repository": "game",
@@ -46492,7 +46604,7 @@
                 "bytes": 20032
               }
             ],
-            "fingerprint": "b6e159f57ef5eeed59bc4aa113904ba13fa3c54057b12795817c1c911b3aeb0c",
+            "fingerprint": "2d1ae81dde194f0570d2bec1866cf6413c70eee759bfce78c4a163de7e5b7b07",
             "dependency_complete": true
           }
         ],
@@ -46663,7 +46775,7 @@
             "portrait_id": null,
             "portrait_resource": null,
             "definition_config": "script = ExtResource(\"1\")\nid = \"tale_riddle_suspect\"\ndisplay_name = \"사랑채 선비 (시험)\"\ndialogue = \"res://data/dialogue/tale/tale_riddle_suspect.dialogue\"\ncolor = Color(0.36, 0.36, 0.4, 1)\nheight = 1.72\nmodel = ExtResource(\"2\")\nmodel_tint = Color(1, 1, 1, 1)",
-            "model_config": "script = ExtResource(\"1\")\nid = \"town_scholar\"\nscene_path = \"res://assets/models/town_scholar/town_scholar.glb\"\nscale = 1.757\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.72\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+            "model_config": "script = ExtResource(\"1\")\nid = \"town_scholar\"\nscene_path = \"res://assets/models/town_scholar/town_scholar.glb\"\nscale = 1.757\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.72\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nlocal_clip_files = true\nclip_files = {\"idle\": \"res://assets/models/town_scholar/town_scholar_town_idle.res\"}\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
             "tint": "Color(1, 1, 1, 1)",
             "usage_evidence": [],
             "connection": "definition_only",
@@ -46700,6 +46812,13 @@
               },
               {
                 "repository": "game",
+                "path": "assets/models/town_scholar/town_scholar_town_idle.res",
+                "exists": true,
+                "sha256": "fe93091adb7d30cbadc22dde5ef24faf0984eaeaf1a5a50799ad96f0e956cccb",
+                "bytes": 391988
+              },
+              {
+                "repository": "game",
                 "path": "data/dialogue/tale/tale_riddle_suspect.dialogue",
                 "exists": true,
                 "sha256": "255f679f1f4c9a16fee879695e27e5d2213e2a3328527722f0032d87f796d4b5",
@@ -46709,8 +46828,8 @@
                 "repository": "game",
                 "path": "data/models/town_scholar.tres",
                 "exists": true,
-                "sha256": "ad5d4ad02f7022c813440677473cd88cc6dc5e562aa0e766839d7d263845fe42",
-                "bytes": 472
+                "sha256": "7ba6e021b12d17c104abe162dccb318f749c3ef8135a631a72f501518d1a7466",
+                "bytes": 581
               },
               {
                 "repository": "game",
@@ -46727,7 +46846,7 @@
                 "bytes": 20032
               }
             ],
-            "fingerprint": "58a261062a880cdb77a3184eb2eccebbd306a90e8fb0650f07c46c4298d03ec4",
+            "fingerprint": "463a4a46ea1e5b2f44c2e34b61fb820e0fc52e052c540e1b5fb3a93fe1cca500",
             "dependency_complete": true
           }
         ],
@@ -46898,7 +47017,7 @@
             "portrait_id": null,
             "portrait_resource": null,
             "definition_config": "script = ExtResource(\"1\")\nid = \"tale_riddle_giver\"\ndisplay_name = \"사랑채 안주인 (시험)\"\ndialogue = \"res://data/dialogue/tale/tale_riddle.dialogue\"\ncolor = Color(0.4, 0.36, 0.3, 1)\nheight = 1.6\nmodel = ExtResource(\"2\")\nmodel_tint = Color(1, 1, 1, 1)",
-            "model_config": "script = ExtResource(\"1\")\nid = \"town_madam\"\nscene_path = \"res://assets/models/town_madam/town_madam.glb\"\nscale = 1.631\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.6\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+            "model_config": "script = ExtResource(\"1\")\nid = \"town_madam\"\nscene_path = \"res://assets/models/town_madam/town_madam.glb\"\nscale = 1.631\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.6\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nlocal_clip_files = true\nclip_files = {\"idle\": \"res://assets/models/town_madam/town_madam_town_idle.res\"}\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
             "tint": "Color(1, 1, 1, 1)",
             "usage_evidence": [],
             "connection": "definition_only",
@@ -46935,6 +47054,13 @@
               },
               {
                 "repository": "game",
+                "path": "assets/models/town_madam/town_madam_town_idle.res",
+                "exists": true,
+                "sha256": "012add8dddf4e112c21a537488e26ced11a25f8be29365f2c4ba261344888c91",
+                "bytes": 392114
+              },
+              {
+                "repository": "game",
                 "path": "data/dialogue/tale/tale_riddle.dialogue",
                 "exists": true,
                 "sha256": "9df72f52fe2df47a49e16c05efd3f92d6d35880d20be35d0a66dd3fc80c29b83",
@@ -46944,8 +47070,8 @@
                 "repository": "game",
                 "path": "data/models/town_madam.tres",
                 "exists": true,
-                "sha256": "09b0acedd2237ef6f3836d849fc4519ab5b06f563800bbd21e120542a718ae65",
-                "bytes": 465
+                "sha256": "003d2ba9b019e0f22b1f47fa46806be237614f272de185844647f06e04c34a54",
+                "bytes": 570
               },
               {
                 "repository": "game",
@@ -46962,7 +47088,7 @@
                 "bytes": 20032
               }
             ],
-            "fingerprint": "12d8aaffe037b7eb28cecc9299fb1b8b6fd859b9ad02e825dec80ba45eb64276",
+            "fingerprint": "c050acde6aad11e0e8c09728226998fb756428e55736f5dea61e92b7350828c3",
             "dependency_complete": true
           }
         ],
@@ -47332,7 +47458,7 @@
             "portrait_id": null,
             "portrait_resource": null,
             "definition_config": "script = ExtResource(\"1\")\nid = \"tale_test_giver\"\ndisplay_name = \"나루 아낙 (시험)\"\ndialogue = \"res://data/dialogue/tale/tale_test.dialogue\"\ncolor = Color(0.4, 0.36, 0.3, 1)\nheight = 1.6\nmodel = ExtResource(\"2\")\nmodel_tint = Color(0.78, 0.84, 0.92, 1)",
-            "model_config": "script = ExtResource(\"1\")\nid = \"town_resident_f\"\nscene_path = \"res://assets/models/town_resident_f/town_resident_f.glb\"\nscale = 1.614\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.58\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+            "model_config": "script = ExtResource(\"1\")\nid = \"town_resident_f\"\nscene_path = \"res://assets/models/town_resident_f/town_resident_f.glb\"\nscale = 1.614\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.58\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nlocal_clip_files = true\nclip_files = {\"idle\": \"res://assets/models/town_resident_f/town_resident_f_town_idle.res\"}\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
             "tint": "Color(0.78, 0.84, 0.92, 1)",
             "usage_evidence": [],
             "connection": "definition_only",
@@ -47369,6 +47495,13 @@
               },
               {
                 "repository": "game",
+                "path": "assets/models/town_resident_f/town_resident_f_town_idle.res",
+                "exists": true,
+                "sha256": "9d8f2321c8fd7e689e4be807bf6eb88a11510c5c2fa065cd4fadd299361e12f8",
+                "bytes": 388642
+              },
+              {
+                "repository": "game",
                 "path": "data/dialogue/tale/tale_test.dialogue",
                 "exists": true,
                 "sha256": "e0abdb67919e840682d62ae29a1e6ee9fe970c6fd2b9633929aaf17966e525e8",
@@ -47378,8 +47511,8 @@
                 "repository": "game",
                 "path": "data/models/town_resident_f.tres",
                 "exists": true,
-                "sha256": "9dfc0f47b1bd67055df1ad5993b92d753629603742604d5e3e578ae45404cf0d",
-                "bytes": 481
+                "sha256": "4f42c13d62087cf3bec41eaa0d939cea65a7e36cc5c86178850f1f3d97ed4d4a",
+                "bytes": 596
               },
               {
                 "repository": "game",
@@ -47396,7 +47529,7 @@
                 "bytes": 20032
               }
             ],
-            "fingerprint": "a4c9a442777979ea7727dfbec6eaf73713fad8a7858ce0e1e8a98e4f6d2a6bf6",
+            "fingerprint": "5867d03ef004b8b3705677265149238320a3f7ffe5bf9ce13a81185f6a3ee283",
             "dependency_complete": true
           },
           {
@@ -47417,7 +47550,7 @@
             "portrait_id": null,
             "portrait_resource": null,
             "definition_config": "script = ExtResource(\"1\")\nid = \"tale_vigil_giver\"\ndisplay_name = \"논배미 아낙 (시험)\"\ndialogue = \"res://data/dialogue/tale/tale_vigil.dialogue\"\ncolor = Color(0.4, 0.36, 0.3, 1)\nheight = 1.6\nmodel = ExtResource(\"2\")\nmodel_tint = Color(0.92, 0.86, 0.76, 1)",
-            "model_config": "script = ExtResource(\"1\")\nid = \"town_resident_f\"\nscene_path = \"res://assets/models/town_resident_f/town_resident_f.glb\"\nscale = 1.614\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.58\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+            "model_config": "script = ExtResource(\"1\")\nid = \"town_resident_f\"\nscene_path = \"res://assets/models/town_resident_f/town_resident_f.glb\"\nscale = 1.614\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.58\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nlocal_clip_files = true\nclip_files = {\"idle\": \"res://assets/models/town_resident_f/town_resident_f_town_idle.res\"}\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
             "tint": "Color(0.92, 0.86, 0.76, 1)",
             "usage_evidence": [],
             "connection": "definition_only",
@@ -47454,6 +47587,13 @@
               },
               {
                 "repository": "game",
+                "path": "assets/models/town_resident_f/town_resident_f_town_idle.res",
+                "exists": true,
+                "sha256": "9d8f2321c8fd7e689e4be807bf6eb88a11510c5c2fa065cd4fadd299361e12f8",
+                "bytes": 388642
+              },
+              {
+                "repository": "game",
                 "path": "data/dialogue/tale/tale_vigil.dialogue",
                 "exists": true,
                 "sha256": "42567aeb99d1e529aa20198bb7b7c234dd96e84c029c3203fc9931d13b96dc03",
@@ -47463,8 +47603,8 @@
                 "repository": "game",
                 "path": "data/models/town_resident_f.tres",
                 "exists": true,
-                "sha256": "9dfc0f47b1bd67055df1ad5993b92d753629603742604d5e3e578ae45404cf0d",
-                "bytes": 481
+                "sha256": "4f42c13d62087cf3bec41eaa0d939cea65a7e36cc5c86178850f1f3d97ed4d4a",
+                "bytes": 596
               },
               {
                 "repository": "game",
@@ -47481,7 +47621,7 @@
                 "bytes": 20032
               }
             ],
-            "fingerprint": "0fde770e9da95a655f8d91fb27578b9200efa3abe0751061c7e5fc4fb84068c8",
+            "fingerprint": "34321926cf3f937bd090a9fe59bc10449d8f54e73b0fd1a2ac747502113b2c49",
             "dependency_complete": true
           }
         ],
@@ -47642,7 +47782,7 @@
             "portrait_id": null,
             "portrait_resource": null,
             "definition_config": "script = ExtResource(\"1\")\nid = \"tale_climb_giver\"\ndisplay_name = \"능선 나무꾼 (시험)\"\ndialogue = \"res://data/dialogue/tale/tale_climb.dialogue\"\ncolor = Color(0.4, 0.36, 0.3, 1)\nheight = 1.68\nmodel = ExtResource(\"2\")\nmodel_tint = Color(0.86, 0.88, 0.70, 1)",
-            "model_config": "script = ExtResource(\"1\")\nid = \"town_resident_m\"\nscene_path = \"res://assets/models/town_resident_m/town_resident_m.glb\"\nscale = 1.758\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.72\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
+            "model_config": "script = ExtResource(\"1\")\nid = \"town_resident_m\"\nscene_path = \"res://assets/models/town_resident_m/town_resident_m.glb\"\nscale = 1.758\ny_offset = 0.0\nyaw_offset_deg = 0.0\ntarget_height = 1.72\npixel_filter = false\nhit_speed = 1.0\nanim_idle = \"idle\"\nlocal_clip_files = true\nclip_files = {\"idle\": \"res://assets/models/town_resident_m/town_resident_m_town_idle.res\"}\nanim_walk = \"walk\"\nanim_attack = \"attack\"\nanim_hit = \"hit\"\nanim_die = \"die\"",
             "tint": "Color(0.86, 0.88, 0.70, 1)",
             "usage_evidence": [],
             "connection": "definition_only",
@@ -47679,6 +47819,13 @@
               },
               {
                 "repository": "game",
+                "path": "assets/models/town_resident_m/town_resident_m_town_idle.res",
+                "exists": true,
+                "sha256": "9b474b76033f4127540503d2fcb2da4987889fce2f36f3c29558c43662240e5b",
+                "bytes": 389264
+              },
+              {
+                "repository": "game",
                 "path": "data/dialogue/tale/tale_climb.dialogue",
                 "exists": true,
                 "sha256": "3260c050275e14eb56fa97379cf06547c7e70a979e72e8ea62a3de5f9d457c82",
@@ -47688,8 +47835,8 @@
                 "repository": "game",
                 "path": "data/models/town_resident_m.tres",
                 "exists": true,
-                "sha256": "ce75464166ac466aab9c393bab80d8c451752c603981c487bbf734b90e564c36",
-                "bytes": 481
+                "sha256": "5fc3fdf60f35d991041525e38fcdb40e03a5608a85e125b0cc0852a57099bc86",
+                "bytes": 596
               },
               {
                 "repository": "game",
@@ -47706,7 +47853,7 @@
                 "bytes": 20032
               }
             ],
-            "fingerprint": "f43748f7a63e1c92e1671aac47faef8705cddaeffc5c7557db61440033143889",
+            "fingerprint": "9777dd26c2c0e9b795940a7e4109e290f90365ed2d1d0ae01df0224104d061cf",
             "dependency_complete": true
           }
         ],
