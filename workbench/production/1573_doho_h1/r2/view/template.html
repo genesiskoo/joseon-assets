@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src data: blob:; worker-src blob:; font-src data:; base-uri 'none'">
+<meta name="color-scheme" content="dark">
+<title>도호 · 조선헌터스 인물 화첩</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#171715;--ink:#eee8dc;--muted:#c2b9aa;--dim:#a6a198;--gold:#ebcda1;--stroke:#49463e;--plate:#272723;--gap:clamp(14px,2.5vw,44px);--stage:clamp(414px,calc(100svh - 270px),1140px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Pretendard","Malgun Gothic",sans-serif;word-break:keep-all;letter-spacing:-.012em}
+button,select,a{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;text-decoration:none;line-height:1.25}
+button,a,select{border:1px solid transparent;background:none;border-radius:5px;padding:0 12px;min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+button:hover,a:hover,select:hover{color:#ffdfac;background:#ffffff0b}
+button[aria-pressed=true]{color:var(--gold);background:#51463357;border-color:#80694a}
+button:disabled{cursor:default;opacity:.5}button:focus-visible,a:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+[hidden]{display:none!important}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;flex:none}
+main{max-width:1780px;margin:auto;padding:0 var(--gap)}
+h1,h2,p,figure,dl,dd{margin:0}
+header,.identity,.actions,.seg,.title,.toolbar,.tools,.view,.status,.measure,.meter,.choice,.footer{display:flex;align-items:center}
+header,.title,.toolbar,.status,.footer{justify-content:space-between}
+header{padding:0 1px;height:88px;gap:12px}
+.identity{gap:14px}
+.seal{height:47px;width:44px;color:#e9dabe;stroke-width:1.65;transform:rotate(-3deg)}
+h1{font:700 30px/1.1 "KoPub Batang","Noto Serif KR",Batang,serif;letter-spacing:.075em;white-space:nowrap}
+.mark{font-size:11px;letter-spacing:.15em;color:var(--gold);margin-bottom:5px;white-space:nowrap}
+.actions,.view,.tools,.choice{gap:8px}
+.seg{border:1px solid var(--stroke);border-radius:7px;gap:3px;padding:3px}
+.seg button{min-height:33px;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--gold);color:#2b2119;border-color:transparent;font-weight:700}
+.download{border:1px solid #716651;color:var(--gold);min-height:41px;font-size:13px}
+.stage{display:grid;grid-template-columns:clamp(34%,calc(var(--stage) * .667),43%) minmax(0,1fr);gap:12px}
+.stage.solo{grid-template-columns:1fr}
+.panel{position:relative;min-width:0;overflow:hidden;border-radius:7px;background:var(--plate)}
+.title{padding:0 17px;height:46px;position:relative;gap:8px;border-bottom:1px solid #0002}
+.title h2{font-size:14px;letter-spacing:.003em;white-space:nowrap;font-weight:600;display:flex;align-items:center;gap:9px}
+.index{font:italic 16px/1 Georgia,serif;color:var(--gold)}
+.caption{font-size:12px;color:var(--muted)}
+.title button{min-height:31px;font-size:12px;color:var(--gold);padding:0 5px}
+.title svg{width:16px}
+.stagebox{position:relative;height:var(--stage);isolation:isolate}
+.print{overflow:hidden;background:#584742}
+.print:before{content:"";position:absolute;inset:-20px;z-index:-1;background:var(--art) center / cover;filter:blur(20px);opacity:.46}
+.print img{width:100%;height:100%;display:block;object-fit:contain}
+#viewport{background:radial-gradient(ellipse at 51% 43%,#a0927f 0%,#7f7062 48%,#56483f 87%,#473c35 100%)}
+#viewport:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 190 190' xmlns='http://www.w3.org/2000/svg' width='190' height='190'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.81' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.26' d='M0 0h190v190H0z'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
+#viewport.lines{background:radial-gradient(ellipse at center,#484540,#282728)}
+canvas{display:block;position:relative;width:100%;height:100%;cursor:grab;touch-action:none;outline:none}
+canvas:active{cursor:grabbing}
+#shadow{position:absolute;pointer-events:none;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,#211b15a0 0%,#271e1761 32%,#34231a1e 58%,#38251a00 72%);mix-blend-mode:multiply}
+.rail{position:absolute;right:15px;bottom:15px;display:flex;flex-direction:column;align-items:stretch;border:1px solid #ffffff2b;border-radius:7px;background:#1c1b18ce;overflow:hidden;z-index:1}
+.rail button{width:36px;height:36px;border-radius:0;min-height:0;padding:0}
+.rail button+button{border-top:1px solid #ffffff23}
+.rail svg{width:17px}
+#notice{position:absolute;inset:0;display:grid;place-items:center;background:#27232077;pointer-events:none;text-align:center;white-space:pre-line;padding:15px;font-size:14px;line-height:1.8;z-index:2}
+#notice.error{background:#271a16b0;color:#ffe7c6}
+.toolbar{padding:11px 0;border-bottom:1px solid var(--stroke);gap:9px;flex-wrap:wrap}
+.view,.tools{gap:4px;flex-wrap:wrap}
+.view button,.tools button,select{font-size:13px;min-height:34px}
+.tools button{color:var(--muted)}
+.tools button[aria-pressed=true]{color:var(--gold)}
+select{background:var(--plate);border-color:var(--stroke);padding:0 10px;max-width:160px}
+.status{padding-top:12px;gap:9px;flex-wrap:wrap;font-size:12px;color:var(--dim)}
+.measure{gap:19px;flex-wrap:wrap}
+.meter{gap:6px;white-space:nowrap}
+.meter dd{font:500 13px/1.2 Consolas,monospace;color:var(--ink);font-variant-numeric:tabular-nums}
+.footer{gap:10px;padding:14px 0 16px;font-size:12px;color:var(--dim)}
+.footer .by{color:#c5ae8b}
+.small{display:none}
+@media(min-width:1480px){.view button,.tools button{font-size:14px}.title{padding-inline:22px}}
+@media(max-width:1100px){
+:root{--stage:clamp(382px,min(calc(100svh - 262px),70vw),866px)}
+.view button,.tools button{padding:0 9px}.measure{gap:12px}
+.title{padding:0 14px}
+}
+@media(max-width:830px){
+header{height:78px}.mark{font-size:10px}h1{font-size:25px}.identity{gap:9px}.seal{width:36px;height:41px}
+.seg button,.download{padding:0 9px}.download span{display:none}
+.stage{gap:7px}.caption{display:none}.title{padding:0 10px;height:40px}
+.title h2{font-size:13px;gap:6px}.index{font-size:14px}
+.rail{bottom:9px;right:9px}.rail button{width:32px;height:33px}.tools,.view{gap:2px}
+.toolbar{gap:6px}.toolbar button{padding-inline:7px}.status{padding-top:10px}.footer{padding:12px 0}
+}
+@media(max-width:640px){
+:root{--gap:12px;--stage:clamp(240px,70vw,420px)}
+header{height:auto;padding:15px 1px;flex-wrap:wrap;gap:13px}.mark{font-size:10px}h1{font-size:26px}
+.actions{justify-content:space-between}.download,.seg button{font-size:12px}.seg{gap:1px}.seg button{padding-inline:8px}
+.stage{grid-template-columns:42% minmax(0,1fr);gap:5px}.stage.solo{--stage:clamp(405px,min(126vw,61svh),725px)}
+.rail{right:5px;bottom:6px}.rail button{width:29px;height:30px}.rail svg{width:14px}
+.title{padding-inline:8px;height:38px}.title button{font-size:11px;padding-inline:1px}.title .index,.title button svg{display:none}
+.title h2{font-size:12px}.toolbar,.status,.footer{flex-direction:column;align-items:stretch}
+.view{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.tools{justify-content:space-between;row-gap:7px}
+.toolbar button,select{font-size:12px;min-height:36px}.view button{padding-inline:2px}.tools svg{width:15px}
+.tools button{padding-inline:6px;gap:5px}.status{gap:14px;font-size:11px}.meter{gap:4px}.meter dd{font-size:12px}
+.measure{gap:8px 12px;justify-content:space-between}.footer{font-size:11px;gap:5px}
+.wide{display:none}.small{display:inline}
+}
+@media(max-width:419px){
+header{display:grid;grid-template-columns:1fr;gap:9px}
+.actions{width:100%}.download span{display:none}.seg{flex:1}.seg button{flex:1}
+.rail{flex-direction:row}.rail button+button{border-top:0;border-left:1px solid #ffffff23}
+.stage:not(.solo) .rail{display:none}
+}
+.seg button[data-model="3"],.seg button[data-model="4"]{order:1}
+.seg button[data-model="1"],.seg button[data-model="4"]{order:2}
+.seg button[data-model="2"]{order:3}
+@media(max-width:800px){header{height:auto;flex-wrap:wrap;padding:12px 0;gap:10px}.actions{width:100%}}
+@media(max-width:520px){.seg{width:100%}.seg button{flex:1;white-space:nowrap;font-size:11px;padding:0 3px}.download{padding:0 6px}}
+@media(max-width:365px){.seg{flex-wrap:wrap}.seg button{min-width:66px}}
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <div class="identity">
+   <svg class="seal" viewBox="0 0 46 50" aria-hidden="true">
+    <path d="M2 2L43 1L44 48L3 49Z" fill="#9d4336" stroke="none"/>
+    <path d="M5 5L40 4L41 45L6 46Z" stroke="#d38a6a" stroke-width="1"/>
+    <path d="M14 24L17 13Q22 11 28 13L31 24M8 26Q22 22 37 26Q23 30 8 26ZM15 20L30 20M16 28L17 33L23 38L29 33L30 28M12 28L10 38M34 28L36 38"/>
+    <circle cx="23" cy="20" r="1.7" fill="#e9dabe"/>
+   </svg>
+   <div><p class="mark">조선헌터스　/　인물 화첩</p><h1>도호</h1></div>
+  </div>
+  <div class="actions">
+   <div class="seg" role="group" aria-label="모델 선택" id="models">
+    <button aria-pressed="true" data-model="0">원화 2차</button>
+    <button aria-pressed="false" data-model="1">게임 2차</button>
+    <button aria-pressed="false" data-model="2">기존 Tripo</button>
+    <button aria-pressed="false" data-model="3">원화 1차</button>
+    <button aria-pressed="false" data-model="4">게임 1차</button>
+   </div>
+   <a class="download" id="save" aria-label="선택한 GLB 저장" title="선택한 GLB 저장">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>GLB 저장</span>
+   </a>
+  </div>
+ </header>
+ <div class="stage" id="stage">
+  <figure class="panel" id="reference">
+   <figcaption class="title"><h2><span class="index">01</span>기준 원화</h2><span class="caption">키아트 G</span></figcaption>
+   <div class="stagebox print"><img id="art" src="@@ART@@" alt="도호가 어깨에 검을 걸친 승인 원화"></div>
+  </figure>
+  <section class="panel" aria-label="입체 모델">
+   <div class="title">
+    <h2><span class="index">02</span><span id="modelLabel">원화 자세</span></h2>
+    <button id="split" aria-controls="reference" aria-expanded="true">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M11 4v16M6 8h2v8H6z"/></svg>
+     <span>원화 숨기기</span>
+    </button>
+   </div>
+   <div class="stagebox" id="viewport">
+    <div id="shadow" hidden></div>
+    <canvas id="model" tabindex="0" role="img" aria-label="마우스나 방향키로 회전하는 도호 3D 모델"></canvas>
+    <div class="rail" role="group" aria-label="크기 조절">
+     <button id="plus" title="확대" aria-label="확대"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
+     <button id="minus" title="축소" aria-label="축소"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
+     <button id="reset" title="시점 초기화" aria-label="시점 초기화"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 1 1 1 8M4 4v5h5"/></svg></button>
+    </div>
+    <p id="notice" role="status">도호를 불러오고 있습니다</p>
+   </div>
+  </section>
+ </div>
+ <div class="toolbar">
+  <nav class="view" id="views" aria-label="시점">
+   <button aria-pressed="true">전신</button><button aria-pressed="false">얼굴</button>
+   <button aria-pressed="false">옆면</button><button aria-pressed="false">뒷면</button>
+   <button aria-pressed="false">게임 각도</button>
+   <button aria-pressed="false">소매</button><button aria-pressed="false">오른손</button>
+   <button aria-pressed="false">왼손</button><button aria-pressed="false">바짓단</button><button aria-pressed="false">장화</button>
+  </nav>
+  <div class="tools">
+   <div class="choice" id="motion" hidden>
+    <select id="clips" aria-label="동작 선택"></select>
+    <button id="pause">재생</button>
+   </div>
+   <button id="turn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9C10 4 21 7 21 12C21 17 9 19 4 15M4 9V4M4 9H9"/><path d="M11 3v18" opacity=".6"/></svg>자동 회전</button>
+   <button id="lines" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L21 8V17L12 22L3 17V8ZM3 8L12 13L21 8M12 13V22M3 8L12 22L21 8L3 8"/></svg>선 보기</button>
+   <button id="flat" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3A9 9 0 0 1 12 21Z" fill="currentColor"/></svg>기본색</button>
+  </div>
+ </div>
+ <div class="status">
+  <dl class="measure">
+   <div class="meter"><dt>삼각형</dt><dd id="tri">—</dd></div>
+   <div class="meter"><dt>정점</dt><dd id="verts">—</dd></div>
+   <div class="meter"><dt>재질</dt><dd id="mats">—</dd></div>
+   <div class="meter"><dt>GLB</dt><dd id="size">—</dd></div>
+  </dl>
+  <p class="wide">드래그로 회전　·　휠로 확대　·　오른쪽 드래그로 이동</p>
+  <p class="small">드래그로 회전　·　두 손가락으로 확대와 이동</p>
+ </div>
+ <div class="footer"><p class="by">GPT-6.3 Astra　×　Blender MCP</p><p>조선헌터스　·　도호 외형 시안</p></div>
+</main>
+<script type="application/octet-stream" id="binary0" data-name="@@NAME0@@">@@HERO@@</script>
+<script type="application/octet-stream" id="binary1" data-name="@@NAME1@@">@@GAME@@</script>
+<script type="application/octet-stream" id="binary2" data-name="@@NAME2@@">@@TRIPO@@</script>
+<script type="application/octet-stream" id="binary3" data-name="doho_hero_v1.glb">@@PREV_HERO@@</script>
+<script type="application/octet-stream" id="binary4" data-name="doho_game_v1.glb">@@PREV_GAME@@</script>
+<script>@@FRONTEND@@</script>
+</body>
+</html>
