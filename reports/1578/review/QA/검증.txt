@@ -1,0 +1,91 @@
+﻿#1578 조선헌터스 1막 · 시드 47·101
+본진 ed71448fd · Godot 4.7.2
+
+검사 320 합계 {'전R10': 1607, '전R1hF': 76, '전locked': 597, '후R10': 1607, '후R1hF': 76, '후locked': 597, 'life': 2490, 'protected': 14260, 'loot': 6778, 'locked': 597, 'walk': 1120443} 종 295 배치가 달라진 생활 소품 32 12 확인 필요 0 []
+정점 검사 475 264 [(20, 33, 11), (40, 20, 0), (60, 17, 0)] 증가 2 최대 증가 -3.91
+정점 검사 463 261 [(20, 33, 11), (40, 20, 0), (60, 17, 0)] 증가 2 최대 증가 -3.91
+갓, 상체와 유사도 낮은 곳 1
+가장 차이 큰 곳 [('sollbaram_amja_1_47_022', 0.099, 0.034, 0.092, 0.032), ('soeburi_2_101_025', -0.067, 0.381, -0.067, 0.356), ('hyeongung_2_47_021', -0.007, 0.419, -0.007, 0.339), ('hyeongung_2_101_002', 0.009, 0.334, 0.009, 0.334), ('bongmil_gul_2_47_003', 0.52, -0.166, 0.52, -0.166)]
+교정 효과 [('kkotmudeom_0_101_062', 0.197, -0.045, 0.653, 0.239), ('kkotmudeom_0_101_061', 0.416, 0.045, 0.748, 0.346), ('kkotmudeom_0_101_060', 0.434, 0.18, 0.722, 0.337)]
+
+[창 모드 플레이]
+hud/pre47
+E2E path1578 PASS (검사 1724)
+hud/pre101
+E2E path1578 PASS (검사 1738)
+hud/post47
+E2E path1578 PASS (검사 1724)
+hud/post101
+E2E path1578 PASS (검사 1738)
+hud/shore47
+E2E path1578 PASS (검사 172)
+hud/shore101
+E2E path1578 PASS (검사 137)
+hud/tools47
+E2E path1578 PASS (검사 328)
+hud/tools101
+E2E path1578 PASS (검사 342)
+hud/edge101
+E2E path1578 PASS (검사 172)
+actions/tools
+E2E actions1578 PASS (검사 22)
+behind/tools
+E2E behind1578 PASS (검사 24)
+behind/before
+E2E behind1578 PASS (검사 24)
+behind/after
+E2E behind1578 PASS (검사 24)
+actions/before
+E2E actions1578 PASS (검사 22)
+actions/after
+E2E actions1578 PASS (검사 22)
+boss/before
+E2E boss1578 PASS (검사 65)
+boss/after
+E2E boss1578 PASS (검사 65)
+
+[단위 검사]
+DUNGEON_DRESSING_TEST checks=24 fails=0 PASS
+DUNGEON_WALLS_TEST checks=160 fails=0 PASS
+FIELD_LAYOUTS_TEST fields=9 seeds=6 33149ms fails=0 PASS
+FIELD_SCENES_TEST scenes=80 12614ms fails=0 PASS
+  uldae_leaf_drift · 시드 1 · bamboo 6.05%
+  uldae_leaf_drift · 시드 2 · bamboo 0.00%
+  jeong_ore_hod · 시드 23 · ruined_hut 0.00%
+  kkot_cart_seed_dibbler · 시드 23 · cart 7.62%
+  deul_wooden_rake · 시드 47 · straw 0.00%
+  deul_fodder_cutter · 시드 101 · dike 0.00%
+  jeong_log_sawbuck · 시드 47 · slag_heap 0.00%
+  gaeul_grain_leveler · 시드 47 · straw 0.00%
+  galbat_spare_oar · 시드 101 · reed 0.00%
+  galbat_scoop_net · 시드 101 · reed 0.00%
+  woven_flower_guard · 시드 101 · flower_white 14.06%
+  wooden_piston_fire_pump · 시드 47 · bamboo 0.00%
+  geulbanggol · 동쪽 계단 시야 true
+  kkotmudeom · 동쪽 계단 시야 true
+FIELD_VISIBILITY_TEST checks=14 fails=0 PASS
+GEN_FINGERPRINT_TEST items=136 필드 31607ms · 던전 9765ms · 전체 42034ms fails=0 PASS
+ROOM_PROPS_TEST checks=330 fails=0 PASS
+TOWN_TEST fails=0 PASS
+TOWN_GATE_TEST checks=27 fails=0 PASS
+TREE_FADE_TEST checks=96 fails=0 PASS
+
+[기존 플레이 회귀]
+  PASS  E2E_SELFTEST PASS (판정 일치 5/5)  (32.6초)
+E2E world_placement PASS (검사 1858)
+E2E world_life PASS (검사 2845)
+E2E world_clearance PASS (검사 296)
+E2E town_layout PASS (검사 106)
+E2E field_layout PASS (검사 48)
+E2E wall_cutaway PASS (검사 17)
+E2E room_props PASS (검사 90)
+E2E loot_props PASS (검사 30)
+E2E portal_roundtrip PASS (검사 44)
+E2E mine_walk PASS (검사 79)
+E2E bongmil_walk PASS (검사 171)
+E2E beomgul_walk PASS (검사 77)
+E2E tale_t01 PASS (검사 43)
+E2E tale_t13 PASS (검사 72)
+E2E attack_chain PASS (검사 22)
+E2E SUMMARY: 15/15 PASS
+전부 PASS
