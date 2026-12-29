@@ -1,0 +1,120 @@
+﻿
+regress.log
+E2E town_layout PASS (검사 106)
+E2E field_layout PASS (검사 48)
+E2E world_clearance PASS (검사 296)
+E2E wall_scroll PASS (검사 35)
+E2E room_props PASS (검사 90)
+E2E attack_chain PASS (검사 22)
+E2E loot_drop PASS (검사 72)
+E2E loot_props PASS (검사 30)
+E2E portal_roundtrip PASS (검사 44)
+E2E act1_expansion_areas PASS (검사 255)
+E2E mine_walk PASS (검사 79)
+E2E bongmil_walk PASS (검사 171)
+E2E beomgul_walk PASS (검사 77)
+E2E tale_t01 PASS (검사 43)
+E2E tale_t13 PASS (검사 72)
+E2E SUMMARY: 15/15 PASS
+
+gate/before/play.log
+  · ROUTE geulbanggol_1 → gotjip_gul 층 1 PASS
+  · ROUTE kkotmudeom_1 → gwana_ok 층 1 PASS
+  · ROUTE geulbanggol_23 → gotjip_gul 층 1 PASS
+  · ROUTE kkotmudeom_23 → gwana_ok 층 1 PASS
+E2E gate1577 PASS (검사 8)
+E2E SUMMARY: 1/1 PASS
+
+gate/after/play.log
+  · ROUTE geulbanggol_1 → gotjip_gul 층 1 PASS
+  · ROUTE kkotmudeom_1 → gwana_ok 층 1 PASS
+  · ROUTE geulbanggol_23 → gotjip_gul 층 1 PASS
+  · ROUTE kkotmudeom_23 → gwana_ok 층 1 PASS
+E2E gate1577 PASS (검사 8)
+E2E SUMMARY: 1/1 PASS
+
+boss/before/play.log
+  · ROUTE heukrang_gul_2_1_entry (23.5, 0.000087, 23.5) → (19.78816, 0.000087, 22.57486), 목표 (19, 22), 이동 3.825, 오차 0.298, PASS
+  · ROUTE heukrang_gul_2_1_arena (14.5, 0.000391, 9.5) → (11.80797, 0.000391, 9.510899), 목표 (11, 9), 이동 2.692, 오차 0.308, PASS
+  · ROUTE beomgul_3_1_entry (27.5, 0.000391, 24.5) → (23.78837, 0.000391, 23.57405), 목표 (23, 23), 이동 3.825, 오차 0.298, PASS
+  · ROUTE beomgul_3_1_arena (12.5, 0.000391, 7.5) → (9.80797, 0.000391, 7.5109), 목표 (9, 7), 이동 2.692, 오차 0.308, PASS
+  · ROUTE soeburi_3_1_entry (27.5, 0.000391, 24.5) → (23.80789, 0.000391, 24.5026), 목표 (23, 24), 이동 3.692, 오차 0.308, PASS
+  · ROUTE soeburi_3_1_arena (14.5, 0.000391, 7.5) → (11.80797, 0.000391, 7.5109), 목표 (11, 7), 이동 2.692, 오차 0.308, PASS
+  · ROUTE bongmil_gul_4_1_entry (27.5, 0.000391, 23.5) → (23.80789, 0.000391, 23.5026), 목표 (23, 23), 이동 3.692, 오차 0.308, PASS
+  · ROUTE bongmil_gul_4_1_arena (17.5, 0.000391, 9.5) → (14.80954, 0.000391, 9.406927), 목표 (14, 9), 이동 2.692, 오차 0.323, PASS
+  · ROUTE heukrang_gul_2_23_entry (23.5, 0.000391, 23.5) → (19.78837, 0.000391, 22.57405), 목표 (19, 22), 이동 3.825, 오차 0.298, PASS
+  · ROUTE heukrang_gul_2_23_arena (14.5, 0.000391, 9.5) → (11.80797, 0.000391, 9.510899), 목표 (11, 9), 이동 2.692, 오차 0.308, PASS
+  · ROUTE beomgul_3_23_entry (27.5, 0.000391, 24.5) → (23.78837, 0.000391, 23.57405), 목표 (23, 23), 이동 3.825, 오차 0.298, PASS
+  · ROUTE beomgul_3_23_arena (12.5, 0.000391, 7.5) → (9.80797, 0.000391, 7.5109), 목표 (9, 7), 이동 2.692, 오차 0.308, PASS
+  · ROUTE soeburi_3_23_entry (27.5, 0.000391, 24.5) → (23.80789, 0.000391, 24.5026), 목표 (23, 24), 이동 3.692, 오차 0.308, PASS
+  · ROUTE soeburi_3_23_arena (14.5, 0.000391, 7.5) → (11.80797, 0.000391, 7.5109), 목표 (11, 7), 이동 2.692, 오차 0.308, PASS
+  · ROUTE bongmil_gul_4_23_entry (27.5, 0.000391, 23.5) → (23.80789, 0.000391, 23.5026), 목표 (23, 23), 이동 3.692, 오차 0.308, PASS
+  · ROUTE bongmil_gul_4_23_arena (17.5, 0.000391, 9.5) → (14.7466, 0.000391, 9.328747), 목표 (14, 9), 이동 2.759, 오차 0.300, PASS
+E2E boss1577 PASS (검사 65)
+E2E SUMMARY: 1/1 PASS
+
+boss/after/play.log
+  · ROUTE heukrang_gul_2_1_entry (23.5, 0.000087, 23.5) → (19.78816, 0.000087, 22.57486), 목표 (19, 22), 이동 3.825, 오차 0.298, PASS
+  · ROUTE heukrang_gul_2_1_arena (14.5, 0.000391, 9.5) → (11.80797, 0.000391, 9.510899), 목표 (11, 9), 이동 2.692, 오차 0.308, PASS
+  · ROUTE beomgul_3_1_entry (27.5, 0.000391, 24.5) → (23.78837, 0.000391, 23.57405), 목표 (23, 23), 이동 3.825, 오차 0.298, PASS
+  · ROUTE beomgul_3_1_arena (12.5, 0.000391, 7.5) → (9.80797, 0.000391, 7.5109), 목표 (9, 7), 이동 2.692, 오차 0.308, PASS
+  · ROUTE soeburi_3_1_entry (27.5, 0.000391, 24.5) → (23.80789, 0.000391, 24.5026), 목표 (23, 24), 이동 3.692, 오차 0.308, PASS
+  · ROUTE soeburi_3_1_arena (14.5, 0.000391, 7.5) → (11.80797, 0.000391, 7.5109), 목표 (11, 7), 이동 2.692, 오차 0.308, PASS
+  · ROUTE bongmil_gul_4_1_entry (27.5, 0.000391, 23.5) → (23.80789, 0.000391, 23.5026), 목표 (23, 23), 이동 3.692, 오차 0.308, PASS
+  · ROUTE bongmil_gul_4_1_arena (17.5, 0.000391, 9.5) → (14.80954, 0.000391, 9.406927), 목표 (14, 9), 이동 2.692, 오차 0.323, PASS
+  · ROUTE heukrang_gul_2_23_entry (23.5, 0.000391, 23.5) → (19.78837, 0.000391, 22.57405), 목표 (19, 22), 이동 3.825, 오차 0.298, PASS
+  · ROUTE heukrang_gul_2_23_arena (14.5, 0.000391, 9.5) → (11.80797, 0.000391, 9.510899), 목표 (11, 9), 이동 2.692, 오차 0.308, PASS
+  · ROUTE beomgul_3_23_entry (27.5, 0.000391, 24.5) → (23.78837, 0.000391, 23.57405), 목표 (23, 23), 이동 3.825, 오차 0.298, PASS
+  · ROUTE beomgul_3_23_arena (12.5, 0.000391, 7.5) → (9.80797, 0.000391, 7.5109), 목표 (9, 7), 이동 2.692, 오차 0.308, PASS
+  · ROUTE soeburi_3_23_entry (27.5, 0.000391, 24.5) → (23.80789, 0.000391, 24.5026), 목표 (23, 24), 이동 3.692, 오차 0.308, PASS
+  · ROUTE soeburi_3_23_arena (14.5, 0.000391, 7.5) → (11.80797, 0.000391, 7.5109), 목표 (11, 7), 이동 2.692, 오차 0.308, PASS
+  · ROUTE bongmil_gul_4_23_entry (27.5, 0.000391, 23.5) → (23.80789, 0.000391, 23.5026), 목표 (23, 23), 이동 3.692, 오차 0.308, PASS
+  · ROUTE bongmil_gul_4_23_arena (17.5, 0.000391, 9.5) → (14.7466, 0.000391, 9.328747), 목표 (14, 9), 이동 2.759, 오차 0.300, PASS
+E2E boss1577 PASS (검사 65)
+E2E SUMMARY: 1/1 PASS
+
+post/before/play.log
+  · ROUTE deulnyeok_1 왕복 PASS
+  · ROUTE deulnyeok_23 왕복 PASS
+E2E post1577 PASS (검사 4)
+E2E SUMMARY: 1/1 PASS
+
+post/after/play.log
+  · ROUTE deulnyeok_1 왕복 PASS
+  · ROUTE deulnyeok_23 왕복 PASS
+E2E post1577 PASS (검사 4)
+E2E SUMMARY: 1/1 PASS
+
+play_before/play.log
+E2E world_placement PASS (검사 1858)
+E2E world_life PASS (검사 2845)
+E2E SUMMARY: 2/2 PASS
+  E2E world_placement PASS (검사 1858)
+  E2E world_life PASS (검사 2845)
+
+play_after/play.log
+E2E world_placement PASS (검사 1858)
+E2E world_life PASS (검사 2845)
+E2E SUMMARY: 2/2 PASS
+  E2E world_placement PASS (검사 1858)
+  E2E world_life PASS (검사 2845)
+test_room_props
+ROOM_PROPS_TEST checks=330 fails=0 PASS
+test_field_scenes
+FIELD_SCENES_TEST scenes=80 10061ms fails=0 PASS
+test_dungeon_dressing
+DUNGEON_DRESSING_TEST checks=20 fails=0 PASS
+test_tree_fade
+TREE_FADE_TEST checks=95 fails=0 PASS
+test_field_visibility
+FIELD_VISIBILITY_TEST checks=6 fails=0 PASS
+test_town
+TOWN_TEST fails=0 PASS
+test_gen_fingerprint
+GEN_FINGERPRINT_TEST items=136 필드 19607ms · 던전 4634ms · 전체 24581ms fails=0 PASS
+test_field_layouts
+FIELD_LAYOUTS_TEST fields=9 seeds=6 28806ms fails=0 PASS
+test_town_gate
+TOWN_GATE_TEST checks=27 fails=0 PASS
+test_dungeon_walls
+DUNGEON_WALLS_TEST checks=160 fails=0 PASS
