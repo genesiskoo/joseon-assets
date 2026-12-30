@@ -1,0 +1,104 @@
+﻿<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>조선헌터스 · 1막 몬스터 배치 검수</title>
+<style>
+:root{color-scheme:dark;--lin:#383e40;--mint:#93cdbc;--ink:#eeeadc;--mut:#b7bcbe}
+*{box-sizing:border-box}
+body{margin:0;background:#101416;color:var(--ink);font:16px/1.65 "Malgun Gothic",sans-serif;word-break:keep-all}
+a{color:var(--mint);text-underline-offset:4px}a+a{margin-left:16px}
+h1,h2,p{margin:0}h1,h2{font-family:Batang,serif;letter-spacing:-.045em}h1{font-size:clamp(30px,4.6vw,55px);font-weight:600;margin:7px 0}h2{font-size:28px}
+main{max-width:1480px;width:92%;margin:auto}header{padding:44px 0 26px}header>span{letter-spacing:.17em;color:var(--mint);font-size:14px}
+header p{font-size:16px;color:var(--mut)}nav{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 8px}
+button,select,input{font:inherit;color:inherit;padding:9px 14px;border:1px solid #51585a;background:#1a2022;border-radius:6px;cursor:pointer}
+input{cursor:text;flex:1;min-width:200px}button:hover,button[aria-pressed=true]{border-color:#98cebb;background:#263934}
+:focus-visible{outline:3px solid #f2bc7d;outline-offset:3px}
+#bar{background:#101416fa;position:sticky;top:0;z-index:2;padding:10px 0;border-bottom:1px solid var(--lin);border-top:1px solid var(--lin)}
+#bar>div,footer,.links,.line{display:flex;align-items:center;gap:9px;flex-wrap:wrap}#bar span{margin-left:auto;color:var(--mut);font-size:14px}
+#tabs{margin:18px 0 12px;display:flex;gap:8px;flex-wrap:wrap}
+#tabs button{font-size:15px;padding:6px 12px}section{padding:22px 0 30px;border-bottom:1px solid var(--lin)}
+section p{margin:5px 0 18px;color:#c7cccb}article{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr))}
+.tile{text-align:left;border-radius:5px;padding:0;overflow:hidden;position:relative;display:flex;flex-direction:column;border-color:var(--lin)}
+.tile picture{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#080a0a;display:block}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}.tile:not(:disabled):hover img{filter:brightness(1.06)}
+.tile>div{padding:14px 16px 17px;width:100%}strong{font-size:18px}
+b{font-size:13px;color:var(--mint);font-weight:600;white-space:nowrap}
+[data-r="1"]{color:#ff9c7f}[data-r="2"]{color:#f0c487}[data-r="3"]{color:#b6bcf2}[data-r="4"]{color:#bdc1c3}
+.tile .line b{margin-left:auto}small{color:var(--mut);display:block;font-size:14px;overflow-wrap:anywhere}.tile span{display:block;margin-top:7px;font-size:14px}
+.tile:disabled{cursor:default;color:var(--mut);background:transparent;justify-content:center}
+hr{border:0;border-top:1px solid var(--lin)}
+dialog{width:min(1220px,96vw);max-height:97dvh;padding:0;border:1px solid var(--lin);border-radius:8px;background:#171c1f;color:var(--ink)}
+dialog::backdrop{background:#060808e8}dialog>div:not(#stage){padding:13px 19px}
+dialog button{padding:6px 13px}#exit{margin-left:auto}
+#stage{position:relative;width:min(100%,108vh);margin:auto;line-height:0}
+#stage img{width:100%;height:auto}#target{position:absolute;width:9%;height:29%;border:2px solid #ebd8aa;box-shadow:0 0 1px 1px #0007;transform:translate(-50%,-50%);border-radius:5px;pointer-events:none}
+#memo{margin:6px 0 12px}footer{padding:26px 0 50px;color:var(--mut)}.links{font-size:14px;margin-top:20px}
+@media(max-width:700px){#bar{position:static}header{padding-top:23px}select{max-width:100%}#bar span{margin:0}.tile>div{padding:12px}article{gap:12px}dialog>div:not(#stage){padding:10px}button{font-size:14px}}
+</style><main>
+<header><span>조선헌터스　/　1막　·　검수 1597</span>
+<h1>이곳에 어울리는 적인가</h1>
+<p>18개 지역, 적 64종을 대조했습니다. 먼저 바꿀 후보는 네 던전의 아홉 조합입니다. 같은 몸을 쓴 적은 ‘몸 원본’으로 모아 볼 수 있습니다.</p>
+<div class="links"><a href="dungeons.jpg">던전 네 곳</a><a href="origin.jpg">원래 서식지</a><a href="prison.jpg">빈 관아 옥</a><a href="story.jpg">필드와 설화</a><a href="roster.csv">전체 표 내려받기</a></div></header>
+<div id="bar"><div>
+<select id="area" aria-label="지역"><option value="">모든 지역</option></select>
+<select id="body" aria-label="몸 원본"><option value="">모든 몸 원본</option></select>
+<input id="q" type="search" aria-label="몬스터 찾기" placeholder="몬스터 이름, 층, 배역 ID 찾기">
+<button id="reset">전체 보기</button><span id="total" aria-live="polite"></span>
+</div></div>
+<div id="tabs"></div><div id="groups"></div>
+<footer>2026.12.30　·　f6a96984d　·　Godot 4.7.2　·　사진을 누르면 출현 방식과 원본을 볼 수 있습니다.<br>일반 배치·의뢰 167장, 설화 마지막 무리 재현 8장, 마을 1장. 추첨 제외 3건에는 사진이 없습니다. 역할과 설정을 바탕으로 한 검수 의견입니다.</footer></main>
+<dialog id="dlg" aria-labelledby="dt"><div class="line"><button id="prev" aria-label="이전 사진">←</button><button id="next" aria-label="다음 사진">→</button><strong id="dt"></strong><button id="exit">닫기</button></div>
+<div id="stage"><img id="big" alt=""><i hidden id="target"></i></div>
+<div><small id="detail"></small><p id="memo"></p><div class="line"><button id="mark" aria-pressed="false">대상 위치</button><button id="sim">같은 몸 모아보기</button><a id="raw" target="_blank" rel="noopener">원본 사진 열기</a></div></div></dialog>
+<script>
+const db=%%JSON%%, $=id=>document.getElementById(id), flat=db.flatMap(a=>a.items), grades=['유지','우선 교체','다음 보완','선택 보완','추첨 제외'],d=$('dlg')
+let focus=1, pics=[],cur=0
+const make=(tag,txt,cl='')=>{const x=document.createElement(tag);if(txt)x.textContent=txt;if(cl)x.className=cl;return x}
+function badge(p){const b=make('b',grades[p]);b.dataset.r=p;return b}
+const bodies=new Map()
+for(let a of db){$('area').add(new Option(a.title,a.id));for(let x of a.items)if(x.b){if(!bodies.has(x.b))bodies.set(x.b,new Set());bodies.get(x.b).add(x.n)}}
+const modelNames={gwangbu_neok:"광부 넋",plague_villager:"역병 든 마을 사람",boss_bulgasari:"불가살이",sobok_gwisin:"소복 귀신",hollin_yeogung:"홀린 여궁",talisman_master_v2:"부적사",bandit_v2:"산적",bat:"박쥐",fox:"여우"}
+for(const [b,n] of [...bodies].sort((a,b)=>b[1].size-a[1].size))$('body').add(new Option((modelNames[b]||[...n][0])+' · '+n.size+'종',b))
+for(let r of [1,2,3,0,4,-1]){let btn=make('button',r<0?'전체 판정':grades[r]);btn.dataset.idx=r;btn.onclick=()=>{focus=r;draw()};$('tabs').append(btn)}
+function draw(){
+const body=$('body').value,area=$('area').value,q=$('q').value.trim().toLowerCase(),list=$('groups')
+list.replaceChildren();pics=[];let hidden=0,town=0
+for(const tab of $('tabs').children)tab.setAttribute('aria-pressed',String(+tab.dataset.idx===focus))
+for(const a of db){
+ if(area&&area!==a.id)continue
+ const items=a.items.filter(x=>(focus===-1||focus===x.r)&&(!body||x.b===body)&&[x.t,x.n,x.h,x.m,x.e,x.src,x.b,x.rank].join(' ').toLowerCase().includes(q))
+ if(!items.length)continue
+ const sec=make('section'), grid=make('article'), title=make('div','','line')
+ title.append(make('h2',a.title),make('small',items.length+'건'))
+ sec.append(title,make('p',a.summary),grid)
+ for(const x of items){
+  const tile=make('button','','tile'),desc=make('div'),name=make('div','','line')
+  if(x.file){const pic=make('picture'),img=make('img');img.loading='lazy';img.alt=x.t+' · '+x.n;img.src='img/'+x.file+'.jpg';pic.append(img);tile.append(pic);const j=pics.length;pics.push({a,x});tile.onclick=()=>openPic(j);if(x.e==='town')town++}
+  else{tile.disabled=true;hidden++}
+  name.append(make('strong',x.n),badge(x.r));desc.append(name,make('small',x.t+'　·　'+(x.src==='설화 재현'?'설화 재현 · ':'')+x.h))
+  if(x.v)desc.append(make('span',x.v))
+  tile.append(desc);grid.append(tile)
+ }
+ list.append(sec)
+}
+$('total').textContent='적 '+(pics.length-town)+'조합'+(town?' · 마을 1곳':'')+(hidden?' · 제외 '+hidden+'건':'')
+if(!list.children.length)list.append(make('p','일치하는 항목이 없습니다. 전체 보기로 필터를 초기화할 수 있습니다.'))
+}
+function openPic(j){
+ cur=(j+pics.length)%pics.length;const {a,x}=pics[cur]
+ $('dt').textContent=x.t+'　·　'+x.n+'　'+(cur+1)+' / '+pics.length
+ $('big').src=$('raw').href='img/'+x.file+'.jpg';$('big').alt=x.t+' '+x.n
+ $('detail').textContent=[x.src,x.h,x.rank,'시드 '+x.seed,'직교 크기 '+x.z,x.b&&'몸 원본 '+x.b,x.e!=='town'&&'배역 '+x.e].filter(Boolean).join('　·　')
+ $('memo').textContent=x.v||a.summary
+ $('target').style.left=(x.xy[0]/12.8)+'%';$('target').style.top=(x.xy[1]/7.2)+'%'
+ $('target').hidden=$('mark').getAttribute('aria-pressed')!=='true'||!x.b
+ $('sim').hidden=$('mark').hidden=!x.b
+ if(!d.open)d.showModal()
+}
+function clear(){focus=-1;$('q').value=$('area').value=$('body').value=''}
+$('mark').onclick=()=>{$('target').hidden=!$('target').hidden;$('mark').setAttribute('aria-pressed',String(!$('target').hidden))}
+$('sim').onclick=()=>{d.close();clear();$('body').value=pics[cur].x.b;draw();window.scrollTo(0,0)}
+$('exit').onclick=()=>d.close();$('prev').onclick=()=>openPic(cur-1);$('next').onclick=()=>openPic(cur+1)
+d.onkeydown=e=>{if(e.key==='ArrowLeft')openPic(cur-1);if(e.key==='ArrowRight')openPic(cur+1)}
+$('reset').onclick=()=>{clear();draw();window.scrollTo(0,0)}
+$('body').onchange=$('area').onchange=$('q').oninput=()=>{focus=-1;draw()}
+draw()
+</script></html>

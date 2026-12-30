@@ -1,0 +1,104 @@
+FLOOR_LAYERS_TEST checks=369 fails=0 PASS
+BONGMIL_TEST checks=164 fails=0 PASS
+FIELD_VISIBILITY_TEST checks=35 fails=0 PASS
+DUNGEON_DRESSING_TEST checks=28 fails=0 PASS
+TOWN_TEST fails=0 PASS
+DUNGEON_WALLS_TEST checks=171 fails=0 PASS
+ROOM_PROPS_TEST checks=330 fails=0 PASS
+FIELD_LAYOUTS_TEST fields=9 seeds=6 46262ms fails=0 PASS
+FIELD_SCENES_TEST scenes=81 13598ms fails=0 PASS
+
+E2E world_placement PASS (검사 1858)
+E2E world_life PASS (검사 2845)
+E2E bongmil_walk PASS (검사 171)
+E2E SUMMARY: 3/3 PASS
+
+hud/before743 2e195bdf7 클릭 246건 · 사진 492장 · 최대 오차 0.3450 m
+hud/newer743 629554484 클릭 26건 · 사진 52장 · 최대 오차 0.3082 m
+hud/after743 629554484 클릭 246건 · 사진 492장 · 최대 오차 0.3450 m
+hud/last743 629554484 클릭 30건 · 사진 60장 · 최대 오차 0.3450 m
+hud/gate743 629554484 클릭 26건 · 사진 52장 · 최대 오차 0.3082 m
+hud/retry967 629554484 클릭 237건 · 사진 474장 · 최대 오차 0.3450 m
+hud/after967 629554484 클릭 237건 · 사진 474장 · 최대 오차 0.3450 m
+hud/gate967 629554484 클릭 21건 · 사진 42장 · 최대 오차 0.3082 m
+boss/before 2e195bdf7 클릭 16건 · 사진 32장 · 최대 오차 0.3230 m
+boss/after 629554484 클릭 16건 · 사진 32장 · 최대 오차 0.3230 m
+behind/newer 629554484 클릭 45건 · 사진 155장 · 최대 오차 0.0133 m
+behind/after 629554484 클릭 45건 · 사진 155장 · 최대 오차 0.0133 m
+검사 통과 · 64판 · 시점당 클릭 544건 · 사진 1153장
+
+64 판 2885 쌍 [225986, 225986, 483, 19] 생활 263 변화 19 16
+미촬영 []
+검사 320 합계 {'전R1': 98, '전R10': 1994, '전R1F': 109, '전R1hF': 10395, '전R6': 1, '전R7': 1, '전locked': 600, '후R10': 1994, '후R1F': 109, '후R1hF': 10395, '후R6': 1, '후R7': 1, '후locked': 600, 'life': 2420, 'protected': 14095, 'loot': 6778, 'locked': 600, 'walk': 1126179} 종 282 배치가 달라진 생활 소품 29 16 확인 필요 0 []
+정점 검사 483 263 [(20, 41, 16), (40, 24, 1), (60, 16, 1)] 증가 5 최대 증가 -4.49
+정점 검사 469 260 [(20, 41, 16), (40, 24, 1), (60, 16, 1)] 증가 5 최대 증가 -4.49
+보완 확인
+  · ROUTE quartz_soeburi_2_967 start=(25.5, 0.0, 45.5) mid=(25.5, 0.000391, 46.65871) dest=(25.5, 0.0, 49.5) finish=(25.5, 0.000391, 49.51043) travel=4.0104 gap=0.0104 PASS
+  · ROUTE crowd_hyeongung_2_743 start=(8.5, 0.0, 29.5) mid=(9.658729, 0.000391, 29.5) dest=(12.5, 0.0, 29.5) finish=(12.51042, 0.000391, 29.5) travel=4.0104 gap=0.0104 PASS
+  · SADDLE first moved 1.1587, still 2.0308 to ground
+  · ROUTE saddle_deulnyeok_0_967 start=(35.5, 0.0, 68.5) mid=(34.34129, 0.000391, 68.5) dest=(32.5, 0.0, 68.5) finish=(32.48958, 0.000391, 68.5) travel=3.0104 gap=0.0104 PASS
+E2E SUMMARY: 1/1 PASS
+
+시험 준비 중 수정한 오류의 원문은 원본 로그 폴더에 보존했다.
+
+바닥 시험 의존성 · units\test_floor_layers.err
+SCRIPT ERROR: Compile Error: Identifier not found: Audio
+   at: GDScript::reload (res://world/floor_item.gd:289)
+ERROR: Failed to load script "res://world/floor_item.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: Audio
+   at: GDScript::reload (res://world/portal.gd:113)
+ERROR: Failed to load script "res://world/portal.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: EventBus
+   at: GDScript::reload (res://world/level.gd:102)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://tests/test_floor_layers.gd:0)
+ERROR: Failed to load script "res://tests/test_floor_layers.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Invalid call. Nonexistent function 'apply_region_air' in base 'Node3D'.
+   at: _regions (res://tests/test_floor_layers.gd:675)
+   GDScript backtrace (most recent call first):
+       [0] _regions (res://tests/test_floor_layers.gd:675)
+       [1] _init (res://tests/test_floor_layers.gd:55)
+ERROR: Parameter "p_script->implicit_initializer" is null.
+   at: _super_implicit_constructor (modules/gdscript/gdscript.cpp:146)
+   GDScript backtrace (most recent call first):
+       [0] build (res://tools/map_viewer_scan.gd:59)
+       [1] _tomb_lamps (res://tests/test_floor_layers.gd:108)
+       [2] _init (res://tests/test_floor_layers.gd:57)
+SCRIPT ERROR: Invalid type in function 'shadow_energy' in base 'GDScript'. Cannot convert argument 2 from Nil to float.
+   at: _ready (res://world/dungeon_level.gd:149)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://world/dungeon_level.gd:149)
+       [1] _tomb_lamps (res://tests/test_floor_layers.gd:109)
+       [2] _init (res://tests/test_floor_layers.gd:57)
+ERROR: FAIL: 현궁 뒷벽 석등이 있다
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/test_floor_layers.gd:33)
+       [1] _tomb_lamps (res://tests/test_floor_layers.gd:111)
+       [2] _init (res://tests/test_floor_layers.gd:57)
+WARNING: 3 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+필드 구성 시험 호출 인수 · unit2\test_field_scenes.err
+SCRIPT ERROR: Invalid call to function '_build_giants' in base 'GDScript'. Expected 2 argument(s).
+   at: _beacon_flags (res://tests/test_field_scenes.gd:394)
+   GDScript backtrace (most recent call first):
+       [0] _beacon_flags (res://tests/test_field_scenes.gd:394)
+       [1] _process (res://tests/test_field_scenes.gd:37)
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+보충 탐색기의 지형 함수 · fastSearch\run_122608.err
+SCRIPT ERROR: Invalid call. Nonexistent function '_touches_floor' in base 'GDScript'.
+   at: possible (C:\workspace/joseon-assets/reports/1588/fast88.gd:27)
+   GDScript backtrace (most recent call first):
+       [0] possible (C:\workspace/joseon-assets/reports/1588/fast88.gd:27)
+       [1] go (C:\workspace/joseon-assets/reports/1588/fast88.gd:60)
+control seed did not match
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+최종 검사에서는 각각 동적 로드가 끝난 클래스 참조, 새 반환형을 사용하는 시험, 현재 지형의 touches_floor를 사용했다.

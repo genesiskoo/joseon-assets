@@ -1,0 +1,39 @@
+[#1589 efde3fa72]
+단위 209개, 도구 자체 검사 33개 통과
+  PASS  test_act1_expansion.gd  ACT1_EXPANSION_TEST seeds=8 28019ms fails=0 PASS  (34.9초)
+  PASS  test_mine.gd  MINE_TEST checks=145 fails=0 PASS  (17.0초)
+  PASS  test_models.gd  MODELS_TEST skips=0 fails=0 PASS  (12.1초)
+  PASS  test_monster_data.gd  MONSTER_DATA_TEST checks=876 fails=0 PASS  (9.7초)
+  PASS  test_roster.gd  ROSTER_TEST checks=328 fails=0 PASS  (133.1초)
+E2E act1_expansion_areas PASS (검사 255)
+E2E attack_chain PASS (검사 22)
+E2E boss_floor PASS (검사 46)
+E2E dialogue_band PASS (검사 80)
+E2E dungeon_layout PASS (검사 46)
+E2E item_ui PASS (검사 41)
+E2E loot_drop PASS (검사 72)
+E2E player_death PASS (검사 27)
+E2E portal_roundtrip PASS (검사 44)
+E2E roster_swap PASS (검사 19)
+E2E save_continue PASS (검사 13)
+E2E skill_area PASS (검사 93)
+E2E slice_loop PASS (검사 29)
+E2E system_menu PASS (검사 96)
+E2E town_exits PASS (검사 11)
+E2E verify_flows PASS (검사 16)
+E2E world_life PASS (검사 2845)
+E2E world_placement PASS (검사 1858)
+E2E mine_walk PASS (검사 79)
+E2E gimmicks_m10 PASS (검사 26)
+E2E SUMMARY: 20/20 PASS
+
+[현궁 전투]
+GHOST true true { &"cold": 0.5 } 궁녀의 넋
+GUARD 역병 든 능지기 { &"sal": 0.4 } true attack_spear
+SPEW true true 1
+E2E _art1589 PASS (검사 7)
+
+[변경 전·후 촬영]
+E2E _art1589 PASS (검사 73)
+E2E _art1589 PASS (검사 73)
+I18N_LINT problems=0 PASS

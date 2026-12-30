@@ -1,0 +1,58 @@
+[before]
+WARNING: ActorAttachments: 자락 펼침 본 없음 Hem_L
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] attach_flare (res://actors/actor_attachments.gd:338)
+       [1] _attach_flare (res://actors/actor_visual.gd:823)
+       [2] apply_node (res://actors/actor_visual.gd:392)
+       [3] apply_model (res://actors/actor_visual.gd:256)
+       [4] sync_class_body (res://actors/player.gd:168)
+       [5] _on_class_changed (res://actors/player.gd:156)
+       [6] set_class (res://core/game_state.gd:141)
+       [7] run (res://tests/e2e/scenarios/_art1586.gd:36)
+       [8] capture (res://tests/e2e/scenarios/_art1586.gd:86)
+       [9] grab (res://tests/e2e/scenarios/_art1586.gd:55)
+WARNING: ActorAttachments: 자락 펼침 본 없음 Hem_R
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] attach_flare (res://actors/actor_attachments.gd:338)
+       [1] _attach_flare (res://actors/actor_visual.gd:823)
+       [2] apply_node (res://actors/actor_visual.gd:392)
+       [3] apply_model (res://actors/actor_visual.gd:256)
+       [4] sync_class_body (res://actors/player.gd:168)
+       [5] _on_class_changed (res://actors/player.gd:156)
+       [6] set_class (res://core/game_state.gd:141)
+       [7] run (res://tests/e2e/scenarios/_art1586.gd:36)
+       [8] capture (res://tests/e2e/scenarios/_art1586.gd:86)
+       [9] grab (res://tests/e2e/scenarios/_art1586.gd:55)
+E2E _art1586 PASS (검사 73)
+E2E SUMMARY: 1/1 PASS
+[after]
+WARNING: ActorAttachments: 자락 펼침 본 없음 Hem_L
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] attach_flare (res://actors/actor_attachments.gd:338)
+       [1] _attach_flare (res://actors/actor_visual.gd:823)
+       [2] apply_node (res://actors/actor_visual.gd:392)
+       [3] apply_model (res://actors/actor_visual.gd:256)
+       [4] sync_class_body (res://actors/player.gd:168)
+       [5] _on_class_changed (res://actors/player.gd:156)
+       [6] set_class (res://core/game_state.gd:141)
+       [7] run (res://tests/e2e/scenarios/_art1586.gd:36)
+       [8] capture (res://tests/e2e/scenarios/_art1586.gd:86)
+       [9] grab (res://tests/e2e/scenarios/_art1586.gd:55)
+WARNING: ActorAttachments: 자락 펼침 본 없음 Hem_R
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] attach_flare (res://actors/actor_attachments.gd:338)
+       [1] _attach_flare (res://actors/actor_visual.gd:823)
+       [2] apply_node (res://actors/actor_visual.gd:392)
+       [3] apply_model (res://actors/actor_visual.gd:256)
+       [4] sync_class_body (res://actors/player.gd:168)
+       [5] _on_class_changed (res://actors/player.gd:156)
+       [6] set_class (res://core/game_state.gd:141)
+       [7] run (res://tests/e2e/scenarios/_art1586.gd:36)
+       [8] capture (res://tests/e2e/scenarios/_art1586.gd:86)
+       [9] grab (res://tests/e2e/scenarios/_art1586.gd:55)
+E2E _art1586 PASS (검사 73)
+E2E SUMMARY: 1/1 PASS

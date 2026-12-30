@@ -1,5 +1,7 @@
 # 조선헌터스 마케팅 자료
 
+[2026-12-31 플레이어 체감 변화](2026-12-31/player_changes_public.csv)
+
 [2026-12-30 플레이어 체감 변화](2026-12-30/player_changes_public.csv)
 
 [2026-12-29 플레이어 체감 변화](2026-12-29/player_changes_public.csv)

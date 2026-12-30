@@ -1,0 +1,52 @@
+[#1586 07f1dea24]
+단위 209개, 도구 자체 검사 33개 통과
+  PASS  test_dungeon_dressing.gd  DUNGEON_DRESSING_TEST checks=24 fails=0 PASS  (174.0초)
+  PASS  test_dungeon_gen.gd  DUNGEON_GEN_TEST seeds=20 fails=0 PASS  (24.4초) · 허용 목록 오류 줄 5 거름
+  PASS  test_dungeon_shapes.gd  DUNGEON_SHAPES_TEST checks=19268 fails=0 PASS  (32.5초)
+  PASS  test_dungeon_walls.gd  DUNGEON_WALLS_TEST checks=171 fails=0 PASS  (70.2초)
+  PASS  test_floor_layers.gd  FLOOR_LAYERS_TEST checks=368 fails=0 PASS  (29.4초)
+  PASS  test_gen_fingerprint.gd  GEN_FINGERPRINT_TEST items=136 필드 40800ms · 던전 10189ms · 전체 51729ms fails=0 PASS  (62.1초)
+  PASS  test_region_mood.gd  REGION_MOOD_TEST checks=111 fails=0 PASS  (11.7초)
+E2E act1_expansion_areas PASS (검사 255)
+E2E attack_chain PASS (검사 22)
+E2E beomgul_walk PASS (검사 77)
+E2E bongmil_walk PASS (검사 171)
+E2E boss_floor PASS (검사 46)
+E2E boss_uniques PASS (검사 37)
+E2E dialogue_band PASS (검사 80)
+E2E dungeon_layout PASS (검사 46)
+E2E floor_layers PASS (검사 27)
+E2E graphics_settings PASS (검사 17)
+E2E item_ui PASS (검사 41)
+E2E loot_drop PASS (검사 72)
+E2E mine_walk PASS (검사 79)
+E2E player_death PASS (검사 27)
+E2E portal_roundtrip PASS (검사 44)
+E2E room_props PASS (검사 90)
+E2E save_continue PASS (검사 13)
+E2E skill_area PASS (검사 93)
+E2E slice_loop PASS (검사 29)
+E2E system_menu PASS (검사 96)
+E2E town_exits PASS (검사 11)
+E2E verify_flows PASS (검사 16)
+E2E wall_cutaway PASS (검사 17)
+E2E world_life PASS (검사 2845)
+E2E world_placement PASS (검사 1858)
+E2E floor_seams PASS (검사 3)
+E2E char_light PASS (검사 169)
+E2E SUMMARY: 27/27 PASS
+
+[#1584 + #1586 54219d5f3]
+DUNGEON_DRESSING_TEST checks=28 fails=0 PASS
+FLOOR_LAYERS_TEST checks=368 fails=0 PASS
+DUNGEON_WALLS_TEST checks=171 fails=0 PASS
+LAMPS 219 NEAR 0
+E2E bongmil_walk PASS (검사 171)
+E2E mine_walk PASS (검사 79)
+E2E room_props PASS (검사 90)
+E2E dungeon_layout PASS (검사 46)
+E2E wall_cutaway PASS (검사 17)
+E2E floor_layers PASS (검사 27)
+E2E floor_seams PASS (검사 3)
+E2E act1_expansion_areas PASS (검사 255)
+E2E SUMMARY: 8/8 PASS
